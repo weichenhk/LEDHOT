@@ -110,6 +110,7 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None, previous=No
     result["control"]["directory"] = json.loads((ROOT / "data" / "channels.json").read_text(encoding="utf-8"))
     result["control"]["perspectives"] = json.loads((ROOT / "data" / "perspectives.json").read_text(encoding="utf-8"))
     result["atlas"] = attach(result)
+    result["seat"] = json.loads((ROOT / "data" / "seat.json").read_text(encoding="utf-8"))
     result["desks"] = desks(result["events"] + result["archive"])
     sources = []
     for key, source in SOURCES.items():

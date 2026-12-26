@@ -40,6 +40,21 @@ def exercise_atlas(page, width, shots):
     el(".at-guide a").click()
     expect(el(".at-large")).to_contain_text("北京嗨动")
     expect(el(".at-large")).to_contain_text("光纤坐席")
+    el(".at-large a[href*='desk=av']").click()
+    expect(el("[data-seat]")).to_have_count(5)
+    el("[data-seat][value=ipc]").uncheck()
+    expect(el(".seat-total")).to_contain_text("4 项")
+    el(".seat-lab details").nth(1).locator("summary").click()
+    expect(el(".seat-lab")).to_contain_text("接管")
+    with page.expect_download() as sheet:
+        el("[data-seat-file]").click()
+    tasks=sheet.value.path().read_text("utf-8-sig")
+    assert "一套键鼠接管不同主机" in tasks and "摄像机网络视频解码" not in tasks
+    assert "BUAA" in tasks or "buaa.edu.cn" in tasks
+    el("[data-seat-copy]").click()
+    expect(el("#toast")).to_contain_text("已复制")
+    snap("checklist")
+    page.go_back()
     el(".at-tabs a[href*='mode=links']").click()
     expect(el(".at-relationship")).to_contain_text("HYNAMIC")
     el(".at-firms a[href*='company=digibird']").click()

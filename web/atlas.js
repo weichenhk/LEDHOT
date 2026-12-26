@@ -295,6 +295,8 @@ function changeCard(c,expanded=false) {
     ${review}<div class="at-links">
       ${filing?filingLink(filing,esc(filing.period)+" · 查原表 "+icon("arrow",14)):""}
       ${story?`<a data-story="${esc(c.story)}" href="${esc(storyUrl(c.story))}">看报道与来源</a>${clipButton(story)}`:""}
+      ${["nova-taishan","bird-vwc3","yukit-v20","yukit-network","bird-kvm-hebei"].includes(c.id)?
+        actionLink({view:"topics",desk:"av"},"生成项目核对单 "+icon("arrow",14)):""}
       ${!lead?writeFrom(c.id):""}
       ${!expanded?changeLink(c,"单独查看 "+icon("right",13)):""}
     </div></div>`;

@@ -351,7 +351,7 @@ function topicPage(){
       <div class="section-bar"><span class="kicker">${esc(d.name)}<small>${d.ids.length} 条</small></span>${followButton("desk",k,true)}</div>
       <h3>${actionLink({view:"topics",desk:k},esc(d.question))}</h3>
       <p>${esc(d.summary)}</p>
-      <div class="quick-links">${actionLink({view:"topics",desk:k},k==="fiber"?"查看对照与试算":"阅读专题")}<button data-rss-file="feeds/${k}.xml">${icon("rss",14)}订阅</button></div>
+      <div class="quick-links">${actionLink({view:"topics",desk:k},k==="fiber"?"查看对照与试算":k==="av"?"对照与生成核对单":"阅读专题")}<button data-rss-file="feeds/${k}.xml">${icon("rss",14)}订阅</button></div>
     </article>`).join("")}</div></section>`;
   const d=data.desks[state.desk];
   return `<section class="desk-view">
@@ -363,7 +363,7 @@ function topicPage(){
        ${actionLink({view:"saved",tab:"follow"},"查看关注动态")}</div>
     </div>
     <div class="columns"><div class="stack">
-      ${state.desk==="fiber"?fiberTool():""}
+      ${state.desk==="fiber"?fiberTool():state.desk==="av"?seatTool():""}
       <section id="feed" class="panel feed"><div class="section-bar"><h2>专题动态</h2><span class="muted">${d.ids.length} 条</span></div>
         ${timeList(d.ids.map(id=>stories.get(id)))}</section>
       </div>
@@ -452,6 +452,11 @@ function handleSpecial(event,el) {
   if ("go" in a) {
     event.preventDefault();
     navigate(Object.fromEntries(new URL(el.href).searchParams),{fresh:true,scroll:true});
+  } else if ("seatFile" in a||"seatCopy" in a) {
+    const text=seatChecklist();
+    if(!text)toast("先选择要验收的动作");
+    else if("seatFile" in a)downloadText("LEDHOT-坐席与显控核对单.md","\ufeff"+text,"text/markdown;charset=utf-8");
+    else copyText(text,"演示题已复制");
   } else if ("watchRivals" in a) watchRivals();
   else if (a.follow) toggleFollow(a.follow,a.key);
   else if (a.clip) {
@@ -479,7 +484,11 @@ function handleSpecial(event,el) {
   return true;
 }
 function changeSpecial(el) {
-  if (el.dataset.atlasFilter) atlasFilter(el);
+  if ("seat" in el.dataset) {
+    const picked=all("[data-seat]:checked").map(item=>item.value);
+    memory.write("seat",picked);
+    $(".seat-detail").innerHTML=seatQuestions(picked);
+  } else if (el.dataset.atlasFilter) atlasFilter(el);
   else if(el.id==="company") navigate({company:el.value,peers:data.control.primary.includes(el.value)?state.peers:""},{scroll:true});
   else if(el.id==="rss-select") $(".rss-custom").textContent=data.site+el.value;
   else if(["box-w","box-h","depth","frame"].includes(el.id)) updateLab();
@@ -494,3 +503,45 @@ document.addEventListener("submit",e=>{
   toggleFollow("q",term);
 });
 document.addEventListener("input",e=>{if(["box-w","box-h"].includes(e.target.id)) updateLab();});
+
+
+function selectedChecks() {
+  const choices=memory.read("seat",null);
+  if(!Array.isArray(choices))return data.seat.tasks.map(t=>t.id);
+  return data.seat.tasks.map(t=>t.id).filter(id=>choices.includes(id));
+}
+function seatTool(){
+  const seat=data.seat, picked=selectedChecks();
+  return `<section class="panel seat-lab"><span class="kicker">项目对照 · 光纤坐席与 LED 显控</span>
+    <h2>${esc(seat.title)}</h2><p>${esc(seat.prompt)}</p>
+    <div class="seat-origin">${outLink(seat.demand[1],seat.demand[0])} 同一份采购清单对拼接、编解码与 KVM 提出要求。以下为演示题，未对该项目作符合性判定。</div>
+    <fieldset><legend>这次要验收哪些动作？</legend>
+      ${seat.tasks.map(t=>`<label><input type="checkbox" value="${t.id}" data-seat ${picked.includes(t.id)?"checked":""}> ${esc(t.short)}</label>`).join("")}
+    </fieldset>
+    <div class="seat-detail">${seatQuestions(picked)}</div>
+    <div class="seat-end"><p>${esc(seat.conclusion)}</p>
+      <div class="seat-actions"><button class="primary" data-seat-file>下载核对单</button><button class="soft" data-seat-copy>${icon("copy",16)} 复制演示题</button>
+      ${atlasLink("timeline","查泰山系列的业务位置",{company:"novastar",pick:"nova-taishan"},"at-more")}</div>
+    </div></section>`;
+}
+function seatQuestions(picked){
+  const items=data.seat.tasks.filter(t=>picked.includes(t.id));
+  if(!items.length)return '<p role="status">选择至少一项后可生成核对单。</p>';
+  return `<p class="seat-total" role="status">已选 ${items.length} 项 · 展开每一项查看不同设备的资料与试验方法</p>
+    ${items.map((t,i)=>`<details ${i===0?"open":""}><summary>${String(i+1).padStart(2,"0")}　${esc(t.title)}${icon("down",16)}</summary>
+      <div class="seat-products">${data.seat.sources.map(([label,url],n)=>`<div>${outLink(url,label)}<p>${esc(t.coverage[n])}</p></div>`).join("")}</div>
+      <p><b>现场怎么试</b>　${esc(t.test)}</p><p><b>售前要问</b>　${esc(t.ask)}</p>
+    </details>`).join("")}`;
+}
+function seatChecklist() {
+  const ids=all("[data-seat]:checked").map(item=>item.value);
+  if(!ids.length)return "";
+  const lines=["# 光纤坐席与 LED 显控 · 试验记录","","项目代号 ______　设备与板卡 ______　软件 / 固件 ______　时间 ______",
+    "信号输入 ______　屏体与接收端 ______　权限与备份要求 ______","",data.seat.prompt,""];
+  for(const t of data.seat.tasks.filter(t=>ids.includes(t.id))){
+    lines.push("## "+t.title,"",...t.coverage.map((msg,i)=>"- "+data.seat.sources[i][0]+"　"+msg),"",t.ask,t.test,"",
+               "预期 ______　实测 ______　未通过原因 ______　证据位置 ______　复测人 ______","");
+  }
+  return [...lines,"## 复核",data.seat.conclusion,"","可去掉的设备 ______　新增板卡和许可 ______　遗留风险 ______",
+          "","## 原始资料",...[...data.seat.sources,data.seat.demand].map(([label,url])=>"- "+label+"　"+url)].join("\n");
+}

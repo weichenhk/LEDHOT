@@ -58,6 +58,10 @@
 
 [Wikidata 的限定条件](https://www.wikidata.org/wiki/Help:Qualifiers)与[来源说明](https://www.wikidata.org/wiki/Help:Sources)有助于给一条判断附上时间、适用条件和证据。比如“支持 10G”要说明哪一段接口，支持哪种帧率与位深。现阶段用版本化 JSON 与构建检查维护这些关系，静态托管即可运行。批量财报确实有必要重建复杂表格时，可用 [Docling](https://github.com/docling-project/docling) 做对照实验，先以人工核过的原表检验错位率。
 
+## 把图谱用于项目演示
+
+[坐席和上墙的对照工具](https://weichenhk.github.io/LEDHOT/?view=topics&desk=av)把三份公开资料映射到五项任务，保留各产品的原文入口。可勾选实际需要的动作，下载 Markdown 核对单。工具不提交项目数据，也不以功能条数给厂商排名。
+
 ## 怎样贡献
 
 在 [profiles.json](../data/atlas/profiles.json) 中维护公司、代表产品、历史节点和关键词，在 [reports.json](../data/atlas/reports.json) 维护发行主体、期间、页码、原件哈希和收入原表，在 [relationships.json](../data/atlas/relationships.json) 核对品牌、子公司和合作主体，在 [changes.json](../data/atlas/changes.json) 写出原状、变化、影响、尚待核实的问题和来源。优先提供厂商、交易所或原始报告的公开 HTTPS 地址。不要提交客户工程、公众号登录参数、订阅读者数据、完整报告或私有稿件。

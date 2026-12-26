@@ -321,5 +321,27 @@
       "report-colorH",
       "report-colorQ"
     ]
+  },
+  {
+    "id": "Q21",
+    "checked": "2026-12-26",
+    "question": "设备都叫二合一，能同时接管键鼠、上墙和发送到屏吗？",
+    "role": "方案集成",
+    "pain": "control",
+    "desk": "av",
+    "kind": "采购需求",
+    "evidence": "北航电子信息工程学院一份采购清单将矩阵、拼接、网络编解码和坐席管理写给一台设备，其中明确提到对源电脑的键鼠回控。",
+    "limit": "这是采购要求。未核到本项目交付结果，不能据此判定文中对照产品是否符合该项目全部要求。",
+    "tool": "按上墙、键鼠、解码、发送、恢复五个动作选出要验收的项，逐项导出测试清单。",
+    "source": "北京航空航天大学采购公告 BUAAJJ20250029 · 清单 2 第 6 条",
+    "url": "https://zbcg.buaa.edu.cn/info/1088/58083.htm",
+    "materials": [
+      "nova-taishan",
+      "bird-kvm-hebei",
+      "bird-vwc3",
+      "yukit-v20",
+      "yukit-network",
+      "hynamic-1330"
+    ]
   }
 ]
