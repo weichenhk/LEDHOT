@@ -829,5 +829,33 @@
       "companies": []
     },
     "summary": ""
+  },
+  {
+    "id": "kommander-t-series",
+    "links": [
+      "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html#:~:text=Kommander%20T0_V7.0.105%EF%BC%88%E5%9B%BD%E4%BA%8B%E7%89%88%EF%BC%89",
+      "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html#:~:text=Kommander%20T1_V7.0.105%EF%BC%88%E5%9B%BD%E4%BA%8B%E7%89%88%EF%BC%89",
+      "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html#:~:text=Kommander%20T3_V7.0.105%EF%BC%88%E5%9B%BD%E4%BA%8B%E7%89%88%EF%BC%89",
+      "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html#:~:text=Kommander%20T0_V8.2.149",
+      "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html#:~:text=Kommander%20T1_V8.2.149",
+      "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html#:~:text=Kommander%20T3_V8.2.149"
+    ],
+    "title": "凯视达旗下 Kommander 列出 T0、T1、T3 的两条版本分支",
+    "summary": "泊湾下载表将 T0、T1、T3 的 7.0.105 国事版与 8.2.149 分列。日期为表中更新时间，同一组变更合并阅读。",
+    "category": "产业动态",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "下载页更新",
+      "priority": 4,
+      "angles": {
+        "field": "同一机型会出现不同安装包。先核对版本分支、授权方式与旧工程可读性。"
+      }
+    },
+    "references": [
+      [
+        "品牌归属",
+        "https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html"
+      ]
+    ]
   }
 ]

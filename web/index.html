@@ -20,6 +20,9 @@
   <link rel="stylesheet" href="style.css?v={{ hashes['style.css'] }}">
   <link rel="stylesheet" href="pro.css?v={{ hashes['pro.css'] }}">
   <link rel="alternate" type="application/rss+xml" title="专业显控" href="control.xml">
+  <link rel="alternate" type="application/rss+xml" title="四家显控公司动态" href="feeds/rivals.xml">
+  <link rel="stylesheet" href="atlas.css?v={{ hashes['atlas.css'] }}">
+  <script defer src="atlas.js?v={{ hashes['atlas.js'] }}"></script>
   <script defer src="pro.js?v={{ hashes['pro.js'] }}"></script>
   <link rel="preload" href="matrix.webp" as="image" fetchpriority="high">
   <script defer src="app.js?v={{ hashes['app.js'] }}"></script>
@@ -33,7 +36,8 @@
         <span>LED<span>HOT</span></span>
       </a>
       <nav aria-label="主导航">
-        <a data-view="control" href="./">专业显控</a>
+        <a data-view="control" href="./" aria-label="专业显控"><span>专业</span>显控</a>
+        <a data-view="atlas" href="?view=atlas" aria-label="公司图谱"><span>公司</span>图谱</a>
         <a data-view="home" href="?view=home">全行业</a>
         <a data-view="topics" href="?view=topics">专题</a>
         <a data-view="daily" href="?view=daily">简报</a>

@@ -60,6 +60,11 @@ def company_ids(row: Report) -> list[str]:
 
 def related(row: Report) -> bool:
     t, key = row.title, row.source
+    # A new adjacent business is worth tracking, but a visit or ceremony is not.
+    if (key in ("colorcn", "colorlight", "disclosures") and
+            re.search(r"算力|智算|MaaS", t, re.I) and re.search(r"合同|中标|交付|投产|首发|推出|签约|收购|合资|量产|发布", t) and
+            not re.search("参访|培训|授牌|荣誉|研讨会|参观", t) and company_ids(row)):
+        return True
     if IGNORED.search(t):
         return False
     if key == "kingcn":
@@ -76,7 +81,7 @@ def related(row: Report) -> bool:
         return bool(PRO.search(t) or re.search(
             r"LED|显控|显示|世界杯|影像|拼控|视频|拼接|系统|会议|一体机|画质|显示屏|"
             r"InfoComm|concert|Universe Series|video|display|controller|receiving|meeting|ISE 20|LEDSetting", t, re.I))
-    if key in ("kystar", "huidu", "digibird", "tricolor"):
+    if key in ("kystar", "kommander", "huidu", "digibird", "tricolor"):
         return not re.search(r"揭牌|祝贺|喜报|圆满召开|节日|新春|节快乐", t)
     if key == "inavate":
         return bool(PRO.search(t) or SUPPLY.search(t) or re.search(r"NetworkHD|HDBaseT|\bNDI\b|Leyard", t, re.I))
@@ -104,7 +109,7 @@ def phase(row: Report, category: str) -> tuple[str, str]:
         return ("经营动向", "投资者问答" if "活动记录" in text else "公司公告")
     if row.source == "brompton" and re.search(r"studio|tour|keynote|events|sessions|inventory|live|hybrid", text, re.I):
         return "项目交付", "厂商案例"
-    if "/Down/" in row.url:
+    if row.source == "kommander" or "/Down/" in row.url:
         return "新品与升级", "下载页更新"
     if "/news/security.html" in row.url:
         return "新品与升级", "产品列表"

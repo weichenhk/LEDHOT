@@ -1,0 +1,3028 @@
+{
+  "asOf": "2026-12-26",
+  "rivals": [
+    "novastar",
+    "huidu",
+    "colorlight",
+    "kystar"
+  ],
+  "reference": "digibird",
+  "lanes": {
+    "card": [
+      "控制与收发卡",
+      "从主控分配像素数据，到接收卡驱动模组。重点看接口、带载、软件与备份。"
+    ],
+    "video": [
+      "视频处理与拼接",
+      "信号经过采集、缩放、图层处理和拼接，输出给显示设备。"
+    ],
+    "network": [
+      "分布式与坐席",
+      "信号通过网络或光纤跨空间传输。要分清视频传输、权限和键鼠控制。"
+    ],
+    "media": [
+      "播控与云发布",
+      "从素材、节目编排到现场播放或远程下发。媒体服务器与门店播放盒的客户不同。"
+    ],
+    "platform": [
+      "协作与管控",
+      "把会议、控制、监测和多设备联动放回一个工作流程。"
+    ],
+    "image": [
+      "画质与检测",
+      "区分现场校正、产线检测、测试工具与画面处理算法。"
+    ],
+    "parts": [
+      "芯片与装备",
+      "看发光器件、驱动芯片与制造装备。自研、配套或对外销售需分别核实。"
+    ],
+    "display": [
+      "屏体与应用",
+      "整机、箱体、特殊屏形与场景交付。公开案例不等于能够独立采购的系统卡。"
+    ],
+    "more": [
+      "其他业务与探索",
+      "公司还在哪些方向投入？试验、子公司布局和形成可持续收入是三个阶段。"
+    ]
+  },
+  "companies": {
+    "digibird": {
+      "name": "小鸟科技",
+      "legal": "北京小鸟科技股份有限公司",
+      "market": "全国股转系统（新三板）",
+      "code": "874660",
+      "intro": "从拼接处理、信号调度到分布式坐席和可视化管控，把多个设备交付成一套系统。",
+      "customers": "指挥中心、会议室、展览展示和商业显示的集成商及最终用户。",
+      "delivery": "国内直销与经销并用，国际市场以经销为主。项目可同时包含硬件、控制平台和集成服务。",
+      "disclosure": "中报把 LED 显示控制与拼接、矩阵、坐席等放进集中式设备。该类总额不可当作 LED 系统卡收入。",
+      "sources": [
+        {
+          "report": "birdH",
+          "page": 7
+        },
+        {
+          "report": "birdH",
+          "page": 82
+        },
+        {
+          "label": "产品中心",
+          "url": "https://www.digibird.com.cn/products"
+        },
+        {
+          "label": "公司与品牌沿革",
+          "url": "https://www.digibird.com.cn/about/profile"
+        }
+      ],
+      "branches": [
+        {
+          "id": "card",
+          "title": "LED 智能显控",
+          "role": "在屏端完成发送、接收和画面控制。拼接平台的发送板也参与这条链路。",
+          "groups": [
+            {
+              "family": "屏体控制",
+              "models": [
+                "LED 智能显控系统"
+              ]
+            },
+            {
+              "family": "集成输出",
+              "models": [
+                "VWC3-H LED 发送卡"
+              ]
+            }
+          ],
+          "check": "外置发送设备和机内发送板，能否覆盖同一类箱体、备份和工程文件？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.digibird.com.cn/products/75"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.digibird.com.cn/news/33"
+            },
+            {
+              "report": "birdH",
+              "page": 7
+            }
+          ],
+          "segments": [
+            "集中式音视频处理设备"
+          ],
+          "patterns": [
+            "LED智能显控",
+            "LED发送卡"
+          ]
+        },
+        {
+          "id": "video",
+          "title": "拼接处理与矩阵切换",
+          "role": "把多路输入组织成大屏画布，处理多窗口、信号切换和备份。",
+          "groups": [
+            {
+              "family": "拼接处理器",
+              "models": [
+                "VWC3-H",
+                "VWC2-Hpro",
+                "VWC2-Tpro"
+              ]
+            },
+            {
+              "family": "信号切换",
+              "models": [
+                "一体化矩阵",
+                "光纤拼接矩阵",
+                "混合矩阵"
+              ]
+            }
+          ],
+          "check": "核对每个输入、图层与输出资源的组合上限，区分同机箱和跨机箱冗余。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.digibird.com.cn/products/66"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.digibird.com.cn/products"
+            },
+            {
+              "report": "birdH",
+              "page": 7
+            }
+          ],
+          "segments": [
+            "集中式音视频处理设备"
+          ],
+          "patterns": [
+            "VWC",
+            "拼接",
+            "矩阵",
+            "8K采集"
+          ]
+        },
+        {
+          "id": "network",
+          "title": "分布式与光纤坐席",
+          "role": "在多个房间或坐席之间分发图像、声音与键鼠控制。光纤坐席和网络分布式需按形态分开选型。",
+          "groups": [
+            {
+              "family": "分布式",
+              "models": [
+                "青鸾深压缩",
+                "青鸾双码流",
+                "青鸾浅压缩",
+                "火凤双码流"
+              ]
+            },
+            {
+              "family": "光纤坐席",
+              "models": [
+                "高性能一体化光纤坐席"
+              ]
+            }
+          ],
+          "check": "切换时谁接管键鼠，源端中断和网络故障的恢复过程是否不同？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.digibird.com.cn/products/47"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.digibird.com.cn/products/69"
+            },
+            {
+              "report": "birdH",
+              "page": 7
+            }
+          ],
+          "segments": [
+            "分布式音视频处理设备",
+            "集中式音视频处理设备"
+          ],
+          "patterns": [
+            "青鸾",
+            "火凤",
+            "坐席",
+            "席位",
+            "KVM",
+            "分布式"
+          ]
+        },
+        {
+          "id": "media",
+          "title": "内容与播控",
+          "role": "负责内容排布与展示，和拼接处理器共同决定最终画面。",
+          "groups": [
+            {
+              "family": "播控",
+              "models": [
+                "DECS 播控主机",
+                "云数字标牌"
+              ]
+            },
+            {
+              "family": "品牌历程所列",
+              "models": [
+                "XStar 播控系统"
+              ]
+            }
+          ],
+          "check": "节目与窗口的切换由哪个设备发起，跨设备场景能否一起恢复？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.digibird.com.cn/products/72"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.digibird.com.cn/products/87"
+            },
+            {
+              "label": "公司与品牌沿革",
+              "url": "https://www.digibird.com.cn/about/profile"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "DECS",
+            "标牌",
+            "播控"
+          ]
+        },
+        {
+          "id": "platform",
+          "title": "可视化管控与会议协作",
+          "role": "统一调度设备、会场、运维和协作任务。",
+          "groups": [
+            {
+              "family": "集中控制",
+              "models": [
+                "朱雀 E 系列",
+                "朱雀 B 系列"
+              ]
+            },
+            {
+              "family": "平台与协作",
+              "models": [
+                "视讯一体化平台",
+                "无纸化会议",
+                "云会务管理",
+                "百灵音频系统"
+              ]
+            }
+          ],
+          "check": "哪些功能由平台授权，哪些需要配套硬件，面向谁提供持续服务？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.digibird.com.cn/products/68"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.digibird.com.cn/products/71"
+            },
+            {
+              "report": "birdH",
+              "page": 7
+            }
+          ],
+          "segments": [
+            "可视化综合管控平台"
+          ],
+          "patterns": [
+            "视讯一体",
+            "会议",
+            "会务",
+            "协作",
+            "指挥",
+            "朱雀"
+          ]
+        },
+        {
+          "id": "image",
+          "title": "屏端画质处理",
+          "role": "官网列示灰度精修、全灰阶校正和热力补偿，属于智能显控系统能力。",
+          "groups": [
+            {
+              "family": "画质功能",
+              "models": [
+                "灰度精修",
+                "全灰阶校正",
+                "热力补偿"
+              ]
+            }
+          ],
+          "check": "不同批次模组更换后，系数、硬件版本与低灰效果能否复现？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.digibird.com.cn/products/75"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "灰度精修",
+            "热力补偿",
+            "校正"
+          ],
+          "integrated": true
+        }
+      ],
+      "history": [
+        {
+          "period": "2009",
+          "lines": [
+            "video"
+          ],
+          "title": "注册 DigiBird 品牌，推出首款拼接设备",
+          "evidence": [
+            {
+              "label": "公司与品牌沿革",
+              "url": "https://www.digibird.com.cn/about/profile"
+            }
+          ]
+        },
+        {
+          "period": "2014",
+          "lines": [
+            "video",
+            "platform"
+          ],
+          "title": "光纤与混合矩阵、可视化控制系统进入产品组合",
+          "evidence": [
+            {
+              "label": "公司与品牌沿革",
+              "url": "https://www.digibird.com.cn/about/profile"
+            }
+          ]
+        },
+        {
+          "period": "2017",
+          "lines": [
+            "network"
+          ],
+          "title": "介绍 DBHC 浅压缩算法",
+          "evidence": [
+            {
+              "label": "公司与品牌沿革",
+              "url": "https://www.digibird.com.cn/about/profile"
+            }
+          ]
+        },
+        {
+          "period": "2021",
+          "lines": [
+            "network",
+            "platform",
+            "card"
+          ],
+          "title": "公司历程已列出分布式、中控及 LED 屏幕驱动系统",
+          "evidence": [
+            {
+              "label": "公司与品牌沿革",
+              "url": "https://www.digibird.com.cn/about/profile"
+            }
+          ]
+        },
+        {
+          "period": "2023",
+          "lines": [
+            "video"
+          ],
+          "title": "创立 YuKit 子品牌，推出二合一拼接处理器",
+          "evidence": [
+            {
+              "label": "公司与品牌沿革",
+              "url": "https://www.digibird.com.cn/about/profile"
+            }
+          ]
+        },
+        {
+          "period": "2025",
+          "lines": [
+            "media",
+            "platform",
+            "image"
+          ],
+          "title": "历程列出云信发、COB 校正系统和 XStar 播控系统",
+          "evidence": [
+            {
+              "label": "公司与品牌沿革",
+              "url": "https://www.digibird.com.cn/about/profile"
+            }
+          ]
+        },
+        {
+          "period": "2026",
+          "lines": [
+            "media",
+            "platform"
+          ],
+          "title": "历程列出 AI 运维、播控和中控系统",
+          "evidence": [
+            {
+              "label": "公司与品牌沿革",
+              "url": "https://www.digibird.com.cn/about/profile"
+            }
+          ],
+          "note": "需进一步核对产品版本、可用范围与实际交付。"
+        }
+      ]
+    },
+    "novastar": {
+      "name": "诺瓦星云",
+      "legal": "西安诺瓦星云科技股份有限公司",
+      "market": "深交所创业板",
+      "code": "301589",
+      "intro": "从收发控制延伸至视频处理、云端管理和 MLED 制造配套，连接屏厂与现场系统。",
+      "customers": "LED 显示屏企业及其工程、租赁、影院、会议和商业显示客户。",
+      "delivery": "年报和中报均披露直销与经销。硬件、配屏软件、云平台与制造工具处在不同交付环节。",
+      "disclosure": "三项核心业务为 LED 显示控制、视频处理、云端发布与管理。公司另列 MLED 配套为创新方向，未单独披露其收入。",
+      "sources": [
+        {
+          "report": "novaA",
+          "page": 11
+        },
+        {
+          "report": "novaH",
+          "page": 10
+        },
+        {
+          "report": "novaH",
+          "page": 13
+        },
+        {
+          "report": "novaH",
+          "page": 23
+        },
+        {
+          "label": "产品目录",
+          "url": "https://www.novastar-led.cn/"
+        }
+      ],
+      "branches": [
+        {
+          "id": "card",
+          "title": "LED 显示控制系统",
+          "role": "发送控制器把像素数据送至箱体，接收卡负责驱动模组，配屏工具负责映射和参数。",
+          "groups": [
+            {
+              "family": "主控",
+              "models": [
+                "COEX MX6000 Pro",
+                "MX2000 Pro",
+                "MX40 Pro",
+                "KU20",
+                "MCTRL4K"
+              ]
+            },
+            {
+              "family": "接收端",
+              "models": [
+                "XA100 OPT",
+                "Armor",
+                "MRV",
+                "DH",
+                "NV"
+              ]
+            },
+            {
+              "family": "配屏工具",
+              "models": [
+                "VMP",
+                "NovaLCT",
+                "SmartLCT"
+              ]
+            }
+          ],
+          "check": "观察传输从光电转换到箱体直连后，输出板、接收卡、HUB 和固件是否必须成套变更。",
+          "evidence": [
+            {
+              "report": "novaA",
+              "page": 11
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.novastar-led.cn/index/products/index/id/101.html"
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://coex.novastar.wiki/en/RV-Card/XA100-OPT"
+            },
+            {
+              "label": "官网资料4",
+              "url": "https://www.novastar-led.cn/index/downloadcenter/index.html"
+            }
+          ],
+          "segments": [
+            "LED 显示控制系统"
+          ],
+          "patterns": [
+            "COEX",
+            "XA100",
+            "MX6000",
+            "MX2000",
+            "VMP",
+            "NovaLCT",
+            "Armor",
+            "接收卡",
+            "发送卡",
+            "主控",
+            "配屏"
+          ]
+        },
+        {
+          "id": "video",
+          "title": "视频处理系统",
+          "role": "覆盖拼控、切换、视频处理和一体化输出。部分机型同时承担 LED 发送。",
+          "groups": [
+            {
+              "family": "拼控与切换",
+              "models": [
+                "H20",
+                "H15",
+                "H9",
+                "H5",
+                "H2",
+                "MC20",
+                "D32"
+              ]
+            },
+            {
+              "family": "处理与软件",
+              "models": [
+                "VX2000 Pro",
+                "VX1000 Pro",
+                "V-Can"
+              ]
+            }
+          ],
+          "check": "外置拼接、发送一体化与板卡式方案，谁能在相同窗口负载下减少设备和切换延迟？",
+          "evidence": [
+            {
+              "report": "novaA",
+              "page": 12
+            },
+            {
+              "report": "novaH",
+              "page": 11
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.novastar-led.cn/index/products/index/id/61.html"
+            },
+            {
+              "label": "官网资料4",
+              "url": "https://www.novastar-led.cn/index/products/index/id/125.html"
+            }
+          ],
+          "segments": [
+            "视频处理系统"
+          ],
+          "patterns": [
+            "H系列",
+            "拼控",
+            "拼接",
+            "V-Can",
+            "切换台",
+            "VX2000"
+          ]
+        },
+        {
+          "id": "network",
+          "title": "网络视音频接入",
+          "role": "COEX 控制器支持开放标准接入是一项传输能力，不能由此推定完整坐席调度能力。",
+          "groups": [
+            {
+              "family": "标准接入",
+              "models": [
+                "MX2000 Pro 的 IPMX 认证",
+                "ST 2110 方向"
+              ]
+            }
+          ],
+          "check": "核实具体认证型号、收发方向、时钟同步与对端兼容清单。",
+          "evidence": [
+            {
+              "report": "novaH",
+              "page": 10
+            },
+            {
+              "report": "novaH",
+              "page": 17
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "IPMX",
+            "ST2110",
+            "AVoIP"
+          ],
+          "integrated": true
+        },
+        {
+          "id": "media",
+          "title": "媒体服务器与节目发布",
+          "role": "从本地演出素材编排到异步终端播放，采购与部署方式不同。",
+          "groups": [
+            {
+              "family": "媒体服务器与播控",
+              "models": [
+                "ET 系列",
+                "Kompass FX3 Pro"
+              ]
+            },
+            {
+              "family": "多媒体终端",
+              "models": [
+                "TB 系列",
+                "TU 系列",
+                "MBOX600 Pro"
+              ]
+            }
+          ],
+          "check": "内容播放、终端解码和现场窗口调度分别由谁保证？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.novastar-led.cn/index/products/index/id/118.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.novastar-led.cn/index/products/index/id/67.html"
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.novastar-led.cn/index/products/index/id/28.html"
+            },
+            {
+              "report": "novaH",
+              "page": 12
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "Kompass",
+            "服务器",
+            "异步",
+            "播控",
+            "多媒体播放器"
+          ]
+        },
+        {
+          "id": "platform",
+          "title": "基于云的信息发布与管理",
+          "role": "面向屏幕管理、节目发布和运行监测。监控接口和节目接口的机型支持不同。",
+          "groups": [
+            {
+              "family": "远程运维",
+              "models": [
+                "诺瓦云",
+                "播放器管理",
+                "监控接口"
+              ]
+            },
+            {
+              "family": "可视化控制",
+              "models": [
+                "银河管理平台",
+                "星河智控平台"
+              ]
+            }
+          ],
+          "check": "终端能在线上被看到，是否也支持发节目、远程调试和日志回传？",
+          "evidence": [
+            {
+              "report": "novaH",
+              "page": 12
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://developer-cn.vnnox.com/"
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.novastar-led.cn/index/products/index/id/81.html"
+            }
+          ],
+          "segments": [
+            "基于云的信息发布与管理系统"
+          ],
+          "patterns": [
+            "诺瓦云",
+            "星河智控",
+            "信息发布",
+            "云平台"
+          ]
+        },
+        {
+          "id": "image",
+          "title": "校正与画质",
+          "role": "包含屏体校正工具、低灰细节和温度补偿，既影响出厂一致性，也影响现场维修。",
+          "groups": [
+            {
+              "family": "校正工具",
+              "models": [
+                "COB 屏体校正软件",
+                "专业逐点校正软件"
+              ]
+            },
+            {
+              "family": "系数管理",
+              "models": [
+                "VMP 校正系数管理"
+              ]
+            }
+          ],
+          "check": "系数存储在模组还是接收卡？替换部件和升级后的回读行为能否复现？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.novastar-led.cn/index/products/index/id/57.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://coex.novastar.wiki/en/VMP/Coefficient-Management-Interface"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "校正",
+            "亮色度",
+            "热补偿",
+            "Gamma"
+          ]
+        },
+        {
+          "id": "parts",
+          "title": "MLED 检测装备与芯片",
+          "role": "面向制造工艺、良率与驱动端适配，处在屏体出厂之前。",
+          "groups": [
+            {
+              "family": "检测和校正",
+              "models": [
+                "自动 Demura",
+                "点亮测试",
+                "墨色检测"
+              ]
+            },
+            {
+              "family": "集成电路",
+              "models": [
+                "TBS6332",
+                "TBS6336",
+                "TBS614E"
+              ]
+            }
+          ],
+          "check": "区分公开展示、进入客户产线和形成批量收入。",
+          "evidence": [
+            {
+              "report": "novaA",
+              "page": 11
+            },
+            {
+              "report": "novaH",
+              "page": 13
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.novastar-led.cn/index/products/index/id/90.html"
+            },
+            {
+              "label": "官网资料4",
+              "url": "https://www.novastar-led.cn/index/products/index/id/92.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "MLED",
+            "TBS",
+            "驱动芯片",
+            "墨色检测",
+            "Demura",
+            "芯片",
+            "点亮测试"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "period": "2008",
+          "lines": [
+            "card"
+          ],
+          "title": "N100 同步控制系统用于北京奥运相关项目",
+          "evidence": [
+            {
+              "label": "公司历程",
+              "url": "https://www.novastar-led.cn/index/about/index.html"
+            }
+          ]
+        },
+        {
+          "period": "2011-10",
+          "lines": [
+            "card"
+          ],
+          "title": "发布 M3 系列控制系统",
+          "evidence": [
+            {
+              "label": "公司历程",
+              "url": "https://www.novastar-led.cn/index/about/index.html"
+            }
+          ]
+        },
+        {
+          "period": "2013-10",
+          "lines": [
+            "card",
+            "image"
+          ],
+          "title": "发布 MCTRL660，并介绍高速大分区逐点校正",
+          "evidence": [
+            {
+              "label": "公司历程",
+              "url": "https://www.novastar-led.cn/index/about/index.html"
+            }
+          ]
+        },
+        {
+          "period": "2016-04",
+          "lines": [
+            "video"
+          ],
+          "title": "发布视频主控系统 VX4、VX4S",
+          "evidence": [
+            {
+              "label": "公司历程",
+              "url": "https://www.novastar-led.cn/index/about/index.html"
+            }
+          ]
+        },
+        {
+          "period": "2018",
+          "lines": [
+            "platform",
+            "media"
+          ],
+          "title": "公司历程已记录 Vnnox 云发布系统",
+          "evidence": [
+            {
+              "label": "公司历程",
+              "url": "https://www.novastar-led.cn/index/about/index.html"
+            }
+          ]
+        },
+        {
+          "period": "2020-05",
+          "lines": [
+            "video"
+          ],
+          "title": "发布 H 系列视频拼接服务器",
+          "evidence": [
+            {
+              "label": "公司历程",
+              "url": "https://www.novastar-led.cn/index/about/index.html"
+            }
+          ],
+          "note": "因此 2026 年的 H 系列 V2.3.0 属于已有平台的版本线索。"
+        },
+        {
+          "period": "2024",
+          "lines": [
+            "parts"
+          ],
+          "title": "公司称 MLED 核心装备与芯片已在批量应用",
+          "evidence": [
+            {
+              "label": "公司历程",
+              "url": "https://www.novastar-led.cn/index/about/index.html"
+            }
+          ],
+          "note": "不能由此推算具体型号的销量。"
+        },
+        {
+          "period": "2025",
+          "lines": [
+            "card"
+          ],
+          "title": "本年度报告已将 COEX 纳入显示控制系统",
+          "evidence": [
+            {
+              "report": "novaA",
+              "page": 11
+            }
+          ],
+          "note": "按报告所属年度标注，不作为 COEX 首发年。"
+        },
+        {
+          "period": "2026-02",
+          "lines": [
+            "card",
+            "network"
+          ],
+          "title": "中报披露 MX2000 Pro 通过 IPMX 认证",
+          "evidence": [
+            {
+              "report": "novaH",
+              "page": 10
+            }
+          ],
+          "note": "证书所指月份早于中报披露时间。"
+        }
+      ]
+    },
+    "huidu": {
+      "name": "灰度科技",
+      "legal": "深圳市灰度科技股份有限公司",
+      "market": null,
+      "code": null,
+      "intro": "把 LED 收发卡、异步播放盒、视频处理器、LCD 主板和云发布串成商用显示方案。",
+      "customers": "LED 屏厂、商显整机伙伴、集成商，以及门店、灯杆、车载和会议项目。",
+      "delivery": "官网按硬件类型、终端平台和应用方案展示。厂商在发布会上强调通过整机和渠道伙伴交付。",
+      "disclosure": "产品与方案依据官网。当前未取得可复核的公开定期报告，无法据产品数量判断业务收入占比。",
+      "sources": [
+        {
+          "label": "公司简介",
+          "url": "https://www.huidu.cn/CnAbout/index.html"
+        },
+        {
+          "label": "产品中心",
+          "url": "https://www.huidu.cn/CnProduct/"
+        },
+        {
+          "label": "发布会",
+          "url": "https://www.huidu.cn/CnNews/1060.html"
+        }
+      ],
+      "branches": [
+        {
+          "id": "card",
+          "title": "同步控制与系统卡",
+          "role": "覆盖 LED 收发卡与配屏软件，也有单双色控制卡。",
+          "groups": [
+            {
+              "family": "接收卡",
+              "models": [
+                "HD-K12",
+                "HD-K08",
+                "R716",
+                "R732",
+                "R8s"
+              ]
+            },
+            {
+              "family": "发送与调试",
+              "models": [
+                "HD-T16",
+                "HD-T08F",
+                "HD-T901",
+                "HDSet",
+                "HDSetPro"
+              ]
+            },
+            {
+              "family": "单双色",
+              "models": [
+                "W 系列",
+                "E 系列",
+                "U 系列"
+              ]
+            }
+          ],
+          "check": "新接收卡对低灰与校正的改进，依赖哪些驱动、固件和测量流程？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.huidu.cn/CnProduct/index_100000011041626.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.huidu.cn/CnProduct/index98.html"
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.huidu.cn/CnDownload/index.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "R8s",
+            "R716",
+            "HDSet",
+            "控制卡",
+            "接收卡",
+            "发送卡"
+          ]
+        },
+        {
+          "id": "video",
+          "title": "视频处理与拼接",
+          "role": "处理输入、预监和输出，覆盖小型工程及多画面场景。",
+          "groups": [
+            {
+              "family": "一体处理",
+              "models": [
+                "VP6",
+                "VP8",
+                "VP10",
+                "VP12"
+              ]
+            },
+            {
+              "family": "视频拼接与矩阵",
+              "models": [
+                "HD-VP8000M",
+                "HD-VM8000"
+              ]
+            }
+          ],
+          "check": "哪些终端可以直接调屏，哪些仍需外部发送和控制设备？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.huidu.cn/CnProduct/index_100000010766663.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.huidu.cn/CnProduct/index68.html"
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.huidu.cn/CnNews/1060.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "VP系列",
+            "视频处理",
+            "视频拼接",
+            "HD-VP",
+            "矩阵"
+          ]
+        },
+        {
+          "id": "network",
+          "title": "分布式控制",
+          "role": "采用网络节点在不同位置分发信号，支持集中调度场景。",
+          "groups": [
+            {
+              "family": "分布式",
+              "models": [
+                "HD-DCS4000 Pro",
+                "HD-DCS4000"
+              ]
+            }
+          ],
+          "check": "有分布式传输设备，不代表和其他公司的 KVM 坐席能力相同。需验证回控和权限。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.huidu.cn/CnProduct/index91.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.huidu.cn/CnProduct/"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "DCS4000",
+            "分布式"
+          ]
+        },
+        {
+          "id": "media",
+          "title": "异步全彩与多媒体播放",
+          "role": "节目可在控制卡、播放盒或多合一播放器执行，面向联网与本地播放。",
+          "groups": [
+            {
+              "family": "多合一播放器",
+              "models": [
+                "HD-H20",
+                "HD-H16",
+                "HD-A8"
+              ]
+            },
+            {
+              "family": "播放盒与异步卡",
+              "models": [
+                "HD-H4K",
+                "HD-A3L",
+                "HD-C16H"
+              ]
+            },
+            {
+              "family": "软件",
+              "models": [
+                "HDPlayer"
+              ]
+            },
+            {
+              "family": "多媒体服务器",
+              "models": [
+                "HD-MS4000 Pro",
+                "HD-MS4000",
+                "HD-MS2000",
+                "HD-MS1000"
+              ]
+            }
+          ],
+          "check": "从内容下载到屏端处理，哪些步骤可以离线，断网后如何恢复？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.huidu.cn/CnProduct/index_100000010783854.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.huidu.cn/CnNews/1060.html"
+            },
+            {
+              "label": "产品与软件生态",
+              "url": "https://www.huidu.cn/CnAbout/index.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "HDPlayer",
+            "播放器",
+            "异步",
+            "播放盒",
+            "H20",
+            "H16"
+          ]
+        },
+        {
+          "id": "platform",
+          "title": "云信发与可视化管控",
+          "role": "把多屏内容、设备和人员权限放在同一平台管理。",
+          "groups": [
+            {
+              "family": "内容与设备",
+              "models": [
+                "小灰云星空",
+                "小灰云"
+              ]
+            },
+            {
+              "family": "可视化控制",
+              "models": [
+                "小灰星境",
+                "HD-CT800"
+              ]
+            },
+            {
+              "family": "手机与电脑工具",
+              "models": [
+                "屏掌控",
+                "HD Show",
+                "HDSign"
+              ]
+            }
+          ],
+          "check": "查清不同账号权限、内容审核、分组下发和运行监控的适用终端。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.huidu.cn/CnProduct/index_100000010774155.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.huidu.cn/CnProduct/index3163.html"
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.huidu.cn/CnNews/1060.html"
+            },
+            {
+              "label": "产品与软件生态",
+              "url": "https://www.huidu.cn/CnAbout/index.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "小灰云",
+            "星境",
+            "信发",
+            "数字人",
+            "中控"
+          ]
+        },
+        {
+          "id": "image",
+          "title": "接收端画质与端侧处理",
+          "role": "将校正和图像处理放进接收端与播放器，区分调试工具和实际执行端。",
+          "groups": [
+            {
+              "family": "接收卡",
+              "models": [
+                "R8s 灰阶与色彩校准"
+              ]
+            },
+            {
+              "family": "播放器",
+              "models": [
+                "H 系列画质处理"
+              ]
+            }
+          ],
+          "check": "画质变化是校正流程、输入处理还是驱动参数带来的？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.huidu.cn/CnNews/1060.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "灰阶",
+            "调优",
+            "偏色",
+            "串色"
+          ],
+          "integrated": true
+        },
+        {
+          "id": "display",
+          "title": "LCD 控制与终端主板",
+          "role": "向整机伙伴提供安卓主板和终端控制能力。",
+          "groups": [
+            {
+              "family": "终端主板",
+              "models": [
+                "HD-3588H",
+                "HD-3576V",
+                "HD-733V"
+              ]
+            },
+            {
+              "family": "配套",
+              "models": [
+                "小灰云星空",
+                "远程发布"
+              ]
+            }
+          ],
+          "check": "LCD 主板与 LED 同异步控制共享的究竟是平台、账号还是硬件？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.huidu.cn/CnProduct/index_100000010793545.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.huidu.cn/CnAbout/index.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "LCD",
+            "安卓主板",
+            "RK3588"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "period": "2009",
+          "lines": [
+            "card"
+          ],
+          "title": "从单双色 LED 控制卡起步",
+          "evidence": [
+            {
+              "label": "官网发展历程",
+              "url": "https://www.huidu.cn/CnAbout/index.html#137007002"
+            }
+          ]
+        },
+        {
+          "period": "2011",
+          "lines": [
+            "media"
+          ],
+          "title": "组建团队，进入异步全彩控制",
+          "evidence": [
+            {
+              "label": "官网发展历程",
+              "url": "https://www.huidu.cn/CnAbout/index.html#137007002"
+            }
+          ]
+        },
+        {
+          "period": "2014",
+          "lines": [
+            "media",
+            "platform"
+          ],
+          "title": "同异步双模播放盒上市，信息发布云平台商用",
+          "evidence": [
+            {
+              "label": "官网发展历程",
+              "url": "https://www.huidu.cn/CnAbout/index.html#137007002"
+            }
+          ]
+        },
+        {
+          "period": "2016",
+          "lines": [
+            "platform"
+          ],
+          "title": "推出手机端应用“屏掌控”",
+          "evidence": [
+            {
+              "label": "官网发展历程",
+              "url": "https://www.huidu.cn/CnAbout/index.html#137007002"
+            }
+          ]
+        },
+        {
+          "period": "2018",
+          "lines": [
+            "card"
+          ],
+          "title": "进入同步控制领域",
+          "evidence": [
+            {
+              "label": "官网发展历程",
+              "url": "https://www.huidu.cn/CnAbout/index.html#137007002"
+            }
+          ]
+        },
+        {
+          "period": "2019",
+          "lines": [
+            "video"
+          ],
+          "title": "开始推出多合一视频处理器",
+          "evidence": [
+            {
+              "label": "官网发展历程",
+              "url": "https://www.huidu.cn/CnAbout/index.html#137007002"
+            }
+          ]
+        },
+        {
+          "period": "2020",
+          "lines": [
+            "display"
+          ],
+          "title": "从 LED 控制延伸至 LCD 商显控制",
+          "evidence": [
+            {
+              "label": "官网发展历程",
+              "url": "https://www.huidu.cn/CnAbout/index.html#137007002"
+            }
+          ]
+        },
+        {
+          "period": "2023",
+          "lines": [
+            "video",
+            "media",
+            "platform"
+          ],
+          "title": "公司方案已组合服务器、拼接、中控与控制系统",
+          "evidence": [
+            {
+              "label": "官网发展历程",
+              "url": "https://www.huidu.cn/CnAbout/index.html#137007002"
+            }
+          ]
+        },
+        {
+          "period": "2025",
+          "lines": [],
+          "title": "完成股份制改造",
+          "evidence": [
+            {
+              "label": "官网发展历程",
+              "url": "https://www.huidu.cn/CnAbout/index.html#137007002"
+            }
+          ],
+          "note": "股份制改造本身不能证明已经上市或挂牌。"
+        }
+      ]
+    },
+    "colorlight": {
+      "name": "卡莱特",
+      "legal": "卡莱特云科技股份有限公司",
+      "market": "深交所创业板",
+      "code": "301391",
+      "intro": "以视频处理、收发控制和联网播放为主，向媒体服务器、校正检测、会议应用和算力方向延伸。",
+      "customers": "LED 显示屏生产商、下游行业用户和工程伙伴。",
+      "delivery": "接收卡与发送器用于屏体交付。处理器、云播放器和校正工具分别面向工程、运营与产线。",
+      "disclosure": "公司讲业务时将接收卡和发送器归为 LED 显示控制系统，财报产品表又拆成两项。算力探索另列，不把它并入显控业绩。",
+      "sources": [
+        {
+          "report": "colorA",
+          "page": 14
+        },
+        {
+          "report": "colorH",
+          "page": 11
+        },
+        {
+          "report": "colorH",
+          "page": 12
+        },
+        {
+          "report": "colorH",
+          "page": 14
+        },
+        {
+          "label": "中国站产品目录",
+          "url": "https://www.colorlightinside.com/"
+        },
+        {
+          "label": "英文产品动态",
+          "url": "https://en.colorlightinside.com/news/technology/"
+        }
+      ],
+      "branches": [
+        {
+          "id": "card",
+          "title": "LED 显示控制系统",
+          "role": "把视频信号送至箱体，接收端完成显示控制。按发送器、接收卡和配屏工具分开看。",
+          "groups": [
+            {
+              "family": "接收卡",
+              "models": [
+                "HCF10",
+                "HC6",
+                "K10",
+                "K8",
+                "E320Pro"
+              ]
+            },
+            {
+              "family": "发送器",
+              "models": [
+                "S20",
+                "S20F",
+                "S6F",
+                "S4",
+                "S2"
+              ]
+            },
+            {
+              "family": "工具",
+              "models": [
+                "LEDSetting",
+                "LEDUpgrade"
+              ]
+            }
+          ],
+          "check": "比较同一箱体时，确认不同输入位深的单卡和单口上限，再核对 HUB 接口和软件适配。",
+          "evidence": [
+            {
+              "report": "colorA",
+              "page": 14
+            },
+            {
+              "report": "colorH",
+              "page": 11
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://en.colorlightinside.com/news/technology/15622.html"
+            },
+            {
+              "label": "官网资料4",
+              "url": "https://www.colorlightinside.com/product/download/381"
+            }
+          ],
+          "segments": [
+            "接收卡",
+            "发送器"
+          ],
+          "patterns": [
+            "HCF10",
+            "HC6",
+            "接收卡",
+            "发送器",
+            "LEDSetting",
+            "LEDUpgrade",
+            "K10"
+          ]
+        },
+        {
+          "id": "video",
+          "title": "视频处理与拼接",
+          "role": "接入多种信号，处理图层、拼接和切换。可与本公司接收卡串成一条显示链路。",
+          "groups": [
+            {
+              "family": "高端拼接",
+              "models": [
+                "Universe",
+                "U15Max",
+                "U3Max",
+                "X100 Pro"
+              ]
+            },
+            {
+              "family": "控制与处理",
+              "models": [
+                "Z8t",
+                "Z6 PRO-G2",
+                "VX20",
+                "CA 系列"
+              ]
+            },
+            {
+              "family": "软件",
+              "models": [
+                "ColorAdept",
+                "iSet"
+              ]
+            }
+          ],
+          "check": "产品标注整机带载时，确认输入、图层、输出板和冗余能否同时满足。",
+          "evidence": [
+            {
+              "report": "colorA",
+              "page": 14
+            },
+            {
+              "report": "colorH",
+              "page": 11
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.colorlightinside.com/product/special/111"
+            },
+            {
+              "label": "官网资料4",
+              "url": "https://en.colorlightinside.com/news/Exhibition/14209.html"
+            }
+          ],
+          "segments": [
+            "视频处理设备"
+          ],
+          "patterns": [
+            "U15Max",
+            "U3Max",
+            "Universe",
+            "视频拼接",
+            "图像处理",
+            "处理器"
+          ]
+        },
+        {
+          "id": "network",
+          "title": "分布式与网络传输",
+          "role": "覆盖网络视音频节点与传输方案。可结合处理器的 IP 板卡使用。",
+          "groups": [
+            {
+              "family": "AV over IP",
+              "models": [
+                "DS420",
+                "DS410",
+                "DS40",
+                "DS20"
+              ]
+            },
+            {
+              "family": "网络化板卡",
+              "models": [
+                "U3Max AVoIP 板卡"
+              ]
+            }
+          ],
+          "check": "先分清矩阵切换、网络传输和坐席级远程控制，别把支持一种协议看成支持全部流程。",
+          "evidence": [
+            {
+              "report": "colorH",
+              "page": 11
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.colorlightinside.com/"
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://en.colorlightinside.com/"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "DS420",
+            "DS410",
+            "AVoIP",
+            "分布式",
+            "IPMX",
+            "ST2110"
+          ]
+        },
+        {
+          "id": "media",
+          "title": "云联网播放器与现场播控",
+          "role": "门店联网终端与演艺媒体服务器分属不同交付场景。",
+          "groups": [
+            {
+              "family": "云播放器",
+              "models": [
+                "A800",
+                "A500",
+                "A200",
+                "A100",
+                "A20E"
+              ]
+            },
+            {
+              "family": "媒体服务器与工作站",
+              "models": [
+                "CS16K",
+                "AX08",
+                "AX06"
+              ]
+            },
+            {
+              "family": "现场软件",
+              "models": [
+                "GrandShow",
+                "GrandMapping"
+              ]
+            }
+          ],
+          "check": "核对离线运行、任务回执、节目同步和备份，不要把全部媒体设备收入算成播放器。",
+          "evidence": [
+            {
+              "report": "colorA",
+              "page": 14
+            },
+            {
+              "report": "colorH",
+              "page": 11
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.colorlightinside.com/product/special/502"
+            },
+            {
+              "label": "官网资料4",
+              "url": "https://en.colorlightinside.com/news/Exhibition/14209.html"
+            }
+          ],
+          "segments": [
+            "云联网播放器"
+          ],
+          "patterns": [
+            "云联网",
+            "播放器",
+            "GrandShow",
+            "A800",
+            "A20E",
+            "媒体服务器"
+          ]
+        },
+        {
+          "id": "platform",
+          "title": "云平台与会议协作",
+          "role": "编排节目、集中管理终端和会议设备。控制软件与硬件通常需要配套。",
+          "groups": [
+            {
+              "family": "设备管理",
+              "models": [
+                "ColorlightCloud",
+                "LEDMaster",
+                "PlayerMaster"
+              ]
+            },
+            {
+              "family": "控制与会议",
+              "models": [
+                "麒麟可视化智控平台",
+                "CM4KS",
+                "CM2KS"
+              ]
+            }
+          ],
+          "check": "确认软件许可、远程运维和账号权限是否与硬件采购分开。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.colorlightinside.com/product/special/409"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.colorlightinside.com/"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "LEDMaster",
+            "会议",
+            "智控平台",
+            "ColorlightCloud"
+          ]
+        },
+        {
+          "id": "image",
+          "title": "校正、检测与产线工具",
+          "role": "将产线检测、墨色分选与校正结果带回屏端。",
+          "groups": [
+            {
+              "family": "校正与分选",
+              "models": [
+                "CCM6000",
+                "Mica 310 Pro",
+                "Mica 310B"
+              ]
+            },
+            {
+              "family": "检测与自动化",
+              "models": [
+                "LEDAnalyzer",
+                "Mica P100"
+              ]
+            }
+          ],
+          "check": "检测结果能否复用到交付验收和维护，售前样机与批量屏如何统一标准？",
+          "evidence": [
+            {
+              "report": "colorH",
+              "page": 11
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.colorlightinside.com/"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "LEDAnalyzer",
+            "Mica",
+            "校正",
+            "检测",
+            "分选"
+          ]
+        },
+        {
+          "id": "more",
+          "title": "算力配套探索",
+          "role": "中报单独介绍络书智算的算力调度与平台方向，需要与显控产品自身的 AI 功能区分。",
+          "groups": [
+            {
+              "family": "披露方向",
+              "models": [
+                "算力调度平台",
+                "MaaS 运营平台",
+                "边缘推理服务器"
+              ]
+            }
+          ],
+          "check": "看是否单独披露客户、交付和收入。不要把算力业务变动等同于显控份额变化。",
+          "evidence": [
+            {
+              "report": "colorH",
+              "page": 12
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "算力",
+            "络书智算",
+            "MaaS"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "period": "2023-02",
+          "lines": [
+            "card",
+            "video",
+            "media"
+          ],
+          "title": "ISE 展示 5G 网口传输、8K 控制与 16K 播控",
+          "evidence": [
+            {
+              "label": "ISE 2023 展会文",
+              "url": "https://www.colorlightinside.com/news/exhibition/9206.html"
+            }
+          ],
+          "note": "这里的 5G 指网口传输速率，与移动通信网络无关。"
+        },
+        {
+          "period": "2023-09",
+          "lines": [
+            "video",
+            "network"
+          ],
+          "title": "马德里推介 Z8t、X100 Pro 与 ST 2110 方案",
+          "evidence": [
+            {
+              "label": "马德里活动回顾",
+              "url": "https://en.colorlightinside.com/news/Exhibition/7165.html"
+            }
+          ],
+          "note": "按活动月份记录，官网文章发表于 11 月。"
+        },
+        {
+          "period": "2024-06",
+          "lines": [
+            "platform",
+            "video"
+          ],
+          "title": "展示 ColorlightCloud 集群管理和 X100 Pro 拼接",
+          "evidence": [
+            {
+              "label": "InfoComm 美国展",
+              "url": "https://www.colorlightinside.com/news/exhibition/9324.html"
+            }
+          ]
+        },
+        {
+          "period": "2025",
+          "lines": [
+            "more"
+          ],
+          "title": "公司简介将 AI 与芯片生态布局追溯到 2025 年",
+          "evidence": [
+            {
+              "label": "企业简介",
+              "url": "https://www.colorlightinside.com/about/index/"
+            }
+          ],
+          "note": "2026 年中报是进一步披露，不能把它当成布局起点。"
+        },
+        {
+          "period": "2026",
+          "lines": [
+            "card",
+            "video",
+            "media",
+            "image"
+          ],
+          "title": "中报列举 HC6、U3Max、A20E、LEDAnalyzer",
+          "evidence": [
+            {
+              "report": "colorH",
+              "page": 11
+            }
+          ]
+        }
+      ]
+    },
+    "kystar": {
+      "name": "凯视达",
+      "legal": "北京凯视达科技股份有限公司",
+      "market": null,
+      "code": null,
+      "intro": "同时提供 LED 控制卡、视频拼接与媒体服务器，覆盖工程固装、演出和文旅播控。",
+      "customers": "以工程、演出、文旅与商业显示项目为主要观察场景。",
+      "delivery": "旗下湖南泊湾负责 Kommander 播控系统与控台，控制卡、视频处理和播控要分开看。固装与演出项目的操作软件及备份要求不同。",
+      "disclosure": "本次未取得可核实的定期报告。下载记录可以确认官网列出了版本，不能据此认定发布首日、改动范围或销售规模。",
+      "sources": [
+        {
+          "label": "公司概况",
+          "url": "https://www.kystar.com.cn/About/9.html"
+        },
+        {
+          "label": "产品中心",
+          "url": "https://www.kystar.com.cn/Products/2.html"
+        },
+        {
+          "label": "软件下载",
+          "url": "https://www.kystar.com.cn/Down/82.html"
+        },
+        {
+          "label": "湖南泊湾公司概述",
+          "url": "https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html"
+        }
+      ],
+      "branches": [
+        {
+          "id": "card",
+          "title": "收发控制与调屏",
+          "role": "包含常规收发卡、金卡、小间距卡及国产化设备。",
+          "groups": [
+            {
+              "family": "接收卡",
+              "models": [
+                "G608",
+                "G616",
+                "KR7512",
+                "H8s Pro",
+                "M10"
+              ]
+            },
+            {
+              "family": "发送控制",
+              "models": [
+                "S2",
+                "S6",
+                "S10",
+                "S20",
+                "KBS2000 Pro"
+              ]
+            },
+            {
+              "family": "国产化",
+              "models": [
+                "GCS20",
+                "GCR10"
+              ]
+            },
+            {
+              "family": "工具",
+              "models": [
+                "凯视达控制系统软件"
+              ]
+            }
+          ],
+          "check": "按具体硬件版本确认兼容，不能把“金卡、黑卡、二合一”理解为任意跨系列文件互通。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.kystar.com.cn/Products/98.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.kystar.com.cn/Products/94.html"
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.kystar.com.cn/Products/260.html"
+            },
+            {
+              "label": "官网资料4",
+              "url": "https://www.kystar.com.cn/Down/82.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "控制系统软件",
+            "金卡",
+            "黑卡",
+            "接收卡",
+            "发送卡",
+            "KBS",
+            "GCR10"
+          ]
+        },
+        {
+          "id": "video",
+          "title": "视频控制与拼接",
+          "role": "视频控制器负责信号处理，拼接服务器支撑更大画布和多路输入。",
+          "groups": [
+            {
+              "family": "控制器",
+              "models": [
+                "KSV2c",
+                "KSV4c",
+                "KM2",
+                "KM24"
+              ]
+            },
+            {
+              "family": "拼接服务器",
+              "models": [
+                "KE1",
+                "KE6",
+                "KE14",
+                "KH8",
+                "KH14"
+              ]
+            }
+          ],
+          "check": "看输入输出板、开窗资源和发送端是否需要额外采购。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.kystar.com.cn/Products/139.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.kystar.com.cn/Products/88.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "拼接",
+            "KSV",
+            "视频控制器",
+            "拼控",
+            "KH14"
+          ]
+        },
+        {
+          "id": "network",
+          "title": "分布式处理",
+          "role": "将信号处理延伸到不同节点，公开目录列有 EX 系列。",
+          "groups": [
+            {
+              "family": "EX 系列",
+              "models": [
+                "EX2000",
+                "EX3000",
+                "EX6000"
+              ]
+            }
+          ],
+          "check": "区分视频分发、回显、音频和键鼠回控的支持范围。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.kystar.com.cn/Products/207.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "EX2000",
+            "EX3000",
+            "EX6000",
+            "分布式"
+          ]
+        },
+        {
+          "id": "media",
+          "title": "媒体服务器与舞台播控",
+          "role": "工程固装和文旅演艺两类服务器配套节目制作、播控软件及安全切换。",
+          "groups": [
+            {
+              "family": "固装",
+              "models": [
+                "F1 Pro",
+                "F20",
+                "D2",
+                "KT8",
+                "Vimmander X3"
+              ]
+            },
+            {
+              "family": "演艺",
+              "models": [
+                "T1",
+                "T1Pro",
+                "T3",
+                "TS 系列"
+              ]
+            },
+            {
+              "family": "软件",
+              "models": [
+                "Kommander 360",
+                "Kommander Z1",
+                "Z3",
+                "Kystar PE"
+              ]
+            },
+            {
+              "family": "控台与切换",
+              "models": [
+                "Q3",
+                "K3"
+              ]
+            },
+            {
+              "family": "品牌公开资料",
+              "models": [
+                "盘古播控服务器",
+                "Vimmander xR",
+                "Kommander T0",
+                "Kommander T1",
+                "Kommander T3"
+              ]
+            }
+          ],
+          "check": "软件版本按机型和操作系统分列。升级前用原节目、素材、授权和备机复测。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.kystar.com.cn/Products/142.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.kystar.com.cn/Products/234.html"
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.kystar.com.cn/Products/230.html"
+            },
+            {
+              "label": "官网资料4",
+              "url": "https://www.kystar.com.cn/Down/82.html"
+            },
+            {
+              "label": "湖南泊湾与凯视达",
+              "url": "https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html"
+            },
+            {
+              "label": "Kommander 官方下载表",
+              "url": "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html"
+            },
+            {
+              "label": "品牌新闻",
+              "url": "https://www.kommander.com.cn/news/news/pid/4/cid/12.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "Kommander",
+            "播控",
+            "媒体服务器",
+            "Kystar PE",
+            "投影"
+          ]
+        },
+        {
+          "id": "platform",
+          "title": "云与异步播放",
+          "role": "覆盖异步、同异步播放器、播控一体卡及配套发布能力。",
+          "groups": [
+            {
+              "family": "播放器",
+              "models": [
+                "KP1",
+                "KU1",
+                "KP1HC",
+                "KP2HC"
+              ]
+            },
+            {
+              "family": "播控一体卡与处理器",
+              "models": [
+                "KPB 系列",
+                "KP2KC",
+                "KP4KC"
+              ]
+            }
+          ],
+          "check": "确认断网后播放策略、分组控制和远程升级能力。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.kystar.com.cn/Products/189.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "Kares",
+            "云控",
+            "异步",
+            "播放器"
+          ]
+        },
+        {
+          "id": "image",
+          "title": "逐点校正",
+          "role": "面向屏体亮度、颜色一致性的专业软件。",
+          "groups": [
+            {
+              "family": "软件",
+              "models": [
+                "DemuraLED"
+              ]
+            }
+          ],
+          "check": "先确认测量设备、驱动 IC、系数存储位置和软件权限。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.kystar.com.cn/Products/232.html"
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "DemuraLED",
+            "逐点校正",
+            "校正"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "period": "2011",
+          "lines": [],
+          "title": "凯视达创立",
+          "evidence": [
+            {
+              "label": "公司概况",
+              "url": "https://www.kystar.com.cn/About/9.html"
+            }
+          ]
+        },
+        {
+          "period": "2022-06",
+          "lines": [
+            "media"
+          ],
+          "title": "Kommander 官网介绍盘古播控服务器",
+          "evidence": [
+            {
+              "label": "品牌新闻年表",
+              "url": "https://www.kommander.com.cn/news/news/pid/4/cid/12.html"
+            },
+            {
+              "label": "盘古服务器",
+              "url": "https://www.kommander.com.cn/news/show/pid/4/cid/12/sid/643.html"
+            }
+          ]
+        },
+        {
+          "period": "2023-09",
+          "lines": [
+            "media"
+          ],
+          "title": "品牌发布 Vimmander xR 扩展现实解决方案",
+          "evidence": [
+            {
+              "label": "品牌新闻年表",
+              "url": "https://www.kommander.com.cn/news/news/pid/4/cid/12.html"
+            },
+            {
+              "label": "Vimmander xR",
+              "url": "https://www.kommander.com.cn/news/show/pid/4/cid/12/sid/706.html"
+            }
+          ]
+        },
+        {
+          "period": "2026-12",
+          "lines": [
+            "media"
+          ],
+          "title": "T 系列同列国事版与 8.2 分支",
+          "evidence": [
+            {
+              "label": "品牌下载表",
+              "url": "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html"
+            }
+          ],
+          "note": "按公开下载表观察，不据此认定最早支持时间。"
+        }
+      ]
+    },
+    "tricolor": {
+      "name": "淳中科技",
+      "legal": "北京淳中科技股份有限公司",
+      "market": "上交所主板",
+      "code": "603516",
+      "intro": "围绕信号处理、传输和管控提供专业视听系统，并披露虚拟现实、人工智能、专业芯片等方向。",
+      "customers": "指挥调度、会议协作和沉浸式场景。",
+      "delivery": "产品中心覆盖拼接、分布式、光纤坐席、运维与专业芯片。交易公告要与实物交付分开看。",
+      "disclosure": "报告将专业视听作为较大的产品分类，细分产品共用这项口径。芯片、虚拟现实等另列。",
+      "sources": [
+        {
+          "report": "triH",
+          "page": 10
+        },
+        {
+          "report": "triH",
+          "page": 123
+        },
+        {
+          "label": "产品中心",
+          "url": "https://www.chinargb.com.cn/product.html"
+        }
+      ],
+      "branches": [
+        {
+          "id": "video",
+          "title": "综合信号处理与拼接",
+          "role": "在一个平台内采集、处理、交换并输出多路视频。",
+          "groups": [
+            {
+              "family": "信号平台",
+              "models": [
+                "Cronos Max",
+                "Cronos",
+                "Titans"
+              ]
+            },
+            {
+              "family": "拼接处理",
+              "models": [
+                "Apollo Pro",
+                "Mobius",
+                "Pontus"
+              ]
+            }
+          ],
+          "check": "系统扩容要关注槽位、通道和输入输出板的组合约束。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.chinargb.com.cn/signal/634.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.chinargb.com.cn/product.html"
+            }
+          ],
+          "segments": [
+            "专业视听产品"
+          ],
+          "patterns": [
+            "Cronos",
+            "Titans",
+            "拼接",
+            "矩阵",
+            "信号处理"
+          ]
+        },
+        {
+          "id": "network",
+          "title": "分布式与光纤坐席",
+          "role": "支持跨房间视频调度和坐席操作。",
+          "groups": [
+            {
+              "family": "分布式",
+              "models": [
+                "NYX",
+                "Kloud",
+                "Vmars"
+              ]
+            },
+            {
+              "family": "坐席",
+              "models": [
+                "Multicon"
+              ]
+            }
+          ],
+          "check": "验收时分别验证画面、回控、操作权限及中断恢复。",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.chinargb.com.cn/signal/572.html"
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.chinargb.com.cn/signal/571.html"
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.chinargb.com.cn/product.html"
+            }
+          ],
+          "segments": [
+            "专业视听产品"
+          ],
+          "patterns": [
+            "KLOUD",
+            "VMARS",
+            "NYX",
+            "Multicon",
+            "坐席",
+            "分布式"
+          ]
+        },
+        {
+          "id": "platform",
+          "title": "会议、控制和运维",
+          "role": "将信号平台延伸至会场协作、集中控制与运维。",
+          "groups": [
+            {
+              "family": "平台",
+              "models": [
+                "Athena III",
+                "Voms",
+                "Andes"
+              ]
+            },
+            {
+              "family": "会议",
+              "models": [
+                "Chaos",
+                "Bacchus",
+                "TAP"
+              ]
+            }
+          ],
+          "check": "平台授权、现场硬件与后期维保的责任如何划分？",
+          "evidence": [
+            {
+              "label": "官网资料1",
+              "url": "https://www.chinargb.com.cn/product.html"
+            },
+            {
+              "report": "triH",
+              "page": 10
+            }
+          ],
+          "segments": [
+            "专业视听产品"
+          ],
+          "patterns": [
+            "会议",
+            "中控",
+            "运维",
+            "Athena",
+            "Voms"
+          ]
+        },
+        {
+          "id": "parts",
+          "title": "专业芯片",
+          "role": "公司把专业芯片单独披露，官网以具体系列展示。",
+          "groups": [
+            {
+              "family": "系列",
+              "models": [
+                "Coollights LDV4045",
+                "Thor ULC32A",
+                "Zeus0108"
+              ]
+            }
+          ],
+          "check": "核对芯片承担的功能和客户导入阶段，不直接等同于 LED 接收卡。",
+          "evidence": [
+            {
+              "report": "triH",
+              "page": 123
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.chinargb.com.cn/product.html"
+            }
+          ],
+          "segments": [
+            "专业芯片产品"
+          ],
+          "patterns": [
+            "寒烁",
+            "雷神",
+            "宙斯",
+            "芯片"
+          ]
+        },
+        {
+          "id": "more",
+          "title": "虚拟现实与人工智能",
+          "role": "关注沉浸交互、检测测试、识别和记录等不同需求。",
+          "groups": [
+            {
+              "family": "沉浸式系统",
+              "models": [
+                "Pandora",
+                "Xshadow",
+                "Medusa"
+              ]
+            },
+            {
+              "family": "智能产品",
+              "models": [
+                "Plato",
+                "HES",
+                "检测及测试平台"
+              ]
+            }
+          ],
+          "check": "综合项目和独立产品套数可能跨业务分类，需看发行人说明。",
+          "evidence": [
+            {
+              "report": "triH",
+              "page": 14
+            },
+            {
+              "label": "官网资料2",
+              "url": "https://www.chinargb.com.cn/product.html"
+            }
+          ],
+          "segments": [
+            "虚拟现实产品",
+            "人工智能产品"
+          ],
+          "patterns": [
+            "沉浸",
+            "XR",
+            "虚拟现实",
+            "检测",
+            "人工智能",
+            "测试平台"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "period": "2024-04",
+          "lines": [
+            "parts"
+          ],
+          "title": "发布寒烁、宙斯、雷神三款自研芯片",
+          "evidence": [
+            {
+              "label": "2024 年报第 10 页",
+              "url": "https://static.cninfo.com.cn/finalpage/2025-04-23/1223216003.PDF#page=10"
+            }
+          ],
+          "note": "年度报告将专业芯片、人工智能产品列为当年的新增业务来源。"
+        },
+        {
+          "period": "2025",
+          "lines": [
+            "video",
+            "parts",
+            "more"
+          ],
+          "title": "年报已按专业视听、虚拟现实、专业芯片等分别列示收入",
+          "evidence": [
+            {
+              "report": "triA",
+              "page": 25
+            }
+          ]
+        },
+        {
+          "period": "2026",
+          "lines": [
+            "parts"
+          ],
+          "title": "中报提及芯片产品的收入占比上升及其对毛利率的影响",
+          "evidence": [
+            {
+              "report": "triH",
+              "page": 17
+            }
+          ]
+        }
+      ]
+    },
+    "leyard": {
+      "name": "利亚德",
+      "legal": "利亚德光电股份有限公司",
+      "market": "深交所创业板",
+      "code": "300296",
+      "intro": "围绕智能显示，叠加文旅夜游、AI 与空间计算。Planar 是观察海外专业显示和租赁屏的重要入口。",
+      "customers": "控制室、广电、商业显示、影院、文旅场馆和租赁客户。",
+      "delivery": "公司在国内结合直销服务和渠道伙伴，海外以渠道为主，欧美采用 Planar 与 Leyard 双品牌。",
+      "disclosure": "财报以智能显示、文旅夜游、AI 与空间计算等板块披露。不能按屏体收入推导外购收发卡份额。",
+      "sources": [
+        {
+          "report": "leyH",
+          "page": 10
+        },
+        {
+          "report": "leyH",
+          "page": 12
+        },
+        {
+          "report": "leyH",
+          "page": 25
+        },
+        {
+          "label": "利亚德欧洲站",
+          "url": "https://leyardeurope.eu/en/about/news"
+        },
+        {
+          "label": "Planar 产品",
+          "url": "https://www.planar.com/products/led-video-walls/"
+        }
+      ],
+      "branches": [
+        {
+          "id": "display",
+          "title": "智能显示与屏体",
+          "role": "覆盖小间距、Micro LED、专业固装、租赁和创意显示。",
+          "groups": [
+            {
+              "family": "专业显示",
+              "models": [
+                "Planar DirectLight",
+                "Komodo 系列"
+              ]
+            },
+            {
+              "family": "租赁与创意",
+              "models": [
+                "Planar Mantis",
+                "弧形屏",
+                "转角屏"
+              ]
+            },
+            {
+              "family": "整机",
+              "models": [
+                "会议一体机",
+                "焕影岛透声电影屏"
+              ]
+            }
+          ],
+          "check": "屏形变化后，现有箱体文件、带载分配和校正数据能复用到什么程度？",
+          "evidence": [
+            {
+              "report": "leyH",
+              "page": 10
+            },
+            {
+              "report": "leyH",
+              "page": 13
+            },
+            {
+              "label": "官网资料3",
+              "url": "https://www.planar.com/products/led-video-walls/"
+            },
+            {
+              "label": "官网资料4",
+              "url": "https://leyardeurope.eu/en/about/news/news/mantis-curve-corner-models"
+            }
+          ],
+          "segments": [
+            "智能显示"
+          ],
+          "patterns": [
+            "LED",
+            "屏",
+            "Mantis",
+            "UltraRes",
+            "Planar",
+            "影厅",
+            "显示"
+          ]
+        },
+        {
+          "id": "media",
+          "title": "文旅夜游与演艺集成",
+          "role": "文旅项目同时涉及内容创意、照明与工程运营，显示屏只是其中一个环节。",
+          "groups": [
+            {
+              "family": "场景",
+              "models": [
+                "文旅夜游",
+                "演艺内容",
+                "城市夜景"
+              ]
+            }
+          ],
+          "check": "对集成商有价值的是同步、播控与现场维护边界。项目金额不能折算成独立设备订单。",
+          "evidence": [
+            {
+              "report": "leyH",
+              "page": 19
+            },
+            {
+              "report": "leyH",
+              "page": 26
+            }
+          ],
+          "segments": [
+            "文旅夜游"
+          ],
+          "patterns": [
+            "文旅",
+            "夜游"
+          ]
+        },
+        {
+          "id": "more",
+          "title": "AI 与空间计算",
+          "role": "光学动作捕捉是该板块的关键技术之一，应用于拍摄、训练和其他空间计算场景。",
+          "groups": [
+            {
+              "family": "光学动作捕捉",
+              "models": [
+                "OptiTrack"
+              ]
+            },
+            {
+              "family": "应用",
+              "models": [
+                "虚拟制作",
+                "仿真训练",
+                "工业测量"
+              ]
+            }
+          ],
+          "check": "区分动作捕捉、渲染和 LED 显示同步各自的交付责任。",
+          "evidence": [
+            {
+              "report": "leyH",
+              "page": 14
+            },
+            {
+              "report": "leyH",
+              "page": 16
+            }
+          ],
+          "segments": [
+            "AI 与空间计算"
+          ],
+          "patterns": [
+            "OptiTrack",
+            "动捕",
+            "动作捕捉",
+            "空间计算"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "period": "2015-11",
+          "lines": [
+            "display"
+          ],
+          "title": "收购美国平达 Planar，拓展小间距显示海外业务",
+          "evidence": [
+            {
+              "report": "leyA",
+              "page": 19
+            }
+          ]
+        },
+        {
+          "period": "2023-06",
+          "lines": [
+            "display"
+          ],
+          "title": "Planar 发布 DirectLight Pro 系列 LED 显示平台",
+          "evidence": [
+            {
+              "label": "Planar 新闻稿",
+              "url": "https://www.planar.com/news/2023/planar-announces-planar-directlight-pro-series-led-platform-raising-the-bar-on-versatility-and-lifetime-value/"
+            }
+          ]
+        },
+        {
+          "period": "2025",
+          "lines": [
+            "display",
+            "more",
+            "media"
+          ],
+          "title": "年报分列智能显示、文旅夜游、AI 与空间计算",
+          "evidence": [
+            {
+              "report": "leyA",
+              "page": 47
+            }
+          ]
+        }
+      ]
+    },
+    "unilumin": {
+      "name": "洲明科技",
+      "legal": "深圳市洲明科技股份有限公司",
+      "market": "深交所创业板",
+      "code": "300232",
+      "intro": "智慧显示与智能照明并行。显示业务从专业商显、租赁和创意屏延伸至平台与场景交付。",
+      "customers": "屏体分销渠道、指挥中心、文旅、体育、商业和会议场所。",
+      "delivery": "中报把 LED 显示业务分成专商显、分销、租赁、创意和解决方案五条产品线，覆盖直销及经销。",
+      "disclosure": "收入口径为智慧显示、智能照明和其他。集成屏体内部使用发送和接收功能，不等于独立对外销售系统卡。",
+      "sources": [
+        {
+          "report": "uniH",
+          "page": 13
+        },
+        {
+          "report": "uniH",
+          "page": 15
+        },
+        {
+          "report": "uniH",
+          "page": 17
+        },
+        {
+          "report": "uniH",
+          "page": 27
+        },
+        {
+          "label": "洲明官网",
+          "url": "https://cn.unilumin.com/"
+        }
+      ],
+      "branches": [
+        {
+          "id": "display",
+          "title": "智慧显示与整机",
+          "role": "从屏体、箱体和一体机到特殊空间的总体验收。",
+          "groups": [
+            {
+              "family": "固装与专显",
+              "models": [
+                "Umini5",
+                "Uslim Ⅲ",
+                "Usurface X"
+              ]
+            },
+            {
+              "family": "整机与创意",
+              "models": [
+                "UTV SCX",
+                "Umate LM O",
+                "IN·BOX"
+              ]
+            },
+            {
+              "family": "项目",
+              "models": [
+                "LED 透声球幕",
+                "机场大屏"
+              ]
+            }
+          ],
+          "check": "关注接口集成、现场拼装、前后维护及控制系统选型权由谁掌握。",
+          "evidence": [
+            {
+              "report": "uniH",
+              "page": 13
+            },
+            {
+              "report": "uniH",
+              "page": 14
+            },
+            {
+              "report": "uniH",
+              "page": 15
+            },
+            {
+              "label": "官网资料4",
+              "url": "https://www.unilumin.com/products/"
+            }
+          ],
+          "segments": [
+            "智慧显示"
+          ],
+          "patterns": [
+            "屏幕",
+            "显示",
+            "球幕",
+            "影院",
+            "APEC",
+            "LED",
+            "Umini",
+            "UTV",
+            "Unilumin"
+          ]
+        },
+        {
+          "id": "card",
+          "title": "整机内的收发集成",
+          "role": "公司披露的 GPMI 高集成显示方案把发送卡、接收卡、电源、HUB 与光纤接口放在同一个方案内。",
+          "groups": [
+            {
+              "family": "集成方案",
+              "models": [
+                "GPMI 高集成显示方案",
+                "可搭载 UMini5"
+              ]
+            }
+          ],
+          "check": "这改变的是整机交付方式。未见该方案的系统卡独立销售额或采用比例，不能推断外购已被替代。",
+          "evidence": [
+            {
+              "report": "uniH",
+              "page": 15
+            }
+          ],
+          "segments": [
+            "智慧显示"
+          ],
+          "patterns": [
+            "GPMI",
+            "一线通",
+            "高集成"
+          ],
+          "integrated": true
+        },
+        {
+          "id": "platform",
+          "title": "光显综合管理",
+          "role": "连接硬件、管理软件和空间运维，观察系统集成商的交付角色变化。",
+          "groups": [
+            {
+              "family": "平台",
+              "models": [
+                "UniAIoT",
+                "UniOS"
+              ]
+            }
+          ],
+          "check": "现场监控、工单和设备控制哪些由屏厂提供，哪些仍需第三方系统对接？",
+          "evidence": [
+            {
+              "report": "uniH",
+              "page": 17
+            }
+          ],
+          "segments": [],
+          "patterns": [
+            "UniAIoT",
+            "UniOS",
+            "光显平台"
+          ]
+        },
+        {
+          "id": "more",
+          "title": "智能照明",
+          "role": "面向城市与文体空间的照明需求，与智慧显示分开核算。",
+          "groups": [
+            {
+              "family": "业务方向",
+              "models": [
+                "智慧城市照明",
+                "文体场馆照明"
+              ]
+            }
+          ],
+          "check": "屏和灯是否统一招标，控制接口与维护责任是否分开？",
+          "evidence": [
+            {
+              "report": "uniH",
+              "page": 13
+            },
+            {
+              "report": "uniH",
+              "page": 27
+            }
+          ],
+          "segments": [
+            "智能照明"
+          ],
+          "patterns": [
+            "照明",
+            "路灯"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "period": "2006",
+          "lines": [
+            "display"
+          ],
+          "title": "公司历程记载从工程项目销售转向渠道模式",
+          "evidence": [
+            {
+              "label": "洲明发展历程",
+              "url": "https://cn.unilumin.com/about/zhoumingjianjie"
+            }
+          ],
+          "note": "该阶段的渠道变化不能代表当前全部销售模式。"
+        },
+        {
+          "period": "2007",
+          "lines": [
+            "display"
+          ],
+          "title": "推出户外全彩 LED 显示屏",
+          "evidence": [
+            {
+              "label": "洲明发展历程",
+              "url": "https://cn.unilumin.com/about/zhoumingjianjie"
+            }
+          ]
+        },
+        {
+          "period": "2014-11",
+          "lines": [
+            "display"
+          ],
+          "title": "列出小间距显示和裸眼 3D LED 电视",
+          "evidence": [
+            {
+              "label": "洲明发展历程",
+              "url": "https://cn.unilumin.com/about/zhoumingjianjie"
+            }
+          ]
+        },
+        {
+          "period": "2020-05",
+          "lines": [
+            "display"
+          ],
+          "title": "UMini 用于全国两会相关场景",
+          "evidence": [
+            {
+              "label": "洲明发展历程",
+              "url": "https://cn.unilumin.com/about/zhoumingjianjie"
+            }
+          ]
+        },
+        {
+          "period": "2024-07",
+          "lines": [
+            "display"
+          ],
+          "title": "巴黎奥运项目同时提供显示屏及体育解决方案",
+          "evidence": [
+            {
+              "label": "洲明发展历程",
+              "url": "https://cn.unilumin.com/about/zhoumingjianjie"
+            }
+          ]
+        },
+        {
+          "period": "2026",
+          "lines": [
+            "card",
+            "display"
+          ],
+          "title": "中报介绍 GPMI 高集成方案，可用于 UMini5 等产品",
+          "evidence": [
+            {
+              "report": "uniH",
+              "page": 15
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

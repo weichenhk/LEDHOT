@@ -22,11 +22,13 @@ function slideIds() {
 function titleOfPage() {
   const item = stories.get(state.story);
   if(item) return item.title+" · LEDHOT";
+  if(state.view==="atlas") return atlasTitle()+" · LEDHOT";
   const label=state.desk?data.desks[state.desk].name:state.company?brandName(state.company):views[state.view];
   return label+" · LEDHOT";
 }
 function composedPage() {
   const view=state.view;
+  if (view==="atlas") return atlasPage();
   if (view==="daily") return daily();
   if (view==="sources") return directory();
   if (view==="saved") return minePage();
@@ -50,7 +52,7 @@ function angleBox(control) {
   </section>`;
 }
 function storyContext(e) {
-  return angleBox(e.control) + `<div class="rel">
+  return atlasContext(e) + angleBox(e.control) + `<div class="rel">
     ${(e.control?.companies || []).map(k=>actionLink(toPro({company:k}),esc(brandName(k)),"soft")).join("")}
     ${Object.entries(data.desks).filter(([,d])=>d.ids.includes(e.id)).slice(0,3)
       .map(([k,d])=>actionLink({view:"topics",desk:k},esc(d.name),"soft")).join("")}
@@ -115,7 +117,7 @@ function companyPanel(){
       const items=proList.filter(e=>e.control.companies.includes(id));
       return actionLink(toPro({company:id}),`<span>${esc(brandName(id))}</span><small>${items.length} 条</small>`);
     }).join("")}</div>
-    <div class="company-foot"><span>近一年收录</span>${actionLink({view:"catalog"},"查产品与版本")}</div>
+    <div class="company-foot"><span>近一年收录</span>${actionLink({view:"atlas"},"公司图谱")}${actionLink({view:"catalog"},"查产品与版本")}</div>
     </section>`;
 }
 function versionPanel() {
@@ -178,6 +180,7 @@ function companyIntro(k) {
       <div class="section-bar"><h2>${esc(brandName(k))}${followButton("company",k)}</h2>
       ${actionLink(toPro({}),"所有公司","muted")}</div>
       ${vendor?`<p>${esc(vendor.focus)}</p><div class="quick-links">
+       ${data.atlas.companies[k]?atlasLink("overview","业务全景",{company:k})+atlasLink("timeline","变化时间线",{company:k})+atlasLink("reports","看财报",{company:k}):""}
        ${actionLink({view:"catalog",company:k},"产品与软件目录")}
        <a href="${safeLink(vendor.news)}" ${external}>官方动态</a>
        ${actionLink({view:"sources",tab:"directory",company:k},"公众号与渠道")}
@@ -198,7 +201,7 @@ function proHome(){
   const intro=brand ? companyIntro(brand) :
     `<div class="columns top">${hero()}${companyPanel()}</div>
      <div class="mobile-brands">${data.control.primary.map(k=>actionLink(toPro({company:k}),esc(brandName(k)))).join("")}</div>`;
-  return intro+`<div class="columns below">
+  return intro+(!brand?atlasEntry():"")+`<div class="columns below">
     <section class="feed panel pro-feed" id="feed">
       <div class="section-bar feed-bar"><h2>${icon("radio",21)}${profile?"同行动态":"显控动态"}</h2>
         <span class="updated">${activeFilter()?rows.length+" 条":stamp(data.updated)+" 更新"}</span>
@@ -382,6 +385,7 @@ function clipMarkdown(){
   for(const c of clips) {
     const e=getStory(c.id);
     lines.push("### "+clean(e.title),"",e.day+" · "+e.category,"",clean(e.summary || "请先阅读原文，尚无编译摘要。"),"");
+    lines.push(...atlasClip(e));
     for(const r of e.reports) lines.push("- "+r.day+" · "+clean(sourceName(r.source))+" · "+clean(r.title)+"  ", "  "+r.url);
     for(const [title,url] of e.references) lines.push("- "+clean(title)+"  ", "  "+url);
     for(const [role,angle] of Object.entries(e.control?.angles||{}))lines.push("- 编辑建议（"+data.control.roles[role]+"） "+clean(angle));
@@ -404,7 +408,7 @@ function portableFeed(f) {
   return "feeds/"+f.id+".xml";
 }
 function feedOptions(){
-  const feeds=[["专业显控","control.xml"],["产品与软件目录变化","versions.xml"],["新品发布","products.xml"],["技术进展","technology.xml"],
+  const feeds=[["专业显控","control.xml"],["四家显控公司动态","feeds/rivals.xml"],["产品与软件目录变化","versions.xml"],["新品发布","products.xml"],["技术进展","technology.xml"],
     ...Object.entries(data.control.roles).map(([k,v])=>[v+" · 专业显控","feeds/roles/"+k+".xml"]),
     ...data.control.primary.map(k=>[brandName(k),"feeds/"+k+".xml"]),
     ...Object.entries(data.desks).map(([k,d])=>[d.name,"feeds/"+k+".xml"])];
@@ -447,7 +451,8 @@ function handleSpecial(event,el) {
   if ("go" in a) {
     event.preventDefault();
     navigate(Object.fromEntries(new URL(el.href).searchParams),{fresh:true,scroll:true});
-  } else if (a.follow) toggleFollow(a.follow,a.key);
+  } else if ("watchRivals" in a) watchRivals();
+  else if (a.follow) toggleFollow(a.follow,a.key);
   else if (a.clip) {
     const e=getStory(a.clip),has=clips.some(c=>c.id===a.clip);
     clips=has?clips.filter(c=>c.id!==a.clip):[e,...clips];
@@ -473,7 +478,8 @@ function handleSpecial(event,el) {
   return true;
 }
 function changeSpecial(el) {
-  if(el.id==="company") navigate({company:el.value,peers:data.control.primary.includes(el.value)?state.peers:""},{scroll:true});
+  if (el.dataset.atlasFilter) atlasFilter(el);
+  else if(el.id==="company") navigate({company:el.value,peers:data.control.primary.includes(el.value)?state.peers:""},{scroll:true});
   else if(el.id==="rss-select") $(".rss-custom").textContent=data.site+el.value;
   else if(["box-w","box-h","depth","frame"].includes(el.id)) updateLab();
   else return false;

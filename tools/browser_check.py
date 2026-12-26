@@ -13,6 +13,96 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
+def exercise_atlas(page, width, shots):
+    el = page.locator
+
+    def fit():
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.evaluate("""() => {
+            const a = document.querySelector("nav").getBoundingClientRect();
+            const b = document.querySelector(".actions").getBoundingClientRect();
+            return a.bottom <= b.top || a.top >= b.bottom || a.right <= b.left+1;
+        }"""), "Navigation overlaps controls"
+
+    def snap(name):
+        fit()
+        if shots:
+            page.screenshot(path=shots/f"atlas-{name}-{width}.png")
+
+    el("nav [data-view=atlas]").click()
+    expect(el(".at-grid thead th")).to_have_count(6)
+    expect(el(".at-comparison")).to_contain_text("小鸟科技")
+    snap("compare")
+    el("[data-watch-rivals]").click()
+    expect(el(".at-actions a")).to_contain_text("已关注四家")
+    el(".at-actions [data-rss-file]").click()
+    expect(el("#toast")).to_contain_text("订阅地址已复制")
+    page.reload()
+    expect(el(".at-actions a")).to_contain_text("已关注四家")
+    follows = page.evaluate("JSON.parse(localStorage.getItem('ledhot.1.follow'))")
+    assert {"unilumin","novastar","colorlight","kystar","huidu"} <= {f["id"] for f in follows}
+    el('.at-cell[href*="company=colorlight"][href*="line=card"]').first.click()
+    expect(el(".at-detail")).to_contain_text("HC6")
+    expect(el(".at-detail")).to_contain_text("HCF10")
+    snap("cards")
+    el('.at-detail a[href*="pick=hcf10"]').click()
+    expect(el(".at-large")).to_contain_text("10G")
+    expect(el(".at-large .at-proof a[href*='#page=11']")).to_have_count(1)
+    if el(".at-large [data-story]").count():
+        el(".at-large [data-story]").click()
+        expect(el("dialog .at-context")).to_contain_text("型号扩展")
+        el("dialog .at-context a[href*='pick=hcf10']").first.click()
+        expect(el("dialog")).not_to_be_visible()
+    el(".at-tabs a[href*='mode=timeline']").click()
+    el(".at-firms a").first.click()
+    el("[data-atlas-filter=kind]").select_option("product")
+    el("[data-atlas-filter=line]").select_option("card")
+    expect(el(".at-event[data-identity=huidu-ai]")).to_have_count(1)
+    expect(el(".at-event[data-identity=kystar-331]")).to_have_count(1)
+    expect(el(".at-event[data-identity=bird-vwc3]")).to_have_count(0)
+    el(".at-event[data-identity=kystar-331] summary").click()
+    expect(el(".at-event[data-identity=kystar-331] .at-analysis")).to_contain_text("末位")
+    el(".at-undated > summary").click()
+    expect(el(".at-undated")).to_contain_text("DP3269S")
+    el("[data-atlas-filter=span]").select_option("30")
+    expect(el(".at-undated")).to_have_count(0)
+    snap("timeline")
+    el(".at-tabs a[href*='mode=history']").click()
+    el(".at-firms a[href*='company=huidu']").click()
+    el("[data-atlas-filter=year]").select_option("2019")
+    expect(el(".at-milestone").first).to_contain_text("多合一")
+    expect(el(".at-milestone time").first).to_have_text("2019")
+    expect(el(".at-milestone time").last).to_have_text("2009")
+    snap("history")
+    el(".at-tabs a[href*='mode=reports']").click()
+    expect(el(".at-finance")).to_contain_text("不能据此判断上市状态")
+    el(".at-firms a[href*='company=colorlight']").click()
+    el(".at-periods a[href*='report=colorH']").click()
+    expect(el(".at-seg").filter(has_text="接收卡")).to_contain_text("19.41%")
+    expect(el(".at-breakdown")).to_contain_text("35.68%")
+    snap("finance")
+    el(".at-periods a[href*='report=colorQ']").click()
+    expect(el(".at-income")).to_contain_text("+5.23%")
+    expect(el(".at-income")).to_contain_text("-16.54%")
+    expect(el(".at-seg")).to_have_count(0)
+    el(".at-tabs a[href*='mode=overview']").click()
+    expect(el(".at-profile")).to_contain_text("卡莱特")
+    for brand in ["digibird","colorlight","novastar","kystar","huidu","unilumin","leyard","tricolor"]:
+        el(".at-firms a[href*='company="+brand+"']").click()
+        assert el(".at-branch").count() >= 3
+        fit()
+    if width<=900:
+        el(".mobile-search").click()
+    el("#search input").fill("HCF10")
+    page.keyboard.press("Enter")
+    expect(el(".at-results")).to_contain_text("卡莱特")
+    expect(el(".at-event[data-identity=hcf10]")).to_have_count(1)
+    page.go_back()
+    expect(el(".at-summary")).to_contain_text("淳中")
+    fit()
+
+
+
 def run(browser, url, width, shots):
     page = browser.new_page(viewport={"width": width, "height": 918}, locale="zh-CN",
                             permissions=["clipboard-read","clipboard-write"])
@@ -181,6 +271,7 @@ def run(browser, url, width, shots):
     expect(el("dialog")).not_to_be_visible()
     assert "story=" not in page.url
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    exercise_atlas(page, width, shots)
     # Use a fresh URL to verify cross-page clipboard and article selection.
     page.goto(url+"column/",wait_until="load",timeout=50000)
     expect(el("#num")).to_contain_text("1")
@@ -221,6 +312,16 @@ def run(browser, url, width, shots):
     expect(el("#group")).to_have_value("business")
     el('nav [data-tab="learn"]').click()
     expect(el("#guide")).to_be_visible()
+    # Dated financial evidence and an undated release note are both useful to a writer.
+    page.goto(url+"column/?material=report-colorH", wait_until="load",timeout=50000)
+    expect(el(".evidence .atlas-source").filter(has_text="316,609,605.71").first).to_have_count(1)
+    el("[data-action=compose]").click()
+    text = el("#markdown").input_value()
+    assert "19.41%" in text and "#page=14" in text and "口径提醒" in text
+    page.goto(url+"column/?material=novalct-594-fix", wait_until="load",timeout=50000)
+    el("[data-action=compose]").click()
+    text = el("#markdown").input_value()
+    assert "DP3269S" in text and "日期未核实" in text and "#page=27" in text
     assert not errors,errors
     page.close()
     print(f"OK {width}px: navigation, details, filters, bookmarks, RSS, comparison, clipboard, editor, digest, follow and theme",flush=True)

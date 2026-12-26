@@ -1,0 +1,860 @@
+[
+  {
+    "id": "hcf10",
+    "story": "hcf10",
+    "company": "colorlight",
+    "lines": [
+      "card"
+    ],
+    "kind": "型号扩展",
+    "day": "2026-12-24",
+    "clock": "官网文章日",
+    "title": "卡莱特 HCF10 接收卡支持 10G 光纤直连",
+    "prior": "卡莱特中报已把 HC6 列为 5 Gb/s 接收卡。接收卡这条产品线早已存在。",
+    "delta": "HCF10 把 10G 光纤接到接收端，厂家列出单卡 60 Hz 下 960×540 和 120 Hz 下 768×432 两档上限。",
+    "impact": "变化首先在箱体的接入方式。不能用链路速率的倍数推导单卡带载，也没有证据表明 HC6 将停产。",
+    "check": "按原箱体的分辨率、位深和刷新要求，核对发送端、光模块、HUB 板与 LEDSetting 版本。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://en.colorlightinside.com/news/technology/15622.html"
+      },
+      {
+        "label": "中文配屏软件 LEDSetting V2.6 更新说明",
+        "url": "https://www.colorlightinside.com/product/download/381"
+      },
+      {
+        "report": "colorH",
+        "page": 11
+      },
+      {
+        "label": "2023 年展示的 5G 方案",
+        "url": "https://www.colorlightinside.com/news/exhibition/9206.html"
+      }
+    ]
+  },
+  {
+    "id": "coex-10g",
+    "story": "coex-10g",
+    "company": "novastar",
+    "lines": [
+      "card"
+    ],
+    "kind": "能力扩展",
+    "day": "2026-12-10",
+    "clock": "媒体报道日",
+    "title": "诺瓦 COEX 10G 直连方案，光纤一直到接收卡",
+    "prior": "2025 年报已把 COEX 放在显示控制系统内。传统连接中，光电转换可能占用机架和布线空间。",
+    "delta": "COEX 的 MX 系列可配 XA100 OPT，光纤进箱体，箱间可用 DAC。650 万像素指 8 bit、60 Hz 下的单光口。",
+    "impact": "同一显控线内，变化集中在从主控到箱体的连接方式。报道日不能确定首发或批量出货时间。",
+    "check": "到接收卡规格页逐行对照驱动芯片、灰度和帧率，再画主备走线。别把光口上限当作单卡上限。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.itavcn.cn/news/202612/20261210/79977.shtml"
+      },
+      {
+        "label": "COEX 10G 方案与拓扑",
+        "url": "https://coex.novastar.wiki/en/Solution/10G-Solution"
+      },
+      {
+        "label": "XA100 OPT 官方规格",
+        "url": "https://coex.novastar.wiki/en/RV-Card/XA100-OPT"
+      },
+      {
+        "report": "novaA",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "huidu-ai",
+    "story": "huidu-ai",
+    "company": "huidu",
+    "lines": [
+      "card",
+      "video",
+      "media",
+      "platform",
+      "image"
+    ],
+    "kind": "多线发布",
+    "day": "2026-10-20",
+    "clock": "发布会日期",
+    "title": "灰度科技发布 R8s 接收卡、VP 系列处理器和 H 系列播放器",
+    "prior": "灰度 2018 年进入同步控制，2019 年已推出多合一视频处理器，2023 年已把服务器、拼接和中控放入方案。",
+    "delta": "同场介绍 R8s 接收卡、VP 系列视频处理器、H20 / H16 播放器及云发布。R8s 的重点在灰阶和色彩校准。",
+    "impact": "一场发布覆盖多条线。可以确认产品组合，不能由同场演示推定各模块必须捆绑或所有机型同步上市。",
+    "check": "分别索取 R8s 的芯片支持表、VP 的输入输出限制、H 系列离线播放与云端授权说明。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.huidu.cn/CnNews/1060.html"
+      },
+      {
+        "label": "官网产品分类",
+        "url": "https://www.huidu.cn/CnProduct/"
+      },
+      {
+        "label": "官网发展历程",
+        "url": "https://www.huidu.cn/CnAbout/index.html#137007002"
+      }
+    ]
+  },
+  {
+    "id": "kystar-331",
+    "story": "kystar-331",
+    "company": "kystar",
+    "lines": [
+      "card"
+    ],
+    "kind": "版本待核",
+    "day": "2026-11-26",
+    "clock": "下载页日期",
+    "title": "凯视达控制系统软件 V3.3.1 列入下载中心",
+    "prior": "凯视达控制软件服务于金卡、黑卡和二合一产品。",
+    "delta": "下载中心的表格列出 V3.3.1，未给出本次各项修改内容。",
+    "impact": "能够确认有这个安装包。版本号末位为 1 不能证明只修复问题，也不能说明所有旧卡适用。",
+    "check": "向厂商核对变更清单和固件要求。在旧工程副本上做读回、保存和回退测试。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.kystar.com.cn/Down/82.html#:~:text=%E5%87%AF%E8%A7%86%E8%BE%BE%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E8%BD%AF%E4%BB%B6V3.3.1%EF%BC%88%E9%87%91%E5%8D%A1%2B%E9%BB%91%E5%8D%A1%2B%E4%BA%8C%E5%90%88%E4%B8%80%EF%BC%89%EF%BC%88%E6%9C%80%E6%96%B0%E7%89%88%EF%BC%89"
+      }
+    ]
+  },
+  {
+    "id": "kommander-dec",
+    "story": "kommander-dec",
+    "company": "kystar",
+    "lines": [
+      "media"
+    ],
+    "kind": "版本待核",
+    "day": "2026-12-18",
+    "clock": "下载页日期",
+    "title": "凯视达更新 Kommander 360、Z1 与 Z3 播控软件下载条目",
+    "prior": "Kommander 按播放器型号和操作系统拆分安装包，12 月 11 日已有 Z1 的 Windows 7 条目。",
+    "delta": "12 月 18 日列出 360 的 8.2.150 和 Z1、Z3 的 8.2.149，同页还有 Windows 7 分支。",
+    "impact": "这是播控软件维护线索。不能把 360 的较大版本号当作 Z1 的推荐版本。",
+    "check": "先确认设备铭牌、授权类型与系统版本，再找对应更新说明。",
+    "evidence": [
+      {
+        "label": "资料 1",
+        "url": "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander%20360%208.2.150"
+      },
+      {
+        "label": "资料 2",
+        "url": "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander-Z3%E6%92%AD%E6%8E%A7%E8%BD%AF%E4%BB%B6V_8.2.149%EF%BC%88%E9%80%82%E7%94%A8%E4%BA%8Ewin7%EF%BC%89"
+      },
+      {
+        "label": "资料 3",
+        "url": "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander%20Z1%E6%92%AD%E6%8E%A7%E8%BD%AF%E4%BB%B6V_8.2.149"
+      },
+      {
+        "label": "资料 4",
+        "url": "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander%20Z3%E6%92%AD%E6%8E%A7%E8%BD%AF%E4%BB%B6V_8.2.149"
+      }
+    ]
+  },
+  {
+    "id": "kommander-cloud",
+    "story": "kommander-cloud",
+    "company": "kystar",
+    "lines": [
+      "media",
+      "platform"
+    ],
+    "kind": "版本待核",
+    "day": "2026-12-15",
+    "clock": "下载页日期",
+    "title": "凯视达列出 Kommander 云控助手 2.13.426",
+    "prior": "Kommander 现场播放与远程控制的职责不同。",
+    "delta": "云控助手 2.13.426 条目列出可用机型。",
+    "impact": "表明云端工具有独立版本节奏，不等于播放器内核也同步升级。",
+    "check": "确认多台异构设备同时接入时的支持边界与断网行为。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander%E4%BA%91%E6%8E%A7%E5%8A%A9%E6%89%8B%EF%BC%882.13.426%EF%BC%89%EF%BC%8C%E6%94%AF%E6%8C%81Z3%2FZ4%2FF2%2FKS920Plus%2FKS9X8%2FKS9000%2FKS9800%2FKE"
+      }
+    ]
+  },
+  {
+    "id": "kommander-win7",
+    "story": "kommander-win7",
+    "company": "kystar",
+    "lines": [
+      "media"
+    ],
+    "kind": "版本待核",
+    "day": "2026-12-11",
+    "clock": "下载页日期",
+    "title": "凯视达更新适配 Windows 7 的 Kommander Z1 播控软件",
+    "prior": "现场仍可能有使用旧操作系统的播控主机。",
+    "delta": "Z1 的 Windows 7 下载项标为 8.2.148。",
+    "impact": "它说明软件存在独立适配分支，不能推断长期维护期限。",
+    "check": "对照机型与操作系统确认下载条目，并在备机验证工程可读。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander-Z1%E6%92%AD%E6%8E%A7%E8%BD%AF%E4%BB%B6V_8.2.148%EF%BC%88%E9%80%82%E7%94%A8%E4%BA%8Ewin7%EF%BC%89"
+      }
+    ]
+  },
+  {
+    "id": "novalct-594-fix",
+    "story": null,
+    "company": "novastar",
+    "lines": [
+      "card"
+    ],
+    "kind": "明确修复",
+    "day": null,
+    "clock": "日期未核实",
+    "title": "NovaLCT V5.9.4 修复 DP3269S 配置文件回读失败",
+    "prior": "在 DP3269S 的配置文件回读场景中，软件曾出现回读失败。",
+    "delta": "NovaLCT V5.9.4 的修复列表明确列出这一项。同一份说明还有其他变更。",
+    "impact": "“修复”只适用于这条变更。它不足以证明整个版本仅为补丁，更不能泛化到所有芯片。",
+    "check": "用同一发送端、接收卡固件和 DP3269S 配置，对照升级前后的读回值与重新加载结果。",
+    "evidence": [
+      {
+        "label": "官方版本说明 · PDF 第 27 页",
+        "url": "https://mirror.novastar.wiki/NovaLCT%20V5.9.4%20Release%20Notes.pdf#page=27"
+      }
+    ]
+  },
+  {
+    "id": "ledsetting-26",
+    "story": null,
+    "company": "colorlight",
+    "lines": [
+      "card"
+    ],
+    "kind": "能力扩展",
+    "day": null,
+    "clock": "日期未核实",
+    "title": "LEDSetting V2.6 增加 HCF10 支持",
+    "prior": "接收端硬件进入产品目录后，配屏软件仍需要识别相应设备。",
+    "delta": "LEDSetting V2.6 更新清单明确列出 HCF10。",
+    "impact": "补齐了软件侧适配证据，不能证明旧项目可直接升级，也不能倒推硬件首发日。",
+    "check": "把配置工具、固件、网口或光口拓扑、工程文件版本一同存档。",
+    "evidence": [
+      {
+        "label": "官网版本说明",
+        "url": "https://www.colorlightinside.com/product/download/381"
+      }
+    ]
+  },
+  {
+    "id": "nova-h23",
+    "story": "nova-h23",
+    "company": "novastar",
+    "lines": [
+      "video"
+    ],
+    "kind": "版本待核",
+    "day": "2026-11-25",
+    "clock": "媒体报道日",
+    "title": "诺瓦 H 系列旗舰拼控升级至 V2.3.0",
+    "prior": "官网记载 H 系列拼接服务器于 2020 年 5 月发布，包含不同机框及板卡。",
+    "delta": "行业媒体报道该系列升级至 V2.3.0。",
+    "impact": "可确认版本线索。单看升级标题无法判断改了哪些输入、输出或同步能力。",
+    "check": "索取该版本发行说明，核对现网机框、板卡代次、跨机框同步和工程文件兼容性。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.itavcn.cn/news/202611/20261125/79957.shtml"
+      },
+      {
+        "report": "novaA",
+        "page": 12
+      },
+      {
+        "label": "公司历程",
+        "url": "https://www.novastar-led.cn/index/about/index.html"
+      }
+    ]
+  },
+  {
+    "id": "novastar-chip",
+    "story": "novastar-chip",
+    "company": "novastar",
+    "lines": [
+      "parts"
+    ],
+    "kind": "技术介绍",
+    "day": "2026-12-02",
+    "clock": "媒体报道日",
+    "title": "诺瓦介绍面向球幕显示的混合驱动芯片",
+    "prior": "中报已讨论集成电路和显示装备方向。",
+    "delta": "行业媒体披露面向球幕显示的混合驱动芯片介绍。",
+    "impact": "可做异形屏应用线索。没有据此确定量产型号、外售规模或哪一家公司采购。",
+    "check": "核实驱动方式、模组条件、量产进度和配套接收卡支持表。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.itavcn.cn/news/202612/20261202/79971.shtml"
+      },
+      {
+        "report": "novaH",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "kystar-stadium",
+    "story": "kystar-stadium",
+    "company": "kystar",
+    "lines": [
+      "media"
+    ],
+    "kind": "项目交付",
+    "day": "2026-11-02",
+    "clock": "案例披露日",
+    "title": "凯视达披露浙江省运会 160 台投影机联动播控案例",
+    "prior": "Kommander 负责多路素材调度和现场播放。",
+    "delta": "厂商介绍在浙江省运会开幕式联动 160 台投影机。",
+    "impact": "这验证的是一个播控应用案例。投影机数量不能换算成 LED 控制器销量。",
+    "check": "看不同输出的时钟同步、校正、素材备份和故障切换。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.kystar.com.cn/Sketch_desc/13/2902.html"
+      }
+    ]
+  },
+  {
+    "id": "bird-vwc3",
+    "story": "bird-vwc3",
+    "company": "digibird",
+    "lines": [
+      "video",
+      "card",
+      "media"
+    ],
+    "kind": "能力扩展",
+    "day": "2026-05-19",
+    "clock": "官网文章日",
+    "title": "小鸟 VWC3-H 拼接处理器升级，增加 8K 采集和 LED 发送卡",
+    "prior": "VWC3-H 面向拼接处理，LED 发送环节可以由另一设备承担。",
+    "delta": "升级清单包括 8K 采集、12G-SDI 输入、LED 发送板卡、多媒体播控和备份。",
+    "impact": "拼接平台把部分下游功能移入机框。比较时应对齐板卡配置与外置设备清单。",
+    "check": "对照可用槽位、总线带宽、发送容量和主备方式，按同一个项目重算清单。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.digibird.com.cn/news/33"
+      },
+      {
+        "label": "VWC3-H 产品页",
+        "url": "https://www.digibird.com.cn/products/66"
+      },
+      {
+        "label": "LED 智能显控系统",
+        "url": "https://www.digibird.com.cn/products/75"
+      }
+    ]
+  },
+  {
+    "id": "bird-cnooc",
+    "story": "bird-cnooc",
+    "company": "digibird",
+    "lines": [
+      "network",
+      "platform"
+    ],
+    "kind": "项目交付",
+    "day": "2026-12-22",
+    "clock": "案例披露日",
+    "title": "小鸟科技改造能源企业会议室，保留原有设备并接入分布式系统",
+    "prior": "原有会议室有一批设备需要保留。",
+    "delta": "分布式改造接入原设备，加入多信号开窗、预监、回显与远程传输。",
+    "impact": "存量改造考验跨设备兼容和联调，案例没有证明发布了新型号。",
+    "check": "整理被保留的输入输出、延时要求、权限和故障回退。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.digibird.com.cn/news/73"
+      }
+    ]
+  },
+  {
+    "id": "bird-kvm-hebei",
+    "story": "bird-kvm-hebei",
+    "company": "digibird",
+    "lines": [
+      "network",
+      "platform"
+    ],
+    "kind": "项目交付",
+    "day": "2026-12-22",
+    "clock": "案例披露日",
+    "title": "小鸟科技在河北应急指挥项目部署分布式 KVM 坐席",
+    "prior": "分布式坐席与环境控制需要协同工作。",
+    "delta": "河北应急指挥项目把调度、KVM 坐席与环境控制用于平时和应急两种工作状态。",
+    "impact": "看点在多用户操作流程与权限联动，无法单从案例判断各节点销量。",
+    "check": "对照切换速度、越权控制、断网后的可用动作。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.digibird.com.cn/news/71"
+      }
+    ]
+  },
+  {
+    "id": "color-ise",
+    "story": "color-ise",
+    "company": "colorlight",
+    "lines": [
+      "video",
+      "media"
+    ],
+    "kind": "公开展示",
+    "day": "2026-02-06",
+    "clock": "展会报道日",
+    "title": "卡莱特在 ISE 展出 U15Max、AX、CA 和 A800",
+    "prior": "视频拼接、媒体工作站和云联网播放器覆盖不同应用。",
+    "delta": "卡莱特 ISE 资料列出 U15Max、AX、CA 和 A800。",
+    "impact": "一场展会可展示多个既有产品组合，不能逐个标记为在 ISE 首发。",
+    "check": "查对应型号首次规格书与渠道供货记录，尤其要区别 AX 和 A 系列。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://en.colorlightinside.com/news/Exhibition/14209.html"
+      }
+    ]
+  },
+  {
+    "id": "color-edla",
+    "story": "color-edla",
+    "company": "colorlight",
+    "lines": [
+      "platform"
+    ],
+    "kind": "能力扩展",
+    "day": "2026-07-30",
+    "clock": "官网文章日",
+    "title": "卡莱特披露面向海外会议市场的 Android 16 与谷歌认证方案",
+    "prior": "会议设备进入海外场景需要相应的软件生态支持。",
+    "delta": "卡莱特介绍 Android 16 与谷歌认证相关会议产品方案。",
+    "impact": "此处变化在会议终端生态，不能套到接收卡或全部会议设备。",
+    "check": "核对认证涉及的机型、国家地区和系统版本。",
+    "evidence": [
+      {
+        "label": "资料 1",
+        "url": "https://en.colorlightinside.com/news/Exhibition/15253.html"
+      },
+      {
+        "label": "资料 2",
+        "url": "https://www.colorlightinside.com/news/company/15077.html"
+      }
+    ]
+  },
+  {
+    "id": "tricolor-cronos",
+    "story": "tricolor-cronos",
+    "company": "tricolor",
+    "lines": [
+      "video"
+    ],
+    "kind": "公开展示",
+    "day": "2026-07-03",
+    "clock": "列表标注日",
+    "title": "淳中科技在产品发布栏目更新 Cronos Max 系列",
+    "prior": "淳中的专业视听产品包含综合信号处理平台。",
+    "delta": "官网发布列表出现 Cronos Max，产品详情页可核实所处类别。",
+    "impact": "可确认型号位置，详情不足以确定首发时间、供货或对旧系列的替代关系。",
+    "check": "申请新旧机型接口、板卡、能力和供货周期对照表。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.chinargb.com.cn/news/security.html#:~:text=Cronos%20Max%E7%B3%BB%E5%88%97%20%7C%20%E5%A4%A7%E8%80%85%E6%99%BA%E7%A8%B3%20%E4%BB%8E%E5%AE%B9%E5%9C%A8%E6%8F%A1"
+      },
+      {
+        "label": "Cronos Max 产品页",
+        "url": "https://www.chinargb.com.cn/signal/634.html"
+      }
+    ]
+  },
+  {
+    "id": "leyard-mantis",
+    "story": "leyard-mantis",
+    "company": "leyard",
+    "lines": [
+      "display"
+    ],
+    "kind": "型号扩展",
+    "day": "2026-12-09",
+    "clock": "报道日期",
+    "title": "利亚德旗下 Planar Mantis 租赁屏增加弧形与转角型号",
+    "prior": "Planar Mantis 属于租赁屏。",
+    "delta": "在原有系列中增加弧形与转角形态。",
+    "impact": "产品扩展了搭建形态。暂不能推断控制系统协议或上游供应关系改变。",
+    "check": "核对曲面拼接边界、映射工具、异形箱体备件与共享比例。",
+    "evidence": [
+      {
+        "label": "资料 1",
+        "url": "https://leyardeurope.eu/en/about/news/news/mantis-curve-corner-models"
+      },
+      {
+        "label": "资料 2",
+        "url": "https://www.inavateonthenet.net/products/article/leyard-introduces-curve-and-corner-planar-mantis-led-videowalls"
+      },
+      {
+        "label": "资料 3",
+        "url": "https://www.planar.com/news/2026/planar-mantis-series-rental-led-video-walls-now-with-curve-and-corner-models/"
+      }
+    ]
+  },
+  {
+    "id": "unilumin-dome",
+    "story": "unilumin-dome",
+    "company": "unilumin",
+    "lines": [
+      "display"
+    ],
+    "kind": "项目交付",
+    "day": "2026-11-27",
+    "clock": "案例报道日",
+    "title": "洲明在深圳交付直径 27 米的 16K 级 LED 透声球幕",
+    "prior": "洲明的智慧显示覆盖大尺寸定制应用。",
+    "delta": "厂商与媒体披露深圳 27 米、16K 级 LED 透声球幕。",
+    "impact": "看到的是制成的系统。球幕直径和画布尺寸不足以推出接收卡型号及采购额。",
+    "check": "核对透声模组、异形映射、同步时钟与备份分包。",
+    "evidence": [
+      {
+        "label": "资料 1",
+        "url": "https://www.ledinside.cn/news/20261127-63145.html"
+      },
+      {
+        "label": "资料 2",
+        "url": "https://www.unilumin.com/news/company-news/unilumin-unveils-asias-highest-resolution-acoustically-transparent-led-dome.html"
+      }
+    ]
+  },
+  {
+    "id": "ir-nova",
+    "story": "ir-nova",
+    "company": "novastar",
+    "lines": [],
+    "kind": "经营动向",
+    "day": "2026-10-09",
+    "clock": "公告披露日",
+    "title": "诺瓦发布未来显示湾区科技园项目进展公告",
+    "prior": "公司曾披露由全资子公司投资建设未来显示湾区科技园。",
+    "delta": "10 月发布项目进展公告。",
+    "impact": "这是公司层面的投资进度，尚不能分配到某一个型号的产能或销售额。",
+    "check": "下一次看建设节点、投入使用和实际利用率。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=301589&id=12635279"
+      }
+    ]
+  },
+  {
+    "id": "ir-color",
+    "story": "ir-color",
+    "company": "colorlight",
+    "lines": [
+      "card",
+      "video",
+      "media",
+      "more"
+    ],
+    "kind": "经营动向",
+    "day": "2026-12-02",
+    "clock": "记录披露日",
+    "title": "卡莱特在投资者交流中介绍显控、视频处理和云播业务",
+    "prior": "中报将接收卡、发送器、视频处理设备、云联网播放器分项列示。",
+    "delta": "12 月投资者交流提及屏厂和下游客户，并谈到算力方向。",
+    "impact": "客户结构影响配套渠道。不能用投资者交流中的方向替代收入确认。",
+    "check": "跟踪下一期分产品收入，关注算力业务是否独立披露。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=301391&id=12738645"
+      },
+      {
+        "report": "colorH",
+        "page": 14
+      }
+    ]
+  },
+  {
+    "id": "ir-tri",
+    "story": "ir-tri",
+    "company": "tricolor",
+    "lines": [],
+    "kind": "经营动向",
+    "day": "2026-12-09",
+    "clock": "公告披露日",
+    "title": "淳中科技披露受让华腾清创 27% 股权的关联交易安排",
+    "prior": "公司此前已披露与华腾清创签订销售合同的关联交易。",
+    "delta": "12 月披露拟受让 27% 股权的相关安排。",
+    "impact": "销售合同与股权交易是两件事。持股比例不能直接推导合并报表范围或当年确认收入。",
+    "check": "查交割状态、控制权安排和后续报表附注。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=603516&id=12748221"
+      },
+      {
+        "label": "相关合同公告",
+        "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=603516&id=12724274"
+      }
+    ]
+  },
+  {
+    "id": "ir-leyard",
+    "story": "ir-leyard",
+    "company": "leyard",
+    "lines": [
+      "display"
+    ],
+    "kind": "经营动向",
+    "day": "2026-12-15",
+    "clock": "记录披露日",
+    "title": "利亚德调研记录谈到 MiP、COB、SMD 与球幕布局",
+    "prior": "智能显示是利亚德的重要业务板块。",
+    "delta": "调研记录涉及 MiP、COB、SMD 和球幕产品。",
+    "impact": "封装路线与应用形态是两个维度，暂不能从讨论内容推导各路线的出货占比。",
+    "check": "对照后续业绩说明与可交付产品规格，分别记录出货与客户导入。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300296&id=12764773"
+      },
+      {
+        "report": "leyH",
+        "page": 25
+      }
+    ]
+  },
+  {
+    "id": "ir-unilumin",
+    "story": "ir-unilumin",
+    "company": "unilumin",
+    "lines": [
+      "display"
+    ],
+    "kind": "经营动向",
+    "day": "2026-11-26",
+    "clock": "记录披露日",
+    "title": "洲明科技调研记录谈 Mini / Micro LED 研发与产业化",
+    "prior": "智慧显示在公司财报中单独列项。",
+    "delta": "调研记录涉及 Mini / Micro LED 研发、产业化和客户结构。",
+    "impact": "技术方向和调研问答不能证明高端产品已按设想放量。",
+    "check": "下次核对量产节点、业务占比和毛利变化。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300232&id=12726292"
+      },
+      {
+        "report": "uniH",
+        "page": 27
+      }
+    ]
+  },
+  {
+    "id": "nova-ipmx",
+    "story": null,
+    "company": "novastar",
+    "lines": [
+      "card",
+      "network"
+    ],
+    "kind": "能力扩展",
+    "day": "2026-08-22",
+    "clock": "报告披露日",
+    "title": "MX2000 Pro 通过 IPMX 认证",
+    "prior": "MX2000 Pro 属于 COEX 显示控制产品。",
+    "delta": "中报写明 2026 年 2 月通过 IPMX 认证。时间轴按 8 月报告披露日排列。",
+    "impact": "从显示控制延伸到专业视听网络接入。不能由此推导已有完整的分布式 KVM 或权限管理系统。",
+    "check": "列出交换机、时钟、编码方式和对端设备，验证跨厂商互通。",
+    "evidence": [
+      {
+        "report": "novaH",
+        "page": 10
+      },
+      {
+        "report": "novaA",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "nova-equipment",
+    "story": null,
+    "company": "novastar",
+    "lines": [
+      "parts",
+      "image"
+    ],
+    "kind": "业务延伸",
+    "day": "2026-08-22",
+    "clock": "报告披露日",
+    "title": "诺瓦继续布局 MLED 检测装备与集成电路",
+    "prior": "主业包括显控、视频处理和云发布。公司历程在 2024 年已记录 MLED 装备与芯片的批量应用。",
+    "delta": "中报把 MLED 装备、集成电路等列入创新业务方向。",
+    "impact": "从显示控制向检测和器件延伸。中报未据此单列收入，无法判断规模，也不以本期为首次涉足。",
+    "check": "查下一份年报是否单列产品收入，核对客户验证、量产和对外销售。",
+    "evidence": [
+      {
+        "report": "novaH",
+        "page": 13
+      },
+      {
+        "report": "novaH",
+        "page": 23
+      },
+      {
+        "report": "novaA",
+        "page": 11
+      },
+      {
+        "label": "公司历程",
+        "url": "https://www.novastar-led.cn/index/about/index.html"
+      }
+    ]
+  },
+  {
+    "id": "color-hc6",
+    "story": null,
+    "company": "colorlight",
+    "lines": [
+      "card",
+      "video",
+      "media",
+      "image"
+    ],
+    "kind": "型号扩展",
+    "day": "2026-08-15",
+    "clock": "报告披露日",
+    "title": "中报列出 HC6、U3Max、A20E 和 LEDAnalyzer",
+    "prior": "接收卡、视频处理和播放器在上年已有独立产品收入。",
+    "delta": "中报把 HC6 的 5 Gb/s 和 12 bit 下 960×540@60 Hz 写入产品介绍，也列出拼接、播放和测试工具。",
+    "impact": "可作后续 HCF10 的历史参照。不能用披露时间代替每个型号的首发日。",
+    "check": "对照 HCF10 的同位深、同帧率带载及物理接口，避免只比较标称速率。",
+    "evidence": [
+      {
+        "report": "colorH",
+        "page": 11
+      },
+      {
+        "report": "colorA",
+        "page": 28
+      }
+    ]
+  },
+  {
+    "id": "color-compute",
+    "story": null,
+    "company": "colorlight",
+    "lines": [
+      "more"
+    ],
+    "kind": "新方向探索",
+    "day": "2026-08-15",
+    "clock": "报告披露日",
+    "title": "卡莱特通过络书智算探索算力调度",
+    "prior": "卡莱特官网将 AI 与芯片生态布局追溯到 2025 年。该方向已超出传统显控。",
+    "delta": "公司描述算力调度平台、模型服务和硬件配套等方向。",
+    "impact": "这条线的服务对象和交付方式超出传统显控，应独立观察。现有资料不能确认其收入规模或首次进入时间。",
+    "check": "寻找外部客户、重复订单与独立收入披露，区分展示能力和持续经营。",
+    "evidence": [
+      {
+        "report": "colorH",
+        "page": 12
+      },
+      {
+        "report": "colorH",
+        "page": 14
+      },
+      {
+        "label": "企业简介",
+        "url": "https://www.colorlightinside.com/about/index/"
+      }
+    ]
+  },
+  {
+    "id": "uni-gpmi",
+    "story": null,
+    "company": "unilumin",
+    "lines": [
+      "display",
+      "card"
+    ],
+    "kind": "能力扩展",
+    "day": "2026-08-24",
+    "clock": "报告披露日",
+    "title": "洲明披露可搭载于 UMini5 的 GPMI 高集成方案",
+    "prior": "显控链路原本可分为发送、接收、供电、转接板和光纤接口。",
+    "delta": "中报介绍这些环节的集成方式，并提到 UMini5 等适用对象。",
+    "impact": "屏厂正尝试改变整机内部边界。不能据此判断外采已停止，或等同于 10G 接收卡链路。",
+    "check": "确认具体选配型号、备件颗粒度、控制协议和售后替换责任。",
+    "evidence": [
+      {
+        "report": "uniH",
+        "page": 15
+      }
+    ]
+  },
+  {
+    "id": "bird-scope",
+    "story": null,
+    "company": "digibird",
+    "lines": [
+      "card",
+      "video",
+      "network",
+      "platform"
+    ],
+    "kind": "财报口径",
+    "day": "2026-08-25",
+    "clock": "报告披露日",
+    "title": "小鸟把 LED 显示控制纳入集中式音视频处理设备",
+    "prior": "同一项目中拼接、传输、显控和管控平台可以同时出现。",
+    "delta": "中报将 LED 显示控制与拼接、矩阵等归到集中式，分布式与可视化管控另列。",
+    "impact": "业务位置可确定，但这张表不能单独说明 LED 控制卡收入，也不能和别家的接收卡收入直接比较。",
+    "check": "跟踪后续披露是否进一步拆分发送板、外置控制器和系统集成。",
+    "evidence": [
+      {
+        "report": "birdH",
+        "page": 7
+      },
+      {
+        "report": "birdH",
+        "page": 82
+      }
+    ]
+  },
+  {
+    "id": "kommander-t-series",
+    "company": "kystar",
+    "story": "kommander-t-series",
+    "title": "凯视达旗下 Kommander 列出 T0、T1、T3 的两条版本分支",
+    "lines": [
+      "media"
+    ],
+    "kind": "版本待核",
+    "day": "2026-12-15",
+    "clock": "下载页日期",
+    "prior": "凯视达旗下湖南泊湾负责 Kommander 播控。与 LED 接收卡控制软件分属不同产品线。",
+    "delta": "T0、T1、T3 在同一下载表中各有 7.0.105 国事版和 8.2.149 条目。",
+    "impact": "六个下载项对应三种设备和两条分支，不能推断存在六次独立升级，更不能仅凭版本大小跨分支安装。",
+    "check": "对照机型、安装分支、授权类型和现场工程格式，取得具体发行说明。",
+    "evidence": [
+      {
+        "label": "Kommander 下载表",
+        "url": "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html"
+      },
+      {
+        "label": "湖南泊湾与凯视达",
+        "url": "https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html"
+      }
+    ]
+  }
+]

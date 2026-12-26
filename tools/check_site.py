@@ -37,14 +37,20 @@ def verify(read, public=False):
         links = [i.text for i in feed.findall("./channel/item/link")]
         assert links and all(link.startswith("https://") for link in links)
         print(name,len(links))
-    for name in ("app.js","style.css","pro.js","pro.css","logo.svg","matrix.webp","matrix-2.webp","matrix-3.webp","social.png"):
+    for name in ("app.js","style.css","pro.js","pro.css","atlas.js","atlas.css","logo.svg","matrix.webp","matrix-2.webp","matrix-3.webp","social.png"):
         blob = read(name)
         assert len(blob)>300 and not blob.lstrip().startswith(b"<!doctype"),name
+    atlas = json.loads(read("api/atlas.json"))
+    assert atlas == api["atlas"]
+    assert set(atlas["companies"]) == set(api["control"]["primary"])
+    assert all(l["story"] is None or l["story"] in ids for l in atlas["leads"])
+    assert all(t.get("story") in ids for t in atlas["reports"] if t.get("story"))
+    assert doc.xpath("//nav/a[@data-view='atlas']")
     assert set(api["control"]["ids"]) <= ids
     assert set(api["control"]["focus"]) <= set(api["control"]["ids"])
     assert all(set(d["ids"]) <= ids for d in api["desks"].values())
     checks = [*api["control"]["primary"],*api["desks"]] if not public else ["colorlight","novastar","fiber"]
-    for name in checks:
+    for name in [*checks, "rivals"]:
         doc = ET.fromstring(read(f"feeds/{name}.xml"))
         assert doc.findtext("./channel/title"),name
     assert ET.fromstring(read("versions.xml")).find("./channel/title") is not None

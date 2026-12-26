@@ -45,6 +45,7 @@ CHANNELS = {
     "nova-lct": Channel("novastar", "NovaLCT 调屏软件", nova(15,"software","显示屏调试软件 NovaLCT"), '//p[@class="name"]', "软件版本"),
     "nova-vmp": Channel("novastar", "COEX VMP 视觉管理", nova(58,"software","VMP视觉管理平台"), '//p[@class="name"]', "软件版本"),
     "kystar-soft": Channel("kystar", "控制系统与播控软件", "/Down/82.html", "//tr[td]/td[1]//a", "软件版本"),
+    "kommander-t": Channel("kommander", "Kommander T 系列与 Kapollo", "/news/downlist/pid/5/cid/15.html", "//a[p]/h5", "软件版本"),
     "huidu-set": Channel("huidu", "HDSet 调屏软件", "/CnDownload/index_100000010716522.html", '//a[@download]/div[@class="name"]', "软件版本"),
     "huidu-pro": Channel("huidu", "HDSetPro 视频控制", "/CnDownload/index_100000011584344.html", '//a[@download]/div[@class="name"]', "软件版本"),
     "huidu-player": Channel("huidu", "HDPlayer 异步播放", "/CnDownload/index.html", '//a[@download]/div[@class="name"]', "软件版本"),

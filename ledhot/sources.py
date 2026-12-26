@@ -80,6 +80,9 @@ SOURCES = {
     "kystar": Source("凯视达", "https://www.kystar.com.cn", "厂商官网", "zh",
                      "收发卡与控制系统、媒体服务器、演艺播控和软件版本。", (
                          ("kystar", "/Sketch/13.html"), ("kysoft", "/Down/82.html"))),
+    "kommander": Source("Kommander 泊湾", "https://www.kommander.com.cn", "厂商官网", "zh",
+                        "凯视达旗下播控品牌。记录 T 系列的版本分支与下载表日期，不连接安装包。",
+                        (("kommander", "/news/downlist/pid/5/cid/15.html"),), "kystar"),
     "huidu": Source("灰度科技", "https://www.huidu.cn", "厂商官网", "zh",
                     "同异步控制、视频处理器、接收卡与云发布。", (("huidu", "/CnNews/"),)),
     "tricolor": Source("淳中科技", "https://www.chinargb.com.cn", "厂商官网", "zh",
@@ -122,7 +125,7 @@ def source_url(source: str, href: str) -> str:
         if parts.path != "/corp/view/vCB_AllBulletinDetail.php" or not match or match[1] not in STOCKS:
             raise ValueError("unrecognized disclosure")
         return origin + parts.path + "?" + parts.query
-    if source in ("kystar", "tricolor") and parts.fragment.startswith(":~:text="):
+    if source in ("kystar", "tricolor", "kommander") and parts.fragment.startswith(":~:text="):
         if not re.fullmatch(r":~:text=[\w.%~-]{1,900}", parts.fragment, re.ASCII):
             raise ValueError("invalid text fragment")
         return origin + parts.path + "#" + parts.fragment

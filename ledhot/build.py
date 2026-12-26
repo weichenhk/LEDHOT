@@ -15,6 +15,7 @@ from xml.etree import ElementTree as ET
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
+from .atlas import attach
 from .collect import collect
 from .topics import desks
 from .studio import render_studio
@@ -70,6 +71,7 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None):
     result["control"]["catalogs"] = catalogs or []
     result["control"]["directory"] = json.loads((ROOT / "data" / "channels.json").read_text(encoding="utf-8"))
     result["control"]["perspectives"] = json.loads((ROOT / "data" / "perspectives.json").read_text(encoding="utf-8"))
+    result["atlas"] = attach(result)
     result["desks"] = desks(result["events"] + result["archive"])
     sources = []
     for key, source in SOURCES.items():
@@ -102,6 +104,9 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
     elif company:
         title = data["control"]["brands"][company]
         page, feed = "?view=control&company=" + company, "feeds/" + company + ".xml"
+    elif topic == "rivals":
+        title = "诺瓦、灰度、卡莱特与凯视达动态"
+        page, feed = "?view=atlas&mode=timeline", "feeds/rivals.xml"
     elif topic == "versions":
         title, page, feed = "产品与软件目录变化", "?view=catalog", "versions.xml"
     elif topic == "control":
@@ -141,7 +146,35 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
             node = item(label, c["url"], base + "catalog/" + key,
                         f"首次观察到以下名称，尚未确认发布日期。{names}", x["day"], "")
             ET.SubElement(node, "category").text = "目录变化"
-    if daily:
+    if topic == "rivals":
+        atlas = data["atlas"]
+        index = {r["id"]: r for r in atlas["reports"]}
+        reviewed = set()
+        for c in atlas["changes"] + atlas["leads"]:
+            if c["company"] not in atlas["rivals"] or not c["day"]:
+                continue
+            name = atlas["companies"][c["company"]]["name"]
+            info = [c["clock"] + " " + c["day"]]
+            if "delta" in c:
+                info.extend([c["delta"], c["impact"], c["check"]])
+                source = c["evidence"][0]
+                if c["clock"] == "报告披露日":
+                    reviewed.add(source["report"])
+                link = source.get("url") or index[source["report"]]["url"] + "#page=" + str(source["page"])
+            else:
+                info.append("自动收录的线索，尚未确认变更内容或首发日期。")
+                link = c["url"]
+            entry = base + "?view=atlas&mode=timeline&pick=" + c["id"]
+            info.append(entry)
+            node = item(f"{name} · {c['kind']}｜{c['title']}", link, entry, "\n".join(info), c["day"], "")
+            ET.SubElement(node, "category").text = c["kind"]
+        for r in atlas["reports"]:
+            if r["company"] in atlas["rivals"] and r["id"] not in reviewed:
+                name = atlas["companies"][r["company"]]["name"]
+                entry = base + "?view=atlas&mode=reports&company=" + r["company"] + "&report=" + r["id"]
+                item(f"{name} · {r['period']}", r["url"], entry,
+                     r["reading"] + "\n" + r["caveat"] + "\n" + entry, r["published"], "")
+    elif daily:
         for day, ids in list(data["briefs"].items())[:30]:
             stories = [events[k] for k in ids]
             url = base + "?view=daily&day=" + day
@@ -183,7 +216,7 @@ def render(data: dict, out: Path) -> None:
         raise ValueError("An empty edition is not publishable")
     out.mkdir(parents=True, exist_ok=True)
     # Only copy explicit public assets. Never publish a checkout, logs or raw HTML.
-    files = ["app.js", "style.css", "pro.js", "pro.css", "logo.svg", "matrix.webp", "matrix-2.webp", "matrix-3.webp", "social.png"]
+    files = ["app.js", "style.css", "pro.js", "pro.css", "atlas.js", "atlas.css", "logo.svg", "matrix.webp", "matrix-2.webp", "matrix-3.webp", "social.png"]
     hashes = {}
     for name in files:
         src = ASSETS / name
@@ -202,6 +235,7 @@ def render(data: dict, out: Path) -> None:
     (out / "technology.xml").write_bytes(rss(data, topic="技术进展"))
     (out / "feeds").mkdir(exist_ok=True)
     (out / "feeds" / "roles").mkdir(exist_ok=True)
+    (out / "feeds" / "rivals.xml").write_bytes(rss(data, topic="rivals"))
     for role in data["control"]["roles"]:
         (out / "feeds" / "roles" / (role + ".xml")).write_bytes(rss(data, role=role))
     for key in data["control"]["primary"]:
@@ -209,6 +243,7 @@ def render(data: dict, out: Path) -> None:
     for slug in data["desks"]:
         (out / "feeds" / (slug + ".xml")).write_bytes(rss(data, desk=slug))
     (out / "api").mkdir(exist_ok=True)
+    (out / "api" / "atlas.json").write_text(json.dumps(data["atlas"], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "api" / "v1.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {data['site']}sitemap.xml\n", encoding="utf-8")
     base = data["site"]

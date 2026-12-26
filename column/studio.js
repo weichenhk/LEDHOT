@@ -11,6 +11,57 @@ const flat=txt=>String(txt).normalize("NFKC").toLowerCase().replace(/[\s-]/g,"")
 let storageOK=true;
 function read(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback;}catch{return fallback;}}
 let articles=payload.articles;
+function connectAtlas(model) {
+  if(!model?.reports||!model.changes)return;
+  const docs=new Map(model.reports.map(r=>[r.id,r]));
+  const byId=new Map(articles.map(e=>[e.id,e]));
+  const resolve=s=>{
+    if(!s.report)return [s.label,s.url];
+    const r=docs.get(s.report);
+    return [brands[r.company]+" "+r.period+" 第 "+s.page+" 页",r.url+"#page="+s.page];
+  };
+  function insert(id, storyId, co, day, title, stage, summary, notes, refs) {
+    let e=byId.get(storyId);
+    if(!e){
+      sources["atlas-"+co]=brands[co]+"公开资料";
+      const [label,url]=refs[0];
+      e={id:"atlas-"+id,title,day,summary,category:stage,tags:[],control:{companies:[co],stage},
+        references:[], reports:[{source:"atlas-"+co,day,title:label,url}]};
+      articles.push(e);
+      byId.set(e.id,e);
+    }
+    e.context=[...(e.context||[]),...notes];
+    e.materials=[...(e.materials||[]),id];
+    const known=new Set([...e.reports.map(r=>r.url),...e.references.map(r=>r[1])]);
+    for(const [label,url] of refs){
+      if(known.has(url))continue;
+      e.references.push([label,url]);
+      known.add(url);
+    }
+  }
+  for(const c of model.changes){
+    const company=model.companies[c.company];
+    const lines=c.lines.map(k=>company.branches.find(b=>b.id===k)?.title).filter(Boolean);
+    insert(c.id,c.story,c.company,c.day||"日期未核实",c.title,c.kind,c.delta,[
+      "业务位置　"+[company.name,...lines].join(" / ")+"（"+c.kind+"）",
+      "时间依据　"+c.clock+" "+(c.day||""),
+      "此前　"+c.prior, "变动　"+c.delta, "编辑判断　"+c.impact, "待核　"+c.check
+    ],c.evidence.map(resolve));
+  }
+  for(const r of docs.values()){
+    const values=r.segments.map(s=>s.name+" "+s.amount.toLocaleString("zh-CN",{minimumFractionDigits:2})+(r.segmentUnit||"元")
+      +(s.yoy==null?"":"（同比 "+s.yoy+"%）"));
+    const refs=[...new Set([r.totalPage,...r.segmentPages,...r.businessPages])].map(page=>resolve({report:r.id,page}));
+    insert("report-"+r.id,r.story,r.company,r.published,brands[r.company]+" "+r.period,"定期报告",r.reading,[
+      "报告原文　"+r.legal+" "+r.period+"，披露于 "+r.published,
+      "营业收入　"+(r.quarter?"前三季度累计 ":"")+r.total.toLocaleString("zh-CN",{minimumFractionDigits:2})+" 元（同比 "+r.yoy+"%）",
+      ...(r.quarter?["第三季度单季　"+r.quarter.total.toLocaleString("zh-CN",{minimumFractionDigits:2})+" 元（同比 "+r.quarter.yoy+"%）"]:[]),
+      ...(values.length?["分项　"+values.join("，")]:[]),
+      "口径提醒　"+r.caveat
+    ],refs);
+  }
+}
+connectAtlas(payload.atlas);
 const desk=read(key,{});
 let clippings=Array.isArray(desk.clippings)?desk.clippings.filter(v=>v&&/^clip-[0-9-]+$/.test(v.id)&&typeof v.title==="string"&&link(v.reports?.[0]?.url)!=="#"):[];
 function addClippings(){
@@ -37,6 +88,13 @@ if(!payload.private && clipIds.length){
   if(!desk.currentQ){
     currentQ=questions.find(q=>topics[q.desk]?.ids.some(id=>clipIds.includes(id)))||currentQ;
   }
+}
+const material=new URLSearchParams(location.search).get("material");
+const featured=material&&articles.find(e=>e.materials?.includes(material));
+if(featured){
+  selected.add(featured.id);tab="reports";group="picked";
+  if(!desk.currentQ)currentQ=questions.find(q=>topics[q.desk]?.ids.includes(featured.id))||currentQ;
+  if(location.protocol==="https:"||location.protocol==="http:")history.replaceState(null,"",location.pathname);
 }
 let poll=desk.poll||null;
 const question=id=>questions.find(x=>x.id===id);
@@ -116,12 +174,15 @@ function problemList(){
 function evidence(e){
   return `<article class="evidence"><div class="row"><span>${esc(e.day)}</span><span>${esc(e.control?.stage||e.category)}</span><span>${esc(sources[e.reports[0].source])}</span></div>
     <h3>${esc(e.title)}</h3>${e.summary?`<p>${esc(e.summary)}</p>`:""}
+    ${e.context?.length?`<details class="atlas-source"><summary>业务背景与证据</summary>
+     ${e.context.map(line=>`<p>${esc(line)}</p>`).join("")}
+     ${e.references.map(([label,url])=>`<a href="${link(url)}" ${open}>${esc(label)}</a>`).join(" ")}</details>`:""}
     <div class="tail"><a href="${link(sourceURL(e))}" ${open}>核对原文</a>${e.local?`<button class="mini" data-forget="${esc(e.id)}">移除本机线索</button>`:""}
     <button class="soft" aria-pressed="${selected.has(e.id)}" data-pick="${esc(e.id)}">${selected.has(e.id)?"已选，点此移出":"加入材料"}</button></div></article>`;
 }
 function matches(){
-  const list=group==="picked"?selectedArticles():group?articles.filter(e=>topics[group]?.ids.includes(e.id)):articles;
-  return list.filter(e=>!finder||flat([e.title,e.summary,...e.tags,...(e.control?.companies||[]).map(s=>brands[s]),...e.reports.map(r=>r.title)].join(" ")).includes(flat(finder)));
+  const list=group==="picked"?selectedArticles():group==="atlas"?articles.filter(e=>e.context):group?articles.filter(e=>topics[group]?.ids.includes(e.id)):articles;
+  return list.filter(e=>!finder||flat([e.title,e.summary,...e.tags,...(e.context||[]),...(e.control?.companies||[]).map(s=>brands[s]),...e.reports.map(r=>r.title)].join(" ")).includes(flat(finder)));
 }
 function results(){
   const rows=matches();
@@ -142,6 +203,7 @@ function materials(){
     </aside><section class="card search-pane"><div class="search-row">
     <input id="find" value="${esc(finder)}" placeholder="搜索公司、型号或关键词" aria-label="资料搜索" maxlength="80">
     <select id="group" aria-label="筛选资料"><option value="">所有主题</option><option value="picked" ${group==="picked"?"selected":""}>只看已选</option>
+    <option value="atlas" ${group==="atlas"?"selected":""}>公司图谱与财报</option>
     ${Object.entries(topics).map(([id,d])=>`<option value="${esc(id)}" ${id===group?"selected":""}>${esc(d.name)}</option>`).join("")}</select></div>
     <div id="results">${results()}</div></section></div>`;
 }
@@ -151,6 +213,7 @@ function packageText(prompt=false){
  const list=[intro+"# "+q.question,"","## 需求证据",q.kind+" · "+q.evidence,q.url,"解释边界　"+q.limit,"随文工具　"+q.tool,"","## 选中的行业资料"];
  for(const e of selectedArticles()){
    list.push("","### "+e.title,e.day+" · "+(e.control?.stage||e.category), e.summary||"尚无编译摘要，请核对原文。");
+   for(const t of e.context||[])list.push("- "+t);
    for(const r of e.reports)list.push("- "+sources[r.source]+" / "+r.day+" / "+r.title,"  "+r.url);
    for(const [n,url] of e.references)list.push("- "+n,"  "+url);
    for(const [who,t] of Object.entries(e.control?.angles||{}))list.push("- 选题提示（"+({product:"产品",field:"交付",business:"经营"})[who]+"）"+t);
@@ -163,6 +226,7 @@ function compose(){
  const sections=["# "+q.question,"",q.evidence,"",q.limit,"","## 先把公开资料放在一起"];
  for(const e of picks){
    sections.push("", "### "+e.title, "", e.summary||"【待核】这篇报道尚无摘要，请先核对具体变化。", "",
+     ...(e.context||[]).map(t=>"- "+t), "",
      "【待核】这条变化对"+q.role+"的影响是什么？"+(Object.values(e.control?.angles||{})[0]||"核对型号、条件与结果。"));
  }
  sections.push("","## 放回项目现场","","【待补】给出一个可复算的例子和一个会改变结论的例外。","",
@@ -375,6 +439,7 @@ async function update(){
   if(data.version!==1||!data.desks||!data.events?.length||!Array.isArray(data.archive))throw Error();
   const old=selectedArticles();
   articles=[...data.events,...data.archive];
+  connectAtlas(data.atlas);
   const known=new Set(articles.map(e=>e.id));
   for(const item of old)if(!known.has(item.id))articles.push(item);
   Object.assign(topics,data.desks);addClippings();

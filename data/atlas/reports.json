@@ -1,0 +1,779 @@
+[
+  {
+    "id": "novaA",
+    "company": "novastar",
+    "legal": "西安诺瓦星云科技股份有限公司",
+    "code": "301589",
+    "market": "深交所创业板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-25",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225182821.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 211,
+    "sha256": "e2c266a5616f0210e6b729a17a25011491d3c340e4fdf1bab9e3deb89e757127",
+    "total": 3510328565.35,
+    "yoy": 7.04,
+    "totalPage": 23,
+    "segmentPages": [
+      23
+    ],
+    "businessPages": [
+      11,
+      12
+    ],
+    "reading": "年报把显控、视频处理和云端发布管理列为三大板块。COEX 已在显示控制系统中出现，2026 年看到 COEX 新方案不能把整条系列认作首次进入。",
+    "caveat": "显控系统合并列报，无法从这一行单独读出接收卡收入。",
+    "segments": [
+      {
+        "name": "LED 显示控制系统",
+        "amount": 1427720916.94,
+        "yoy": -5.7
+      },
+      {
+        "name": "视频处理系统",
+        "amount": 1500520587.71,
+        "yoy": 11.76
+      },
+      {
+        "name": "基于云的信息发布与管理系统",
+        "amount": 258033748.78,
+        "yoy": 30.55
+      },
+      {
+        "name": "配件及其他",
+        "amount": 267548369.25,
+        "yoy": 49.1
+      },
+      {
+        "name": "其他业务",
+        "amount": 56504942.67,
+        "yoy": 23.21
+      }
+    ]
+  },
+  {
+    "id": "novaH",
+    "company": "novastar",
+    "legal": "西安诺瓦星云科技股份有限公司",
+    "code": "301589",
+    "market": "深交所创业板",
+    "period": "2026中报",
+    "periodEnd": "2026-06-30",
+    "published": "2026-08-22",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490168.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 152,
+    "sha256": "da5ec144cc8ab56bad8aad40eb0914c6eefc765c6d963b196e408913d1fe7b69",
+    "total": 1764847874.07,
+    "yoy": 15.13,
+    "totalPage": 23,
+    "segmentPages": [
+      125,
+      126
+    ],
+    "businessPages": [
+      10,
+      11,
+      12,
+      13,
+      23
+    ],
+    "reading": "视频处理和显示控制仍是两大产品收入项。管理层另谈 MLED 检测装备和集成电路等创新方向，但没有在产品收入表中为它们单列金额。",
+    "caveat": "显控和视频处理的同比见 PDF 23 页。产品分解与其他业务见合并附注 125–126 页。",
+    "segments": [
+      {
+        "name": "LED 显示控制系统",
+        "amount": 667611254.37,
+        "yoy": 4.41,
+        "page": 125
+      },
+      {
+        "name": "视频处理系统",
+        "amount": 708078978.23,
+        "yoy": 9.76,
+        "page": 125
+      },
+      {
+        "name": "基于云的信息发布与管理系统",
+        "amount": 173746265.68,
+        "page": 125
+      },
+      {
+        "name": "配件及其他",
+        "amount": 160292803.85,
+        "page": 126
+      },
+      {
+        "name": "其他业务",
+        "amount": 55118571.94,
+        "page": 125
+      }
+    ]
+  },
+  {
+    "id": "novaQ",
+    "company": "novastar",
+    "legal": "西安诺瓦星云科技股份有限公司",
+    "code": "301589",
+    "market": "深交所创业板",
+    "period": "2026三季报",
+    "periodEnd": "2026-09-30",
+    "published": "2026-10-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225636534.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 12,
+    "sha256": "1c097da425fe7776ed082c60a121fe838fd37878bc21ef9742fce26a12b15f73",
+    "total": 2721841844.5,
+    "yoy": 12.72,
+    "totalPage": 2,
+    "segmentPages": [],
+    "businessPages": [],
+    "reading": "前三季度累计营收同比增长。三季度单季增幅与累计增幅分开列示。",
+    "caveat": "季报总额无法说明 COEX、接收卡或单一型号的销售贡献。",
+    "quarter": {
+      "total": 956993970.43,
+      "yoy": 8.52
+    },
+    "segments": []
+  },
+  {
+    "id": "colorA",
+    "company": "colorlight",
+    "legal": "卡莱特云科技股份有限公司",
+    "code": "301391",
+    "market": "深交所创业板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225248199.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 226,
+    "sha256": "34ba79f8e6195df72f9ae5804e27db348dbffe76fa170b16bd9f20dde5b7f63e",
+    "total": 576988154.02,
+    "yoy": -10.25,
+    "totalPage": 28,
+    "segmentPages": [
+      28
+    ],
+    "businessPages": [
+      13,
+      14,
+      15
+    ],
+    "reading": "公司把接收卡、发送器分别列示，视频处理设备为当年最大的单项。云联网播放器另列。",
+    "caveat": "接收卡加发送器的金额也不当然等于另一家公司的显控板块口径。",
+    "segments": [
+      {
+        "name": "接收卡",
+        "amount": 205991462.3,
+        "yoy": -13.61
+      },
+      {
+        "name": "发送器",
+        "amount": 26119737.41,
+        "yoy": -15.88
+      },
+      {
+        "name": "视频处理设备",
+        "amount": 257254202.55,
+        "yoy": -8.33
+      },
+      {
+        "name": "云联网播放器",
+        "amount": 47722090.63,
+        "yoy": 1.81
+      },
+      {
+        "name": "配件及其他",
+        "amount": 39554854.32,
+        "yoy": -13.74
+      },
+      {
+        "name": "其他业务",
+        "amount": 345806.81,
+        "yoy": 558.17
+      }
+    ]
+  },
+  {
+    "id": "colorH",
+    "company": "colorlight",
+    "legal": "卡莱特云科技股份有限公司",
+    "code": "301391",
+    "market": "深交所创业板",
+    "period": "2026中报",
+    "periodEnd": "2026-06-30",
+    "published": "2026-08-15",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-15/1225475535.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 173,
+    "sha256": "6cfc4ff0a88e47c87e741ed6fe93ad331912cd232e704031cac9d68b03e77ff4",
+    "total": 316609605.71,
+    "yoy": 16.16,
+    "totalPage": 8,
+    "segmentPages": [
+      14,
+      129,
+      130
+    ],
+    "businessPages": [
+      10,
+      11,
+      12
+    ],
+    "reading": "接收卡销售收入同比增长 19.41%，视频处理设备增长 5.66%。中报列出 HC6、U3Max、A20E 和 LEDAnalyzer，适合做后来新品的历史参照。",
+    "caveat": "总额和产品明细参照合并附注 129–130 页与第 14 页。同期列示的 HC6 参数不能移用给 HCF10。",
+    "segments": [
+      {
+        "name": "视频处理设备",
+        "amount": 127367024.71,
+        "yoy": 5.66,
+        "page": 14
+      },
+      {
+        "name": "接收卡",
+        "amount": 112973546.98,
+        "yoy": 19.41,
+        "page": 14
+      },
+      {
+        "name": "云联网播放器",
+        "amount": 31536712.34,
+        "yoy": 40.49,
+        "page": 14
+      },
+      {
+        "name": "发送器",
+        "amount": 13895044.64,
+        "yoy": 11.89,
+        "page": 14
+      },
+      {
+        "name": "配件及其他",
+        "amount": 30332939.97,
+        "yoy": 35.99,
+        "page": 14
+      },
+      {
+        "name": "其他业务",
+        "amount": 504337.07,
+        "page": 129
+      }
+    ]
+  },
+  {
+    "id": "colorQ",
+    "company": "colorlight",
+    "legal": "卡莱特云科技股份有限公司",
+    "code": "301391",
+    "market": "深交所创业板",
+    "period": "2026三季报",
+    "periodEnd": "2026-09-30",
+    "published": "2026-10-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225637530.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 11,
+    "sha256": "b8d5a2fa94057ea202d9c4c475cda0367d81f4f66c8b65879a56686792370a3a",
+    "total": 430907094.66,
+    "yoy": 5.23,
+    "totalPage": 2,
+    "segmentPages": [],
+    "businessPages": [],
+    "reading": "前三季度累计营收同比为正，第三季度单季同比下降。看单季与看累计会得到不同方向的判断。",
+    "caveat": "季报无法据此拆出接收卡业务的季度增速，也不能解释单个产品的销量。",
+    "quarter": {
+      "total": 114297488.95,
+      "yoy": -16.54
+    },
+    "segments": []
+  },
+  {
+    "id": "birdA",
+    "company": "digibird",
+    "legal": "北京小鸟科技股份有限公司",
+    "code": "874660",
+    "market": "全国股转系统（新三板）",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-28",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202604281821661692_1.pdf",
+    "provider": "东方财富公告原件",
+    "pages": 126,
+    "sha256": "80837ec06aafa2bd20243e064f8a91f01a3428713972a9d0451ee023a86599e2",
+    "total": 345484969.59,
+    "yoy": -18.05,
+    "totalPage": 8,
+    "segmentPages": [
+      11
+    ],
+    "businessPages": [
+      5,
+      7
+    ],
+    "reading": "集中式音视频处理设备为最大收入类别，其次是分布式设备。可视化综合管控平台独立列项。",
+    "caveat": "使用 PDF 阅读器页序。集中式设备覆盖多类硬件，不能把全部金额算给 LED 系统卡。",
+    "segments": [
+      {
+        "name": "集中式音视频处理设备",
+        "amount": 199538341.08,
+        "yoy": -13.84
+      },
+      {
+        "name": "分布式音视频处理设备",
+        "amount": 83041281.87,
+        "yoy": -28.29
+      },
+      {
+        "name": "可视化综合管控平台",
+        "amount": 37774379.6,
+        "yoy": 3.12
+      },
+      {
+        "name": "其他",
+        "amount": 23861187.14,
+        "yoy": -30.85
+      },
+      {
+        "name": "其他业务",
+        "amount": 1269779.9,
+        "yoy": -58.63
+      }
+    ]
+  },
+  {
+    "id": "birdH",
+    "company": "digibird",
+    "legal": "北京小鸟科技股份有限公司",
+    "code": "874660",
+    "market": "全国股转系统（新三板）",
+    "period": "2026中报",
+    "periodEnd": "2026-06-30",
+    "published": "2026-08-25",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202608251828403905_1.pdf",
+    "provider": "东方财富公告原件",
+    "pages": 108,
+    "sha256": "9bb84869245052584d80daf0cec8c2b0b3873c08a79f5ce10ab5a5b901ddb617",
+    "total": 104923725.7,
+    "yoy": 4.4,
+    "totalPage": 10,
+    "segmentPages": [
+      82
+    ],
+    "businessPages": [
+      7,
+      10
+    ],
+    "reading": "集中式口径包含拼接、矩阵、坐席管理、会议协作和 LED 显示控制。分布式设备和可视化管控平台另列。",
+    "caveat": "第 82 页同时列出上年同期的同类收入。按 PDF 文件页序，印刷页码为 81。",
+    "segments": [
+      {
+        "name": "集中式音视频处理设备",
+        "amount": 73796521.93
+      },
+      {
+        "name": "分布式音视频处理设备",
+        "amount": 20063647.37
+      },
+      {
+        "name": "可视化综合管控平台",
+        "amount": 6919202.98
+      },
+      {
+        "name": "其他",
+        "amount": 3840412.4
+      },
+      {
+        "name": "其他业务",
+        "amount": 303941.02
+      }
+    ]
+  },
+  {
+    "id": "triA",
+    "company": "tricolor",
+    "legal": "北京淳中科技股份有限公司",
+    "code": "603516",
+    "market": "上交所主板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225241069.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 211,
+    "sha256": "dc10c8ba6cc12dd222708767da84138254314c09b22463d627c2754ead3746ab",
+    "total": 329207636.45,
+    "yoy": -33.48,
+    "totalPage": 7,
+    "segmentPages": [
+      25
+    ],
+    "businessPages": [
+      25
+    ],
+    "reading": "专业视听为主要收入来源，虚拟现实、人工智能和专业芯片单独列示。",
+    "caveat": "专业视听包含不同形态的产品，无法单列某个拼接控制器的收入。",
+    "segments": [
+      {
+        "name": "专业视听产品",
+        "amount": 252836515.75,
+        "yoy": -25.29
+      },
+      {
+        "name": "虚拟现实产品",
+        "amount": 44980831.87,
+        "yoy": -47.41
+      },
+      {
+        "name": "人工智能产品",
+        "amount": 206508.84,
+        "yoy": -99.47
+      },
+      {
+        "name": "专业芯片产品",
+        "amount": 7657748.59,
+        "yoy": -13.54
+      },
+      {
+        "name": "配件及其他",
+        "amount": 19423470.12,
+        "yoy": 1.71
+      },
+      {
+        "name": "其他业务",
+        "amount": 4102561.28,
+        "yoy": -1.27
+      }
+    ]
+  },
+  {
+    "id": "triH",
+    "company": "tricolor",
+    "legal": "北京淳中科技股份有限公司",
+    "code": "603516",
+    "market": "上交所主板",
+    "period": "2026中报",
+    "periodEnd": "2026-06-30",
+    "published": "2026-08-26",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225502718.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 162,
+    "sha256": "52f48ce80a7ce8a625a1190144bd2560b596d584da454aa605ff41b55677839a",
+    "total": 117521142.14,
+    "yoy": -8.78,
+    "totalPage": 6,
+    "segmentPages": [
+      123
+    ],
+    "businessPages": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "reading": "在半年报的合同商品分类中，专业视听和虚拟现实排在前两位。专业芯片单列，租赁收入独立处理。",
+    "caveat": "附注中客户合同收入加租赁收入为营业收入。此处采用合同商品分类，和年报的配件及其他分类有差异。",
+    "segments": [
+      {
+        "name": "专业视听产品",
+        "amount": 61116388.75
+      },
+      {
+        "name": "虚拟现实产品",
+        "amount": 40071345.13
+      },
+      {
+        "name": "人工智能产品",
+        "amount": 37522.13
+      },
+      {
+        "name": "专业芯片产品",
+        "amount": 10455399.18
+      },
+      {
+        "name": "配套产品",
+        "amount": 4387736.85
+      },
+      {
+        "name": "其他",
+        "amount": 220127.53
+      },
+      {
+        "name": "租赁收入",
+        "amount": 1232622.57
+      }
+    ]
+  },
+  {
+    "id": "triQ",
+    "company": "tricolor",
+    "legal": "北京淳中科技股份有限公司",
+    "code": "603516",
+    "market": "上交所主板",
+    "period": "2026三季报",
+    "periodEnd": "2026-09-30",
+    "published": "2026-10-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225638492.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 12,
+    "sha256": "ff11f8f708e3021cc677d35fff64c7c2f8d826f4befbdaf5127504ad3b0a6c36",
+    "total": 186647173.44,
+    "yoy": -3.62,
+    "totalPage": 1,
+    "segmentPages": [],
+    "businessPages": [],
+    "reading": "当季营收同比上升，但前三季度累计仍低于上年同期。",
+    "caveat": "未将投资相关的收益或损失当作显控订单。",
+    "quarter": {
+      "total": 69126031.3,
+      "yoy": 6.64
+    },
+    "segments": []
+  },
+  {
+    "id": "leyA",
+    "company": "leyard",
+    "legal": "利亚德光电股份有限公司",
+    "code": "300296",
+    "market": "深交所创业板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-16",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-16/1225108297.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 238,
+    "sha256": "5c5a94c6db3b5efff329ab648c486f198c274d37a43a649dbfbc5e5aa3760e6a",
+    "total": 7063687182.58,
+    "yoy": -1.2,
+    "totalPage": 47,
+    "segmentPages": [
+      47
+    ],
+    "businessPages": [
+      12,
+      13
+    ],
+    "reading": "智能显示占比超过八成。文旅夜游、AI 与空间计算和其他各自列示。",
+    "caveat": "智能显示收入覆盖屏体等业务，不能与独立系统卡销售收入直接相除。",
+    "segments": [
+      {
+        "name": "智能显示",
+        "amount": 6013866915.86,
+        "yoy": -1.55
+      },
+      {
+        "name": "文旅夜游",
+        "amount": 715249183.1,
+        "yoy": 0.8
+      },
+      {
+        "name": "AI 与空间计算",
+        "amount": 316553926.71,
+        "yoy": 3.24
+      },
+      {
+        "name": "其他",
+        "amount": 18017156.91,
+        "yoy": 0.35
+      }
+    ]
+  },
+  {
+    "id": "leyH",
+    "company": "leyard",
+    "legal": "利亚德光电股份有限公司",
+    "code": "300296",
+    "market": "深交所创业板",
+    "period": "2026中报",
+    "periodEnd": "2026-06-30",
+    "published": "2026-08-19",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-19/1225480848.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 179,
+    "sha256": "5435a9fef83003a387d8c2b9107d2e930b8c1f313b7ea4055f70fc2ee9f82177",
+    "total": 2866634760.69,
+    "yoy": -18.34,
+    "totalPage": 30,
+    "segmentPages": [
+      25
+    ],
+    "businessPages": [
+      10,
+      11,
+      13,
+      14,
+      25
+    ],
+    "reading": "半年度智能显示仍是主体。公司还分别披露文旅夜游及 AI 与空间计算，技术合作不等于确认收入。",
+    "caveat": "分项和占比沿用管理层以亿元为单位的披露，第 25 页注明存在四舍五入尾差。总收入取第 30 页。",
+    "segmentUnit": "亿元",
+    "segments": [
+      {
+        "name": "智能显示",
+        "amount": 24.33,
+        "yoy": -20.74,
+        "share": 84.87
+      },
+      {
+        "name": "文旅夜游",
+        "amount": 2.66,
+        "yoy": -6.38,
+        "share": 9.3
+      },
+      {
+        "name": "AI 与空间计算",
+        "amount": 1.59,
+        "yoy": 7.41,
+        "share": 5.55
+      },
+      {
+        "name": "其他",
+        "amount": 0.08,
+        "yoy": 3.37,
+        "share": 0.28
+      }
+    ]
+  },
+  {
+    "id": "leyQ",
+    "company": "leyard",
+    "legal": "利亚德光电股份有限公司",
+    "code": "300296",
+    "market": "深交所创业板",
+    "period": "2026三季报",
+    "periodEnd": "2026-09-30",
+    "published": "2026-10-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225636051.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 11,
+    "sha256": "065258648eaf96956920b3d092918f6fe1b81d04427d4f742aecacf374ef232b",
+    "total": 4216402899.23,
+    "yoy": -20.47,
+    "totalPage": 2,
+    "segmentPages": [],
+    "businessPages": [],
+    "reading": "累计营收和第三季度单季营收同比均下降。",
+    "caveat": "季报的集团数据未按这里的产品族拆分。",
+    "quarter": {
+      "total": 1349768138.54,
+      "yoy": -24.66
+    },
+    "segments": []
+  },
+  {
+    "id": "uniA",
+    "company": "unilumin",
+    "legal": "深圳市洲明科技股份有限公司",
+    "code": "300232",
+    "market": "深交所创业板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-22",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225142158.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 314,
+    "sha256": "e00772238855c03d48afcd36d97c63833077f6135a2a016cc91071736ca54596",
+    "total": 8093468586.18,
+    "yoy": 4.11,
+    "totalPage": 48,
+    "segmentPages": [
+      48
+    ],
+    "businessPages": [
+      17,
+      18
+    ],
+    "reading": "智慧显示占绝大部分收入，与智能照明分列。",
+    "caveat": "显示业务包括屏体和系统解决方案，无法直接推算外购控制卡数量。",
+    "segments": [
+      {
+        "name": "智慧显示",
+        "amount": 7635168787.04,
+        "yoy": 6.19
+      },
+      {
+        "name": "智能照明",
+        "amount": 405593356.68,
+        "yoy": -20.56
+      },
+      {
+        "name": "其他",
+        "amount": 52706442.46,
+        "yoy": -27.52
+      }
+    ]
+  },
+  {
+    "id": "uniH",
+    "company": "unilumin",
+    "legal": "深圳市洲明科技股份有限公司",
+    "code": "300232",
+    "market": "深交所创业板",
+    "period": "2026中报",
+    "periodEnd": "2026-06-30",
+    "published": "2026-08-24",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-24/1225490880.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 230,
+    "sha256": "6ce0d4c1cfbb861a413a12c5bc4870ae08f23c32382195429eecd99dd7c1858d",
+    "total": 3550794370.7,
+    "yoy": -2.92,
+    "totalPage": 84,
+    "segmentPages": [
+      27
+    ],
+    "businessPages": [
+      10,
+      13,
+      15,
+      17,
+      27
+    ],
+    "reading": "智慧显示与照明同比方向不同。中报另外介绍了基于 GPMI 的高集成显示方案，涉及发送卡、接收卡和 HUB 板。",
+    "caveat": "公司披露方案可搭载于 UMini5 等产品，未在这里披露该方案批量采用比例。",
+    "segments": [
+      {
+        "name": "智慧显示",
+        "amount": 3305791862.39,
+        "yoy": -4.09
+      },
+      {
+        "name": "智能照明",
+        "amount": 219528466.75,
+        "yoy": 18.68
+      },
+      {
+        "name": "其他",
+        "amount": 25474041.56,
+        "yoy": -1.29
+      }
+    ]
+  },
+  {
+    "id": "uniQ",
+    "company": "unilumin",
+    "legal": "深圳市洲明科技股份有限公司",
+    "code": "300232",
+    "market": "深交所创业板",
+    "period": "2026三季报",
+    "periodEnd": "2026-09-30",
+    "published": "2026-10-23",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-10-23/1225617057.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 13,
+    "sha256": "a3ec1463226fdadd0809d1aedb99d8c37c03681e86398e478b654d52570f6cc3",
+    "total": 5559955288.28,
+    "yoy": -1.13,
+    "totalPage": 3,
+    "segmentPages": [],
+    "businessPages": [],
+    "reading": "第三季度单季营收同比转正，前三季度累计仍略低于上年同期。",
+    "caveat": "不以集团收入变化替代单款屏体或显控零部件的采购判断。",
+    "quarter": {
+      "total": 2009160917.58,
+      "yoy": 2.2
+    },
+    "segments": []
+  }
+]

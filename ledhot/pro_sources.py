@@ -53,6 +53,15 @@ def parse_pro(key: str, adapter: str, payload: bytes) -> list[Report]:
             if title and re.search(r"控制系统|Kommander|Kystar PE|播控|配屏|校正|接收卡|发送卡|视频处理", title, re.I):
                 # Send people to the marked entry, never to an executable.
                 add("/Down/82.html#:~:text=" + quote(title, safe=""), "凯视达下载中心 · " + title, day)
+    elif adapter == "kommander":
+        for a in doc.xpath("//a[h5 and p]"):
+            title = clean_text(a.xpath("string(h5)"))
+            stamp = re.search(r"(20\d\d)年(\d{1,2})月(\d{1,2})日", a.xpath("string(p)"))
+            if stamp and re.match(r"^(?:Kommander|Kapollo)", title, re.I) and re.search(r"\d+\.\d+", title):
+                day = "-".join(part.zfill(2) for part in stamp.groups())
+                # The href is an installer. Never follow or publish it.
+                add("/news/downlist/pid/5/cid/15.html#:~:text=" + quote(title, safe=""),
+                    "凯视达 · " + title + " 下载条目", day)
     elif adapter == "huidu":
         for a in doc.xpath('//a[starts-with(@href,"/CnNews/") and ./div[@class="time"]]'):
             add(a.get("href"), a.xpath('string(./div[@class="name"])'),

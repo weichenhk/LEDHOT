@@ -43,6 +43,8 @@ GitHub 每小时第 13 分钟尝试启动时间检查。每个北京时间偶数
 | 路径 | 返回内容 |
 | --- | --- |
 | [api/v1.json](https://weichenhk.github.io/LEDHOT/api/v1.json) | 整个滚动索引及来源状态，无需令牌 |
+| [api/atlas.json](https://weichenhk.github.io/LEDHOT/api/atlas.json) | 公司、产品线、沿革、定期报告、解读、待核线索，详见[图谱维护](company-atlas.md) |
+| [feeds/rivals.xml](https://weichenhk.github.io/LEDHOT/feeds/rivals.xml) | 诺瓦、灰度、卡莱特和凯视达的解读及待核线索，保留实际日期类型与原文 |
 | [control.xml](https://weichenhk.github.io/LEDHOT/control.xml) | 最近 60 条专业显控消息 |
 | [products.xml](https://weichenhk.github.io/LEDHOT/products.xml)、[technology.xml](https://weichenhk.github.io/LEDHOT/technology.xml) | 新品、技术分类 |
 | `feeds/novastar.xml`、`feeds/fiber.xml`、`versions.xml` | 各公司和各专题单独订阅，页面可复制链接 |

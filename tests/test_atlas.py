@@ -1,0 +1,126 @@
+"""The atlas should preserve provenance and be conservative about claims."""
+import unittest
+from xml.etree import ElementTree as ET
+
+from ledhot.atlas import attach, filing_period, load_atlas, validate
+from ledhot.catalog import read_values
+from ledhot.sources import parse
+from ledhot.control import related, company_ids, phase
+from ledhot.build import rss
+
+
+def sample(key, co, title, day="2026-12-01", url="https://example.org/story"):
+    return dict(id=key, title=title, control={"companies": [co]} if co else None,
+                day=day, reports=[{"url": url}])
+
+
+def edition(*stories, catalogs=()):
+    return dict(events=list(stories), archive=[], control=dict(catalogs=catalogs),
+                updated="2026-12-26T13:00:00+08:00", site="https://example.org/")
+
+
+class AtlasTest(unittest.TestCase):
+    def test_real_financial_baseline(self):
+        a = load_atlas()
+        self.assertEqual(len(a["companies"]), 8)
+        self.assertEqual(a["reference"], "digibird")
+        self.assertEqual(set(a["rivals"]), {"novastar", "colorlight", "huidu", "kystar"})
+        self.assertGreaterEqual(len(a["reports"]), 17)
+        self.assertEqual({r["company"] for r in a["reports"] if r["market"].startswith("全国股转")}, {"digibird"})
+        for r in a["reports"]:
+            if r["id"] == "colorQ":
+                self.assertGreater(r["yoy"], 0)
+                self.assertLess(r["quarter"]["yoy"], 0)
+            if r["id"] == "leyH":
+                self.assertEqual(r["segmentUnit"], "亿元")
+        branch = lambda k: next(b for b in a["companies"][k]["branches"] if b["id"] == "card")
+        self.assertEqual(branch("digibird")["segments"], ["集中式音视频处理设备"])
+        self.assertNotIn("接收卡", branch("novastar")["segments"])
+        self.assertIn("接收卡", branch("colorlight")["segments"])
+
+    def test_wrong_table_value_period_or_evidence_fails_build(self):
+        def bad(edit):
+            a = load_atlas()
+            edit(a)
+            with self.assertRaises(ValueError):
+                validate(a)
+        bad(lambda a: a["reports"][0]["segments"][1].update(amount=18))
+        bad(lambda a: a["reports"][0].update(code="019999"))
+        bad(lambda a: a["reports"][0].update(totalPage=99999))
+        bad(lambda a: next(t for t in a["reports"] if t["id"] == "colorQ")["quarter"].update(total=1000))
+        bad(lambda a: a["changes"][0].update(evidence=[dict(report="birdA", page=7)]))
+        bad(lambda a: a["changes"][0].update(evidence=[dict(url="javascript:void(0)", label="X")]))
+        bad(lambda a: a["changes"][0].update(lines=["unknown"]))
+        bad(lambda a: a["changes"][0].update(day="2099-01-01"))
+
+    def test_hardware_software_and_fixes_are_separate(self):
+        cases = {c["id"]: c for c in load_atlas()["changes"]}
+        self.assertEqual(cases["kystar-331"]["kind"], "版本待核")
+        self.assertEqual(cases["novalct-594-fix"]["kind"], "明确修复")
+        self.assertIsNone(cases["novalct-594-fix"]["day"])
+        self.assertEqual(cases["huidu-ai"]["day"], "2026-10-20")
+        self.assertTrue(set(cases["huidu-ai"]["lines"]) >= {"card", "video", "media"})
+        self.assertNotEqual(cases["coex-10g"]["clock"], "首发日")
+        self.assertIn("在", cases["hcf10"]["prior"])
+
+    def test_new_title_is_not_a_verified_launch(self):
+        a = attach(edition(sample("abc", "colorlight", "HCF10 系列推出新版"),
+                           sample("irrelevant", None, "HCF10"),
+                           sample("unknown", "huidu", "HCF10"),
+                           sample("kystar-331", "kystar", "V3.3.1")))
+        self.assertEqual(len(a["leads"]), 2)
+        self.assertEqual(a["leads"][0]["lines"], ["card"])
+        self.assertEqual(a["leads"][1]["lines"], [])
+        self.assertTrue(all(x["kind"] == "报道待核" for x in a["leads"]))
+
+    def test_catalogue_observation_keeps_its_date_type(self):
+        common = dict(company="novastar", name="VMP", url="https://example.org/menu")
+        a = attach(edition(catalogs=[
+            dict(id="first", **common, values=["VMP V1.1.0"], changes=[]),
+            dict(id="second", **common, values=["VMP V1.1.1"],
+                 changes=[{"day": "2026-12-23", "names": ["VMP V1.1.1"]}])]))
+        self.assertEqual(len(a["leads"]), 1)
+        self.assertEqual(a["leads"][0]["clock"], "首次观察日")
+        self.assertEqual(a["leads"][0]["lines"], ["card"])
+
+    def test_disclosure_deduplication(self):
+        self.assertEqual(filing_period("诺瓦星云：2026年半年度报告"), "2026-06-30")
+        self.assertEqual(filing_period("卡莱特：2026年三季度报告"), "2026-09-30")
+        self.assertEqual(filing_period("小鸟科技 2025 年年度报告"), "2025-12-31")
+        self.assertFalse(filing_period("2026年半年度报告（更正后）"))
+        self.assertFalse(filing_period("2026年半年度报告摘要"))
+        a = attach(edition(sample("known", "colorlight", "卡莱特：2026年三季度报告", "2026-10-29"),
+                           sample("new", "novastar", "诺瓦星云：2026年年度报告", "2027-04-25")))
+        self.assertEqual([q["story"] for q in a["leads"]], ["new"])
+        self.assertEqual(a["leads"][0]["periodEnd"], "2026-12-31")
+        self.assertEqual([q["id"] for q in a["reports"] if "story" in q], ["colorQ"])
+
+    def test_publisher_for_sub_brand_and_no_installer_in_feed(self):
+        fixture = """<a href="https://cdn.example.org/x.exe"><h5>Kommander T3_V8.2.149</h5>
+            <p>更新时间：2026年12月15日</p></a><a><h5>Kommander T3</h5><p>更新时间：2026年10月12日</p></a>"""
+        row, = parse("kommander","kommander",fixture.encode())
+        self.assertNotIn(".exe", row.url)
+        self.assertIn("/news/downlist/pid/5/cid/15.html#:~:text=", row.url)
+        self.assertEqual(row.day, "2026-12-15")
+        self.assertTrue(related(row))
+        self.assertEqual(phase(row, "产业动态"), ("新品与升级", "下载页更新"))
+        self.assertEqual(company_ids(row), ["kystar"])
+        self.assertEqual(read_values("kommander-t", fixture.encode()), ["Kommander T3_V8.2.149"])
+
+    def test_year_precision_and_historic_counterexample(self):
+        hx = load_atlas()["companies"]["huidu"]["history"]
+        self.assertTrue(any(h["period"]=="2019" and "video" in h["lines"] for h in hx))
+
+    def test_rivals_feed_uses_original_links(self):
+        data = edition(sample("one", "novastar", "COEX 规格更新"), sample("two", "digibird", "VWC 系列"))
+        data["atlas"] = attach(data)
+        nodes = ET.fromstring(rss(data, topic="rivals")).findall("channel/item")
+        titles = [el.findtext("title") for el in nodes]
+        self.assertTrue(any("COEX 规格更新" in t for t in titles))
+        self.assertFalse(any("VWC 系列" in t or "DP3269S" in t for t in titles))
+        self.assertEqual(len(nodes), len({el.findtext("guid") for el in nodes}))
+        self.assertTrue(all(el.findtext("link").startswith("https://") for el in nodes))
+
+
+if __name__ == "__main__":
+    unittest.main()

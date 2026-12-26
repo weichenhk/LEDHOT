@@ -4,11 +4,21 @@
 
 [专业显控](https://weichenhk.github.io/LEDHOT/) · [10G 规格对照与试算](https://weichenhk.github.io/LEDHOT/?view=topics&desk=fiber) · [产品与版本](https://weichenhk.github.io/LEDHOT/?view=catalog) · [公司渠道](https://weichenhk.github.io/LEDHOT/?view=sources&tab=directory) · [读者选题](https://ledhot-readers.wavy-ball-6587.chatgpt.site/)
 
+[公司图谱](https://weichenhk.github.io/LEDHOT/?view=atlas) · [四家最新变化](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline) · [历年沿革](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=history) · [分项收入与财报](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=reports) · [四家 RSS](https://weichenhk.github.io/LEDHOT/feeds/rivals.xml)
+
 [全行业](https://weichenhk.github.io/LEDHOT/?view=home) · [显控 RSS](https://weichenhk.github.io/LEDHOT/control.xml) · [每日简报](https://weichenhk.github.io/LEDHOT/?view=daily) · [资讯 RSS](https://weichenhk.github.io/LEDHOT/feed.xml) · [简报 RSS](https://weichenhk.github.io/LEDHOT/daily.xml) · [公开 JSON](https://weichenhk.github.io/LEDHOT/api/v1.json)
 
 [![LEDHOT 首页预览](docs/home.png)](https://weichenhk.github.io/LEDHOT/)
 
 [写作台](https://weichenhk.github.io/LEDHOT/column/) · [选题、核实与读后反馈](docs/column.md) · [目录变化 RSS](https://weichenhk.github.io/LEDHOT/versions.xml)
+
+## 同行新发的产品，放在哪条业务看
+
+以小鸟科技为参照，对照诺瓦、灰度、卡莱特和凯视达。也可切换到淳中、利亚德和洲明。点产品线查看系列、型号、适用环节、公开资料与变化。打开原始报告，可按 PDF 页序核实收入分类与具体型号。关注四家公司或把有用的材料带进写作台。
+
+[图谱使用方法、判断实例与数据维护](docs/company-atlas.md) · [只查收发卡的变化](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline&line=card&kind=product) · [图谱 JSON](https://weichenhk.github.io/LEDHOT/api/atlas.json)
+
+[![以小鸟科技为参照对照四家公司的产品线](docs/atlas.png)](https://weichenhk.github.io/LEDHOT/?view=atlas)
 
 ## 从工作中的一个问题开始
 
@@ -59,7 +69,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 1. Fork 本仓库，保持默认分支为 `main`。在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。
 2. 在 **Actions** 中启用工作流，手动运行 **Publish LEDHOT**。公开项目使用标准 Linux runner，部署到对应的 GitHub Pages 项目地址。独立域名需要另行配置 `SITE_URL`。
-3. 成功后检查 **build、deploy、archive** 三个任务，再用 `python tools/check_site.py --url https://你的账号.github.io/仓库名/` 验证。Fork 后需检查定时触发是否已启用。
+3. 成功后检查 **window、build、deploy、archive** 四个任务，再用 `python tools/check_site.py --url https://你的账号.github.io/仓库名/` 验证。Fork 后需检查定时触发是否已启用。
 
 贡献入口见 [CONTRIBUTING.md](CONTRIBUTING.md)。新增一个来源时，请带上真实的公开入口、可核对的日期和可离线复跑的解析测试。
 

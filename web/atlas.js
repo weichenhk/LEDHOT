@@ -1,0 +1,450 @@
+"use strict";
+
+// The same IDs drive deep links, the timeline, the optional local workbench and RSS.
+const atlasModes = {compare:"同行对照",overview:"业务全景",timeline:"变化时间线",history:"业务沿革",reports:"读财报"};
+const atlasKinds = {product:"新品与改动",direction:"经营与财报",context:"展会与项目",lead:"待核线索"};
+function atlasRoute(q,filter) {
+  const token = name=>/^[a-z0-9-]{1,90}$/i.test(q.get(name)||"")?q.get(name):"";
+  return {
+    mode:filter("mode",Object.keys(atlasModes)), line:filter("line",Object.keys(data.atlas.lanes)),
+    kind:filter("kind",[...Object.keys(atlasKinds),...Object.values(data.atlas.kinds).flat()]),
+    group:filter("group",["chain","all"]), span:filter("span",["30","90","180","365"]),
+    year:filter("year",yearsInAtlas()),pick:token("pick"),report:token("report")
+  };
+}
+const atlas = ()=>data.atlas;
+const atlasCo = k=>Object.hasOwn(atlas().companies,k)?atlas().companies[k]:null;
+const branchOf = (co,line)=>atlasCo(co)?.branches.find(b=>b.id===line);
+const atlasName = co=>atlasCo(co)?.name||"";
+const reportOf = key=>atlas().reports.find(r=>r.id===key);
+const atlasMode = ()=>state.mode||(atlasCo(state.company)?"overview":"compare");
+const atlasLink = (mode,label,params={},cls="")=>actionLink({view:"atlas",mode,...params},label,cls);
+const atlasFirm = ()=>atlasCo(state.company)?state.company:"";
+const atlasTitle = ()=>[state.q?"查找「"+state.q+"」":atlasName(atlasFirm()),atlasModes[atlasMode()],"公司图谱"].filter(Boolean).join(" · ");
+const primaryName = id=>atlas().lanes[id][0];
+const coEntry = (co,line,label,cls="")=>atlasLink("overview",label,{company:co,line},cls);
+const changeLink = (c,label,cls="")=>atlasLink("timeline",label,{company:c.company,pick:c.id},cls);
+const filingLink = (r,label,cls="")=>atlasLink("reports",label,{company:r.company,report:r.id},cls);
+const outLink = (url,text,cls="")=>`<a href="${safeLink(url)}" ${external} class="${cls}">${esc(text)} ${icon("external",12)}</a>`;
+function proof(e) {
+  if (!e.report) return e;
+  const r=reportOf(e.report);
+  return {url:r.url+"#page="+e.page,label:`${r.period} · 第 ${e.page} 页`};
+}
+function sourcesFor(items) {
+  return `<div class="at-proof">${items.map(proof).map(s=>outLink(s.url,s.label)).join("")}</div>`;
+}
+function citedReport(c) {
+  return c.clock==="报告披露日" ? reportOf(c.evidence[0].report):null;
+}
+function productPosition(c) {
+  return [atlasName(c.company),...c.lines.map(id=>branchOf(c.company,id)?.title)].filter(Boolean).join(" / ");
+}
+function atlasClip(e) {
+  const changes=atlas().changes.filter(c=>c.story===e.id);
+  return changes.flatMap(c=>[`- 业务位置　${productPosition(c)} · ${c.kind}`,`- 原有产品或业务　${c.prior}`,
+    `- 公开变化　${c.delta}`,`- 编辑判断　${c.impact}`,`- 还要核对　${c.check}`,
+    ...c.evidence.map(proof).map(x=>`- ${x.label}　${x.url}`),""]);
+}
+function atlasContext(e) {
+  const changes=atlas().changes.filter(c=>c.story===e.id);
+  const filing=atlas().reports.find(r=>r.story===e.id);
+  const cos=(e.control?.companies||[]).filter(atlasCo);
+  if(!changes.length&&!filing&&!cos.length) return "";
+  return `<section class="at-context"><h3>放回公司业务看</h3>
+    ${changes.map(c=>`<b>${esc(productPosition(c))} · ${esc(c.kind)}</b>
+    <p>${esc(c.prior)} ${esc(c.impact)}</p>${changeLink(c,"看前后变化与证据 "+icon("arrow",14))}`).join("")}
+    ${filing?filingLink(filing,esc(filing.period)+" · 收入与原表 "+icon("arrow",14)):""}
+    <div class="at-links">${cos.map(co=>coEntry(co,changes.find(c=>c.company===co)?.lines[0],esc(atlasName(co))+"业务全景")).join("")}</div>
+    </section>`;
+}
+function atlasEntry() {
+  return `<div class="at-door">${atlasLink("compare",icon("grid",17)+" 公司图谱")}
+    <span>从小鸟科技看同行</span>${atlasLink("timeline","四家最新变化 "+icon("right",14))}
+    ${atlasLink("reports","查分产品收入 "+icon("right",14))}</div>`;
+}
+function watchRivals() {
+  const add=atlas().rivals.filter(id=>!follows.some(f=>f.type==="company"&&f.id===id));
+  follows.push(...add.map(id=>({type:"company",id})));
+  const ok=memory.write("follow",follows);
+  render();
+  toast(ok?"四家公司已加入“我的关注”":"本机存储不可用，仅在本次访问中关注");
+}
+function watchTools() {
+  const on=atlas().rivals.every(id=>follows.some(f=>f.type==="company"&&f.id===id));
+  return `<div class="at-actions">
+    ${on?actionLink({view:"saved",tab:"follow"},icon("check",15)+" 已关注四家","soft"):
+       '<button class="primary" data-watch-rivals>＋ 关注四家</button>'}
+    <button class="soft" data-rss-file="feeds/rivals.xml">${icon("rss",15)} 复制四家 RSS</button>
+  </div>`;
+}
+function atlasPage() {
+  const mode=atlasMode(), co=atlasFirm(), model=atlas();
+  const activeCo=co||model.rivals[0];
+  const names=model.rivals.map(id=>atlasName(id)).join("、");
+  const copy=mode==="compare"?"看同行在哪些环节重叠，再点开产品线查型号和依据。":
+    mode==="timeline"?"日期按来源标注。点开每条变化，可查看原有产品、影响和待核问题。":
+    mode==="history"?"按证据回看业务如何延伸。看见一条记录，不表示那年首次进入。":
+    mode==="reports"?"按原报告查看业务收入与增速。点击页码可回到 PDF 原表。":
+    "从公司做什么、卖给谁，一直看到具体型号和最近的改动。";
+  const selected=["timeline","history"].includes(mode)?co:activeCo;
+  const links=Object.entries(atlasModes).map(([k,label])=>{
+    const target=k==="compare"?{}:["timeline","history"].includes(k)?{company:co}:{company:activeCo};
+    return atlasLink(k,label,target,!state.q&&mode===k?"selected":"");
+  });
+  return `<div class="atlas">
+    <header class="at-head"><div><h2>公司图谱</h2><p>${copy}</p></div>
+    <div class="at-head-tools">${watchTools()}<small>${esc(names)} · 关注保存在本机</small></div></header>
+    <div class="at-tabs">${links.join("")}</div>
+    ${!state.q&&mode!=="compare"?firmTabs(mode,selected):""}
+    ${state.q?atlasLookup(state.q):mode==="compare"?comparison():mode==="history"?historyPage():mode==="timeline"?timeline():mode==="reports"?financials(activeCo):overview(activeCo)}
+    <footer class="at-foot">业务归类与变化解读核至 ${esc(model.asOf)}。自动线索采集于 ${stamp(data.updated)}。以厂商原文、正式报告及实际交付为准。
+    ${outLink(data.site+"api/atlas.json","图谱数据")} ${outLink(data.repo+"/blob/main/docs/company-atlas.md","判断方法")}</footer>
+  </div>`;
+}
+function firmTabs(mode,selected) {
+  const allCo=Object.keys(atlas().companies);
+  return `<div class="at-firms">${["timeline","history"].includes(mode)?atlasLink(mode,"四家合看",{},!selected&&!state.group?"active":""):""}
+    ${allCo.map(co=>atlasLink(mode,esc(atlasName(co)),{company:co},selected===co?"active":"")).join("")}
+    ${["timeline","history"].includes(mode)?atlasLink(mode,"全部八家",{group:"all"},state.group==="all"&&!selected?"active":""):""}</div>`;
+}
+function branchModels(b) {
+  return b.groups.flatMap(g=>g.models);
+}
+function newest(co,line="") {
+  const merged=[...atlas().changes,...atlas().leads].filter(c=>c.company===co && c.day&&(!line||c.lines.includes(line)));
+  return merged.sort((a,b)=>b.day.localeCompare(a.day))[0];
+}
+function comparison() {
+  const model=atlas(), focus=model.reference, chain=state.group==="chain";
+  const cols=[focus,...chain?Object.keys(model.companies).filter(k=>![focus,...model.rivals].includes(k)):model.rivals];
+  const opts=`<div class="at-switch">${atlasLink("compare","四家同行",{},!chain?"active":"")}
+    ${atlasLink("compare","淳中与屏企",{group:"chain"},chain?"active":"")}</div>`;
+  const rows=Object.entries(model.lanes).filter(([id])=>cols.some(co=>branchOf(co,id)));
+  function cell(co,line) {
+    const b=branchOf(co,line);
+    if(!b) return '<span class="at-unknown">未核实</span>';
+    const examples=branchModels(b).slice(0,2).join(" · ");
+    return coEntry(co,line,`<b>${esc(b.title)}${b.integrated?'<em>集成</em>':""}</b><span>${esc(examples)}</span>`,"at-cell");
+  }
+  const recent=cols.slice(1).map(co=>{
+    const c=newest(co);
+    if(!c) return "";
+    return `<div class="at-recent">${coEntry(co,"",esc(atlasName(co))+" "+icon("right",14))}
+    <small>${esc(c.day.slice(5).replace("-","/"))} · ${esc(c.kind)}</small>
+    ${changeLink(c,esc(c.title.replace(atlasName(co),"").replace(/^诺瓦\s*/,"").trim()||c.title),"at-story")}</div>`;
+  });
+  return `<section class="panel at-comparison"><div class="at-row">
+      <h3>以${esc(atlasName(focus))}为参照</h3>${opts}</div>
+    <div class="at-recent-grid ${chain?"at-three":""}">${recent.join("")}</div>
+    <div class="at-row"><h3>各家产品按业务环节对照</h3>${atlasLink("timeline",chain?"看全部八家时间线":"看四家时间线 "+icon("arrow",15),chain?{group:"all"}:{},"at-more")}</div>
+    <p class="at-tip">按功能对照，同行产品未必能互换。“集成”表示能力包含在其他产品里。“未核实”不代表没有该业务。</p>
+    <div class="at-table"><table class="at-grid"><thead><tr><th>业务环节</th>${cols.map(co=>`<th scope="col">${coEntry(co,"",esc(atlasName(co))+" "+icon("right",13))}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([line,[name,desc]])=>`<tr><th scope="row">${atlasLink("timeline",esc(name),{line,group:chain?"all":""})}<small>${esc(desc.split("。")[0])}</small></th>${
+      cols.map(co=>`<td><span class="at-mobile-name">${coEntry(co,"",esc(atlasName(co)))}</span>${cell(co,line)}</td>`).join("")}</tr>`).join("")}</tbody>
+    </table></div></section>`;
+}
+
+function facts(co) {
+  return atlas().reports.filter(r=>r.company===co).sort((a,b)=>b.periodEnd.localeCompare(a.periodEnd));
+}
+function companyBar(co) {
+  const firm=atlasCo(co), reports=facts(co), latest=reports[0];
+  return `<section class="panel at-profile"><div class="at-summary">
+    <div class="at-row"><h3>${esc(firm.name)} ${followButton("company",co,true)}</h3>
+    <div class="at-links">${atlasLink("timeline","看变化",{company:co})}
+    ${atlasLink("history","业务沿革",{company:co})}
+    ${atlasLink("reports","财报与口径",{company:co})}
+    ${actionLink({view:"catalog",company:co},"型号与版本")}
+    ${actionLink({view:"sources",tab:"directory",company:co},"公众号与官网")}</div></div>
+    <small>${esc(firm.legal)}${firm.code?` · ${esc(firm.market)} ${esc(firm.code)}`:""}</small>
+    <p class="at-intro">${esc(firm.intro)}</p>
+    <dl class="at-facts"><dt>服务对象</dt><dd>${esc(firm.customers)}</dd>
+    <dt>如何交付</dt><dd>${esc(firm.delivery)}</dd></dl>
+    <details><summary>业务依据</summary>${sourcesFor(firm.sources)}</details></div>
+    <div class="at-disclosure">${latest?filingLink(latest,`<small>${esc(latest.period)} · ${latest.quarter?"前三季度累计":"营业收入"}</small>
+      <div class="at-value">${money(latest.total)} ${yoy(latest.yoy)}</div>`):"<small>财报覆盖</small><h4>暂无已核原表</h4>"}
+      <p>${esc(firm.disclosure)}</p></div>
+  </section>`;
+}
+function panelFor(co,b) {
+  const list=atlas().changes.filter(c=>c.company===co&&c.lines.includes(b.id))
+    .sort((a,b)=>(b.day||"").localeCompare(a.day||""));
+  const start=facts(co).find(r=>r.segments.some(s=>b.segments.includes(s.name)));
+  const show=state.line===b.id;
+  const cls=show?"at-branch at-detail panel":"at-branch panel";
+  const caption=`<h3>${esc(b.title)} ${b.integrated?"<em>集成能力</em>":""}</h3>`;
+  return `<section class="${cls}">
+    <div class="at-row"><span class="at-label">${esc(primaryName(b.id))}</span>${show?
+      coEntry(co,"","回到全部业务","at-more"):coEntry(co,b.id,"看这条线 "+icon("right",13),"at-more")}</div>
+    ${show?caption:coEntry(co,b.id,caption)}
+    <p>${esc(b.role)}</p>
+    <div class="at-groups">${b.groups.map(g=>`<div><b>${esc(g.family)}</b><div>
+      ${g.models.map(m=>`<span>${esc(m)}</span>`).join("")}</div></div>`).join("")}</div>
+    ${list.length?`<div class="at-minis">${list.slice(0,show?5:2).map(c=>
+      changeLink(c,`<small>${c.day?esc(c.day.slice(5).replace("-","/")):"无日期"} · ${esc(c.kind)}</small>${esc(c.title)}`)).join("")}</div>`:""}
+    <p class="at-question"><b>值得核对</b> ${esc(b.check)}</p>
+    <div class="at-bottom">${start?`<p>相关财报行　${filingLink(start,esc(start.period+" · "+b.segments.join("、")))}<br><small>披露范围可能更宽，不能当作这里单个产品的收入。</small></p>`:""}
+      ${sourcesFor(b.evidence)}
+      <div class="at-links">${atlasLink("timeline","这条线的变化 "+icon("arrow",14),{company:co,line:b.id})}
+      ${atlasLink("timeline","对照八家同类动向",{group:"all",line:b.id})}
+      ${atlasCo(co).history.some(h=>h.lines.includes(b.id))?atlasLink("history","追溯这条线",{company:co,line:b.id}):""}</div></div>
+    </section>`;
+}
+function overview(co) {
+  const firm=atlasCo(co), line=branchOf(co,state.line);
+  const list=line?[line]:firm.branches;
+  const nav=`<div class="at-lines">${coEntry(co,"","全部业务",!line?"active":"")}
+   ${firm.branches.map(b=>coEntry(co,b.id,esc(primaryName(b.id)),b===line?"active":"")).join("")}</div>`;
+  const side=line?`<aside class="panel at-side"><h3>同行在这一环节做什么</h3><p>${esc(atlas().lanes[line.id][1])}</p>
+    ${Object.keys(atlas().companies).filter(k=>k!==co&&branchOf(k,line.id)).map(k=>{
+      const b=branchOf(k,line.id);
+      return coEntry(k,line.id,`<b>${esc(atlasName(k))} ${icon("right",13)}</b>${esc(b.title)}
+        <small>${esc(branchModels(b).slice(0,3).join("、"))}</small>`);
+    }).join("")}
+    ${atlasLink("timeline","合看变化时间线 "+icon("arrow",14),{line:line.id,group:"all"},"at-more")}</aside>`:"";
+  return `${line?`<div class="at-slim at-row"><h3>${coEntry(co,"",esc(firm.name))} ${icon("right",15)} ${esc(line.title)}</h3>
+    <div class="at-links">${atlasLink("timeline","这条线的变化",{company:co,line:line.id})}
+    ${atlasLink("reports","查财报",{company:co})}${actionLink({view:"catalog",company:co},"型号与版本")}</div></div>`:companyBar(co)}
+    ${line?"":historyStrip(co)}${nav}<div class="at-branches ${line?"at-focus":""}">${list.map(b=>panelFor(co,b)).join("")}${side}</div>
+    ${!line?`<p class="at-tip">以上是已核实的代表产品与能力，未列全 SKU。${actionLink(toPro({company:co}),"查看这家公司的新闻")} · ${actionLink({view:"catalog",company:co},"打开最新目录记录")}</p>`:""}`;
+}
+function atlasEvents() {
+  const covered = new Set(atlas().changes.map(c=>citedReport(c)?.id).filter(Boolean));
+  const disclosures = atlas().reports.filter(r=>!covered.has(r.id)).map(r=>({
+    id:"report-"+r.id, company:r.company, lines:[], day:r.published, kind:"定期报告", clock:"报告披露日",
+    title:atlasName(r.company)+" "+r.period+" · "+(r.quarter?"前三季度累计":"营业收入")+" "+money(r.total),
+    delta:r.reading, impact:r.caveat, evidence:[{report:r.id,page:r.totalPage}],story:r.story
+  }));
+  return [...atlas().changes,...atlas().leads,...disclosures].sort((a,b)=>(b.day||"").localeCompare(a.day||""));
+}
+function atOption(key,label,values,chosen) {
+  return `<label><span>${label}</span><select aria-label="${label}" data-atlas-filter="${key}">
+    ${values.map(([k,v])=>`<option value="${esc(k)}" ${chosen===k?"selected":""}>${esc(v)}</option>`).join("")}
+    </select>${icon("down",13)}</label>`;
+}
+function atlasFilter(el) {
+  const key=el.dataset.atlasFilter;
+  if(!["line","kind","span","year"].includes(key))return;
+  navigate({[key]:el.value,pick:""});
+  $(`[data-atlas-filter="${key}"]`)?.focus({preventScroll:true});
+}
+function timelineFilter() {
+  const line=Object.entries(atlas().lanes).map(([k,v])=>[k,v[0]]);
+  const kinds=Object.values(atlas().kinds).flat().map(k=>[k,k]);
+  return `<div class="at-filters">${atOption("line","业务环节",[["","全部环节"],...line],state.line)}
+    ${atOption("kind","变化类型",[["","全部变化"],...Object.entries(atlasKinds),...kinds],state.kind)}
+    ${atOption("span","时间范围",[["","全部日期"],...["30","90","180","365"].map(k=>[k,"近 "+k+" 天"])],state.span)}
+    ${state.kind||state.line||state.span?atlasLink("timeline","清除筛选",{company:atlasFirm(),group:state.group},"at-more"):""}
+  </div>`;
+}
+function isLead(c) {
+  return atlas().kinds.lead.includes(c.kind);
+}
+function writeFrom(id) {
+  return `<a href="column/?material=${encodeURIComponent(id)}" ${external}>带到写作台 ${icon("external",13)}</a>`;
+}
+function changeCard(c,expanded=false) {
+  const lead=isLead(c), filing=citedReport(c);
+  const story=c.story&&stories.get(c.story);
+  const path=c.lines.map(id=>coEntry(c.company,id,esc(branchOf(c.company,id).title))).join("");
+  const note=c.kind==="目录变化"?"与上次成功采集的目录相比，新增了这些名称。尚未核实上市时间、适配范围和变动原因。":
+    c.periodEnd?"发现定期报告标题，等待核对 PDF 原文与财务口径。":"自动收录的报道。业务归属由标题匹配，尚未核对变化性质。";
+  const review=lead?`<p class="at-tip">${note}</p>${outLink(c.url,"打开来源","at-more")}`:
+    `<dl class="at-facts">${c.prior?`<dt>此前</dt><dd>${esc(c.prior)}</dd>`:""}
+      <dt>${c.kind==="定期报告"?"报告要点":"变化"}</dt><dd>${esc(c.delta)}</dd>
+      <dt>编辑判断</dt><dd>${esc(c.impact)}</dd>
+      ${c.check?`<dt>下一步</dt><dd>${esc(c.check)}</dd>`:""}
+    </dl>${sourcesFor(c.evidence)}`;
+  const evidence=`<div class="at-analysis"><div class="at-position">${coEntry(c.company,"",esc(atlasName(c.company))+"全景")}
+    ${path||(!lead?"<span>公司层面</span>":"<span>业务待核</span>")}</div>
+    ${review}<div class="at-links">
+      ${filing?filingLink(filing,esc(filing.period)+" · 查原表 "+icon("arrow",14)):""}
+      ${story?`<a data-story="${esc(c.story)}" href="${esc(storyUrl(c.story))}">看报道与来源</a>${clipButton(story)}`:""}
+      ${!lead?writeFrom(c.id):""}
+      ${!expanded?changeLink(c,"单独查看 "+icon("right",13)):""}
+    </div></div>`;
+  const tags=`<span class="at-badge ${lead?"waiting":""}">${esc(c.kind)}</span><strong>${esc(atlasName(c.company))}</strong>
+    <small>${c.lines.length?esc(c.lines.map(primaryName).join(" · ")):lead?"归属待核":"公司层面"}</small>`;
+  return `<article class="at-event ${expanded?"at-large":""}" data-identity="${esc(c.id)}">
+    <div class="at-date">${c.day?`<time datetime="${esc(c.day)}">${esc(c.day)}</time>`:""}<small>${esc(c.clock)}</small></div>
+    <div class="at-content">${expanded?`<div class="at-tags">${tags}</div><h3>${esc(c.title)}</h3>${evidence}`:
+      `<details><summary><span class="at-tags">${tags}</span><span class="at-title">${esc(c.title)}${icon("down",15)}</span></summary>${evidence}</details>`}</div>
+  </article>`;
+}
+function timeline() {
+  const co=atlasFirm(), model=atlas();
+  const cos=co?[co]:state.group==="all"?Object.keys(model.companies):model.rivals;
+  const rows=atlasEvents(), selected=state.pick&&rows.find(c=>c.id===state.pick);
+  if(selected) {
+    const related=rows.filter(c=>c.id!==selected.id&&selected.lines.some(x=>c.lines.includes(x))&&!isLead(c));
+    const near=[...related.filter(c=>c.company===selected.company).slice(0,3),...related.filter(c=>c.company!==selected.company).slice(0,3)];
+    return `<div class="at-links at-back">${atlasLink("timeline","四家时间线")}${atlasLink("timeline",esc(atlasName(selected.company))+"全部动向",{company:selected.company})}
+      ${coEntry(selected.company,selected.lines[0],"回到业务全景")}</div>
+      <section class="panel at-stream">${changeCard(selected,true)}</section>
+      ${near.length?`<section class="panel at-stream"><h3>同一环节的其他变化</h3>${near.map(c=>changeCard(c)).join("")}</section>`:""}`;
+  }
+  const lower=state.span?plusDay(today,1-Number(state.span)):null;
+  const filtered=rows.filter(c=>cos.includes(c.company)&&(!state.line||c.lines.includes(state.line))&&
+    (!lower||c.day&&c.day>=lower)&&(!state.kind||c.kind===state.kind||model.kinds[state.kind]?.includes(c.kind)));
+  const dated=filtered.filter(c=>c.day), refs=filtered.filter(c=>!c.day), leads=dated.filter(isLead);
+  const title=co?atlasName(co):cos.length===4?"诺瓦、灰度、卡莱特、凯视达":"八家公司";
+  return `<section class="panel at-stream"><div class="at-row"><h3>${esc(title)}</h3>
+    ${co?coEntry(co,state.line,"看业务全景 "+icon("arrow",14),"at-more"):atlasLink("compare","横向对照 "+icon("arrow",14),{},"at-more")}</div>
+    ${timelineFilter()}
+    ${state.pick?'<p class="at-tip">这条自动线索已不在当前索引中，可从下方列表查找。</p>':""}
+    <p class="at-tip">${dated.length-leads.length} 条有日期的解读，${leads.length} 条待核线索${refs.length?"，另有 "+refs.length+" 条未核实日期的说明":""}。同一场活动可以涉及多条产品线，条数不等于发布次数。</p>
+    ${refs.length?`<details class="at-undated"><summary>未核实日期的版本说明 · ${refs.length} 条</summary>${refs.map(c=>changeCard(c)).join("")}</details>`:""}
+    ${dated.slice(0,count).map(c=>changeCard(c)).join("")}
+    ${dated.length>count?`<button class="soft" data-more>继续查看 ${Math.min(20,dated.length-count)} 条 ${icon("down",15)}</button>`:""}
+    ${!filtered.length?`<div class="at-empty">暂无符合条件的记录。${atlasLink("timeline","查看全部变化",{company:co,group:state.group})}</div>`:""}
+  </section>`;
+}
+
+const money = value=>value>=1e8?(value/1e8).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})+" 亿元":
+  (value/1e4).toLocaleString("zh-CN",{maximumFractionDigits:2})+" 万元";
+const amountText = n=>n.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})+" 元";
+function yoy(number) {
+  return typeof number==="number"?`<span class="at-yoy ${number<0?"negative":"positive"}">${number>0?"+":""}${number.toFixed(2)}%</span>`:'<span class="at-na">未摘录</span>';
+}
+function atShare(r,s) {
+  return s.share??(s.amount*(r.segmentUnit==="亿元"?1e8:1)*100/r.total);
+}
+function atPage(r,page,label) {
+  return outLink(r.url+"#page="+page,label||"第 "+page+" 页");
+}
+function reportSegments(r) {
+  const company=atlasCo(r.company), rounded=r.segmentUnit==="亿元";
+  if(!r.segments.length) {
+    const fallback=facts(r.company).find(other=>other.periodEnd<r.periodEnd&&other.segments.length);
+    return `<div class="at-empty">这期只摘录整体营收，不能据此推算每种产品的销售额。
+      ${fallback?filingLink(fallback,"查看"+esc(fallback.period)+"分项 "+icon("arrow",14)):""}</div>`;
+  }
+  return `<div class="at-breakdown">
+    <div class="at-row"><h3>原报告分项</h3><div class="at-links">${r.segmentPages.map(page=>atPage(r,page)).join("")}</div></div>
+    <div class="at-rev-head"><span>披露名称</span><span>金额</span><span>占营业收入</span><span>同比</span></div>
+    ${r.segments.map(s=>{
+      const share=atShare(r,s);
+      const lines=company.branches.filter(b=>b.segments.includes(s.name));
+      const amount=rounded?s.amount.toFixed(2)+" 亿元":money(s.amount);
+      return `<div class="at-seg"><div class="at-seg-name"><b>${esc(s.name)}</b>
+        ${s.page?atPage(r,s.page,"P"+s.page):""}</div>
+        <span title="${rounded?amount:amountText(s.amount)}">${amount}</span>
+        <div class="at-share"><progress aria-label="${esc(s.name)}收入占比" value="${share}" max="100"></progress>${share.toFixed(2)}%</div>
+        <div>${yoy(s.yoy)}</div>
+        ${lines.length?`<div class="at-seg-links">关联业务　${lines.map(b=>coEntry(r.company,b.id,esc(b.title))).join("")}</div>`:""}
+      </div>`;
+    }).join("")}
+    <p class="at-tip">${rounded?"金额与占比按公司披露的亿元口径展示，分项四舍五入后合计可能有差异。":"占比按分项金额除以本期营业收入计算，显示时四舍五入。"}
+      同比用上年同期口径，未摘录不表示为零。同一报表行可能覆盖多条业务，不能重复相加。</p>
+    <details><summary>查看原始金额与页码</summary>${r.segments.map(s=>`<div class="at-raw">${esc(s.name)}
+      <span>${rounded?s.amount.toFixed(2)+" 亿元":amountText(s.amount)}</span>${atPage(r,s.page||r.segmentPages[0])}</div>`).join("")}</details>
+  </div>`;
+}
+function financials(co) {
+  const firm=atlasCo(co), list=facts(co);
+  const r=list.find(r=>r.id===state.report)||list.find(r=>r.segments.length)||list[0];
+  const intro=`<h3>${esc(firm.legal)}</h3><p class="at-tip">${esc(firm.disclosure)}</p>`;
+  if (!r) return `<section class="panel at-finance">${intro}
+    <div class="at-empty">当前没有可核实的定期报告，不能据此判断上市状态或收入规模。</div>
+    <div class="at-links">${coEntry(co,"","看产品和业务")}${atlasLink("timeline","查近期变化",{company:co})}
+      ${actionLink({view:"sources",company:co,tab:"directory"},"查官方渠道")}</div>
+    ${sourcesFor(firm.sources)}</section>`;
+  const units=r.quarter?"前三季度累计":r.periodEnd.endsWith("-06-30")?"上半年营业收入":"全年营业收入";
+  const specifics=atlas().changes.filter(c=>citedReport(c)===r);
+  return `<div class="at-fin-grid"><section class="panel at-finance"><div class="at-row"><h3>${esc(firm.legal)}</h3>
+      ${coEntry(co,"","回到业务全景 "+icon("arrow",14),"at-more")}</div>
+    <p class="at-tip">${esc(firm.market)} · ${esc(firm.code)} · ${esc(r.provider)} · ${esc(r.published)} 披露</p>
+    <div class="at-periods">${list.map(q=>filingLink(q,esc(q.period),q===r?"active":"")).join("")}</div>
+    <div class="at-income"><div><small>${units} · 同比</small>
+      <div class="at-value">${money(r.total)} ${yoy(r.yoy)}</div>
+      <small>${amountText(r.total)} · ${atPage(r,r.totalPage)}</small></div>
+      ${r.quarter?`<div><small>第三季度单季 · 同比</small><div class="at-value">${money(r.quarter.total)} ${yoy(r.quarter.yoy)}</div>
+        <small>${amountText(r.quarter.total)} · ${atPage(r,r.totalPage)}</small></div>`:""}
+      <p>${esc(r.reading)}</p></div>
+      ${reportSegments(r)}
+      <div class="at-note">${icon("info",16)}<p>${esc(r.caveat)}</p></div></section>
+    <aside class="panel at-fin-aside">
+      <h3>怎样读这份报告</h3><p>${esc(firm.disclosure)}</p>
+      ${outLink(r.url,"打开 "+r.period+" · PDF 共 "+r.pages+" 页","at-pdf")}
+      <div class="at-links at-author">${writeFrom("report-"+r.id)}</div>
+      ${r.businessPages.length?`<h4>业务与产品原文</h4><div class="at-links">${r.businessPages.map(n=>atPage(r,n)).join("")}</div>`:""}
+      <p class="at-tip">采用 PDF 文件页序。若手机没有跳转，请手动定位对应页。</p>
+      ${specifics.length?`<h4>从报告中发现的变化</h4>${specifics.map(c=>changeLink(c,esc(c.title)+" "+icon("right",13),"at-find")).join("")}`:""}
+      <h4>各期营收同比</h4>
+      ${list.map(o=>filingLink(o,`<b>${esc(o.period)}</b> ${yoy(o.yoy)}`,"at-compare-yoy")).join("")}
+      <p class="at-tip">年报为全年，中报为 1 至 6 月，三季报为 1 至 9 月。不同长度的期间不能直接计算增减。</p>
+      <details><summary>文档校验信息</summary><p class="at-hash">SHA-256　${esc(r.sha256)}</p></details>
+    </aside></div>`;
+}
+function atlasLookup(q) {
+  const words=q.split(/\s+/).map(normalized).filter(Boolean);
+  const match=txt=>words.length&&words.every(w=>normalized(txt).includes(w));
+  const rows=[];
+  for(const [co,c] of Object.entries(atlas().companies)) {
+    const name=[c.name,c.legal,c.code,co].join(" ");
+    for(const b of c.branches) {
+      const models=branchModels(b);
+      if(!match([name,b.title,primaryName(b.id),b.role,...b.groups.map(g=>g.family),...models].join(" ")))continue;
+      const direct=models.filter(m=>match(name+" "+m));
+      rows.push(coEntry(co,b.id,`<b>${esc(c.name)} · ${esc(b.title)}</b>
+        <span>${esc((direct.length?direct:models).slice(0,7).join("、"))} ${icon("right",13)}</span>`));
+    }
+  }
+  const events=atlasEvents().filter(c=>match([atlasName(c.company),c.title,c.kind,c.delta,c.impact].join(" ")));
+  return `<section class="panel at-stream"><div class="at-row"><h3>图谱里查找“${esc(q)}”</h3>
+    ${actionLink({view:"home",q},"搜索全部新闻 "+icon("right",14),"at-more")}</div>
+    <div class="at-results">${rows.join("")}</div>
+    ${historyResults(match)}
+    <p class="at-tip">${rows.length} 条产品线 · ${events.length} 条变化与线索。收录的是代表型号，未收录不等于没有。</p>
+    ${events.slice(0,count).map(c=>changeCard(c)).join("")}
+    ${events.length>count?'<button class="soft" data-more>继续查看</button>':""}</section>`;
+}
+
+function yearsInAtlas() {
+  const periods=Object.values(atlas().companies).flatMap(c=>c.history.map(h=>h.period.slice(0,4)));
+  return [...new Set(periods)].sort().reverse();
+}
+function historyStrip(co) {
+  const list=atlasCo(co).history;
+  const picks=[list[0],list[Math.floor((list.length-1)/2)],list.at(-1)];
+  return `<div class="at-strip">${atlasLink("history",`<b>业务如何延伸 ${icon("right",14)}</b><small>查看 ${list.length} 个节点和依据</small>`,{company:co})}
+    ${picks.map(p=>atlasLink("history",`<b>${esc(p.period)}</b><span>${esc(p.title)}</span>`,{company:co,year:p.period.slice(0,4)})).join("")}</div>`;
+}
+function historyData(cos) {
+  return cos.flatMap(co=>atlasCo(co).history.map(h=>({...h,company:co})))
+    .sort((a,b)=>b.period.localeCompare(a.period));
+}
+function milestone(h) {
+  return `<article class="at-event at-milestone">
+      <div class="at-date"><time datetime="${esc(h.period)}">${esc(h.period)}</time></div>
+      <div class="at-content">
+        <div class="at-links">${coEntry(h.company,"",esc(atlasName(h.company)))}
+        ${h.lines.map(line=>coEntry(h.company,line,esc(primaryName(line)))).join("")}</div>
+        <h3>${esc(h.title)}</h3>${h.note?`<p>${esc(h.note)}</p>`:""}
+        ${sourcesFor(h.evidence)}</div>
+    </article>`;
+}
+function historyResults(match) {
+  const hits=historyData(Object.keys(atlas().companies)).filter(h=>match([atlasName(h.company),h.period,h.title,h.note].join(" ")));
+  if(!hits.length)return "";
+  return `<details class="at-undated"><summary>业务沿革中还有 ${hits.length} 条记录</summary>${hits.map(milestone).join("")}</details>`;
+}
+function historyPage() {
+  const co=atlasFirm(), model=atlas();
+  const cos=co?[co]:state.group==="all"?Object.keys(model.companies):model.rivals;
+  const sequence=historyData(cos).filter(h=>(!state.year||h.period.slice(0,4)<=state.year)&&
+    (!state.line||h.lines.includes(state.line)));
+  const title=co?atlasName(co):cos.length===4?"四家同行":"全部八家";
+  const years=yearsInAtlas();
+  const focus={company:co,group:state.group};
+  const line=Object.entries(model.lanes).map(([k,v])=>[k,v[0]]);
+  return `<section class="panel at-stream">
+    <div class="at-row"><h3>${esc(title)} · 历年业务节点</h3>
+      ${atlasLink("timeline","查看近期变化 "+icon("arrow",14),{...focus,line:state.line},"at-more")}</div>
+    <div class="at-filters">${atOption("line","业务环节",[["","全部环节"],...line],state.line)}
+      ${atOption("year","截至年份",[["","所有年份"],...years.map(y=>[y,y+" 年"])],state.year)}
+      ${atlasLink("history","从头查看",focus,"at-more")}</div>
+    <p class="at-tip">${sequence.length} 个有据可查的节点。按事件发生或报告所属年月回看，只有年份的信息保留到年。事后回顾也可能列在往年，这里不能还原当时可获得的全部资料。</p>
+    ${sequence.map(milestone).join("")||'<div class="at-empty">该范围暂未找到可核实的沿革资料。</div>'}</section>`;
+}

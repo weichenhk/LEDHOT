@@ -1,0 +1,194 @@
+"""Connect reported events with an evidence-backed, company-specific product map."""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from datetime import date
+from decimal import Decimal
+from hashlib import sha256
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ATLAS = Path(__file__).resolve().parent.parent / "data" / "atlas"
+# A public observation is not a launch. Editorial changes have their own evidence.
+KINDS = {
+    "product": ["型号扩展", "多线发布", "能力扩展", "明确修复", "版本待核"],
+    "direction": ["新方向探索", "业务延伸", "经营动向", "财报口径", "定期报告"],
+    "context": ["项目交付", "技术介绍", "公开展示"],
+    "lead": ["报道待核", "目录变化"],
+}
+
+
+def need(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def valid_link(url):
+    parsed = urlsplit(url)
+    need(parsed.scheme == "https" and parsed.hostname and not parsed.username and
+         not re.search(r'[\s\\<>"\x00-\x1f]', url), f"Invalid source: {url}")
+
+
+def check_reports(companies, reports, as_of):
+    unique, periods = {}, {}
+    for r in reports:
+        co, key = companies[r["company"]], r["id"]
+        end = date.fromisoformat(r["periodEnd"])
+        need(end <= date.fromisoformat(r["published"]) <= as_of, f"Report date: {key}")
+        need(key not in unique and (r["company"], end) not in periods, f"Duplicate report: {key}")
+        need(all(r[x] == co[x] for x in ("market", "legal", "code")), f"Issuer mismatch: {key}")
+        need(re.fullmatch("[a-f0-9]{64}", r["sha256"]), f"Document hash: {key}")
+        valid_link(r["url"])
+        need(r["total"] > 0, f"Revenue: {key}")
+        rows = r["segments"]
+        pages = [r["totalPage"], *r["segmentPages"], *r["businessPages"]]
+        need(all(1 <= p <= r["pages"] for p in pages), f"Invalid PDF page: {key}")
+        need(all(s.get("page") in [None, *r["segmentPages"]] for s in rows), f"Segment pages: {key}")
+        need(len({s["name"] for s in rows}) == len(rows), f"Duplicate segment: {key}")
+        need(bool(rows) == bool(r["segmentPages"]), f"Missing segment citation: {key}")
+        if rows:
+            scale = {"元": 1, "亿元": 100_000_000}[r.get("segmentUnit", "元")]
+            amount = sum(Decimal(str(s["amount"])) for s in rows) * scale
+            # Each independently rounded two-decimal value can differ by at most half a unit
+            # of its last digit. Do not force rounded figures to add up to 100% of revenue.
+            tolerance = Decimal(".005") * scale * len(rows) if scale > 1 else Decimal(".01")
+            need(abs(amount - Decimal(str(r["total"]))) <= tolerance, f"Unreconciled revenue: {key}")
+        periods[r["company"], end] = r
+        unique[key] = r
+    for (co, end), r in periods.items():
+        if r.get("quarter") and end.month == 9:
+            half = periods.get((co, date(end.year, 6, 30)))
+            if half:
+                diff = Decimal(str(half["total"])) + Decimal(str(r["quarter"]["total"])) - Decimal(str(r["total"]))
+                need(abs(diff) <= Decimal(".01"), f"Q3 revenue does not reconcile: {co}")
+    return unique
+
+
+def validate(atlas):
+    companies, lanes = atlas["companies"], atlas["lanes"]
+    as_of = date.fromisoformat(atlas["asOf"])
+    need(set([atlas["reference"], *atlas["rivals"]]) <= companies.keys() and
+         len({atlas["reference"], *atlas["rivals"]}) == 1 + len(atlas["rivals"]), "Comparison group")
+    reports = check_reports(companies, atlas["reports"], as_of)
+
+    def evidence(items, co):
+        need(items, f"No evidence: {co}")
+        for item in items:
+            if "report" in item:
+                r = reports[item["report"]]
+                need(r["company"] == co and 0 < item["page"] <= r["pages"], f"Report evidence: {co}")
+            else:
+                valid_link(item["url"])
+                need(item["label"], f"Source name: {co}")
+
+    available = {}
+    for co, company in companies.items():
+        evidence(company["sources"], co)
+        branches = company["branches"]
+        available[co] = {b["id"] for b in branches}
+        segments = {s["name"] for r in reports.values() if r["company"] == co for s in r["segments"]}
+        need(len(available[co]) == len(branches) and available[co] <= lanes.keys(), f"Branch IDs: {co}")
+        previous = ""
+        for h in company["history"]:
+            period = h["period"]
+            need(re.fullmatch(r"\d{4}(?:-(?:0[1-9]|1[0-2]))?", period) and
+                 previous <= period <= as_of.isoformat() and set(h["lines"]) <= available[co],
+                 f"Invalid milestone: {co} {period}")
+            evidence(h["evidence"], co)
+            previous = period
+        for b in branches:
+            need(b["groups"] and all(g["family"] and g["models"] for g in b["groups"]), f"Empty line: {co}")
+            need(set(b["segments"]) <= segments, f"Unknown reporting label: {co} {b['title']}")
+            evidence(b["evidence"], co)
+    seen = set()
+    for c in atlas["changes"]:
+        key = c["id"]
+        need(key not in seen and re.fullmatch("[a-z0-9-]+", key), f"Change ID: {key}")
+        seen.add(key)
+        need(any(c["kind"] in KINDS[k] for k in ("product", "direction", "context")), f"Change type: {key}")
+        need(set(c["lines"]) <= available[c["company"]], f"Invalid attribution: {key}")
+        need(all(c[k] for k in ("clock", "prior", "delta", "impact", "check")), f"Incomplete change: {key}")
+        if c["day"]:
+            need(date.fromisoformat(c["day"]) <= as_of, f"Future: {key}")
+        else:
+            need(c["clock"] == "日期未核实", f"Uncertain date: {key}")
+        evidence(c["evidence"], c["company"])
+        if c["clock"] == "报告披露日":
+            need(c["day"] == reports[c["evidence"][0]["report"]]["published"], f"Disclosure date: {key}")
+
+
+def load_atlas(directory=ATLAS):
+    def read(name):
+        return json.loads((directory / (name + ".json")).read_text(encoding="utf-8"))
+
+    atlas = {**read("profiles"), "reports": read("reports"), "changes": read("changes"), "kinds": KINDS}
+    validate(atlas)
+    return atlas
+
+
+def compact(s):
+    return re.sub(r"[\s._—/-]", "", unicodedata.normalize("NFKC", s).casefold())
+
+
+def locate(company, title):
+    """Use only a company's own vocabulary. Matches are candidates, never a verdict."""
+    text = compact(title)
+    return [b["id"] for b in company["branches"] if any(compact(p) in text for p in b["patterns"] if p)]
+
+
+def filing_period(title):
+    """Document type and its accounting period. Exclude previews, summaries and amendments."""
+    match = re.search(r"(20\d{2})年(年度|半年度|中期|第一季度?|一季度?|第三季度?|三季度?)报告(全文)?$", compact(title))
+    if not match:
+        return ""
+    period = match[2]
+    end = "12-31" if period == "年度" else "06-30" if period in ("半年度", "中期") else (
+        "09-30" if "三" in period else "03-31")
+    return f"{match[1]}-{end}"
+
+
+def attach(edition):
+    atlas = load_atlas()
+    companies = atlas["companies"]
+    reports = {(r["company"], r["periodEnd"]): r for r in atlas["reports"]}
+    changes = atlas["changes"]
+    known = {(c["company"], c["story"]) for c in changes if c["story"]}
+    annotated = {(c["company"], e["url"]): c for c in changes if c["story"]
+                 for e in c["evidence"] if "url" in e and e["label"].startswith(("资料", "原始"))}
+    leads = []
+    for event in edition["events"] + edition["archive"]:
+        for co in (event.get("control") or {}).get("companies", []):
+            if co not in companies or (co, event["id"]) in known:
+                continue
+            matches = [annotated[co, r["url"]] for r in event["reports"] if (co, r["url"]) in annotated]
+            if matches:
+                for c in matches:
+                    c["story"] = event["id"]
+                continue
+            period = filing_period(event["title"])
+            report = reports.get((co, period))
+            if report and event["day"] == report["published"]:
+                report["story"] = event["id"]
+                continue
+            leads.append(dict(company=co, story=event["id"], id="story-" + co + "-" + event["id"],
+                              title=event["title"], day=event["day"], kind="报道待核", clock="报道日期",
+                              lines=locate(companies[co], event["title"]), periodEnd=period,
+                              url=event["reports"][0]["url"]))
+    for c in edition["control"]["catalogs"]:
+        co = c["company"]
+        if co not in companies:
+            continue
+        for change in c["changes"]:
+            names = "、".join(change["names"])
+            key = sha256((c["id"] + change["day"] + names).encode()).hexdigest()[:16]
+            leads.append(dict(company=co, story=None, id="list-" + key, title=f"{c['name']} · {names}",
+                              day=change["day"], kind="目录变化", clock="首次观察日",
+                              lines=locate(companies[co], names), url=c["url"]))
+    for company in companies.values():
+        for b in company["branches"]:
+            b.pop("patterns")
+    atlas["leads"] = sorted(leads, key=lambda x: x["day"], reverse=True)
+    return atlas

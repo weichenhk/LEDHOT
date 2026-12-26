@@ -9,7 +9,7 @@ const universe = [...data.events, ...data.archive];
 const stories = new Map(universe.map(e => [e.id, e]));
 const days = Object.keys(data.briefs);
 const today = data.updated.slice(0, 10);
-const views = { control:"专业显控", home:"全行业", topics:"专题", daily:"每日简报", sources:"信源库", saved:"我的", catalog:"产品与版本" };
+const views = { atlas:"公司图谱", control:"专业显控", home:"全行业", topics:"专题", daily:"每日简报", sources:"信源库", saved:"我的", catalog:"产品与版本" };
 const D = $("#dialog");
 const container = $("#main-content");
 const searchInput = $("#search input");
@@ -104,6 +104,7 @@ function route() {
   const filter = (key,options) => options.includes(q.get(key)) ? q.get(key) : "";
   return {
     view:filter("view",Object.keys(views)) || (["category","topic","source","q","sort"].some(k=>q.has(k))?"home":"control"),
+    ...atlasRoute(q,filter),
     peers:filter("peers",["1"]), company:filter("company",Object.keys(data.control.brands)), desk:filter("desk",Object.keys(data.desks)),
     lens:filter("lens",Object.keys(data.control.roles)), signal:filter("signal",data.control.signals),
     tab:filter("tab",["follow","clips","directory","updates","hardware","firmware"]),
@@ -469,6 +470,7 @@ function toggleSave(id) {
 }
 function render() {
   searchInput.value=state.q;
+  searchInput.placeholder=state.view==="atlas"?"查型号、业务或公司…":"搜索公司、技术…";
   all("nav a").forEach(a=>{
     if(a.dataset.view===(state.view==="catalog"?"control":state.view)) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
@@ -520,7 +522,7 @@ function endSearch() {
 function showResults() {
   const q = searchInput.value.trim();
   endSearch();
-  navigate({view:"home",q},{fresh:true,scroll:true});
+  navigate({view:state.view==="atlas"?"atlas":"home",q},{fresh:true,scroll:true});
 }
 $("#search").addEventListener("submit",e=>{e.preventDefault();showResults();});
 searchInput.addEventListener("search",()=>{if(!searchInput.value && state.q) showResults();});

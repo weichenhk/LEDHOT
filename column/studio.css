@@ -185,3 +185,7 @@ dialog p{margin:9px 0;font-size:14px}
 .art-tools span{margin-right:auto;color:var(--muted)}
 .art-tools button{font-size:13px}
 @media(max-width:600px){.art-tools{padding:9px 14px;gap:6px 13px}}
+.atlas-source{font-size:13px;margin:10px 0 15px;overflow-wrap:anywhere}
+.atlas-source summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.atlas-source a{display:inline-block;margin:3px 12px 3px 0;text-decoration:underline;text-underline-offset:3px}
+.atlas-source p{font-size:14px;line-height:1.7;margin:6px 0}
