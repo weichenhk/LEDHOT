@@ -33,6 +33,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           node --check web/app.js
+          node --check web/pro.js
       - name: Load the last published index
         run: |
           mkdir -p .cache
@@ -41,10 +42,14 @@ jobs:
           if [[ -n "$previous" ]]; then
             git fetch --no-tags --depth=1 "$repository" refs/heads/data
             git show FETCH_HEAD:reports.json > .cache/reports.json
+            if git cat-file -e FETCH_HEAD:catalog.json 2>/dev/null; then
+              git show FETCH_HEAD:catalog.json > .cache/catalog.json
+            fi
           fi
       - name: Collect and build
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          SURVEY_URL: ${{ vars.SURVEY_URL }}
         run: |
           if [[ -z "$SITE_URL" ]]; then unset SITE_URL; fi
           python -m ledhot.build
@@ -56,7 +61,9 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: reports
-          path: .cache/reports.json
+          path: |
+            .cache/reports.json
+            .cache/catalog.json
           if-no-files-found: error
           retention-days: 1
 
@@ -99,9 +106,10 @@ jobs:
       - name: Keep changed public metadata only
         run: |
           test -s reports.json
+          test -s catalog.json
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- reports.json
+          git add -- reports.json catalog.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh LED headline index'
             git push origin HEAD:refs/heads/data

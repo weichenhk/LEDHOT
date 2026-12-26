@@ -32,6 +32,8 @@ def run(browser, url, width, shots):
         shots.mkdir(parents=True,exist_ok=True)
         page.screenshot(path=shots/f"home-{width}.png")
     if width == 1440:
+        expect(el(".companies .company-grid a")).to_have_count(8)
+        el('nav [data-view="home"]').click()
         first = el(".trends .topic-name").first.inner_text()
         el("#period").select_option("30")
         assert "30" in el(".trends .select-label").inner_text()
@@ -40,6 +42,7 @@ def run(browser, url, width, shots):
         el('[data-action="clear"]').click()
         expect(el(".hero")).to_be_visible()
         assert first
+        el('nav [data-view="control"]').click()
     initial = el(".hero h2").inner_text()
     if el(".pager").count():
         el('[data-action="next"]').click()
@@ -51,6 +54,8 @@ def run(browser, url, width, shots):
     expect(el(".report").first).to_have_attribute("target","_blank")
     story_url = page.url
     assert "story=" in story_url
+    el("dialog [data-clip]").click()
+    expect(el("dialog [data-clip]")).to_have_attribute("aria-pressed","true")
     el("dialog .bookmark").click()
     expect(el("dialog .bookmark")).to_have_attribute("aria-pressed","true")
     el('[data-action="copy-story"]').click()
@@ -63,6 +68,49 @@ def run(browser, url, width, shots):
     el(".event .bookmark").click()
     expect(el(".empty")).to_be_visible()
     el('nav [data-view="home"]').click()
+    el('nav [data-view="saved"]').click()
+    el('.mine-tabs a').nth(2).click()
+    expect(el('.feed .event')).to_have_count(1)
+    with page.expect_download() as packet:
+        el("[data-packet]").click()
+    assert "https://" in packet.value.path().read_text("utf8")
+    el('nav [data-view="control"]').click()
+    el('[data-lens="field"]').click()
+    expect(el('.angle').first).to_be_visible()
+    el('[data-lens=""]').click()
+    el('[data-signal="经营动向"]').click()
+    expect(el('.event').first).to_be_visible()
+    el('[data-signal=""]').click()
+    for brand in ["novastar","colorlight","kystar","digibird","huidu","tricolor","leyard","unilumin"]:
+        el('#company').select_option(brand)
+        expect(el(".intro")).to_be_visible()
+        expect(el('.event').first).to_be_visible()
+    el('.intro [data-follow]').click()
+    el('nav [data-view="topics"]').click()
+    expect(el(".desk-card")).to_have_count(8)
+    el('.desk-card h3 a').first.click()
+    expect(el('.fiber-tool')).to_be_visible()
+    el('[data-example="640,480,12,60"]').click()
+    expect(el('#capacity-result')).to_contain_text('宽 640 超过 620')
+    el('[data-example="768,432,10,120"]').click()
+    expect(el('#capacity-result')).to_contain_text("无法判断")
+    el("#box-w").fill("0")
+    expect(el("#capacity-result")).to_contain_text("请输入")
+    el('.intro [data-follow]').click()
+    page.reload()
+    expect(el('.intro [data-follow]')).to_have_attribute("aria-pressed","true")
+    el('nav [data-view="saved"]').click()
+    el('.mine-tabs a').nth(1).click()
+    el('#watch-form input').fill('HCF10')
+    el('#watch-form button').click()
+    expect(el('.feed .applied button')).to_have_count(3)
+    with page.expect_download() as bundle:
+        el('[data-opml]').click()
+    opml = bundle.value.path().read_text("utf8")
+    assert "fiber.xml" in opml and "unilumin.xml" in opml and "HCF10" not in opml
+    el('footer a[href="?view=catalog"]').click()
+    assert el('.catalog-entry').count() >= 12
+    el('nav [data-view="home"]').click()
     if el(".load").count():
         el(".load").click()
         assert el("article.event").count()>count
@@ -74,7 +122,7 @@ def run(browser, url, width, shots):
     el('.applied [data-action="clear"]').click()
     el('[data-sort="hot"]').click()
     expect(el(".feed h2")).to_have_text("本周热榜")
-    if width<=760:
+    if width<=900:
         el('.mobile-search').click()
     else:
         page.keyboard.press("/")
@@ -82,7 +130,7 @@ def run(browser, url, width, shots):
     el('#search input').fill("no-such-item-qzw-123-<>")
     page.keyboard.press("Enter")
     expect(el(".empty")).to_be_visible()
-    if width<=760:
+    if width<=900:
         el('.mobile-search').click()
     el('#search input').fill("Micro LED")
     page.keyboard.press("Enter")
@@ -97,17 +145,22 @@ def run(browser, url, width, shots):
     expect(el('#toast')).to_contain_text("简报")
     el('nav [data-view="sources"]').click()
     expect(el(".source-card").first).to_be_visible()
+    el('.directory > .section-bar a[data-go]').first.click()
+    expect(el(".channel-box .source-card")).to_have_count(8)
+    el("nav [data-view=sources]").click()
     el("[data-source]").first.click()
     expect(el(".event").first).to_be_visible()
     el('.actions [data-action="rss"]').click()
     expect(el(".rss-dialog")).to_be_visible()
+    el("#rss-select").select_option("feeds/novastar.xml")
+    expect(el(".rss-custom")).to_contain_text("feeds/novastar.xml")
     el('[data-action="copy-feed"]').first.click()
     expect(el("#dialog-toast")).to_contain_text("复制")
     page.keyboard.press("Escape")
     el("#theme").click()
     page.reload()
     expect(el('html')).to_have_attribute("data-theme","dark")
-    el("nav [data-view=home]").click()
+    el("nav [data-view=control]").click()
     if shots:
         page.screenshot(path=shots/f"dark-{width}.png")
     page.goto(story_url)

@@ -225,7 +225,7 @@ aside{display:flex;flex-direction:column;gap:20px;min-width:0}
 .rules p,.no-js p{color:var(--muted);margin:7px 0;line-height:1.9}
 .line-buttons{gap:10px;flex-wrap:wrap;margin-top:20px}
 footer{justify-content:space-between;padding:32px 0 37px;color:var(--muted);font-size:13px}
-footer div{gap:19px}
+footer div{gap:16px;flex-wrap:wrap}
 footer b{padding:0 3px;font-weight:500}
 dialog{color:var(--ink);background:var(--surface);border-radius:20px;border:none;padding:31px 32px;max-width:min(calc(100% - 32px),622px);width:100%;max-height:86vh;max-height:86dvh;overscroll-behavior:contain;box-shadow:0 30px 100px #050c252f}
 dialog::backdrop{background:rgba(7,15,34,.45);backdrop-filter:blur(3px)}

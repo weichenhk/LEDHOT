@@ -12,6 +12,7 @@ from urllib.robotparser import RobotFileParser
 import requests
 from lxml import etree
 
+from .catalog import CHANNELS, read_values
 from .editor import EXCLUDED, relevant
 from .sources import BJT, RETENTION, SOURCES, Report, parse
 
@@ -87,10 +88,15 @@ def verify_ssl_list(session, rows, known, rules, delay):
     return [r for r in rows if r.url not in removed]
 
 
-def collect_source(key: str, *, known=frozenset()) -> tuple[list[Report], dict]:
+def collect_source(key: str, *, known=frozenset()) -> tuple[list[Report], dict, dict]:
     source = SOURCES[key]
     rows, errors = [], []
     count = 0
+    samples = {}
+    paths = dict((path, adapter) for adapter, path in source.pages)
+    watches = {k: c for k, c in CHANNELS.items() if c.source == key}
+    for channel in watches.values():
+        paths.setdefault(channel.path, None)
     with requests.Session() as session:
         session.trust_env = False
         # The index needs no credentials. Honor standard proxy variables without
@@ -103,17 +109,25 @@ def collect_source(key: str, *, known=frozenset()) -> tuple[list[Report], dict]:
             delay = rules.crawl_delay(USER_AGENT) or 1
             if delay > 30:
                 raise ValueError("crawl delay exceeds budget")
-            for adapter, path in source.pages:
+            for path, adapter in paths.items():
                 url = source.origin + path
                 if not rules.can_fetch(USER_AGENT, url):
                     errors.append(f"{path} robots disallow")
                     continue
                 time.sleep(delay)
                 try:
-                    batch = parse(key, adapter, download(session, url))
-                    if key == "ssl":
-                        batch = verify_ssl_list(session, batch, known, rules, delay)
-                    rows.extend(batch)
+                    payload = download(session, url)
+                    for name, channel in watches.items():
+                        if channel.path == path:
+                            try:
+                                samples[name] = read_values(name, payload)
+                            except (ValueError, etree.LxmlError):
+                                errors.append(f"{name} catalogue not available")
+                    if adapter:
+                        batch = parse(key, adapter, payload)
+                        if key == "ssl":
+                            batch = verify_ssl_list(session, batch, known, rules, delay)
+                        rows.extend(batch)
                     count += 1
                 except (ValueError, requests.RequestException, etree.LxmlError) as exc:
                     errors.append(f"{path} {failure(exc)}")
@@ -122,18 +136,19 @@ def collect_source(key: str, *, known=frozenset()) -> tuple[list[Report], dict]:
         except (ValueError, requests.RequestException, etree.LxmlError) as exc:
             errors.append("robots " + failure(exc))
 
-    state = "ok" if count == len(source.pages) else ("partial" if count else "error")
-    print(f"{key}: {count}/{len(source.pages)} endpoints, {len(rows)} entries", flush=True)
+    state = "ok" if count == len(paths) and not errors else ("partial" if count else "error")
+    print(f"{key}: {count}/{len(paths)} endpoints, {len(rows)} entries", flush=True)
     for message in errors:
         print(f"  {key}: {message}", flush=True)
-    return rows, dict(status=state, checked=count, total=len(source.pages))
+    return rows, dict(status=state, checked=count, total=len(paths)), samples
 
 
-def collect(previous=()) -> tuple[list[Report], dict]:
-    rows, states = [], {}
+def collect(previous=()) -> tuple[list[Report], dict, dict]:
+    rows, states, samples = [], {}, {}
     read = partial(collect_source, known={r.url for r in previous})
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for key, (batch, state) in zip(SOURCES, pool.map(read, SOURCES), strict=True):
+        for key, (batch, state, entries) in zip(SOURCES, pool.map(read, SOURCES), strict=True):
             rows += batch
             states[key] = state
-    return rows, states
+            samples.update(entries)
+    return rows, states, samples

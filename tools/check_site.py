@@ -23,22 +23,30 @@ def verify(read, public=False):
         assert not api["offline"]
         age = datetime.now(timezone.utc) - datetime.fromisoformat(api["updated"])
         assert -600 < age.total_seconds() < 21600, "Publication is more than 6 h old or in the future"
-    ids = {e["id"] for e in api["events"]}
-    assert len(ids) == len(api["events"]), "Duplicate story IDs"
+    complete = api["events"] + api.get("archive",[])
+    ids = {e["id"] for e in complete}
+    assert len(ids) == len(complete), "Duplicate story IDs"
     assert set(api["focus"] + api["hot"]) <= ids
     assert all(set(brief) <= ids for brief in api["briefs"].values())
-    reports = [r for e in api["events"] for r in e["reports"]]
+    reports = [r for e in complete for r in e["reports"]]
     assert len(set(r["url"] for r in reports)) == len(reports), "Duplicate URLs"
     assert all(r["url"].startswith("https://") and r["day"] <= api["updated"][:10] for r in reports)
     assert sum(s["count"] for s in api["sources"]) == len(reports)
-    for name in ("feed.xml","daily.xml"):
+    for name in ("feed.xml","daily.xml","products.xml","technology.xml","control.xml"):
         feed = ET.fromstring(read(name))
         links = [i.text for i in feed.findall("./channel/item/link")]
         assert links and all(link.startswith("https://") for link in links)
         print(name,len(links))
-    for name in ("app.js","style.css","logo.svg","matrix.webp","matrix-2.webp","matrix-3.webp","social.png"):
+    for name in ("app.js","style.css","pro.js","pro.css","logo.svg","matrix.webp","matrix-2.webp","matrix-3.webp","social.png"):
         blob = read(name)
         assert len(blob)>300 and not blob.lstrip().startswith(b"<!doctype"),name
+    assert set(api["control"]["ids"]) <= ids
+    assert set(api["control"]["focus"]) <= set(api["control"]["ids"])
+    assert all(set(d["ids"]) <= ids for d in api["desks"].values())
+    checks = [*api["control"]["primary"],*api["desks"]] if not public else ["colorlight","novastar","fiber"]
+    for name in checks:
+        doc = ET.fromstring(read(f"feeds/{name}.xml"))
+        assert doc.findtext("./channel/title"),name
     ET.fromstring(read("sitemap.xml"))
     print(f"{api['updated']} · {len(reports)} reports, {len(ids)} stories, {len(api['briefs'])} editions")
     print("sources", {s["id"]: s["status"] for s in api["sources"]})

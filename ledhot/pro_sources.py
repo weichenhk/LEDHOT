@@ -1,0 +1,127 @@
+"""Adapters for controller vendors, AV trade media and public disclosures."""
+
+from __future__ import annotations
+
+import re
+from datetime import datetime
+from urllib.parse import quote, urlsplit
+
+from lxml import html
+
+from .sources import Report, clean_text, report
+
+
+def parse_pro(key: str, adapter: str, payload: bytes) -> list[Report]:
+    encoding = "utf-8"
+    if adapter in {"itav", "disclosures", "ofweek"} and re.search(rb"charset\s*=\s*['\"]?gb", payload[:4096], re.I):
+        encoding = "gb18030"
+    raw = payload.decode(encoding, "replace")
+    doc = html.fromstring(raw, parser=html.HTMLParser(no_network=True))
+    rows = []
+
+    def add(href, text, day, clock=""):
+        try:
+            rows.append(report(key, href, text, day, clock))
+        except (TypeError, ValueError):
+            pass  # Missing fields must not turn a list or banner into today's news.
+
+    if adapter == "color":
+        for a in doc.xpath('//a[.//h5 and .//div[@class="data"]]'):
+            if re.fullmatch(r"/news/[\w-]+/\d+\.html", a.get("href", "")):
+                add(a.get("href"), a.xpath("string(.//h5)"), a.xpath('string(.//div[@class="data"])').strip().replace(".", "-"))
+    elif adapter == "bird":
+        # The server-rendered cards have titles but the dates are in the same
+        # page's serialized list. Join on ID, never by order or image filename.
+        fields = raw.replace('\\"', '"')
+        dates = {number: (day, clock) for number, day, clock in re.findall(
+            r'"id":(\d+),"title":"[^"]{1,240}","desc":[^{}]{0,1600}?"date":"(\d{4}-\d\d-\d\d) (\d\d:\d\d):\d\d"',
+            fields)}
+        for a in doc.xpath('//a[starts-with(@href, "/news/") and .//h3]'):
+            number = a.get("href").rsplit("/", 1)[-1]
+            if number in dates:
+                add(a.get("href"), a.xpath("string(.//h3)"), *dates[number])
+    elif adapter == "kystar":
+        for box in doc.xpath('//div[@class="con"][.//h4/a]'):
+            a = box.xpath('.//h4/a')[0]
+            y = box.xpath('string(./div[@class="date"]/span[@class="year"])').strip()
+            md = box.xpath('string(./div[@class="date"]/span[@class="day"])').strip()
+            add(a.get("href", ""), a.text_content(), y + "-" + md)
+    elif adapter == "kysoft":
+        for tr in doc.xpath("//tr[td]"):
+            title = clean_text(tr.xpath("string(./td[1])"))
+            day = tr.xpath("string(./td[2])").strip()
+            if title and re.search(r"控制系统|Kommander|Kystar PE|播控|配屏|校正|接收卡|发送卡|视频处理", title, re.I):
+                # Send people to the marked entry, never to an executable.
+                add("/Down/82.html#:~:text=" + quote(title, safe=""), "凯视达下载中心 · " + title, day)
+    elif adapter == "huidu":
+        for a in doc.xpath('//a[starts-with(@href,"/CnNews/") and ./div[@class="time"]]'):
+            add(a.get("href"), a.xpath('string(./div[@class="name"])'),
+                a.xpath('string(./div[@class="time"])').strip().replace(".", "-"))
+    elif adapter == "tricolor":
+        for box in doc.xpath('//div[@class="trow"][.//a[@class="t"]]'):
+            title = clean_text(box.xpath('string(.//a[@class="t"])'))
+            year = box.xpath('string(.//div[@class="year"])').strip()
+            month = box.xpath('string(.//div[@class="day"]/strong)').strip()
+            day = box.xpath('string(.//div[@class="day"]/span)').strip()
+            # The public list works, whereas the site's original detail URLs
+            # currently return "article does not exist". Link to the list item.
+            add("/news/security.html#:~:text=" + quote(title, safe=""), title, f"{year}-{month}-{day}")
+    elif adapter == "leyard":
+        for box in doc.xpath('//div[./p/time and .//h2/a]'):
+            a = box.xpath(".//h2/a")[0]
+            add(a.get("href", ""), a.text_content(), box.xpath("string(./p/time/@datetime)")[:10])
+    elif adapter == "planar":
+        for a in doc.xpath('//h3//a[starts-with(@href,"/news/")]'):
+            box = a.xpath('ancestor::div[contains(@class,"PRD-tile")][1]')
+            if not box:
+                continue
+            stamp = re.search(r"([A-Za-z]+ \d{1,2}, 20\d\d)", clean_text(box[0].text_content()))
+            if stamp:
+                try:
+                    add(a.get("href"), a.text_content(), datetime.strptime(stamp[1], "%B %d, %Y").date().isoformat())
+                except ValueError:
+                    continue
+    elif adapter == "macro":
+        for section in doc.xpath('//*[contains(@class,"news_list newsrelease")]'):
+            year = re.search(r"\b(20\d\d)-", section.get("class",""))
+            if not year:
+                continue
+            for box in section.xpath('.//div[@class="news_box"]'):
+                md = box.xpath('string(./div[@class="mmdd"]/h4)') + " " + box.xpath('string(./div[@class="mmdd"]/h5)')
+                try:
+                    day = datetime.strptime(md + " " + year[1], "%d %B %Y").date().isoformat()
+                    add(box.xpath("string(.//a/@href)").replace(" ", "%20"),
+                        box.xpath('string(./div[@class="txt"]/p)'), day)
+                except ValueError:
+                    continue
+    elif adapter == "itav":
+        for a in doc.xpath('//a[contains(@href,"/news/")]'):
+            parts = urlsplit(a.get("href"))
+            if parts.netloc not in ("www.itavcn.cn", "www.itavcn.com", ""):
+                continue
+            match = re.fullmatch(r"/news/(\d{6})/(\d{8})/\d+\.shtml", parts.path)
+            if match and match[2].startswith(match[1]) and len(a.text_content().strip()) > 6:
+                # The .cn edition's links also use the publisher's .com domain.
+                # Its original .cn permalink is verified for this article format.
+                add(parts.path, a.get("title") or a.text_content(), match[2])
+    elif adapter == "inavate":
+        for box in doc.xpath('//div[@class="article-body"][.//h4/a]'):
+            a = box.xpath('.//h4/a')[0]
+            stamp = box.xpath('string(.//li[i[contains(@class,"clock")]])').strip()
+            try:
+                add(a.get("href", ""), a.text_content(), datetime.strptime(stamp, "%d/%m/%Y").date().isoformat())
+            except ValueError:
+                continue
+    elif adapter == "ofweek":
+        for a in doc.xpath('//h3/a[contains(@href,"/ART-")]'):
+            stamp = a.xpath('string(../../div[@class="tag"]/span[@class="date"])')
+            m = re.search(r"(\d{4}-\d\d-\d\d)\s+(\d\d:\d\d)", stamp)
+            if m:
+                add(a.get("href"), a.text_content(), m[1], m[2])
+    elif adapter == "disclosures":
+        for a in doc.xpath('//a[contains(@href,"/vCB_AllBulletinDetail.php?")]'):
+            stamp = a.xpath('string(preceding-sibling::text()[1])').strip()
+            add(a.get("href"), a.text_content(), stamp)
+    else:
+        raise ValueError(f"unknown adapter {adapter}")
+    return rows

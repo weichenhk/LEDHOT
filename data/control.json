@@ -1,0 +1,625 @@
+[
+  {
+    "id": "hcf10",
+    "links": [
+      "https://en.colorlightinside.com/news/technology/15622.html"
+    ],
+    "title": "卡莱特 HCF10 接收卡支持 10G 光纤直连",
+    "summary": "卡莱特称，发送端可直连 HCF10，省去外置光电转换器。单卡带载上限分别为 960×540（60 Hz）和 768×432（120 Hz）。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "厂商介绍",
+      "priority": 27,
+      "angles": {
+        "product": "LEDSetting V2.6 已列出 HCF10。试配时同时核对主控型号、接收卡固件、驱动芯片和 HUB 板接口。",
+        "field": "原文另列单光口最高 650 万像素。先问清位深和帧率，再按箱体行列核算每张接收卡能带多少。",
+        "business": "省下的是哪几台光电转换器？把光模块、箱体改板、备件和服务成本放回同一份报价里。"
+      }
+    },
+    "references": [
+      [
+        "中文配屏软件 LEDSetting V2.6 更新说明",
+        "https://www.colorlightinside.com/product/download/381"
+      ]
+    ]
+  },
+  {
+    "id": "coex-10g",
+    "links": [
+      "https://www.itavcn.cn/news/202612/20261210/79977.shtml"
+    ],
+    "title": "诺瓦 COEX 10G 直连方案，光纤一直到接收卡",
+    "summary": "方案采用 MX 系列处理器和 XA100 OPT 接收卡。COEX 文档在 8 bit、60 Hz 条件下给出单光口 650 万像素，箱体之间可用光纤或 DAC。",
+    "category": "技术进展",
+    "control": {
+      "signal": "技术方案",
+      "stage": "方案发布",
+      "priority": 34,
+      "angles": {
+        "product": "XA100 OPT 规格对 PWM 驱动芯片分档。60 Hz 时，8/10 bit 对应 1024×512，12 bit 对应 620×512。",
+        "field": "先列控制器、输出板、模块、箱体跳线和备份线路，再逐项核对单光口与单卡限制。别把一根光纤的带载写成一张卡的带载。",
+        "business": "用同一张屏、同一备份等级，比较外置转换器减少后，光模块与备卡的成本变化。"
+      }
+    },
+    "references": [
+      [
+        "COEX 10G 方案与拓扑",
+        "https://coex.novastar.wiki/en/Solution/10G-Solution"
+      ],
+      [
+        "XA100 OPT 官方规格",
+        "https://coex.novastar.wiki/en/RV-Card/XA100-OPT"
+      ]
+    ]
+  },
+  {
+    "id": "bird-cnooc",
+    "links": [
+      "https://www.digibird.com.cn/news/73"
+    ],
+    "title": "小鸟科技改造能源企业会议室，保留原有设备并接入分布式系统",
+    "summary": "厂商案例披露了多路信号开窗、预监回显和远端传输。项目在搬迁时保留部分既有设备，重新部署并联调。",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "项目案例",
+      "priority": 16,
+      "angles": {
+        "product": "一张会商大屏需要并排看图纸和远程视频。预监、上墙、回显各用哪一路信号？",
+        "field": "用原设备清单逐个检查分辨率、信号格式和控制接口，再做多源切换与恢复演练。",
+        "business": "利旧会压缩设备采购额，也可能增加集成工时。投标时把接口适配、联调和培训单列。"
+      }
+    }
+  },
+  {
+    "id": "bird-kvm-hebei",
+    "links": [
+      "https://www.digibird.com.cn/news/71"
+    ],
+    "title": "小鸟科技在河北应急指挥项目部署分布式 KVM 坐席",
+    "summary": "项目把信号调度、坐席协作和环境控制纳入同一套指挥场景，面向平时与应急两种使用状态。",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "项目案例",
+      "angles": {
+        "field": "把一键切换拆成信号到位、键鼠归属、权限交接和故障恢复四个可验收动作。",
+        "business": "客户采购的是多部门协作能力。方案报价是否包含平时到应急的切换演练和长期运维？"
+      }
+    }
+  },
+  {
+    "id": "bird-vwc3",
+    "links": [
+      "https://www.digibird.com.cn/news/33"
+    ],
+    "title": "小鸟 VWC3-H 拼接处理器升级，增加 8K 采集和 LED 发送卡",
+    "summary": "小鸟公开的升级清单还包括 12G-SDI 输入、多媒体播控和全链路备份。具体能力需按选配板卡核对。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "硬件升级",
+      "angles": {
+        "product": "拼接和发送进入同一机箱后，重点比较输入板、输出板、槽位带宽和软件能否统一配置。",
+        "field": "同机箱不代表整机冗余。分别验证输入、输出、主备电源和机箱失效后的画面。",
+        "business": "重算外置发送盒、跳线与工程工时，并考虑单机故障集中后要配多少备用板卡。"
+      }
+    },
+    "references": [
+      [
+        "VWC3-H 产品页",
+        "https://www.digibird.com.cn/products/66"
+      ],
+      [
+        "LED 智能显控系统",
+        "https://www.digibird.com.cn/products/75"
+      ]
+    ]
+  },
+  {
+    "id": "bird-show",
+    "links": [
+      "https://www.digibird.com.cn/news/32"
+    ],
+    "title": "小鸟科技展示国产化音视频显控方案",
+    "summary": "公开资料聚焦国产化链路与音视频处理能力，正式选型仍需核对具体设备清单。",
+    "category": "技术进展",
+    "control": {
+      "signal": "技术方案",
+      "stage": "方案展示",
+      "angles": {}
+    }
+  },
+  {
+    "id": "color-ise",
+    "links": [
+      "https://en.colorlightinside.com/news/Exhibition/14209.html"
+    ],
+    "title": "卡莱特在 ISE 展出 U15Max、AX、CA 和 A800",
+    "summary": "官方展会信息同时涵盖视频拼接、媒体工作站、处理器和云播放器。展出日期不能用于判断各型号开始供货的时间。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "展会展示",
+      "angles": {
+        "product": "区分拼接器的整机处理能力与输出卡带载。根据真实的输入路数、图层和输出模式重新核算。",
+        "business": "把产品按租赁演出、工程固装和连锁商显分开看。它们的交付与售后成本结构不同。"
+      }
+    }
+  },
+  {
+    "id": "color-asia",
+    "links": [
+      "https://en.colorlightinside.com/news/Exhibition/15250.html",
+      "https://www.colorlightinside.com/news/exhibition/15048.html"
+    ],
+    "title": "卡莱特在 InfoComm Asia 展示显控方案",
+    "summary": "中英文官网分别刊发了同一场展会的展示信息。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "展会展示",
+      "angles": {}
+    }
+  },
+  {
+    "id": "color-show",
+    "links": [
+      "https://en.colorlightinside.com/news/Exhibition/14849.html",
+      "https://www.colorlightinside.com/news/company/15042.html"
+    ],
+    "title": "卡莱特在 InfoComm 2026 展示 AI 显控方案",
+    "summary": "中英文官网发布的展会报道归在同一条。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "展会展示",
+      "angles": {}
+    }
+  },
+  {
+    "id": "color-edla",
+    "links": [
+      "https://en.colorlightinside.com/news/Exhibition/15253.html",
+      "https://www.colorlightinside.com/news/company/15077.html"
+    ],
+    "title": "卡莱特披露面向海外会议市场的 Android 16 与谷歌认证方案",
+    "summary": "关注会议设备使用的操作系统及海外软件生态。",
+    "category": "技术进展",
+    "control": {
+      "signal": "技术方案",
+      "stage": "方案介绍",
+      "angles": {}
+    }
+  },
+  {
+    "id": "kystar-331",
+    "links": [
+      "https://www.kystar.com.cn/Down/82.html#:~:text=%E5%87%AF%E8%A7%86%E8%BE%BE%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E8%BD%AF%E4%BB%B6V3.3.1%EF%BC%88%E9%87%91%E5%8D%A1%2B%E9%BB%91%E5%8D%A1%2B%E4%BA%8C%E5%90%88%E4%B8%80%EF%BC%89%EF%BC%88%E6%9C%80%E6%96%B0%E7%89%88%EF%BC%89"
+    ],
+    "title": "凯视达控制系统软件 V3.3.1 列入下载中心",
+    "summary": "官网标注适用于金卡、黑卡和二合一产品。日期来自下载表，链接定位到页面，不会直接下载程序。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "下载页更新",
+      "angles": {
+        "product": "同一套工具覆盖多个产品系列。先核对参数文件能否互导，再检查不支持的设置是否会被丢弃。",
+        "field": "在备机上导入旧工程，回读关键参数，与现场原配置核对后再安排升级。"
+      }
+    }
+  },
+  {
+    "id": "kommander-dec",
+    "links": [
+      "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander%20360%208.2.150",
+      "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander-Z3%E6%92%AD%E6%8E%A7%E8%BD%AF%E4%BB%B6V_8.2.149%EF%BC%88%E9%80%82%E7%94%A8%E4%BA%8Ewin7%EF%BC%89",
+      "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander%20Z1%E6%92%AD%E6%8E%A7%E8%BD%AF%E4%BB%B6V_8.2.149",
+      "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander%20Z3%E6%92%AD%E6%8E%A7%E8%BD%AF%E4%BB%B6V_8.2.149"
+    ],
+    "title": "凯视达更新 Kommander 360、Z1 与 Z3 播控软件下载条目",
+    "summary": "12 月 18 日的下载表列出 360 版 8.2.150、Z1 和 Z3 版 8.2.149，另有适用于 Windows 7 的单独条目。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "下载页更新",
+      "angles": {
+        "field": "先确认现场操作系统和授权设备，再用原节目单检查素材解码、拼接同步及备机切换。"
+      }
+    }
+  },
+  {
+    "id": "kommander-cloud",
+    "links": [
+      "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander%E4%BA%91%E6%8E%A7%E5%8A%A9%E6%89%8B%EF%BC%882.13.426%EF%BC%89%EF%BC%8C%E6%94%AF%E6%8C%81Z3%2FZ4%2FF2%2FKS920Plus%2FKS9X8%2FKS9000%2FKS9800%2FKE"
+    ],
+    "title": "凯视达列出 Kommander 云控助手 2.13.426",
+    "summary": "版本条目列出多个适用型号。旧设备是否可用，需按官网支持列表核对。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "下载页更新",
+      "angles": {}
+    }
+  },
+  {
+    "id": "kommander-win7",
+    "links": [
+      "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander-Z1%E6%92%AD%E6%8E%A7%E8%BD%AF%E4%BB%B6V_8.2.148%EF%BC%88%E9%80%82%E7%94%A8%E4%BA%8Ewin7%EF%BC%89"
+    ],
+    "title": "凯视达更新适配 Windows 7 的 Kommander Z1 播控软件",
+    "summary": "下载页列示版本为 8.2.148，与其他系统版本分列。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "下载页更新",
+      "angles": {}
+    }
+  },
+  {
+    "id": "kystar-stadium",
+    "links": [
+      "https://www.kystar.com.cn/Sketch_desc/13/2902.html"
+    ],
+    "title": "凯视达披露浙江省运会 160 台投影机联动播控案例",
+    "summary": "据厂商介绍，开幕式用 Kommander 调度多组素材，在高低错落的立体矩阵上同步成像。",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "项目案例",
+      "angles": {
+        "field": "现场排查要能定位到素材、渲染节点和输出口。验收时可加入单节点离线与节目恢复测试。",
+        "business": "衡量大型活动项目的复用价值时，分别看服务器租赁、内容制作及驻场联调的人天。"
+      }
+    }
+  },
+  {
+    "id": "huidu-ai",
+    "links": [
+      "https://www.huidu.cn/CnNews/1060.html"
+    ],
+    "title": "灰度科技发布 R8s 接收卡、VP 系列处理器和 H 系列播放器",
+    "summary": "灰度介绍了 R8s 的逐级灰阶与色彩校准，以及由测量数据辅助生成 Gamma 表和色彩系数表的流程。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "正式发布",
+      "angles": {
+        "product": "对同一模组比较低灰串色、轮廓线与偏色。记录测量设备、采点数、调试时间和最终残差。",
+        "field": "更换接收卡后，用同一组低灰与纯色画面复测。还要核对哪些文件随卡恢复，哪些随模组保存。",
+        "business": "厂商同时强调云信发与整机伙伴分工。评估渠道机会时，区分一次性硬件收入和持续运营服务。"
+      }
+    }
+  },
+  {
+    "id": "tricolor-cronos",
+    "links": [
+      "https://www.chinargb.com.cn/news/security.html#:~:text=Cronos%20Max%E7%B3%BB%E5%88%97%20%7C%20%E5%A4%A7%E8%80%85%E6%99%BA%E7%A8%B3%20%E4%BB%8E%E5%AE%B9%E5%9C%A8%E6%8F%A1"
+    ],
+    "title": "淳中科技在产品发布栏目更新 Cronos Max 系列",
+    "summary": "官网产品中心将该系列列为多功能综合信号处理平台。新闻详情目前不可用，此处提供可打开的发布列表和产品页。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "产品列表",
+      "angles": {
+        "product": "对比综合平台和独立拼接器时，逐项核对输入、拼接、切换和管理功能由哪些板卡实现。",
+        "business": "把软件授权、扩容板卡、备机与售后列入全周期成本，避免只比较空机箱价格。"
+      }
+    },
+    "references": [
+      [
+        "Cronos Max 产品页",
+        "https://www.chinargb.com.cn/signal/634.html"
+      ]
+    ]
+  },
+  {
+    "id": "novastar-chip",
+    "links": [
+      "https://www.itavcn.cn/news/202612/20261202/79971.shtml"
+    ],
+    "title": "诺瓦介绍面向球幕显示的混合驱动芯片",
+    "summary": "中国数字视听网刊发了诺瓦的球幕显示技术介绍。该页为图文资料，具体性能仍需查产品规格。",
+    "category": "技术进展",
+    "control": {
+      "signal": "技术方案",
+      "stage": "技术介绍",
+      "angles": {
+        "product": "球幕的异形拼接、低灰一致性和驱动能力属于不同问题。评估驱动芯片时先分离各项影响。"
+      }
+    }
+  },
+  {
+    "id": "nova-h23",
+    "links": [
+      "https://www.itavcn.cn/news/202611/20261125/79957.shtml"
+    ],
+    "title": "诺瓦 H 系列旗舰拼控升级至 V2.3.0",
+    "summary": "该版本见中国数字视听网 11 月 25 日报道。项目换版前仍需核对具体机型与板卡支持。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "版本升级",
+      "angles": {
+        "field": "在原工程副本里核对输入源、窗口、图层和预设能否恢复，保留当前版本与可回退的工程。"
+      }
+    }
+  },
+  {
+    "id": "leyard-mantis",
+    "links": [
+      "https://leyardeurope.eu/en/about/news/news/mantis-curve-corner-models",
+      "https://www.inavateonthenet.net/products/article/leyard-introduces-curve-and-corner-planar-mantis-led-videowalls",
+      "https://www.planar.com/news/2026/planar-mantis-series-rental-led-video-walls-now-with-curve-and-corner-models/"
+    ],
+    "title": "利亚德旗下 Planar Mantis 租赁屏增加弧形与转角型号",
+    "summary": "Planar 与利亚德欧洲站都公布了该系列的新形态，另有 Inavate 跟进报道。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "正式发布",
+      "angles": {
+        "product": "转角与弧形箱体能否共用既有接收卡、校正流程和箱体文件？",
+        "field": "先做一段转角样墙，核对物理朝向、走线顺序和跨面拼缝，再复制到全屏。",
+        "business": "同一批箱体能否覆盖平面和弧面项目，会改变租赁商的库存周转与备件策略。"
+      }
+    }
+  },
+  {
+    "id": "leyard-res",
+    "links": [
+      "https://leyardeurope.eu/en/about/news/news/urp-etsi",
+      "https://www.inavateonthenet.net/products/article/leyard-europe-improves-ultrares-p-series-with-cybersecurity-certification"
+    ],
+    "title": "利亚德欧洲站披露 Planar UltraRes P 系列认证更新",
+    "summary": "该动态属于专业显示设备认证，原文涉及 LCD 产品，不应归为 LED 屏体首发。",
+    "category": "产业动态",
+    "control": {
+      "signal": "经营动向",
+      "stage": "认证更新",
+      "angles": {
+        "business": "海外项目入围时，认证可能比亮度更先决定候选型号。核对招标要求覆盖的国家和产品版本。"
+      }
+    }
+  },
+  {
+    "id": "inavate-absen",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/absen-launches-aether-max-led-display"
+    ],
+    "title": "艾比森推出 Aether Max 系列 LED 显示屏",
+    "summary": "",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "媒体报道",
+      "angles": {}
+    }
+  },
+  {
+    "id": "inavate-sony",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/sonys-135in-crystal-led-adds-native-crestron-integration"
+    ],
+    "title": "索尼 135 英寸 Crystal LED 增加 Crestron 原生集成",
+    "summary": "",
+    "category": "技术进展",
+    "control": {
+      "signal": "技术方案",
+      "stage": "集成升级",
+      "angles": {}
+    }
+  },
+  {
+    "id": "ndi64",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/ndi-64-adds-recording-playback-and-sharper-graphics"
+    ],
+    "title": "NDI 6.4 加入录制、回放与图文显示改进",
+    "summary": "",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "版本升级",
+      "angles": {}
+    }
+  },
+  {
+    "id": "net-500",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/wyrestorm-launches-new-networkhd-500-series-transceiver"
+    ],
+    "title": "WyreStorm 发布 NetworkHD 500 系列收发器",
+    "summary": "",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "产品发布",
+      "angles": {}
+    }
+  },
+  {
+    "id": "infobit-ndi",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/infobit-launches-4k-usb-and-ndi-converter"
+    ],
+    "title": "INFOBIT 发布 4K USB 与 NDI 转换器",
+    "summary": "",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "产品发布",
+      "angles": {}
+    }
+  },
+  {
+    "id": "modulo-refresh",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/modulo-pi-unveils-media-server-hardware-refresh"
+    ],
+    "title": "Modulo Pi 更新媒体服务器硬件",
+    "summary": "",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "硬件升级",
+      "angles": {}
+    }
+  },
+  {
+    "id": "infobit-avoip",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/-infobit-expands-avoverip-portfolio-with-iswitch-2000htr"
+    ],
+    "title": "INFOBIT 推出 iSwitch 2000H-TR，扩充 AV over IP 产品线",
+    "summary": "",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "产品发布",
+      "angles": {}
+    }
+  },
+  {
+    "id": "kramer",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/kramer-launches-kds17-lite-4k60-avoip-transceiver"
+    ],
+    "title": "Kramer 发布 KDS-17 Lite 4K60 网络视音频收发器",
+    "summary": "",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "产品发布",
+      "angles": {}
+    }
+  },
+  {
+    "id": "wyrestorm",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/wyrestorm-debuts-ex70h2l-hdbaset-extender"
+    ],
+    "title": "WyreStorm 推出 EX-70-H2L HDBaseT 延长器",
+    "summary": "",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "产品发布",
+      "angles": {}
+    }
+  },
+  {
+    "id": "chip-verify",
+    "links": [
+      "https://www.mblock.com.tw/cn/news/detail/2026%20LED%20Display%20Sympsoium%20Product%20Demo"
+    ],
+    "title": "聚积科技展示驱动芯片与 MBEyes 验屏系统",
+    "summary": "驱动 IC 厂商的公开展示已延伸到整屏检测环节。",
+    "category": "技术进展",
+    "control": {
+      "signal": "技术方案",
+      "stage": "方案展示",
+      "angles": {
+        "product": "明确检测能定位到整屏、箱体还是单颗像素。异常结果能否回到现有配屏或校正工具？",
+        "business": "如果上游开始提供验屏能力，屏厂的质量交付流程可能改变。评估联调接口和报告是否可以互认。"
+      }
+    }
+  },
+  {
+    "id": "ir-color",
+    "links": [
+      "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=301391&id=12738645"
+    ],
+    "title": "卡莱特在投资者交流中介绍显控、视频处理和云播业务",
+    "summary": "记录将 LED 显示屏生产商与下游行业客户列为主要客户。讨论还涉及算力业务，应与显控业务分开观察。",
+    "category": "市场研究",
+    "control": {
+      "signal": "经营动向",
+      "stage": "投资者问答",
+      "angles": {
+        "business": "追踪显控业务时分开看控制卡、处理器和云播放器。跨行业的收入变化不能直接解释显控份额。"
+      }
+    }
+  },
+  {
+    "id": "ir-tri",
+    "links": [
+      "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=603516&id=12748221"
+    ],
+    "title": "淳中科技披露受让华腾清创 27% 股权的关联交易安排",
+    "summary": "公告说明办理时间、合并报表条件及收入影响存在不确定性。",
+    "category": "产业动态",
+    "control": {
+      "signal": "经营动向",
+      "stage": "公司公告",
+      "angles": {
+        "business": "区分股权交易、硬件销售合同与实际交付，不能把交易金额当作显控订单。"
+      }
+    }
+  },
+  {
+    "id": "ir-tri-contract",
+    "links": [
+      "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=603516&id=12724274"
+    ],
+    "title": "淳中科技披露与华腾清创签订销售合同的关联交易",
+    "summary": "公告对交付时间及当年收入确认作出不确定性提示。",
+    "category": "产业动态",
+    "control": {
+      "signal": "经营动向",
+      "stage": "公司公告",
+      "angles": {
+        "business": "追踪后续交付和验收公告，暂不据此判断显控市场份额。"
+      }
+    }
+  },
+  {
+    "id": "ir-leyard",
+    "links": [
+      "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300296&id=12764773"
+    ],
+    "title": "利亚德调研记录谈到 MiP、COB、SMD 与球幕布局",
+    "summary": "利亚德在 12 月披露的投资者活动记录中介绍了多种封装路线及 LED 球幕产品。",
+    "category": "市场研究",
+    "control": {
+      "signal": "经营动向",
+      "stage": "投资者问答",
+      "angles": {
+        "product": "把驱动芯片、模组接口、校正和异形映射分开验证，避免按封装名判断兼容性。",
+        "business": "面向不同封装与异形屏，控制系统需要哪些共用能力？先核对客户产品线和实际导入项目。"
+      }
+    }
+  },
+  {
+    "id": "ir-unilumin",
+    "links": [
+      "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300232&id=12726292"
+    ],
+    "title": "洲明科技调研记录谈 Mini / Micro LED 研发与产业化",
+    "summary": "公司在投资者问答中提到优化产品和客户结构，并继续推进新型显示技术。",
+    "category": "市场研究",
+    "control": {
+      "signal": "经营动向",
+      "stage": "投资者问答",
+      "angles": {
+        "business": "将研发投入、客户验证、量产交付和复购分别跟踪。单次调研表态不足以证明已形成新增需求。"
+      }
+    }
+  },
+  {
+    "id": "ir-nova",
+    "links": [
+      "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=301589&id=12635279"
+    ],
+    "title": "诺瓦发布未来显示湾区科技园项目进展公告",
+    "summary": "公告涉及全资子公司的投资建设项目，项目进展与实际投产应分开记录。",
+    "category": "产业动态",
+    "control": {
+      "signal": "经营动向",
+      "stage": "公司公告",
+      "angles": {}
+    }
+  }
+]

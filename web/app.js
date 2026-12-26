@@ -5,10 +5,11 @@ const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const data = JSON.parse($("#edition").textContent);
 const sources = new Map(data.sources.map(s => [s.id, s]));
-const stories = new Map(data.events.map(e => [e.id, e]));
+const universe = [...data.events, ...data.archive];
+const stories = new Map(universe.map(e => [e.id, e]));
 const days = Object.keys(data.briefs);
 const today = data.updated.slice(0, 10);
-const views = { home: "首页", daily: "每日简报", sources: "信源库", saved: "我的收藏" };
+const views = { control:"专业显控", home:"全行业", topics:"专题", daily:"每日简报", sources:"信源库", saved:"我的", catalog:"产品与版本" };
 const D = $("#dialog");
 const container = $("#main-content");
 const searchInput = $("#search input");
@@ -55,7 +56,7 @@ const weekday = day => "星期"+"日一二三四五六"[parseDay(day).getUTCDay(
 const stamp = iso => iso.slice(5, 16).replace("-", "/").replace("T", " ");
 const dayTag = day => day === today ? "今天" : day === plusDay(today,-1) ? "昨天" : weekday(day);
 const sourceName = id => sources.get(id)?.name || "原文来源";
-const getStory = id => stories.get(id) || saved.find(e => e.id === id);
+const getStory = id => stories.get(id) || saved.find(e => e.id === id) || clips.find(e=>e.id===id);
 const storyUrl = id => `?story=${encodeURIComponent(id)}`;
 const groupBy = (list, key) => {
   const groups = new Map();
@@ -87,6 +88,7 @@ let filtersOpen = false;
 const isSaved = id => saved.some(e => e.id === id);
 function toast(message) {
   const el = D.open ? $("#dialog-toast") : $("#toast");
+  if (D.open) $("#toast").hidden=true;
   el.textContent = message; el.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>el.hidden = true, 2400);
@@ -101,7 +103,10 @@ function route() {
   const q = new URLSearchParams(location.search);
   const filter = (key,options) => options.includes(q.get(key)) ? q.get(key) : "";
   return {
-    view:filter("view",Object.keys(views)) || "home",
+    view:filter("view",Object.keys(views)) || (["category","topic","source","q","sort"].some(k=>q.has(k))?"home":"control"),
+    company:filter("company",Object.keys(data.control.brands)), desk:filter("desk",Object.keys(data.desks)),
+    lens:filter("lens",Object.keys(data.control.roles)), signal:filter("signal",data.control.signals),
+    tab:filter("tab",["follow","clips","directory","updates","hardware","firmware"]),
     category:filter("category",data.categories), topic:filter("topic",data.topics),
     source:filter("source",[...sources.keys()]), q:(q.get("q") || "").slice(0,100).trim(),
     day:filter("day",days), story:q.get("story") || "", sort:filter("sort",["hot"]),
@@ -112,7 +117,7 @@ let state = route();
 function pathFor(params) {
   const query = new URLSearchParams();
   for (const [key,val] of Object.entries(params)) {
-    if (val && !(key === "view" && val === "home")) query.set(key,val);
+    if (val && !(key === "view" && val === "control")) query.set(key,val);
   }
   return query.size ? "?" + query : "./";
 }
@@ -121,14 +126,14 @@ function navigate(patch, {fresh=false,scroll=false,replace=false}={}) {
   if (D.open) D.close();
   history[replace ? "replaceState" : "pushState"]({}, "", pathFor(next));
   state=route();
-  if (fresh) filtersOpen = false;
+  if (fresh) { filtersOpen = false;activeSlide=0; }
   count=20;
   render();
   if (scroll) window.scrollTo(0,0);
 }
 const normalized = t => t.normalize("NFKC").toLowerCase().replace(/[\s./_‐—-]+/g,"");
-const searchable = e => normalized([e.title,e.summary,e.category,...e.tags,...e.reports.flatMap(r=>[r.title,sourceName(r.source)])].join(" "));
-const queryIndex = new Map(data.events.map(e=>[e.id,searchable(e)]));
+const searchable = e => normalized([e.title,e.summary,e.category,...e.tags,...(e.control?.companies||[]).map(c=>data.control.brands[c]),...e.reports.flatMap(r=>[r.title,sourceName(r.source)])].join(" "));
+const queryIndex = new Map(universe.map(e=>[e.id,searchable(e)]));
 function matches(e) {
   const { q,category,source,topic,range,language } = state;
   if (category && category !== e.category) return false;
@@ -158,18 +163,21 @@ function tags(e,limit=2) {
 
 
 function hero() {
-  const e = stories.get(data.focus[activeSlide]);
+  const list = slideIds();
+  if (!list.length) return "";
+  activeSlide = activeSlide % list.length;
+  const e = stories.get(list[activeSlide]);
   const pos = activeSlide+1;
   return `<section class="hero slide-${pos}" aria-label="行业焦点" aria-roledescription="轮播图">
-    <div class="hero-top"><span class="focus-tag">${icon("bolt",14)} 行业焦点</span><span>${esc(e.category)}</span></div>
+    <div class="hero-top"><span class="focus-tag">${icon("bolt",14)} ${state.view==="control"?"显控焦点":"行业焦点"}</span><span>${esc(state.view==="control" ? (e.control?.stage || e.category) : e.category)} · ${e.day.slice(5).replace("-","/")}</span></div>
     <div class="hero-body" aria-live="polite">
-      <h2 class="${e.title.length>32?"long":""}">${linkToStory(e,esc(e.title).replace(/(\d+(?:\.\d+)? (?:米级|英寸|尼特)|(?:Micro|Mini) LED|4K COB)/g,'<span class="unit">$1</span>'))}</h2>
+      <h2 class="${e.title.length>32?"long":""}">${linkToStory(e,esc(e.title).replace(/(\d+(?:\.\d+)? (?:米级|英寸|尼特)|(?:Micro|Mini) LED|4K COB|接收卡|10G 光纤直连|XA100 OPT|控制器|会议室)/g,'<span class="unit">$1</span>'))}</h2>
       ${e.summary ? `<p>${esc(e.summary)}</p>` : `<p>${md(e.day)} · ${esc(sourceName(e.reports[0].source))}${e.tags.length?" · "+esc(e.tags.join(" / ")):""}</p>`}
     </div>
     <div class="hero-bottom">
       ${linkToStory(e,"查看详情"+icon("arrow",16),"hero-more")}
-      ${data.focus.length>1 ? `<div class="pager">
-        <span class="slide-count"><strong>0${pos}</strong> / 0${data.focus.length}</span>
+      ${list.length>1 ? `<div class="pager">
+        <span class="slide-count"><strong>0${pos}</strong> / 0${list.length}</span>
         ${button("prev","上一个焦点","left")}${button("next","下一个焦点","right")}
       </div>` : ""}
     </div>
@@ -226,20 +234,21 @@ function subscribe() {
     <button class="soft" data-action="rss">获取订阅地址 ${icon("arrow",15)}</button>
   </section>`;
 }
-function article(e,{compact=false,daily=false}={}) {
+function article(e,{compact=false,daily=false,pro=false}={}) {
   const report=e.reports[0];
   const more=e.reports.length>1;
   return `<article class="event ${compact?"compact":""}" data-article="${esc(e.id)}">
     <div class="event-inner">
-      <div class="event-head">${category(e)}
+      <div class="event-head">${pro && e.control?stageBadge(e):category(e)}
         <h3>${linkToStory(e,esc(e.title))}</h3>
       </div>
       ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : ""}
+      ${pro ? angleLine(e) : ""}
       <div class="meta">
         <time datetime="${esc(e.day)}" title="最近报道日期">${compact?esc(e.day.slice(5).replace("-","/")):esc(e.time || (daily?"":dayTag(e.day)))}</time>
         <a class="original" href="${safeLink(report.url)}" title="在新窗口打开原文" ${external}>${esc(sourceName(report.source))} ${icon("external",12)}</a>
         ${more ? linkToStory(e,`${e.reports.length} 篇报道`,"more-sources") : ""}
-        <span class="row-tags">${tags(e)}</span>
+        <span class="row-tags">${pro && e.control?.companies?.length ? e.control.companies.slice(0,2).map(k=>actionLink(toPro({company:k}),esc(brandName(k)),"tag")).join("") : tags(e)}</span>
       </div>
     </div>
     <div class="row-actions">${bookmark(e)}</div>
@@ -276,7 +285,7 @@ function feed() {
   const {q,topic,source,sort,view,category,range,language} = state;
   const archive = view==="saved";
   const constrained = !!(q || topic || source || range || language || category);
-  const base = archive ? saved.map(e=>stories.get(e.id)||e) : sort ? data.hot.map(id=>stories.get(id)) : data.events;
+  const base = archive ? saved.map(e=>stories.get(e.id)||e) : sort ? data.hot.map(id=>stories.get(id)) : q || source ? universe : data.events;
   const list=base.filter(matches);
   const subset=list.slice(0,count);
   const heading=archive?"我的收藏":q?"搜索结果":topic?topic:source?sourceName(source):sort?"本周热榜":"最新资讯";
@@ -295,7 +304,7 @@ function feed() {
       ["language",({zh:"中文原文",en:"英文原文",official:"厂商官网"})[language]]
     ].filter(([,v])=>v).map(([k,v])=>`<button data-remove="${k}" title="移除条件">${esc(v)} ${icon("close",13)}</button>`).join("")}
     <button class="text-button" data-action="clear">清空</button></div>`:""}
-    ${filterRow()}
+    ${q?followButton("q",q):""}${filterRow()}
     ${!list.length ? archive && !constrained ? placeholder("还没有收藏","点击资讯右侧的书签图标，下次就能在这里找到它。") :
       placeholder("没有找到符合条件的资讯","试试其他关键词，或放宽时间和来源限制。",true) :
       groups || subset.map(e=>article(e,{compact:true})).join("")}
@@ -335,15 +344,16 @@ function daily() {
   </div>`;
 }
 function directory() {
+  if(state.tab==="directory")return '<div class="section-bar"><h2>官方渠道</h2>'+actionLink({view:"sources"},"全部信源","soft")+'</div>'+companyLinks("sources")+channels();
   const statuses = {ok:"正常",partial:"部分可用",error:"暂不可用",offline:"离线预览"};
   const healthy = data.sources.filter(s=>s.status==="ok").length;
   return `<section class="directory">
     <div class="section-bar">
       <h2>${icon("grid",22)}信源库</h2>
-      <a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>推荐信源 ${icon("external",15)}</a>
+      <div class="quick-links">${actionLink({view:"sources",tab:"directory"},"厂商和公众号")}<a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>推荐信源 ${icon("external",15)}</a></div>
     </div>
     <p class="hint">北京时间 ${data.updated.slice(0,16).replace("T"," ")} · ${healthy} / ${data.sources.length} 个来源全部入口可用。采集正常时也可能尚无符合条件的报道。</p>
-    ${["行业媒体","厂商官网"].map(kind=>`<h3 class="source-heading">${kind}</h3>
+    ${["行业媒体","厂商官网","公开披露"].map(kind=>`<h3 class="source-heading">${kind}</h3>
       <div class="source-grid">${data.sources.filter(s=>s.kind===kind).map(s=>`<article class="source-card panel">
         <div class="section-bar"><h3><a href="${safeLink(s.url)}" ${external}>${esc(s.name)} ${icon("external",15)}</a></h3>
           <span class="status ${esc(s.status)}">${statuses[s.status]}</span></div>
@@ -354,18 +364,18 @@ function directory() {
             `<a href="${safeLink(s.feeds[0])}" ${external}>查看入口 ${icon("external",13)}</a>`}
         </div>
       </article>`).join("")}</div>`).join("")}
-    <div class="panel rules" id="rules">
+    ${channels()}<div class="panel rules" id="rules">
       <h2>收录与排序</h2>
       <h3>什么会被收录</h3>
-      <p>LEDHOT 每两小时尝试读取公开的 RSS 和新闻列表，按标题筛选 LED 相关内容，覆盖显示、封装、照明、汽车与光互连。我们会过滤纯 OLED 新闻、活动招募和常见获奖稿。英文资料保留原题，部分资讯附中文编译和补充出处。</p>
+      <p>LEDHOT 每两小时尝试读取公开的 RSS、新闻列表及产品目录，按标题筛选 LED 相关内容，覆盖显示、封装、照明、汽车与光互连。我们会过滤纯 OLED 新闻、活动招募和常见获奖稿。英文资料保留原题，部分资讯附中文编译和补充出处。显控页面的判断提示是编辑建议，不能代替设备实测。首次发现的目录变化单独标注，并不等同于官方首次发布。</p>
       <h3>如何读懂时间与热度</h3>
-      <p>首页按最近一篇报道的日期排列，时间统一为北京时间。只有日期的来源不补写时分，报道日期可能晚于产品发布或论文发表时间。收录范围为近 ${data.retention} 天，最多保留 1,600 篇报道。</p>
+      <p>首页按最近一篇报道的日期排列，时间统一为北京时间。只有日期的来源不补写时分，报道日期可能晚于产品发布或论文发表时间。全行业收录近 ${data.retention} 天，专业显控回看近 ${data.control.days} 天，最多保留 1,600 篇报道。</p>
       <p>相近标题按规则归组，也可通过开源仓库补充跨语言对应关系。多源热点按近七天事件的出版方数量排序，LED在线和 LEDinside 同属集邦，只计一家。多家报道可能来自同一份新闻稿。</p>
       <p>话题图按日统计去重后的事件数，一件事可以属于多个话题。热门排序兼顾时效、出版方、厂商来源、具体参数和技术或新品属性。焦点和简报还会平衡类别，编辑可在短期内优先推荐。本站没有用点击量计算热度。</p>
       <h3>如何纠错与使用数据</h3>
       <p>本页显示本次读取状态。个别入口不可用时保留过往记录，大范围失败时继续提供上一版。归组、分类与翻译可能有误，厂商参数请以原始资料和实测为准。原文归各发布方所有。</p>
-      <p>站内搜索在本机执行。收藏与外观设置存于浏览器。页面托管方和点开的外部网站可能依据各自政策记录访问请求。</p>
-      <div class="line-buttons"><a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>提交纠错 ${icon("external",14)}</a>
+      <p>站内搜索在本机执行。收藏、关注、选题夹和外观设置存于浏览器。页面托管方和点开的外部网站可能依据各自政策记录访问请求。</p>
+      <div class="line-buttons"><div class="quick-links">${actionLink({view:"sources",tab:"directory"},"厂商和公众号")}<a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>提交纠错 ${icon("external",14)}</a>
       <a class="soft" href="${safeLink(data.repo)}/blob/main/ledhot/editor.py" ${external}>阅读筛选规则 ${icon("external",14)}</a></div>
     </div>
   </section>`;
@@ -373,6 +383,7 @@ function directory() {
 function dialog(html) {
   D.innerHTML=`${button("close","关闭","close")}${html}<div id="dialog-toast" role="status" aria-live="polite" hidden></div>`;
   if (!D.open) D.showModal();
+  if($("#rss-select")) $(".rss-custom").textContent=data.site+$("#rss-select").value;
   D.scrollTop=0;
   document.body.classList.add("locked");
 }
@@ -386,8 +397,8 @@ function story(e) {
     <h2 id="dialog-title">${esc(e.title)}</h2>
     ${e.summary ? `<p class="story-note">${esc(e.summary)}</p>` : ""}
     <div class="story-tags">${tags(e,6)}</div>
-    <div class="line-buttons">${bookmark(e,true)}<button class="soft" data-action="copy-story" data-id="${esc(e.id)}">${icon("link",16)}复制链接</button></div>
-    <div class="story-sources"><h3>相关报道 <small>${e.reports.length}</small></h3>
+    <div class="line-buttons">${bookmark(e,true)}${clipButton(e)}<button class="soft" data-action="copy-story" data-id="${esc(e.id)}">${icon("link",16)}复制链接</button></div>
+    ${storyContext(e)}<div class="story-sources"><h3>相关报道 <small>${e.reports.length}</small></h3>
       ${e.reports.map(r=>`<a href="${safeLink(r.url)}" ${external} class="report">
         <div><span>${esc(sourceName(r.source))} · ${esc(sources.get(r.source)?.kind)} · ${esc(r.day)} ${esc(r.time)}</span><strong>${esc(r.title)}</strong></div>${icon("external",18)}</a>`).join("")}
       ${e.references.length ? `<h3>补充出处</h3>${e.references.map(([title,url])=>`<a class="report" href="${safeLink(url)}" ${external}>${esc(title)} ${icon("external",16)}</a>`).join("")}`:""}
@@ -418,6 +429,7 @@ function rssDialog() {
     ${[["最新资讯","feed.xml"],["每日简报","daily.xml"]].map(([name,file])=>`<h3>${name}</h3>
       <div class="copy-row"><input readonly aria-label="${name}订阅地址" value="${esc(data.site+file)}">
       <button class="soft" data-action="copy-feed" data-file="${file}">${icon("copy",16)}复制</button></div>`).join("")}
+    ${feedOptions()}
     <a class="how" href="api/v1.json" ${external}>获取 JSON 数据 ${icon("external",14)}</a>
   </div>`);
 }
@@ -447,7 +459,7 @@ function toggleSave(id) {
   saved=was?saved.filter(e=>e.id!==id):[getStory(id),...saved];
   const persisted = memory.write("saved",saved);
   toast(!persisted ? "浏览器存储不可用，本次更改仅保留到刷新前" : was?"已取消收藏":"已保存到我的收藏");
-  if (state.view==="saved") container.innerHTML=home();
+  if (state.view==="saved") container.innerHTML=minePage();
   for (const el of all("[data-action=save]").filter(el=>el.dataset.id===id)) {
     el.setAttribute("aria-pressed", String(!was));
     el.title=was?"收藏":"取消收藏";
@@ -458,11 +470,11 @@ function toggleSave(id) {
 function render() {
   searchInput.value=state.q;
   all("nav a").forEach(a=>{
-    if(a.dataset.view===state.view) a.setAttribute("aria-current","page");
+    if(a.dataset.view===(state.view==="catalog"?"control":state.view)) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
   });
-  document.title=state.view==="home"?"LEDHOT · LED 行业新闻、新品与技术进展":views[state.view]+" · LEDHOT";
-  container.innerHTML = state.view==="daily"?daily():state.view==="sources"?directory():home();
+  document.title=titleOfPage();
+  container.innerHTML = composedPage();
   if (state.story) story(getStory(state.story));
 }
 function freshness() {
@@ -472,7 +484,8 @@ function freshness() {
     <button class="text-button" data-action="reload">重新加载</button></div>` : "";
 }
 function slide(delta) {
-  activeSlide=(activeSlide+delta+data.focus.length)%data.focus.length;
+  const list=slideIds();
+  activeSlide=(activeSlide+delta+list.length)%list.length;
   $(".hero").outerHTML=hero();
   $(".hero [data-action="+(delta>0?"next":"prev")+"]").focus({preventScroll:true});
 }
@@ -543,6 +556,7 @@ document.addEventListener("keydown",e=>{
 });
 document.addEventListener("change",e=>{
   const el=e.target;
+  if (changeSpecial(el)) return;
   if(el.id==="period") {
     trendDays=Number(el.value); $(".trends").outerHTML=trends(); $("#period").focus({preventScroll:true});
   } else if (el.id==="date") navigate({day:el.value});
@@ -554,10 +568,11 @@ document.addEventListener("click",e=>{
   const target=e.target.closest("a,button");
   if (!target) return;
   const a=target.dataset;
+  if (handleSpecial(e,target)) return;
   if (a.story) {e.preventDefault();openStory(a.story);return;}
-  if (a.view) {e.preventDefault();navigate({view:a.view},{fresh:true,scroll:true});return;}
+  if (a.view) {e.preventDefault();activeSlide=0;navigate({view:a.view},{fresh:true,scroll:true});return;}
   if (a.source || a.topic) {
-    e.preventDefault(); navigate({source:a.source||"",topic:a.topic||""},{fresh:true,scroll:true});return;
+    e.preventDefault(); navigate({view:"home",source:a.source||"",topic:a.topic||""},{fresh:true,scroll:true});return;
   }
   if ("category" in a) {applyFilter({category:a.category});return;}
   if ("sort" in a) {applyFilter({sort:a.sort});return;}
@@ -590,6 +605,7 @@ document.addEventListener("click",e=>{
   }
 });
 window.addEventListener("storage",e=>{
+  if (["ledhot.1.follow","ledhot.1.clips"].includes(e.key)) {initPro();render();}
   if(e.key==="ledhot.1.saved") {
     saved=readSaved();
     render();
@@ -597,6 +613,6 @@ window.addEventListener("storage",e=>{
 });
 all("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon,el.dataset.icon==="github"?21:19));
 setTheme(memory.read("theme","light")==="dark"?"dark":"light");
-render(); freshness();
+initPro(); render(); freshness();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)freshness();});
 setInterval(freshness, 60_000);

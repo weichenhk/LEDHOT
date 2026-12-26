@@ -174,7 +174,15 @@
     ],
     "title": "晶台将 MiP 封装拓展到户外显示，覆盖 P0.93 至 P2.0",
     "summary": "晶台公布的产品包括 0606-M2、1010-M2 和 1010-M3 等型号。媒体报道最高亮度可达 6,000 尼特。",
-    "category": "新品发布"
+    "category": "新品发布",
+    "control": {
+      "stage": "器件方案",
+      "signal": "技术方案",
+      "angles": {
+        "product": "评估新封装时分别验证扫描方式、驱动电流、灰阶和校正效果。",
+        "business": "确认屏厂的目标间距与量产窗口，先做小批试装，再评估备料规模。"
+      }
+    }
   },
   {
     "id": "samsung-watch",
@@ -425,7 +433,16 @@
       "https://www.unilumin.com/news/company-news/unilumin-unveils-asias-highest-resolution-acoustically-transparent-led-dome.html"
     ],
     "title": "洲明在深圳交付直径 27 米的 16K 级 LED 透声球幕",
-    "category": "应用案例"
+    "category": "应用案例",
+    "control": {
+      "stage": "项目案例",
+      "signal": "项目交付",
+      "angles": {
+        "product": "确认内容服务器与控制系统之间如何切分画布、输出信号和同步时钟。",
+        "field": "用跨箱体图案检查拼接、帧同步和备份路径，特别关注球面接缝。",
+        "business": "把屏体、声学、内容和现场控制分包核算，不能直接把项目规模折算为控制卡订单。"
+      }
+    }
   },
   {
     "id": "cree-xd14",
@@ -471,10 +488,19 @@
   {
     "id": "dc-led",
     "links": [
-      "https://www.hangjianet.com/topic/1797977213366"
+      "https://www.hangjianet.com/topic/1797977213366",
+      "https://display.ofweek.com/2026-12/ART-230001-12003-30718027.html"
     ],
     "title": "户外 LED 显示屏的 AC/DC 整流外置，工程成本怎么算？",
-    "category": "技术进展"
+    "category": "技术进展",
+    "control": {
+      "stage": "工程分析",
+      "signal": "技术方案",
+      "angles": {
+        "field": "核对供电距离、压降、备份回路和维护边界，分别估算屏内外的故障影响范围。",
+        "business": "把整流器、配电施工、布线和维护放入同一张总成本表。"
+      }
+    }
   },
   {
     "id": "micro-qd",

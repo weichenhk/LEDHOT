@@ -1,0 +1,89 @@
+{
+  "novastar": {
+    "name": "诺瓦星云",
+    "focus": "COEX、接收卡、处理器、配屏与校正",
+    "home": "https://www.novastar-led.cn/",
+    "news": "https://www.novastar-led.cn/index/news/index.html",
+    "products": "https://www.novastar-led.cn/index/downloadcenter/index.html",
+    "label": "下载中心",
+    "wechat": "中文官网页尾“关注我们”微信图标",
+    "qr": "https://www.novastar-led.cn/static/img/01main/qrcode0601.png",
+    "ir": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=301589",
+    "irCode": "301589"
+  },
+  "colorlight": {
+    "name": "卡莱特",
+    "focus": "接收卡、视频拼接、配屏软件与校正",
+    "home": "https://www.colorlightinside.com/",
+    "news": "https://en.colorlightinside.com/news/technology/",
+    "products": "https://www.colorlightinside.com/service/download/",
+    "label": "软件下载",
+    "wechat": "中文官网页尾“微信公众号”，请与视频号、在线客服区分",
+    "ir": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=301391",
+    "irCode": "301391"
+  },
+  "kystar": {
+    "name": "凯视达",
+    "focus": "收发卡、视频控制器、Kommander 播控",
+    "home": "https://www.kystar.com.cn/",
+    "news": "https://www.kystar.com.cn/Sketch/13.html",
+    "products": "https://www.kystar.com.cn/Down/82.html",
+    "label": "软件下载",
+    "wechat": "官网页尾同时列出订阅号和服务号，追踪动态可先看订阅号",
+    "qr": "https://www.kystar.com.cn/filespath/files/20200118105026.jpg"
+  },
+  "digibird": {
+    "name": "小鸟科技",
+    "focus": "LED 显控、拼接处理器、分布式和 KVM",
+    "home": "https://www.digibird.com.cn/",
+    "news": "https://www.digibird.com.cn/news",
+    "products": "https://www.digibird.com.cn/products/75",
+    "label": "显控系统",
+    "wechat": "官网页尾点微信图标查看二维码",
+    "qr": "https://www.digibird.com.cn/attachment/20260429/cf21fe9ef6ef4263b754ea905ae3583b.jpg",
+    "ir": "https://xinsanban.eastmoney.com/F10/874660.html",
+    "irCode": "874660"
+  },
+  "huidu": {
+    "name": "灰度科技",
+    "focus": "同异步控制、播放盒、视频处理与云信发",
+    "home": "https://www.huidu.cn/",
+    "news": "https://www.huidu.cn/CnNews/",
+    "products": "https://www.huidu.cn/CnDownload/index.html",
+    "label": "下载中心",
+    "wechat": "可在微信搜“灰度科技”并核对深圳市灰度科技股份有限公司主体。尚未确认官方二维码"
+  },
+  "tricolor": {
+    "name": "淳中科技",
+    "focus": "综合信号处理、光纤坐席、分布式与芯片",
+    "home": "https://www.chinargb.com.cn/",
+    "news": "https://www.chinargb.com.cn/news/security.html",
+    "products": "https://www.chinargb.com.cn/product.html",
+    "label": "产品中心",
+    "wechat": "官网页尾“Tricolor淳中科技官方微信公众号”区域",
+    "ir": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=603516",
+    "irCode": "603516"
+  },
+  "leyard": {
+    "name": "利亚德",
+    "focus": "显示屏、租赁、转角和异形显示需求",
+    "home": "https://www.leyard.com/",
+    "news": "https://leyardeurope.eu/en/about/news",
+    "products": "https://www.planar.com/products/led-video-walls/",
+    "label": "Planar 产品",
+    "wechat": "优先看利亚德欧洲站及 Planar 的产品信息。中文公众号入口待核实",
+    "ir": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=300296",
+    "irCode": "300296"
+  },
+  "unilumin": {
+    "name": "洲明科技",
+    "focus": "超高清大屏、球幕与光显项目交付",
+    "home": "https://www.unilumin.com/",
+    "news": "https://www.unilumin.com/news/",
+    "products": "https://www.unilumin.com/products/",
+    "label": "产品目录",
+    "wechat": "目前跟踪英文官网和公司公开披露。中文公众号入口待核实",
+    "ir": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=300232",
+    "irCode": "300232"
+  }
+}

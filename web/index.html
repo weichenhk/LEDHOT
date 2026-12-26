@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
-  <title>LEDHOT · LED 行业新闻、新品与技术进展</title>
+  <title>LEDHOT · 专业显控、LED 系统卡与行业资讯</title>
   <meta name="description" content="追踪 LED 显示、Micro LED、Mini LED、封装、照明和车载技术。按事件汇集厂商及行业媒体报道，提供每日简报与 RSS。">
   <meta property="og:title" content="LEDHOT · LED 行业资讯与每日简报">
   <meta property="og:type" content="website">
@@ -18,6 +18,9 @@
   <link rel="alternate" type="application/rss+xml" title="LEDHOT 资讯" href="feed.xml">
   <link rel="alternate" type="application/rss+xml" title="LEDHOT 每日简报" href="daily.xml">
   <link rel="stylesheet" href="style.css?v={{ hashes['style.css'] }}">
+  <link rel="stylesheet" href="pro.css?v={{ hashes['pro.css'] }}">
+  <link rel="alternate" type="application/rss+xml" title="专业显控" href="control.xml">
+  <script defer src="pro.js?v={{ hashes['pro.js'] }}"></script>
   <link rel="preload" href="matrix.webp" as="image" fetchpriority="high">
   <script defer src="app.js?v={{ hashes['app.js'] }}"></script>
 </head>
@@ -25,15 +28,17 @@
   <a class="skip" href="#main">跳到主要内容</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="./" data-view="home" aria-label="LEDHOT 首页">
+      <a class="brand" href="./" data-view="control" aria-label="LEDHOT 首页">
         <img width="32" height="32" src="logo.svg" alt="">
         <span>LED<span>HOT</span></span>
       </a>
       <nav aria-label="主导航">
-        <a data-view="home" href="./">首页</a>
-        <a data-view="daily" href="?view=daily">每日简报</a>
+        <a data-view="control" href="./">专业显控</a>
+        <a data-view="home" href="?view=home">全行业</a>
+        <a data-view="topics" href="?view=topics">专题</a>
+        <a data-view="daily" href="?view=daily">简报</a>
         <a data-view="sources" href="?view=sources">信源库</a>
-        <a data-view="saved" href="?view=saved">我的收藏</a>
+        <a data-view="saved" href="?view=saved">我的</a>
       </nav>
       <div class="actions">
         <form role="search" id="search" action="./" autocomplete="off">
@@ -53,7 +58,7 @@
     <div id="notice"></div>
     <div id="main-content">
       <div class="panel no-js">
-        <h2>LED 行业最新资讯</h2>
+        <h2>专业显控与 LED 行业资讯</h2>
         <p>采集时间为北京时间 {{ data.updated[:16]|replace('T',' ') }}。<a href="feed.xml">订阅 RSS</a></p>
         {% for event in data.events[:40] %}
         <article>
@@ -68,8 +73,9 @@
   <footer class="shell">
     <span>LEDHOT <b>·</b> 开源 LED 行业资讯</span>
     <div>
+      {% if data.survey %}<a href="{{ data.survey }}" target="_blank" rel="noopener noreferrer">读者选题</a>{% endif %}
       <a href="?view=sources" data-view="sources">收录规则</a>
-      <a href="feed.xml" data-action="rss">RSS</a>
+      <a data-go href="?view=catalog">版本跟踪</a><a href="feed.xml" data-action="rss">RSS</a>
       <a href="api/v1.json" target="_blank" rel="noopener">JSON</a>
       <a href="{{ data.repo }}/issues/new/choose" target="_blank" rel="noopener noreferrer">反馈与纠错</a>
       <a href="{{ data.repo }}" target="_blank" rel="noopener noreferrer">GitHub</a>

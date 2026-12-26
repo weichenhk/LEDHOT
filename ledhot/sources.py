@@ -13,7 +13,9 @@ from lxml import etree, html
 
 BJT = timezone(timedelta(hours=8))
 RETENTION = 45
+CONTROL_DAYS = 365
 MAX_REPORTS = 1600
+STOCKS = ("301589", "301391", "603516", "300296", "300232")
 
 
 @dataclass(frozen=True)
@@ -58,6 +60,36 @@ SOURCES = {
                        "LED 显示系统、商业显示和大型项目。", (("unilumin", "/news/"),)),
     "novastar": Source("诺瓦星云", "https://www.novastar-led.cn", "厂商官网", "zh",
                        "LED 显示控制、视频处理及工程应用。", (("novastar", "/index/news/index.html"),)),
+    "colorlight": Source("卡莱特国际站", "https://en.colorlightinside.com", "厂商官网", "en",
+                         "处理器、光纤直连、接收卡及海外展会。", (
+                             ("color", "/news/all/"), ("color", "/news/technology/"),
+                             ("color", "/news/Exhibition/")), "colorlight"),
+    "colorcn": Source("卡莱特中国站", "https://www.colorlightinside.com", "厂商官网", "zh",
+                      "显控产品、案例和解决方案。", (("color", "/news/all/"),), "colorlight"),
+    "digibird": Source("小鸟科技", "https://www.digibird.com.cn", "厂商官网", "zh",
+                       "拼接处理器、LED 显控、分布式、坐席和行业方案。", (("bird", "/news"),)),
+    "kystar": Source("凯视达", "https://www.kystar.com.cn", "厂商官网", "zh",
+                     "收发卡与控制系统、媒体服务器、演艺播控和软件版本。", (
+                         ("kystar", "/Sketch/13.html"), ("kysoft", "/Down/82.html"))),
+    "huidu": Source("灰度科技", "https://www.huidu.cn", "厂商官网", "zh",
+                    "同异步控制、视频处理器、接收卡与云发布。", (("huidu", "/CnNews/"),)),
+    "tricolor": Source("淳中科技", "https://www.chinargb.com.cn", "厂商官网", "zh",
+                       "拼接、光纤坐席、分布式与专业芯片。详情有失效记录，指向发布列表。", (("tricolor", "/news/security.html"),)),
+    "leyard": Source("利亚德欧洲站", "https://leyardeurope.eu", "厂商官网", "en",
+                     "利亚德及 Planar 的屏体、租赁、广播和商业显示。", (("leyard", "/en/about/news"),)),
+    "planar": Source("Planar", "https://www.planar.com", "厂商官网", "en",
+                     "利亚德旗下显示产品与海外应用，和利亚德欧洲站合并计算出版方。", (("planar", "/news/"),), "leyard"),
+    "macroblock": Source("聚积科技", "https://www.mblock.com.tw", "厂商官网", "zh",
+                         "上游 LED 驱动芯片、验屏与相关技术方案。", (("macro", "/cn/news/"),)),
+    "itav": Source("中国数字视听网", "https://www.itavcn.cn", "行业媒体", "zh",
+                   "大屏拼接、发送控制与视听工程，可补充厂商新闻。", (("itav", "/bt/"),)),
+    "inavate": Source("Inavate", "https://www.inavateonthenet.net", "行业媒体", "en",
+                      "海外专业视听设备、AV over IP、媒体服务器及系统集成。", (("inavate", "/products"),)),
+    "ofweek": Source("OFweek 显示网", "https://display.ofweek.com", "行业媒体", "zh",
+                     "显示产业、芯片与屏厂动态，含转载和企业供稿。", (("ofweek", "/CAT-230001-LEDxianshi.html"),)),
+    "disclosures": Source("新浪财经 · 公司公告", "https://vip.stock.finance.sina.com.cn", "公开披露", "zh",
+                          "跟踪诺瓦、卡莱特、淳中、利亚德和洲明的定期报告、调研、合同及投资项目。转载公告以发行人原文为准。",
+                          tuple(("disclosures", f"/corp/go.php/vCB_AllBulletin/stockid/{code}.phtml") for code in STOCKS)),
 }
 
 
@@ -67,7 +99,7 @@ def clean_text(raw: str) -> str:
 
 
 def source_url(source: str, href: str) -> str:
-    """Keep only HTTPS article URLs on the configured host. No tracking/query data."""
+    """Keep HTTPS links on the publisher's host, plus strictly typed disclosure IDs."""
     if not isinstance(href, str) or re.search(r"[\s\\\x00-\x1f]", href):
         raise ValueError("unsafe URL")
     origin = SOURCES[source].origin
@@ -76,6 +108,15 @@ def source_url(source: str, href: str) -> str:
         raise ValueError("unexpected site")
     if not parts.path.strip("/") or len(parts.path) > 450 or parts.path.startswith("//"):
         raise ValueError("invalid article")
+    if source == "disclosures":
+        match = re.fullmatch(r"stockid=(\d{6})&id=(\d{5,12})", parts.query)
+        if parts.path != "/corp/view/vCB_AllBulletinDetail.php" or not match or match[1] not in STOCKS:
+            raise ValueError("unrecognized disclosure")
+        return origin + parts.path + "?" + parts.query
+    if source in ("kystar", "tricolor") and parts.fragment.startswith(":~:text="):
+        if not re.fullmatch(r":~:text=[\w.%~-]{1,900}", parts.fragment, re.ASCII):
+            raise ValueError("invalid text fragment")
+        return origin + parts.path + "#" + parts.fragment
     return urlunsplit(("https", parts.netloc, parts.path, "", ""))
 
 
@@ -162,7 +203,17 @@ def read_list(key: str, adapter: str, payload: bytes) -> list[Report]:
 
 
 def parse(key: str, adapter: str, payload: bytes) -> list[Report]:
-    rows = read_rss(key, payload) if adapter == "rss" else read_list(key, adapter, payload)
+    if adapter == "rss":
+        rows = read_rss(key, payload)
+    elif adapter in ("inside", "hangjia", "ssl", "novastar", "unilumin"):
+        rows = read_list(key, adapter, payload)
+    else:
+        from .pro_sources import parse_pro
+        rows = parse_pro(key, adapter, payload)
     if not rows:
         raise ValueError("no dated entries")
-    return list({row.url: row for row in rows}.values())
+    unique = {}
+    for row in rows:
+        if row.url not in unique or len(row.title) > len(unique[row.url].title):
+            unique[row.url] = row
+    return list(unique.values())

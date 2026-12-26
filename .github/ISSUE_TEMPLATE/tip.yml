@@ -1,0 +1,25 @@
+name: 提交报道线索
+description: 提交公开的厂商、公众号、行业报道或研究出处。这里是公开页面。
+title: "[线索] "
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 公开原文链接
+      description: 请使用可公开分享的链接，删除个人追踪信息和访问令牌。不要粘贴全文或上传内部材料。
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: 发布主体与原文日期
+      description: 如为公众号，请注明公众号名称。发布日期与页面更新日期分开写。
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 对从业者的帮助
+      description: 是哪个型号、版本、项目或经营变化？哪些要点需进一步核实？
+    validations:
+      required: true

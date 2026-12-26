@@ -10,12 +10,14 @@ from datetime import date, datetime, time, timedelta
 from email.utils import format_datetime
 from hashlib import sha256
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree as ET
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from .collect import collect
+from .topics import desks
+from .catalog import evolve, write_catalog
 from .editor import editorial, load_notes, read_history, select
 from .sources import BJT, RETENTION, SOURCES, Report
 
@@ -61,31 +63,53 @@ def guard(fetched: list[Report], states: dict, rows: list[Report], now: datetime
         raise RuntimeError("Unexpected loss of indexed articles")
 
 
-def model(rows, states, now, notes, *, offline=False):
+def model(rows, states, now, notes, *, offline=False, catalogs=None):
     site, repo = site_config()
     result = editorial(rows, notes, now.date())
+    result["control"]["catalogs"] = catalogs or []
+    result["control"]["directory"] = json.loads((ROOT / "data" / "channels.json").read_text(encoding="utf-8"))
+    result["desks"] = desks(result["events"] + result["archive"])
     sources = []
     for key, source in SOURCES.items():
         matching = [r for r in rows if r.source == key]
         info = source.info(key)
         info.update(states[key], count=len(matching), latest=max((r.day for r in matching), default=None))
         sources.append(info)
-    return dict(version=API_VERSION, site=site, repo=repo, updated=now.isoformat(timespec="seconds"),
+    survey = os.environ.get("SURVEY_URL", "")
+    if not survey and repo == "https://github.com/" + DEFAULT_REPO and site == "https://weichenhk.github.io/LEDHOT/":
+        survey = "https://ledhot-readers.wavy-ball-6587.chatgpt.site/"
+    if survey and (urlsplit(survey).scheme != "https" or not urlsplit(survey).netloc):
+        raise ValueError("SURVEY_URL must be HTTPS")
+    return dict(version=API_VERSION, site=site, repo=repo, survey=survey, updated=now.isoformat(timespec="seconds"),
                 offline=offline, retention=RETENTION, sources=sources, **result)
 
 
-def rss(data: dict, *, daily: bool) -> bytes:
+def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", desk: str = "") -> bytes:
     base = data["site"]
     root = ET.Element("rss", version="2.0")
     channel = ET.SubElement(root, "channel")
-    ET.SubElement(channel, "title").text = "LEDHOT · " + ("每日简报" if daily else "LED 行业资讯")
-    ET.SubElement(channel, "link").text = base + ("?view=daily" if daily else "")
+    title, page, feed = "LED 行业资讯", "?view=home", "feed.xml"
+    if daily:
+        title, page, feed = "每日简报", "?view=daily", "daily.xml"
+    elif desk:
+        title = data["desks"][desk]["name"]
+        page, feed = "?view=topics&desk=" + desk, "feeds/" + desk + ".xml"
+    elif company:
+        title = data["control"]["brands"][company]
+        page, feed = "?view=control&company=" + company, "feeds/" + company + ".xml"
+    elif topic == "control":
+        title, page, feed = "专业显控", "?view=control", "control.xml"
+    elif topic:
+        title, page = topic, "?view=home&category=" + quote(topic)
+        feed = "products.xml" if topic == "新品发布" else "technology.xml"
+    ET.SubElement(channel, "title").text = "LEDHOT · " + title
+    ET.SubElement(channel, "link").text = base + page
     ET.SubElement(channel, "description").text = "LED 行业新品、技术、应用与市场动态，附报道来源。"
     ET.SubElement(channel, "language").text = "zh-CN"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.fromisoformat(data["updated"]))
-    ET.SubElement(channel, f"{{{ATOM}}}link", href=base + ("daily.xml" if daily else "feed.xml"),
+    ET.SubElement(channel, f"{{{ATOM}}}link", href=base + feed,
                   rel="self", type="application/rss+xml")
-    events = {e["id"]: e for e in data["events"]}
+    events = {e["id"]: e for e in data["events"] + data["archive"]}
 
     def item(title, link, identifier, content, day, clock):
         node = ET.SubElement(channel, "item")
@@ -105,7 +129,15 @@ def rss(data: dict, *, daily: bool) -> bytes:
             item(f"{day} · {stories[0]['title']} 等 {len(ids)} 条" if len(ids) > 1 else f"{day} · {stories[0]['title']}",
                  url, url, text, day, "")
     else:
-        for e in data["events"][:60]:
+        items = data["events"]
+        if desk:
+            items = [events[i] for i in data["desks"][desk]["ids"]]
+        elif company or topic == "control":
+            items = [events[i] for i in data["control"]["ids"]
+                     if not company or company in events[i]["control"]["companies"]]
+        elif topic:
+            items = [e for e in items if e["category"] == topic]
+        for e in items[:60]:
             url = base + "?story=" + e["id"]
             names = list(dict.fromkeys(SOURCES[r["source"]].name for r in e["reports"]))
             # A direct publisher link stays useful beyond our rolling index.
@@ -120,7 +152,7 @@ def render(data: dict, out: Path) -> None:
         raise ValueError("An empty edition is not publishable")
     out.mkdir(parents=True, exist_ok=True)
     # Only copy explicit public assets. Never publish a checkout, logs or raw HTML.
-    files = ["app.js", "style.css", "logo.svg", "matrix.webp", "matrix-2.webp", "matrix-3.webp", "social.png"]
+    files = ["app.js", "style.css", "pro.js", "pro.css", "logo.svg", "matrix.webp", "matrix-2.webp", "matrix-3.webp", "social.png"]
     hashes = {}
     for name in files:
         src = ASSETS / name
@@ -133,6 +165,14 @@ def render(data: dict, out: Path) -> None:
     (out / "index.html").write_text(document, encoding="utf-8")
     (out / "feed.xml").write_bytes(rss(data, daily=False))
     (out / "daily.xml").write_bytes(rss(data, daily=True))
+    (out / "control.xml").write_bytes(rss(data, topic="control"))
+    (out / "products.xml").write_bytes(rss(data, topic="新品发布"))
+    (out / "technology.xml").write_bytes(rss(data, topic="技术进展"))
+    (out / "feeds").mkdir(exist_ok=True)
+    for key in data["control"]["primary"]:
+        (out / "feeds" / (key + ".xml")).write_bytes(rss(data, company=key))
+    for slug in data["desks"]:
+        (out / "feeds" / (slug + ".xml")).write_bytes(rss(data, desk=slug))
     (out / "api").mkdir(exist_ok=True)
     (out / "api" / "v1.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {data['site']}sitemap.xml\n", encoding="utf-8")
@@ -147,21 +187,26 @@ def build(args) -> None:
     now = datetime.now(BJT).replace(microsecond=0)
     notes = load_notes()
     previous = read_history(args.history) if args.history.exists() else []
+    prev_catalog = args.history.with_name("catalog.json")
+    baseline = json.loads(prev_catalog.read_text(encoding="utf-8")) if prev_catalog.exists() else {}
     if args.offline:
         if not previous:
             raise RuntimeError("Offline mode requires a nonempty --history")
         fetched = []
+        samples = {}
         states = {key: dict(status="offline", checked=0, total=len(src.pages)) for key, src in SOURCES.items()}
     else:
-        fetched, states = collect(previous)
+        fetched, states, samples = collect(previous)
     rows = select(previous, fetched, now, notes)
     if not args.offline:
         guard(fetched, states, rows, now, select(previous, [], now, notes))
-    data = model(rows, states, now, notes, offline=args.offline)
+    catalogs, history = evolve(samples, baseline, now.date())
+    data = model(rows, states, now, notes, offline=args.offline, catalogs=catalogs)
     render(data, args.output)
     if not args.offline:
         snapshot(args.snapshot, rows)
-    print(f"{len(rows)} reports -> {len(data['events'])} events, {len(data['briefs'])} daily editions.")
+        write_catalog(args.snapshot.with_name("catalog.json"), history)
+    print(f"{len(rows)} reports -> {len(data['events'])} recent events, {len(data['control']['ids'])} control stories, {len(data['briefs'])} daily editions.")
     for src in data["sources"]:
         if src["status"] not in {"ok", "offline"}:
             print(f"::warning::{src['name']} ({src['checked']}/{src['total']})")

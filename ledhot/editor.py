@@ -12,7 +12,8 @@ from datetime import date, datetime, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from .sources import MAX_REPORTS, RETENTION, SOURCES, Report, report
+from .control import control_data, describe, related
+from .sources import CONTROL_DAYS, MAX_REPORTS, RETENTION, SOURCES, Report, report
 
 NOTES_PATH = Path(__file__).resolve().parent.parent / "data" / "notes.json"
 EXCLUDED = frozenset(json.loads(NOTES_PATH.with_name("exclusions.json").read_text(encoding="utf-8")))
@@ -28,21 +29,21 @@ LED = re.compile(
     r"|\blighting\b|\bheadlamps?\b|\bheadlights?\b|phosphor|光显|虚拟拍摄|裸眼3D", re.I,
 )
 NOISE = re.compile(
-    r"邀请函|报名|日程公布|嘉宾揭晓|大会邀|招聘|荣获|喜报|获评|荣膺|荣誉|奖项|中奖|抽奖|"
-    r"顺利召开|闭幕|胜利召开|盛大开幕|盛大启幕|成功举办|会务|早鸟|会员招募|论坛预告|"
+    r"邀请函|欢迎参加|报名|日程公布|嘉宾揭晓|大会邀|招聘|荣获|喜报|获评|荣膺|荣誉|奖项|中奖|抽奖|"
+    r"顺利召开|闭幕|胜利召开|盛大开幕|盛大启幕|成功举办|会务通知|早鸟|会员招募|论坛预告|"
     r"early bird|register now|audio brief|latest members|awards?\b|showroom opening|"
     r"led by |at the helm|– ES$|where to meet|are available$|seeks .*engineers|^new on microled-info", re.I,
 )
 TOPICS = {
     "Micro LED": r"(?:micro|µ|μ)[\s\-‐–]*led|ledos|[μµ]pls|微型发光二极管",
     "Mini LED": r"mini[\s\-‐–]*(?:led|/micro)|micro[\s-]*rgb|四色背光",
-    "大屏显示": r"直显|大屏|显示屏|影厅|影院|电影屏|影城|小间距|裸眼3D|超大屏|透明屏|户外|球幕|巨幕|显控|全景屏|COBALED|租赁屏|利亚德|洲明|艾比森|led displays?|LED dome|unilumin|absen|dooh",
+    "大屏显示": r"直显|大屏|显示屏|影厅|影院|电影屏|影城|小间距|裸眼3D|超大屏|透明屏|户外|球幕|巨幕|显控|全景屏|COBALED|租赁屏|利亚德|洲明|艾比森|led displays?|LED dome|unilumin|absen|dooh|LED显示|虚拟拍摄|led video wall",
     "芯片封装": r"芯片|封装|晶圆|外延|巨量转移|倒装|晶粒|芯粒|光效|量子效率|良率|晶台|\bcob\b|COBALED|\bmip\b|氮化镓|InGaN|GaN\b|EQE|chip|packag|wafer|bonding|mass transfer|self-assembly|xlamp|phosphor",
     "照明": r"照明|光源|灯具|吸顶灯|投射灯|路灯|紫外|白光|红外|照度|lighting|spotlights?|bulbs?|LEDiL|Optisolis|xlamp|white led|uv[\s-]*led|illuminat",
     "车载": r"车载|车用|汽车|智能座舱|车规|车灯|大灯|远光灯|前照灯|辅助驾驶|像素光源|\badb\b|headlamp|headlight|automotive|vehicle|µpls|μpls|instrument cluster",
     "近眼显示": r"眼镜|近眼|微显示|光引擎|望远镜|光波导|穿戴|手表|microdisplay|smartwatch|glasses|binocular|\bar\b|light engine",
     "背光电视": r"背光|电视|电竞显示器|backlit|backlight|\btvs?\b|显示器面板",
-    "显示控制": r"控制系统|接收卡|发送卡|视频处理|驱动芯片|显控|供电|电源|逐点校正|校准|处理器|诺瓦星云|卡莱特|driver ic|video processor|controller|novastar",
+    "显示控制": r"控制系统|接收卡|发送卡|视频处理|驱动芯片|显控|拼接|拼控|播控|灰度精修|全灰阶|供电|电源|逐点校正|校准|处理器|诺瓦星云|卡莱特|driver ic|video processor|controller|novastar|kystar|KVM|坐席|光纤直连|AV[- ]over[- ]IP|COEX|LEDSetting|NovaLCT|HCF10",
     "光通信": r"光通信|光互连|光互联|光连接|光链路|optical (?:link|wireless|interconnect)|Gbps|通信链路",
 }
 TOPIC_PATTERNS = {k: re.compile(v, re.I) for k, v in TOPICS.items()}
@@ -52,6 +53,9 @@ def relevant(row: Report) -> bool:
     t = row.title
     if NOISE.search(t):
         return False
+    if row.source in {"itav","inavate","colorcn","colorlight","digibird","tricolor","huidu",
+                      "kystar","disclosures","novastar","leyard"}:
+        return related(row)
     if row.source == "nichia" and t.startswith("Newly Listed Products"):
         return True
     if row.source == "hangjia" and re.search("艾比森|利亚德|洲明|中麒|卡莱特|诺瓦星云", t):
@@ -87,7 +91,10 @@ def classify(text: str, link: str) -> str:
 
 def load_notes(path: Path = NOTES_PATH) -> dict[str, dict]:
     notes, seen = {}, set()
-    for note in json.loads(path.read_text(encoding="utf-8")):
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    if path == NOTES_PATH:
+        entries += json.loads(path.with_name("control.json").read_text(encoding="utf-8"))
+    for note in entries:
         if note.get("category") and note["category"] not in CATEGORIES:
             raise ValueError("unknown category")
         if not note["links"] or not re.fullmatch(r"[a-z0-9-]+", note["id"]) or note["id"] in seen:
@@ -116,12 +123,15 @@ def read_history(path: Path) -> list[Report]:
 
 def select(history: list[Report], fetched: list[Report], now: datetime, notes: dict) -> list[Report]:
     start = (now.date() - timedelta(days=RETENTION - 1)).isoformat()
+    pro_start = (now.date() - timedelta(days=CONTROL_DAYS - 1)).isoformat()
     end, clock = now.date().isoformat(), now.strftime("%H:%M")
     result = {}
     for row in history + fetched:
         if row.url in EXCLUDED:
             continue
-        if not start <= row.day <= end or (row.day == end and row.time > clock):
+        if not pro_start <= row.day <= end or (row.day == end and row.time > clock):
+            continue
+        if row.day < start and not (related(row) or notes.get(row.url, {}).get("control")):
             continue
         if not relevant(row) and row.url not in notes:
             continue
@@ -216,6 +226,7 @@ def event(note: dict, reports: list[Report]) -> dict:
               + int(bool(re.search(r"\d+(?:\.\d+)?\s*(?:英寸|米|%|μm|µm|万|亿|K\b|nit|尼特|inch|Gbps|Hz)", text, re.I)))
               + int(category in ("新品发布", "技术进展")) * 2 + int(bool(note.get("summary"))))
     return dict(id=note.get("id") or hashlib.sha256(first.url.encode()).hexdigest()[:16],
+                control=describe(ordered, note, category),
                 title=title, category=category, tags=tags, day=latest.day, time=latest.time,
                 firstDay=first.day, summary=note.get("summary", ""), reports=[r.export() for r in ordered],
                 references=note.get("references", []), publishers=len(publishers),
@@ -247,6 +258,10 @@ def balanced(items: list[dict], limit: int) -> list[str]:
 def editorial(rows: list[Report], notes: dict, today: date) -> dict:
     events = [event(note, group) for note, group in clusters(rows, notes)]
     events.sort(key=lambda e: (e["day"], e["time"], e["weight"], e["id"]), reverse=True)
+    control = control_data(events, today)
+    cutoff = (today - timedelta(days=RETENTION - 1)).isoformat()
+    archive = [e for e in events if e["day"] < cutoff]
+    events = [e for e in events if e["day"] >= cutoff]
     last_week = (today - timedelta(days=6)).isoformat()
     hot = ranked([e for e in events if e["day"] >= last_week], today)
     recent = [e for e in hot if (today - date.fromisoformat(e["day"])).days <= 3]
@@ -255,5 +270,5 @@ def editorial(rows: list[Report], notes: dict, today: date) -> dict:
     for item in events:
         by_day.setdefault(item["day"], []).append(item)
     briefs = {day: balanced(ranked(items, date.fromisoformat(day)), 8) for day, items in by_day.items()}
-    return dict(events=events, focus=focus, hot=[e["id"] for e in hot],
+    return dict(events=events, archive=archive, control=control, focus=focus, hot=[e["id"] for e in hot],
                 briefs=briefs, categories=CATEGORIES, topics=list(TOPICS))
