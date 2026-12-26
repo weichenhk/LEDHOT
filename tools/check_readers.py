@@ -48,6 +48,18 @@ def exercise(browser, url, width, shots):
         for target in ("view=catalog", "desk=fiber"):
             expect(el(f".at-door a[href*='{target}']")).to_be_in_viewport()
     snap("start")
+    visit("?view=atlas&mode=timeline&company=huidu&pick=huidu-ai")
+    card_url = page.url
+    card = el(".at-large [data-clip]")
+    el(".at-large [data-story]").click()
+    el("dialog [data-clip]").click()
+    expect(card).to_have_attribute("aria-pressed", "true")
+    page.keyboard.press("Escape")
+    expect(page).to_have_url(card_url)
+    expect(card).to_have_text("已加入选题夹")
+    card.click()
+    el(".at-large [data-story]").click()
+    expect(el("dialog [data-clip]")).to_have_attribute("aria-pressed", "false")
     for ident in ("nova-h23", "huidu-ai"):
         visit("?view=home&story=" + ident)
         label = el(".story-label")

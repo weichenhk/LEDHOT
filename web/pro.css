@@ -116,6 +116,13 @@ nav{gap:clamp(17px,2vw,31px);margin-left:clamp(28px,3.65vw,56px)}
 .examples button{flex:1 0 auto;color:var(--blue);background:var(--surface);min-height:37px}
 .fiber-result{background:var(--surface);padding:15px 17px;margin-top:12px;border-radius:10px}
 #port-result h3{display:flex;flex-wrap:wrap;gap:2px 10px}
+#port-result h3 a{font-size:13px;font-weight:normal;margin-left:auto}
+.port-limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px;margin-top:12px}
+.port-limits>div{min-width:0;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:9px;overflow-wrap:anywhere}
+.port-limits b{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.port-limits strong{font-size:16px;line-height:1.5}
+.port-limits p{font-size:13px}
+.fiber-result .board-alert{border-left:3px solid var(--warn);padding-left:10px;color:var(--ink)}
 .fiber-result strong{color:var(--blue)}
 .fiber-result a{display:inline-block}
 .fiber-result .fiber-error{color:var(--warn);margin:0}
