@@ -167,7 +167,10 @@ const searchText = s => searchForm(s,"");
 // match the middle of "Screens", even when the same title contains "LED".
 const searchFields = values => values.map(s=>{
   const words=searchForm(s," ");
-  return words.includes(" ")?words+" "+words.replaceAll(" ",""):words;
+  if(!words.includes(" "))return words;
+  // e.g. "A10s Plus-N" must also expose "plusn" at a word boundary.
+  const parts=String(s).split(/\s+/).map(searchText).join(" ");
+  return [words,parts,words.replaceAll(" ","")].join(" ");
 }).join(" ");
 function searchTerms(q) {
   return q.normalize("NFKC").replace(/\b(micro|mini)\s+led\b/gi,"$1led")
