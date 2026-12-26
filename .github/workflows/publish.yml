@@ -11,8 +11,8 @@ on:
       - "requirements.txt"
   workflow_dispatch:
   schedule:
-    # One primary tick and a second chance per two-hour Beijing window.
-    - cron: "13 * * * *"
+    # A lightweight timestamp check every half hour. A successful two-hour window is skipped.
+    - cron: "13,43 * * * *"
 
 concurrency:
   group: pages
