@@ -3,9 +3,16 @@ name: Publish LEDHOT
 on:
   push:
     branches: [main]
+    paths:
+      - "ledhot/**"
+      - "web/**"
+      - "column/**"
+      - "data/**"
+      - "requirements.txt"
   workflow_dispatch:
   schedule:
-    - cron: "37 */2 * * *"
+    # One primary tick and a second chance per two-hour Beijing window.
+    - cron: "13 * * * *"
 
 concurrency:
   group: pages
@@ -14,8 +21,28 @@ concurrency:
 permissions: {}
 
 jobs:
-  build:
+  window:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.clock.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: tools
+      - id: clock
+        name: Check the last public edition
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python3 tools/refresh_due.py
+
+  build:
+    needs: window
+    if: needs.window.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
