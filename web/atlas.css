@@ -435,3 +435,7 @@
 @media(min-width:736px){.at-table.at-wide{overflow-x:auto}.at-wide .at-grid{min-width:1150px}}
 @media(max-width:880px){.at-head-tools{text-align:left}}
 @media(max-width:520px){.at-editor .at-actions>*{font-size:13px;padding:7px 10px}.at-head-tools small{max-width:100%}.at-editor fieldset{gap:6px}.at-editor fieldset label{padding-inline:7px}}
+
+.at-brief p{font-size:14px;color:var(--muted);line-height:1.7;margin:9px 0 12px}
+.at-brief textarea{display:block;width:100%;height:min(410px,49vh);resize:vertical;border:1px solid var(--border);background:var(--pale);padding:15px;border-radius:12px;font-family:inherit;overflow-wrap:anywhere;line-height:1.7;font-size:14px;color:var(--text);margin-bottom:17px}
+.at-links .at-brief-btn{background:var(--blue-lite);color:var(--blue);border-radius:8px;padding:6px 10px;font-size:13px}

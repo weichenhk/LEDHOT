@@ -12,7 +12,7 @@ from .sources import CONTROL_DAYS, SOURCES, Report
 # Keys are also public URL parameters. Brand matching intentionally does not
 # treat the common Chinese word for grayscale as the name of Huidu.
 BRANDS = {
-    "novastar": ("诺瓦星云", r"嗨动视觉|北京嗨动|Hynamic|诺瓦(?:星云|自研|云|显控|控制)|Nova×BOE|\bNovaStar\b|COEX[-\s]|NovaLCT|COEX系列|诺瓦(?:$|[ ·｜，：])"),
+    "novastar": ("诺瓦星云", r"嗨动视觉|北京嗨动|Hynamic|诺瓦(?:星云|自研|云|显控|控制)|Nova×BOE|\bNovaStar\b|COEX[-\s]|NovaLCT|COEX系列|诺瓦(?:$|[ ·｜，：、]|等\d+家)"),
     "colorlight": ("卡莱特", r"卡莱特|络书智算|Colorlight|LEDSetting|LEDVISION|\bHCF10\b"),
     "kystar": ("凯视达", r"凯视达|湖南泊湾|Kystar|Kommander"),
     "digibird": ("小鸟科技", r"小鸟科技|羽控|YuKit|DigiBird|VWC[23]-"),
@@ -114,6 +114,12 @@ def phase(row: Report, category: str) -> tuple[str, str]:
         return "项目交付", "厂商案例"
     if row.source == "hynamic" and "/Down/" in row.url:
         return "新品与升级", "版本说明"
+    if re.search(r"季报|年报|中报|年度报告|季度报告|业绩预告",text):
+        return "经营动向", "财报报道"
+    if re.search(r"研讨会|论坛|交流会|产业峰会|全参数后训练",text) and category=="技术进展":
+        return "技术方案", "技术交流"
+    if category=="应用案例" and re.search(r"世界杯|亚运会|奥运会|开幕式|护航|音乐节|case stud(?:y|ies)",text,re.I):
+        return "项目交付", "应用案例"
     if "入围" in text:
         return "经营动向", "入围信息"
     if row.source == "kommander" or "/Down/" in row.url:

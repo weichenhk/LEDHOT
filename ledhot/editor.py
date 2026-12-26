@@ -70,6 +70,15 @@ def relevant(row: Report) -> bool:
 
 
 def classify(text: str, link: str) -> str:
+    # "发布三季报" and "亮相世界杯" have the same verbs as hardware launches.
+    # Resolve the object of the verb first.
+    if re.search(r"季报|年报|中报|年度报告|季度报告|业绩预告|投资者关系活动|上市辅导",text):
+        return "产业动态"
+    if re.search(r"世界杯|亚运会|奥运会|开幕式|护航|音乐节|\bcase stud(?:y|ies)\b",text,re.I):
+        if not re.search(r"新品|发布.{0,10}(?:型号|控制器|接收卡|产品)",text):
+            return "应用案例"
+    if re.search(r"研讨会|论坛|交流会|产业峰会|全参数后训练",text) and not re.search(r"发布新品|新品发布|发布.{0,8}产品",text):
+        return "技术进展"
     if "/research/" in link or re.search(
             r"市场|分析|出货|复盘|一周热点|展望|前瞻|观察|部署量|出口|访谈|对话|渗透率|回顾|趋势|market|forecast|ROI\b", text, re.I):
         return "市场研究"

@@ -5,9 +5,10 @@ from xml.etree import ElementTree as ET
 
 from ledhot.atlas import attach, comparisons, filing_period, load_atlas, validate
 from ledhot.catalog import read_values
-from ledhot.sources import parse
+from ledhot.sources import parse, report
 from ledhot.control import related, company_ids, phase
 from ledhot.build import rss, last_read
+from ledhot.editor import classify
 from datetime import datetime, timezone
 
 
@@ -87,6 +88,19 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(a["leads"][0]["lines"], ["card"])
         self.assertEqual(a["leads"][1]["lines"], [])
         self.assertTrue(all(x["kind"] == "报道待核" for x in a["leads"]))
+
+    def test_announcement_and_milestone_are_not_product_releases(self):
+        for title, kind, signal in [
+                ("利亚德、雷曼、诺瓦等9家LED相关企业发布三季报","产业动态","经营动向"),
+                ("凯视达亮相LED行业研讨会","技术进展","技术方案"),
+                ("世界杯从揭幕战到决赛，诺瓦星云全程护航","应用案例","项目交付"),
+                ("Colorlight Universe Series: 5 Landmark UHD Display Case Studies","应用案例","项目交付")]:
+            src = "kystar" if "凯视达" in title else "inside"
+            row = report(src,"/article/211",title,"2026-12-25")
+            self.assertEqual(classify(title,row.url),kind)
+            self.assertEqual(phase(row,kind)[0],signal)
+            if "三季报" in title:
+                self.assertTrue({"novastar","leyard"}<=set(company_ids(row)))
 
     def test_new_products_in_filter_remain_unverified(self):
         changes = attach(edition(sample("fresh","huidu","厂商发布新款接收卡")))["leads"]

@@ -49,6 +49,15 @@ def exercise_atlas(page, width, shots):
     assert "novastar.xml" not in outlines
     el(".at-tabs a[href*='mode=timeline']").click()
     expect(el(".at-stream h3").first).to_contain_text("小鸟科技、淳中科技")
+    el("[data-peer-brief]").click()
+    briefing=el("#at-brief-text").input_value()
+    assert "## 小鸟科技" in briefing and "## 淳中科技" in briefing and "## 诺瓦星云" not in briefing
+    el("[data-brief-copy]").click()
+    expect(el("#dialog-toast")).to_contain_text("简报已复制")
+    with page.expect_download() as attachment:
+        el("[data-brief-file]").click()
+    assert attachment.value.path().read_text("utf-8-sig")==briefing
+    page.keyboard.press("Escape")
     page.reload()
     expect(el(".at-stream h3").first).to_contain_text("小鸟科技、淳中科技")
     fit()

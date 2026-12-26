@@ -454,7 +454,10 @@ function handleSpecial(event,el) {
   if ("go" in a) {
     event.preventDefault();
     navigate(Object.fromEntries(new URL(el.href).searchParams),{fresh:true,scroll:true});
-  } else if ("seatFile" in a||"seatCopy" in a) {
+  } else if ("peerBrief" in a) briefingDialog();
+  else if ("briefCopy" in a) copyText($("#at-brief-text").value,"简报已复制");
+  else if ("briefFile" in a) downloadText("LEDHOT-同行简报-"+today+".md","\ufeff"+$("#at-brief-text").value,"text/markdown;charset=utf-8");
+  else if ("seatFile" in a||"seatCopy" in a) {
     const text=seatChecklist();
     if(!text)toast("先选择要验收的动作");
     else if("seatFile" in a)downloadText("LEDHOT-坐席与显控核对单.md","\ufeff"+text,"text/markdown;charset=utf-8");

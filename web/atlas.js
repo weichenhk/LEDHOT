@@ -394,6 +394,61 @@ function changeCard(c,expanded=false) {
       `<details><summary><span class="at-tags">${tags}</span><span class="at-title">${esc(c.title)}${icon("down",15)}</span></summary>${evidence}</details>`}</div>
   </article>`;
 }
+function filteredMovements(rows,cos) {
+  const lower=state.span?plusDay(today,1-Number(state.span)):null;
+  return uniqueLeads(rows.filter(c=>cos.includes(c.company)&&(!state.line||c.lines.includes(state.line))&&
+    (!lower||c.day&&c.day>=lower)&&(!state.kind||c.kind===state.kind||
+      atlas().kinds[state.kind]?.includes(c.kind)||isLead(c)&&c.bucket===state.kind)));
+}
+function groupBrief(){
+  const cos=timeScope(), changes=filteredMovements(atlasEvents(),cos).filter(c=>c.day);
+  const range=state.span?plusDay(today,1-Number(state.span))+" 至 "+today:"已收录的全部日期";
+  const business=state.line?primaryName(state.line):"全部环节";
+  const kind=atlasKinds[state.kind]||state.kind||"全部变化";
+  const head=["# LEDHOT · 同行动向简报","",cos.map(atlasName).join("、"),
+    range+" · "+business+" · "+kind,
+    "站点采集于 "+data.updated.slice(0,16).replace("T"," ")+" 北京时间，编辑核对至 "+atlas().asOf+"。",
+    "每家取所选范围内最新一条有日期的解读。没有解读时留空。自动线索与解读分列。",""];
+  const broken=companySources(cos).filter(s=>s.status!=="ok");
+  if(broken.length)head.push("本期来源限制",...broken.map(s=>"- "+s.name+"　"+healthText(s)),"");
+  for(const co of cos){
+    head.push("## "+atlasName(co));
+    const c=changes.find(item=>item.company===co&&!isLead(item));
+    if(!c){
+      head.push("该范围暂无已解读记录，未据此判断是否有变化。","");
+      continue;
+    }
+    head.push("",c.day+" · "+c.clock+" · "+c.kind,"",c.title,"",
+      "业务位置　"+(c.lines.map(line=>branchOf(c.company,line)?.title).filter(Boolean).join(" / ")||"公司层面"),
+      "公开信息　"+c.delta,"解读　"+c.impact);
+    if(c.check)head.push("还要核对　"+c.check);
+    head.push("原始材料　"+proof(c.evidence[0]).url,
+      "解读与全部依据　"+data.site+"?view=atlas&mode=timeline&company="+co+"&pick="+c.id,"");
+  }
+  const leads=changes.filter(isLead);
+  if(leads.length){
+    head.push("## 待核线索","","以下仅表示收录到报道或观察到目录变化，尚未确认发布时间与内容。");
+    const used=new Set();
+    for(const co of cos){
+      const candidate=leads.find(c=>!used.has(c.id)&&[c,...(c.also||[])].some(v=>v.company===co));
+      if(!candidate)continue;
+      used.add(candidate.id);
+      const name=[candidate,...(candidate.also||[])].map(x=>atlasName(x.company)).join("、");
+      const title=candidate.title.replace(/[\r\n<>[\]*_]/g," ").slice(0,215);
+      head.push("",name+" · "+candidate.day+" "+candidate.clock+"　"+title,candidate.url);
+    }
+  }
+  head.push("","查完整时间线　"+data.site+pathFor({...state,story:"",pick:""}));
+  return head.join("\n");
+}
+function briefingDialog() {
+  dialog(`<div class="at-brief"><h2 id="dialog-title">同行动向简报</h2>
+    <p>沿用当前公司和时间筛选。每家一条最新解读，另列待核线索与来源。日期不明的材料不进入简报。</p>
+    <textarea id="at-brief-text" readonly aria-label="同行动向简报内容">${esc(groupBrief())}</textarea>
+    <div class="at-actions"><button class="primary" data-brief-copy>${icon("copy",15)} 复制简报</button>
+      <button class="soft" data-brief-file>下载 Markdown</button></div></div>`);
+}
+
 function timeline() {
   const co=atlasFirm(), model=atlas();
   const cos=timeScope();
@@ -406,13 +461,12 @@ function timeline() {
       <section class="panel at-stream">${changeCard(selected,true)}</section>
       ${near.length?`<section class="panel at-stream"><h3>同一环节的其他变化</h3>${near.map(c=>changeCard(c)).join("")}</section>`:""}`;
   }
-  const lower=state.span?plusDay(today,1-Number(state.span)):null;
-  const filtered=uniqueLeads(rows.filter(c=>cos.includes(c.company)&&(!state.line||c.lines.includes(state.line))&&
-    (!lower||c.day&&c.day>=lower)&&(!state.kind||c.kind===state.kind||model.kinds[state.kind]?.includes(c.kind)||isLead(c)&&c.bucket===state.kind)));
+  const filtered=filteredMovements(rows,cos);
   const dated=filtered.filter(c=>c.day), refs=filtered.filter(c=>!c.day), leads=dated.filter(isLead);
   const title=co?atlasName(co):groupLabel(cos);
   return `<section class="panel at-stream"><div class="at-row"><h3>${esc(title)}</h3>
-    ${co?coEntry(co,state.line,"看业务全景 "+icon("arrow",14),"at-more"):atlasLink("compare","横向对照 "+icon("arrow",14),{anchor:state.anchor,vs:state.vs},"at-more")}</div>
+    <div class="at-links"><button class="at-brief-btn" data-peer-brief>${icon("copy",14)} 生成简报</button>
+    ${co?coEntry(co,state.line,"看业务全景 "+icon("arrow",14),"at-more"):atlasLink("compare","横向对照 "+icon("arrow",14),{anchor:state.anchor,vs:state.vs},"at-more")}</div></div>
     ${timelineFilter()}
     ${state.pick?'<p class="at-tip">这条自动线索已不在当前索引中，可从下方列表查找。</p>':""}
     <p class="at-tip">${dated.length-leads.length} 条有日期的解读，${leads.length} 条待核线索${refs.length?"，另有 "+refs.length+" 条未核实日期的说明":""}。同一场活动可以涉及多条产品线，条数不等于发布次数。</p>
@@ -579,9 +633,12 @@ function healthText(s) {
   return s.status==="ok"?"本轮完整读取":
     s.status==="offline"?"离线预览":(s.status==="partial"?"本轮只读到部分入口":"本轮未读到")+"，"+last;
 }
-function healthBox(cos) {
+function companySources(cos) {
   const hasA=cos.some(k=>/^(深交所|上交所)/.test(atlasCo(k)?.market||""));
-  const entries=data.sources.filter(s=>cos.includes(s.publisher)||s.id==="disclosures"&&hasA);
+  return data.sources.filter(s=>cos.includes(s.publisher)||s.id==="disclosures"&&hasA);
+}
+function healthBox(cos) {
+  const entries=companySources(cos);
   if(!entries.length||data.offline)return "";
   const missed=entries.filter(s=>s.status!=="ok");
   const intro=missed.length?esc(missed.map(s=>s.name).join("、"))+" 本轮未完整读取，仍显示已收录记录":

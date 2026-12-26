@@ -195,10 +195,14 @@ def attach(edition):
                 continue
             control = event["control"]
             bucket = {"新品与升级":"product","经营动向":"direction","项目交付":"context"}.get(control.get("signal"))
-            if control.get("stage")=="展会展示":
+            if control.get("stage") in ("展会展示","技术交流") or re.search("展位演示|展会预告",event["title"]):
                 bucket="context"
             if re.search(r"新品|版本|发布.{1,15}(接收卡|控制器)|固件|更新说明|升级|[vV]\d+\.\d+",event["title"]):
                 bucket="product"
+            if control.get("stage") in ("财报报道", "公司公告", "投资者问答"):
+                bucket="direction"
+            if control.get("stage")=="技术交流" and "新品" not in event["title"]:
+                bucket="context"
             leads.append(dict(company=co, bucket=bucket, story=event["id"], id="story-" + co + "-" + event["id"],
                               title=event["title"], day=event["day"], kind="报道待核",
                               clock={"下载页更新":"下载页日期", "版本说明":"版本说明日", "公司公告":"公告标注日",
