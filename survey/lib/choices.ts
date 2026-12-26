@@ -27,6 +27,24 @@ export const choices = {
       ["evidence","官方规格、版本变化和出处"],["replay","真实项目的决策和复盘"]
     ]
   },
+  replacement: {
+    title:"读完换卡复核这篇，你会怎么处理下一次维修？",
+    note:"只对换卡这篇投票。没有相关经验也可以如实选择。",
+    items:[
+      ["card_used","已用复核单检查过一个箱体"],["card_record","会先补参数、亮度和校正数据记录"],
+      ["card_model","还需要具体型号的恢复例子"],["card_unclear","仍不清楚配置与系数的区别"],
+      ["card_na","目前没有这样的维修场景"]
+    ]
+  },
+  maintenance: {
+    title:"读完维保估算这篇，你会改报价中的哪一步？",
+    note:"只对全包维保这篇投票。",
+    items:[
+      ["budget_used","已填入自己的工时或备件数据"],["budget_contract","会先确认剩余库存归属和补货条件"],
+      ["budget_need","还需要更多实际成本项的例子"],["budget_unclear","仍不清楚库存和消耗的区别"],
+      ["budget_na","目前不涉及维保报价"]
+    ]
+  },
   article: {
     title:"读完 10G 直连这篇，哪种描述最接近你？",
     note:"只对这篇文章投票。还没读过可以返回首页。",
@@ -41,7 +59,8 @@ export type Step = keyof typeof choices;
 export function validate(input: unknown): string[] | null {
   if (!input || typeof input !== "object" || Array.isArray(input)) return null;
   const object = input as Record<string,unknown>;
-  const keys: Step[] = Object.hasOwn(object,"article") ? ["article"] : ["role","pain","outcome"];
+  const question = (["article","replacement","maintenance"] as const).find(key=>Object.hasOwn(object,key));
+  const keys: Step[] = question ? [question] : ["role","pain","outcome"];
   if (Object.keys(input).length !== keys.length) return null;
   for (const key of keys) {
     if (!choices[key].items.some(([id]) => id === object[key])) return null;

@@ -20,11 +20,13 @@ BRANDS = {
     "tricolor": ("淳中科技", r"淳中科技|Tricolor淳中|\bCronos\s?Max\b|KLOUD-MV"),
     "leyard": ("利亚德", r"利亚德|\bLeyard\b|\bPlanar (?:Mantis|UltraRes|Simplicity|DirectLight)"),
     "unilumin": ("洲明科技", r"洲明|\bUnilumin\b|USphere\b"),
+    "brompton": ("Brompton", r"Brompton|Tessera|SQ200"),
+    "mooncell": ("摩西尔", r"摩西尔|Mooncell"),
     "absen": ("艾比森", r"艾比森|\bAbsen\b"),
     "boe": ("京东方", r"京东方|\bBOE\b"),
     "kinglight": ("晶台", r"晶台|\bKinglight\b"),
     "driver": ("驱动与器件", r"聚积科技?|集创北方|明微电子|富满微|安路科技|驱动IC|驱动芯片|译码芯片|Macroblock|Chipone|ICND\d+|聚灿"),
-    "av": ("其他专业视听", r"WyreStorm|INFOBIT|Modulo Pi|\bNDI\b|Crestron|Kramer|HDBaseT|7thSense|Brompton|ROE Visual"),
+    "av": ("其他专业视听", r"WyreStorm|INFOBIT|Modulo Pi|\bNDI\b|Crestron|Kramer|HDBaseT|7thSense|ROE Visual"),
 }
 BRAND_PATTERNS = {k: re.compile(pattern, re.I) for k, (_, pattern) in BRANDS.items()}
 CORE = tuple(BRANDS)[:6]
@@ -60,6 +62,12 @@ def related(row: Report) -> bool:
     t, key = row.title, row.source
     if IGNORED.search(t):
         return False
+    if key == "brompton":
+        return True
+    if key == "mooncell":
+        return not re.search("推介会|交流会|表彰|盛典暨|巡展|贺岁|中秋", t) and bool(re.search("LED|显控|方案|云控|接收卡|ISLE|ISE |播控|处理器", t, re.I))
+    if key == "unilumincn":
+        return bool(re.search("机场大屏|显控|显示|光显|球幕|影院|技术|发布|产品|交付|签约|投产",t))
     if key == "disclosures":
         return bool(company_ids(row) and IR.search(t))
     if key in ("novastar", "colorcn", "colorlight"):
@@ -92,6 +100,8 @@ def phase(row: Report, category: str) -> tuple[str, str]:
     text = row.title
     if row.source == "disclosures":
         return ("经营动向", "投资者问答" if "活动记录" in text else "公司公告")
+    if row.source == "brompton" and re.search(r"studio|tour|keynote|events|sessions|inventory|live|hybrid", text, re.I):
+        return "项目交付", "厂商案例"
     if "/Down/" in row.url:
         return "新品与升级", "下载页更新"
     if "/news/security.html" in row.url:

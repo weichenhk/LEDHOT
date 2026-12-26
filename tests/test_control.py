@@ -128,3 +128,43 @@ class AdapterTest(unittest.TestCase):
         self.assertEqual(repeat,changed)
         _,expired=evolve({},changed,date(2026,8,1))
         self.assertFalse(expired["nova-lct"]["changes"])
+
+
+class SpecialistSourcesTest(unittest.TestCase):
+    def test_brompton_no_fetch_for_known_or_untrusted(self):
+        from ledhot.pro_sources import brompton_reports
+        sample_html=b"""<div class="archive-item-content">
+          <h2>Tessera processing for a new stage</h2><a href="https://www.bromptontech.com/news/new-stage/">Read</a>
+          </div><div class="archive-item-content">
+          <h2>Tessera processing for another stage</h2><a href="https://external.invalid/news/bad/">Read</a></div>"""
+        calls=[]
+        def article(url):
+            calls.append(url)
+            return b'<div class="block-subtitle left">21st December, 2026</div>'
+        row, = brompton_reports(sample_html,{},article)
+        self.assertEqual(row.day,"2026-12-21")
+        self.assertEqual(len(calls),1)
+        self.assertEqual(brompton_reports(sample_html,{row.url:row},article),[row])
+        self.assertEqual(len(calls),1)
+
+    def test_mooncell_chinese_unilumin_and_undated_labels(self):
+        moon=b'<a href="/news/company/999.html"><div class="time"><span>2026/01/01</span></div><div class="title">LED screen controller</div></a>'
+        self.assertEqual(parse("mooncell","mooncell",moon)[0].day,"2026-01-01")
+        unilumin=b'<a href="/news/company_101.html"><h3>Airport LED display</h3><time>2026-02-04</time></a>'
+        self.assertEqual(parse("unilumincn","unilumincn",unilumin)[0].day,"2026-02-04")
+        with self.assertRaises(ValueError):
+            parse("unilumincn","unilumincn",unilumin.replace(b"2026-02-04",b"02-04"))
+
+    def test_catalog_only_publishes_observed_changes(self):
+        now=datetime(2026,10,12,8,tzinfo=BJT)
+        first={"nova-lct":["NovaLCT 5.0"]}
+        catalogs,hist=evolve(first,{},now.date())
+        data=model([sample("inside","Mini LED 电视新品发布",day="2026-10-09")],
+                   {k:{} for k in SOURCES},now,{},catalogs=catalogs)
+        self.assertFalse(ET.fromstring(rss(data,topic="versions")).findall("./channel/item"))
+        data["control"]["catalogs"],_=evolve({"nova-lct":["NovaLCT 5.0","NovaLCT 5.1"]},hist,now.date())
+        for kwargs in ({"topic":"versions"},{"topic":"control"},{"company":"novastar"}):
+            node=ET.fromstring(rss(data,**kwargs)).find("./channel/item")
+            self.assertIn("NovaLCT 5.1",node.findtext("description"))
+            self.assertIn("未确认发布日期",node.findtext("description"))
+        self.assertFalse(ET.fromstring(rss(data,company="kystar")).findall("./channel/item"))

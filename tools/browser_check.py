@@ -86,6 +86,12 @@ def run(browser, url, width, shots):
         expect(el(".intro")).to_be_visible()
         expect(el('.event').first).to_be_visible()
     el('.intro [data-follow]').click()
+    el("#company").select_option("digibird")
+    el('.peer-tabs a').nth(1).click()
+    expect(el('.peer-hint')).to_contain_text('控制软件')
+    assert el(".event").count() > 0
+    el('[data-lens="business"]').click()
+    expect(el('.peer-hint p b')).to_have_count(1)
     el('nav [data-view="topics"]').click()
     expect(el(".desk-card")).to_have_count(8)
     el('.desk-card h3 a').first.click()
@@ -169,9 +175,32 @@ def run(browser, url, width, shots):
     expect(el("dialog")).not_to_be_visible()
     assert "story=" not in page.url
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    # Use a fresh URL to verify cross-page clipboard and article selection.
+    page.goto(url+"column/",wait_until="load",timeout=50000)
+    expect(el("#num")).to_contain_text("1")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    el('[data-action="compose"]').click()
+    expect(el("#markdown")).to_be_visible()
+    assert "【待" in el("#markdown").input_value()
+    el('[data-action="body"]').click()
+    expect(el("#popup")).to_be_visible()
+    el("[data-action=close]").click()
+    el("#markdown").fill("# 临时样稿\n\n## 测试\n\n**核对依据**<img src=x>")
+    assert el("#copybody img").count() == 0
+    el('[data-action="body"]').click()
+    expect(el("#message")).to_contain_text("已复制")
+    page.reload()
+    expect(el("#headline")).to_have_text("临时样稿")
+    el('nav [data-tab="questions"]').click()
+    assert el(".question").count() >= 12
+    el("#role").select_option(label="经营决策")
+    el("[data-q=Q17]").click()
+    expect(el("#group")).to_have_value("business")
+    el('nav [data-tab="learn"]').click()
+    expect(el("#guide")).to_be_visible()
     assert not errors,errors
     page.close()
-    print(f"OK {width}px: navigation, details, filters, bookmarks, RSS, digest, copy and theme",flush=True)
+    print(f"OK {width}px: navigation, details, filters, bookmarks, RSS, comparison, clipboard, editor, digest, follow and theme",flush=True)
 
 
 def main():

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-__CSP_HASH__'; connect-src __ORIGINS__">
+<title>LEDHOT · 显控专栏工作台</title>
+<style>/*CSS*/</style>
+</head><body>
+<header><div class="bar">
+<a id="back" target="_blank" rel="noopener"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path fill="#305af4" d="M0 7h6v6H0zm0 8h6v6H0zM8 0h6v6H8zm0 7h6v6H8zm0 8h6v6H8zm0 8h6v6H8zm8-16h6v6h-6zm0 8h6v6h-6zm0 8h6v6h-6zm8-8h6v6h-6zm0-15h6v6h-6z"/></svg>LED<span>HOT</span></a>
+<span class="desk-name">专栏工作台</span>
+<nav><button data-tab="questions">读者问题</button><button data-tab="reports">找素材</button><button data-tab="editor">写作与预览</button><button data-tab="learn">读后反馈</button></nav>
+<span id="mode"></span>
+</div></header>
+<div id="top"></div>
+<main id="app"></main>
+<div role="status" id="message" hidden></div>
+<dialog id="popup"><button class="cancel" data-action="close" aria-label="关闭">关闭</button><div id="pop"></div></dialog>
+<input id="file" type="file" accept=".md,.txt,.json" hidden>
+<script type="application/json" id="payload">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

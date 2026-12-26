@@ -20,3 +20,4 @@ jobs:
           python -m unittest discover -s tests -v
           node --check web/app.js
           node --check web/pro.js
+          node --check column/studio.js

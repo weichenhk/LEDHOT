@@ -621,5 +621,213 @@
       "stage": "公司公告",
       "angles": {}
     }
+  },
+  {
+    "id": "brompton-tafe",
+    "links": [
+      "https://www.bromptontech.com/news/tafe-nsw-students-train-on-brompton-led-processing-in-new-virtual-production-studio/"
+    ],
+    "title": "悉尼职业院校将 Tessera 处理器用于虚拟拍摄教学",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "厂商案例",
+      "angles": {
+        "field": "联调时留一段实际摄影机素材，看屏幕在镜头里的效果。肉眼验屏不能代替拍摄验收。",
+        "business": "教学项目还涉及课程、服务和后续设备更新。投标时确认设备验收后由谁培训、谁维护。"
+      },
+      "companies": []
+    },
+    "summary": "TAFE NSW 的片场把 LED 屏、摄影机跟踪、实时渲染和电影摄影机放进同一套教学系统，使用了 SX40 与 XD。"
+  },
+  {
+    "id": "brompton-us-tour",
+    "links": [
+      "https://www.bromptontech.com/news/brompton-technology-delivers-striking-visuals-for-hilary-duffs-the-lucky-me-tour/"
+    ],
+    "title": "Brompton 披露 Hilary Duff 美国巡演中的 SX40 应用",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "厂商案例",
+      "angles": {},
+      "companies": []
+    },
+    "summary": ""
+  },
+  {
+    "id": "brompton-colombia",
+    "links": [
+      "https://www.bromptontech.com/news/linea-estrategica-expands-brompton-tessera-inventory-for-colombias-biggest-shows/"
+    ],
+    "title": "哥伦比亚演出服务商追加采购 Tessera 处理器",
+    "category": "产业动态",
+    "control": {
+      "signal": "经营动向",
+      "stage": "客户扩容",
+      "angles": {
+        "business": "比较复购与新客户订单。备机通用、人员熟悉和既有屏体兼容，哪一项会降低转换供应商的意愿？"
+      },
+      "companies": []
+    },
+    "summary": "厂商案例提及 Línea Estratégica 的第二轮设备投入，涉及 SX40。单个客户扩容不能代表整个租赁市场。"
+  },
+  {
+    "id": "brompton-ldi",
+    "links": [
+      "https://www.bromptontech.com/news/brompton-technology-sq200-showcased-at-ldi-2026/"
+    ],
+    "title": "Brompton 预告在 Planar、洲明展位演示 SQ200 的 ST 2110 处理",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "展会预告",
+      "angles": {
+        "product": "核对发送端视频流、时钟同步和接收卡分别由谁负责。展会联动不等于全型号互通。",
+        "business": "跟踪客户验证、联合投标和实际订单，区分借展、联合演示与正式采购。"
+      },
+      "companies": [
+        "leyard",
+        "unilumin"
+      ]
+    },
+    "summary": "厂商的 LDI 展前公告提到 SQ200 与屏厂展位的联动。这里只能确认演示计划，不能由此认定供货关系。"
+  },
+  {
+    "id": "brompton-scotland",
+    "links": [
+      "https://www.bromptontech.com/news/brompton-processing-takes-centre-stage-at-edinburgh-summer-sessions/"
+    ],
+    "title": "爱丁堡音乐节使用 Tessera 系列进行 LED 屏处理",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "厂商案例",
+      "angles": {},
+      "companies": []
+    },
+    "summary": ""
+  },
+  {
+    "id": "brompton-studio",
+    "links": [
+      "https://www.bromptontech.com/news/bromptons-tessera-led-processing-bridges-classroom-teaching-and-live-broadcast-at-highlands-college/"
+    ],
+    "title": "Brompton 披露同时面向教室和直播的 LED 影棚项目",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "厂商案例",
+      "angles": {},
+      "companies": []
+    },
+    "summary": ""
+  },
+  {
+    "id": "brompton-cadence",
+    "links": [
+      "https://www.bromptontech.com/news/brompton-processing-underpins-immersive-keynote-environment-at-cadencelive-silicon-valley-2026/"
+    ],
+    "title": "Brompton 披露总计 3,900 万像素的会议 LED 显示项目",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "厂商案例",
+      "angles": {},
+      "companies": []
+    },
+    "summary": ""
+  },
+  {
+    "id": "brompton-broadcast",
+    "links": [
+      "https://www.bromptontech.com/news/brompton-technology-showcases-the-tessera-sq200-at-inter-bee-2026/"
+    ],
+    "title": "Brompton 预告在日本 Inter BEE 展示 SQ200 处理器",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "展会预告",
+      "angles": {},
+      "companies": []
+    },
+    "summary": ""
+  },
+  {
+    "id": "brompton-tour",
+    "links": [
+      "https://www.bromptontech.com/news/brompton-delivers-the-cinematic-look-behind-bad-bunnys-record-breaking-debi-tirar-mas-fotos-world-tour/"
+    ],
+    "title": "Brompton 披露世界巡演舞台的电影化 LED 画面处理",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "厂商案例",
+      "angles": {},
+      "companies": []
+    },
+    "summary": ""
+  },
+  {
+    "id": "brompton-tokyo",
+    "links": [
+      "https://www.bromptontech.com/news/crescent-selects-brompton-tessera-led-processing-for-its-major-digi-cast-haneda-studio-in-tokyo/"
+    ],
+    "title": "东京 Digi-Cast HANEDA 影棚使用 Tessera 进行 LED 处理",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "厂商案例",
+      "angles": {},
+      "companies": []
+    },
+    "summary": ""
+  },
+  {
+    "id": "brompton-vg",
+    "links": [
+      "https://www.bromptontech.com/news/brompton-led-processing-brings-hollywood-grade-virtual-production-to-vg-media-studio-in-germany/"
+    ],
+    "title": "德国 VG Media Studio 引入 Brompton 虚拟拍摄处理系统",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "厂商案例",
+      "angles": {},
+      "companies": []
+    },
+    "summary": ""
+  },
+  {
+    "id": "brompton-leat",
+    "links": [
+      "https://www.bromptontech.com/news/brompton-technology-brings-its-tessera-gen-3-led-processing-ecosystem-to-leat-con-2026/"
+    ],
+    "title": "Brompton 预告在汉堡展出 Tessera 第三代 LED 处理系统",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "展会预告",
+      "angles": {},
+      "companies": []
+    },
+    "summary": ""
+  },
+  {
+    "id": "mooncell-interactive",
+    "links": [
+      "https://www.mooncell.com.cn/news/company/793.html"
+    ],
+    "title": "摩西尔介绍 LED 异形屏互动显控方案",
+    "category": "技术进展",
+    "control": {
+      "signal": "技术方案",
+      "stage": "技术介绍",
+      "angles": {
+        "field": "用实际画布核对互动坐标、异形区域和输出映射是否一致。再用跨屏移动图案验证响应。"
+      },
+      "companies": []
+    },
+    "summary": ""
   }
 ]

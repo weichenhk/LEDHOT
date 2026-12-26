@@ -15,6 +15,7 @@ from lxml import etree
 from .catalog import CHANNELS, read_values
 from .editor import EXCLUDED, relevant
 from .sources import BJT, RETENTION, SOURCES, Report, parse
+from .pro_sources import brompton_reports
 
 USER_AGENT = "LEDHOT/1.0 (+https://github.com/weichenhk/LEDHOT; news index)"
 MAX_BYTES = 2_000_000
@@ -88,7 +89,8 @@ def verify_ssl_list(session, rows, known, rules, delay):
     return [r for r in rows if r.url not in removed]
 
 
-def collect_source(key: str, *, known=frozenset()) -> tuple[list[Report], dict, dict]:
+def collect_source(key: str, *, known=None) -> tuple[list[Report], dict, dict]:
+    known = known or {}
     source = SOURCES[key]
     rows, errors = [], []
     count = 0
@@ -124,7 +126,15 @@ def collect_source(key: str, *, known=frozenset()) -> tuple[list[Report], dict, 
                             except (ValueError, etree.LxmlError):
                                 errors.append(f"{name} catalogue not available")
                     if adapter:
-                        batch = parse(key, adapter, payload)
+                        if adapter == "brompton":
+                            def detail(url):
+                                if not rules.can_fetch(USER_AGENT, url):
+                                    return None
+                                time.sleep(delay)
+                                return download(session, url)
+                            batch = brompton_reports(payload, known, detail)
+                        else:
+                            batch = parse(key, adapter, payload)
                         if key == "ssl":
                             batch = verify_ssl_list(session, batch, known, rules, delay)
                         rows.extend(batch)
@@ -145,7 +155,7 @@ def collect_source(key: str, *, known=frozenset()) -> tuple[list[Report], dict, 
 
 def collect(previous=()) -> tuple[list[Report], dict, dict]:
     rows, states, samples = [], {}, {}
-    read = partial(collect_source, known={r.url for r in previous})
+    read = partial(collect_source, known={r.url: r for r in previous})
     with ThreadPoolExecutor(max_workers=5) as pool:
         for key, (batch, state, entries) in zip(SOURCES, pool.map(read, SOURCES), strict=True):
             rows += batch

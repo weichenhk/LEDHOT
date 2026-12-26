@@ -4,18 +4,19 @@ import {choices, type Step} from "../lib/choices";
 
 const main = "https://weichenhk.github.io/LEDHOT/";
 export default function Page() {
-  const [article,setArticle] = useState(false);
+  const [article,setArticle] = useState<"article"|"replacement"|"maintenance"|"">("");
   const [step,setStep] = useState(0);
   const [answers,set] = useState<Partial<Record<Step,string>>>({});
   const [status,setStatus] = useState<"ready"|"pending"|"sent"|"recorded"|"failure">("ready");
-  const sequence: Step[] = article ? ["article"] : ["role","pain","outcome"];
+  const sequence: Step[] = article ? [article] : ["role","pain","outcome"];
   const key = sequence[step], current = choices[key];
   const done = status === "recorded" || status === "sent";
   useEffect(()=>{
-    const review = new URLSearchParams(location.search).get("article")==="10g";
+    const id = new URLSearchParams(location.search).get("article");
+    const review = id==="10g"?"article":id==="card"?"replacement":id==="service"?"maintenance":"";
     setArticle(review);
     try {
-      if(localStorage.getItem(review ? "ledhot.feedback.10g":"ledhot.research.v1")) setStatus("recorded");
+      if(localStorage.getItem(review ? "ledhot.feedback."+id:"ledhot.research.v1")) setStatus("recorded");
     } catch {}
   },[]);
   async function submit() {
@@ -30,7 +31,7 @@ export default function Page() {
       const res = await fetch("/api/vote",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(answers)});
       if(!res.ok || !(await res.json() as {ok:boolean}).ok) throw Error();
       setStatus("sent");
-      try{localStorage.setItem(article?"ledhot.feedback.10g":"ledhot.research.v1","1");}catch{}
+      try{localStorage.setItem(article?"ledhot.feedback." + (article==="article"?"10g":article==="replacement"?"card":"service"):"ledhot.research.v1","1");}catch{}
     } catch { setStatus("failure"); }
   }
   return <div className="wrap">
@@ -39,7 +40,7 @@ export default function Page() {
       <section className="mast">
         <p>{article?"专栏回访":"读者选题调查"}</p>
         <h1>{article?"这篇文章帮到你了吗？":"下一篇，写你的难题。"}</h1>
-        <span>{article?"一题，帮我们改进 10G 选型指南。":"三个单选题，约半分钟。无需注册。"}</span>
+        <span>{article?"一题，帮我们改进显控实务专栏。":"三个单选题，约半分钟。无需注册。"}</span>
       </section>
       {done?<section className="complete" role="status">
         <div className="ok">✓</div><h2>{status==="sent"?"谢谢，已计入选题统计。":"这个浏览器已经提交过了。"}</h2>

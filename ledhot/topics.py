@@ -11,7 +11,7 @@ DESKS = {
     "cards": (
         "系统卡与配屏", "换一张卡，旧工程还能直接使用吗？",
         "关注发送卡、接收卡、配屏工具及固件。型号支持、配置能否恢复和显示是否正确需要分别确认。",
-        r"接收卡|发送卡|系统卡|配屏|调屏|固件|控制卡|NovaLCT|LEDSetting|VMP|HCF10|XA100|R8s|receiving card|控制系统软件|二合一|同步控制|HDSet",
+        r"接收卡|发送卡|系统卡|配屏|Tessera G1|调屏|固件|控制卡|NovaLCT|LEDSetting|VMP|HCF10|XA100|R8s|receiving card|控制系统软件|二合一|同步控制|HDSet",
         ["保留原始箱体与走线记录", "比对软硬件版本和驱动芯片支持", "分开核对参数、校正系数与重启后的状态"],
     ),
     "image": (
@@ -23,7 +23,7 @@ DESKS = {
     "av": (
         "拼接与分布式", "拼接器、矩阵与分布式 KVM 各自负责什么？",
         "跟踪多路输入、跨屏开窗、坐席管控、AV over IP 与传输接口的变化。",
-        r"拼接|拼控|分布式|坐席|席位|矩阵|信号处理|KVM|AV[ -]?over[ -]?IP|AVoIP|ST ?2110|NDI\b|NetworkHD|HDBaseT|Crestron|指挥|VWC|Cronos|U15Max|视频处理",
+        r"拼接|拼控|分布式|坐席|席位|矩阵|信号处理|KVM|Brompton|Tessera|AV[ -]?over[ -]?IP|AVoIP|ST ?2110|NDI\b|NetworkHD|HDBaseT|Crestron|指挥|VWC|Cronos|U15Max|视频处理",
         ["按同时显示的信号数核算资源", "验证切换、预监、回显和键鼠控制", "分别测试链路中断与设备故障"],
     ),
     "projects": (

@@ -7,7 +7,7 @@ import json
 import os
 import shutil
 from datetime import date, datetime, time, timedelta
-from email.utils import format_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import quote, urlsplit
@@ -17,6 +17,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 
 from .collect import collect
 from .topics import desks
+from .studio import render_studio
 from .catalog import evolve, write_catalog
 from .editor import editorial, load_notes, read_history, select
 from .sources import BJT, RETENTION, SOURCES, Report
@@ -68,6 +69,7 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None):
     result = editorial(rows, notes, now.date())
     result["control"]["catalogs"] = catalogs or []
     result["control"]["directory"] = json.loads((ROOT / "data" / "channels.json").read_text(encoding="utf-8"))
+    result["control"]["perspectives"] = json.loads((ROOT / "data" / "perspectives.json").read_text(encoding="utf-8"))
     result["desks"] = desks(result["events"] + result["archive"])
     sources = []
     for key, source in SOURCES.items():
@@ -97,6 +99,8 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
     elif company:
         title = data["control"]["brands"][company]
         page, feed = "?view=control&company=" + company, "feeds/" + company + ".xml"
+    elif topic == "versions":
+        title, page, feed = "产品与软件目录变化", "?view=catalog", "versions.xml"
     elif topic == "control":
         title, page, feed = "专业显控", "?view=control", "control.xml"
     elif topic:
@@ -121,6 +125,19 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
         ET.SubElement(node, "description").text = content
         return node
 
+    if topic == "versions" or company or topic == "control":
+        # Catalogue changes use the observation date and a distinct GUID.
+        # An initial baseline must never generate "new release" notifications.
+        changes = [(c, x) for c in data["control"]["catalogs"]
+                   if not company or c["company"] == company for x in c["changes"]]
+        for c, x in changes:
+            names = "、".join(x["names"])
+            key = sha256((c["id"] + x["day"] + names).encode()).hexdigest()[:16]
+            group = data["control"]["brands"][c["company"]]
+            label = f"{group} · {c['name']} · 目录新增记录"
+            node = item(label, c["url"], base + "catalog/" + key,
+                        f"首次观察到以下名称，尚未确认发布日期。{names}", x["day"], "")
+            ET.SubElement(node, "category").text = "目录变化"
     if daily:
         for day, ids in list(data["briefs"].items())[:30]:
             stories = [events[k] for k in ids]
@@ -128,7 +145,7 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
             text = "\n".join(f"{i}. {e['title']}" for i, e in enumerate(stories, 1))
             item(f"{day} · {stories[0]['title']} 等 {len(ids)} 条" if len(ids) > 1 else f"{day} · {stories[0]['title']}",
                  url, url, text, day, "")
-    else:
+    elif topic != "versions":
         items = data["events"]
         if desk:
             items = [events[i] for i in data["desks"][desk]["ids"]]
@@ -144,6 +161,11 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
             node = item(e["title"], e["reports"][0]["url"], url, (e["summary"] + "\n" + " · ".join(names)).strip(),
                         e["day"], e["time"])
             ET.SubElement(node, "category").text = e["category"]
+    nodes = channel.findall("item")
+    for node in nodes:
+        channel.remove(node)
+    for node in sorted(nodes, key=lambda el: parsedate_to_datetime(el.findtext("pubDate")), reverse=True)[:60]:
+        channel.append(node)
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
@@ -166,6 +188,7 @@ def render(data: dict, out: Path) -> None:
     (out / "feed.xml").write_bytes(rss(data, daily=False))
     (out / "daily.xml").write_bytes(rss(data, daily=True))
     (out / "control.xml").write_bytes(rss(data, topic="control"))
+    (out / "versions.xml").write_bytes(rss(data, topic="versions"))
     (out / "products.xml").write_bytes(rss(data, topic="新品发布"))
     (out / "technology.xml").write_bytes(rss(data, topic="技术进展"))
     (out / "feeds").mkdir(exist_ok=True)
@@ -180,6 +203,7 @@ def render(data: dict, out: Path) -> None:
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = base
     (out / "sitemap.xml").write_bytes(ET.tostring(sitemap, encoding="utf-8", xml_declaration=True))
+    render_studio(data, out / "column" / "index.html")
     (out / ".nojekyll").touch()
 
 

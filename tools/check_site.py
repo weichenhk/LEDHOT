@@ -47,6 +47,11 @@ def verify(read, public=False):
     for name in checks:
         doc = ET.fromstring(read(f"feeds/{name}.xml"))
         assert doc.findtext("./channel/title"),name
+    assert ET.fromstring(read("versions.xml")).find("./channel/title") is not None
+    studio = html.fromstring(read("column/index.html").decode("utf-8"))
+    config = json.loads(studio.xpath("string(//script[@id='payload'])"))
+    assert not config["drafts"] and not config["private"] and not config["workbook"]
+    assert config["edition"] == api["updated"] and config["questions"]
     ET.fromstring(read("sitemap.xml"))
     print(f"{api['updated']} · {len(reports)} reports, {len(ids)} stories, {len(api['briefs'])} editions")
     print("sources", {s["id"]: s["status"] for s in api["sources"]})

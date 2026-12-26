@@ -3,7 +3,7 @@
 主站和全部订阅无需数据库。这一目录保存独立问卷的原创页面、问题定义、计票处理和建表 SQL。生产环境使用 Vinext / React 和 Cloudflare D1，通过 Sites 管理，不包含托管账号、项目标识、密钥或实际答卷。
 
 - [选题调查](https://ledhot-readers.wavy-ball-6587.chatgpt.site/) 询问岗位、最近实际问题和期望材料。
-- [10G 文章读后反馈](https://ledhot-readers.wavy-ball-6587.chatgpt.site/?article=10g) 独立计数，只适用于已读过该篇文章的读者。
+- [10G 文章读后反馈](https://ledhot-readers.wavy-ball-6587.chatgpt.site/?article=10g)、[换卡复核](https://ledhot-readers.wavy-ball-6587.chatgpt.site/?article=card)和[维保估算](https://ledhot-readers.wavy-ball-6587.chatgpt.site/?article=service)分别计数，仅供看过对应文章的读者反馈。
 - [公开统计](https://ledhot-readers.wavy-ball-6587.chatgpt.site/api/summary) 只返回达到 5 票的选项。为空并不一定表示零票。
 
 问卷没有文本框，不收集姓名、机构、邮箱和联系方式。每次有效选择按选项和“岗位 × 单一选项”原子累加。应用数据库不写个人标识、IP、时间或逐人答卷。托管服务有可能记录常规访问日志。浏览器记住已提交状态，不能保证一人一票。不能把结果解释为对行业的随机抽样。

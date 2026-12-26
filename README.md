@@ -8,13 +8,15 @@
 
 [![LEDHOT 首页预览](docs/home.png)](https://weichenhk.github.io/LEDHOT/)
 
+[写作台](https://weichenhk.github.io/LEDHOT/column/) · [选题、核实与读后反馈](docs/column.md) · [目录变化 RSS](https://weichenhk.github.io/LEDHOT/versions.xml)
+
 ## 从工作中的一个问题开始
 
 - **产品研发**。打开[卡莱特的技术动态](https://weichenhk.github.io/LEDHOT/?company=colorlight&lens=product)，对照接收卡、主控及配屏软件的适配。到[版本目录](https://weichenhk.github.io/LEDHOT/?view=catalog)查公开列出的型号。新收录、资料更新与正式发布含义不同。
 - **工程交付**。在 [10G 专题](https://weichenhk.github.io/LEDHOT/?view=topics&desk=fiber)切换 8/10/12 bit 和 60/120 Hz，看单光口、单卡与箱体宽高各自约束什么。规格未列明的地方保留待确认。
-- **经营决策**。从[经营动向](https://weichenhk.github.io/LEDHOT/?lens=business)看客户项目、厂商问答、合同与交付的区别。来源标识和编辑判断分开显示。
+- **经营决策**。从[经营动向](https://weichenhk.github.io/LEDHOT/?lens=business)看客户项目、厂商问答、合同与交付的区别。来源标识和编辑判断分开显示。试试[从小鸟科技看同行](https://weichenhk.github.io/LEDHOT/?company=digibird&peers=1)或[从诺瓦星云看经营动向](https://weichenhk.github.io/LEDHOT/?company=novastar&peers=1&lens=business)。
 - **只看关心的内容**。可同时关注公司、专题和关键词，在[我的关注](https://weichenhk.github.io/LEDHOT/?view=saved&tab=follow)查看去重后的合集。公司和专题可导出 OPML。关键词仅在当前浏览器使用。
-- **准备专栏**。在详情页选择“加入选题夹”，到[选题夹](https://weichenhk.github.io/LEDHOT/?view=saved&tab=clips)导出带出处和待核问题的 Markdown。稿件由作者审核决定是否发布。
+- **准备专栏**。在详情页选择“加入选题夹”，到[选题夹](https://weichenhk.github.io/LEDHOT/?view=saved&tab=clips)导出带出处和待核问题的 Markdown。点击“打开写作台”可直接带入已选报道，选择一个实际问题，生成带证据的资料初稿，编辑后复制公众号正文。稿件由作者审核决定是否发布。
 
 ## 怎么读
 
@@ -25,7 +27,7 @@
 
 ## 消息从哪来
 
-专业显控跟踪诺瓦星云、卡莱特、凯视达、小鸟科技、灰度科技、淳中科技、利亚德和洲明科技，补充上游聚积、晶台等器件厂商及海内外行业媒体。专业显控回看 365 天，全行业回看 45 天，按实际可获取数据逐步积累。公众号提供官网入口和线索提交，未批量抓取微信内容。
+专业显控跟踪诺瓦星云、卡莱特、凯视达、小鸟科技、灰度科技、淳中科技、利亚德和洲明科技，另有摩西尔、Brompton、聚积、晶台等厂商及海内外行业媒体。专业显控回看 365 天，全行业回看 45 天，按实际可获取数据逐步积累。公众号提供官网入口和线索提交，未批量抓取微信内容。
 
 [信源库](https://weichenhk.github.io/LEDHOT/?view=sources) 显示每个来源的最近读取结果与收录量。来源可用并不代表近期一定有符合条件的报道。
 

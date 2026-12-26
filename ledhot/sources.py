@@ -38,7 +38,7 @@ SOURCES = {
     "inside": Source("LED在线", "https://www.ledinside.cn", "行业媒体", "zh",
                      "集邦咨询旗下，覆盖产业链、技术、新品和市场研究。", (
                          ("rss", "/rss.xml"), ("inside", "/news/"), ("inside", "/products/"),
-                         ("inside", "/research/"), ("inside", "/knowledge/"), ("inside", "/qiye/"),
+                         ("inside", "/research/"), ("inside", "/knowledge/"), ("inside", "/qiye/"), ("inside", "/showreport/"),
                      ), "trendforce"),
     "hangjia": Source("行家说 Display", "https://www.hangjianet.com", "行业媒体", "zh",
                       "直显、封装、整机与供应链，也刊登企业来稿。", (("hangjia", "/news"),)),
@@ -58,6 +58,12 @@ SOURCES = {
                    "照明与显示器件、产品规格和工程应用。", (("rss", "/feed/"),)),
     "unilumin": Source("洲明科技", "https://www.unilumin.com", "厂商官网", "en",
                        "LED 显示系统、商业显示和大型项目。", (("unilumin", "/news/"),)),
+    "unilumincn": Source("洲明中文站", "https://cn.unilumin.com", "厂商官网", "zh",
+                         "中文官网首页的公司动态与本地项目。", (("unilumincn", "/"),), "unilumin"),
+    "mooncell": Source("摩西尔", "https://www.mooncell.com.cn", "厂商官网", "zh",
+                       "异形屏、互动控制、收发卡与演艺方案。", (("mooncell", "/news/company/"),)),
+    "brompton": Source("Brompton Technology", "https://www.bromptontech.com", "厂商官网", "en",
+                       "Tessera 处理器、接收卡、虚拟拍摄与租赁演出。", (("brompton", "/latest/news/"),)),
     "novastar": Source("诺瓦星云", "https://www.novastar-led.cn", "厂商官网", "zh",
                        "LED 显示控制、视频处理及工程应用。", (("novastar", "/index/news/index.html"),)),
     "colorlight": Source("卡莱特国际站", "https://en.colorlightinside.com", "厂商官网", "en",
@@ -169,7 +175,7 @@ def read_list(key: str, adapter: str, payload: bytes) -> list[Report]:
         title = link.text_content().strip()
         try:
             if adapter == "inside":
-                match = re.search(r"/(?:news|knowledge|products|research|qiye)/(\d{8})-\d+\.html$", href)
+                match = re.search(r"/(?:news|knowledge|products|research|qiye|showreport)/(\d{8})-\d+\.html$", href)
                 if not match or link.get("class") not in ("bignews", "link3"):
                     continue
                 title = link.get("title") or title

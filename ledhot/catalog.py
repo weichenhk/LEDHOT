@@ -57,6 +57,8 @@ CHANNELS = {
     "huidu-model": Channel("huidu", "收发卡、主控与播放盒", "/CnNews/", '//a[starts-with(@href,"/CnProduct/index") and contains(.,"HD-")]'),
     "tri-model": Channel("tricolor", "信号处理与分布式", "/news/security.html", '//a[starts-with(@href,"/signal/")]'),
     "leyard-model": Channel("planar", "Planar LED 显示系列", "/products/led-video-walls/", '//a[starts-with(@href,"/products/led-video-walls/planar-")]'),
+    "brompton-soft": Channel("brompton", "Tessera 处理器软件", "/support/downloads/", '//a[contains(@href,"/release/") and contains(.,"Tessera Processor Software")]', "软件版本"),
+    "mooncell-card": Channel("mooncell", "LED 接收卡", "/news/company/", '//a[contains(@href,"/product/kongzhi/jieshouka/")]'),
     "unilumin-model": Channel("unilumin","显示屏与一体机", "/news/", '//a[contains(@href,"/products/") and contains(@href,".html")]'),
 }
 

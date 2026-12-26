@@ -104,7 +104,7 @@ function route() {
   const filter = (key,options) => options.includes(q.get(key)) ? q.get(key) : "";
   return {
     view:filter("view",Object.keys(views)) || (["category","topic","source","q","sort"].some(k=>q.has(k))?"home":"control"),
-    company:filter("company",Object.keys(data.control.brands)), desk:filter("desk",Object.keys(data.desks)),
+    peers:filter("peers",["1"]), company:filter("company",Object.keys(data.control.brands)), desk:filter("desk",Object.keys(data.desks)),
     lens:filter("lens",Object.keys(data.control.roles)), signal:filter("signal",data.control.signals),
     tab:filter("tab",["follow","clips","directory","updates","hardware","firmware"]),
     category:filter("category",data.categories), topic:filter("topic",data.topics),

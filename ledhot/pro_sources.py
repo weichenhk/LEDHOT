@@ -70,6 +70,13 @@ def parse_pro(key: str, adapter: str, payload: bytes) -> list[Report]:
         for box in doc.xpath('//div[./p/time and .//h2/a]'):
             a = box.xpath(".//h2/a")[0]
             add(a.get("href", ""), a.text_content(), box.xpath("string(./p/time/@datetime)")[:10])
+    elif adapter == "mooncell":
+        for a in doc.xpath('//a[starts-with(@href,"/news/company/")][.//div[@class="time"]]'):
+            day = a.xpath('string(.//div[@class="time"]/span)').strip().replace("/", "-")
+            add(a.get("href"), a.xpath('string(.//div[@class="title"])'), day)
+    elif adapter == "unilumincn":
+        for a in doc.xpath('//a[starts-with(@href,"/news/company_")][time and h3]'):
+            add(a.get("href"), a.xpath('string(./h3)'), a.xpath('string(./time)').strip())
     elif adapter == "planar":
         for a in doc.xpath('//h3//a[starts-with(@href,"/news/")]'):
             box = a.xpath('ancestor::div[contains(@class,"PRD-tile")][1]')
@@ -124,4 +131,35 @@ def parse_pro(key: str, adapter: str, payload: bytes) -> list[Report]:
             add(a.get("href"), a.text_content(), stamp)
     else:
         raise ValueError(f"unknown adapter {adapter}")
+    return rows
+
+
+def brompton_reports(payload, known, fetch_article):
+    """These cards have no dates. Read only unseen same-site news permalinks."""
+    doc = html.fromstring(payload, parser=html.HTMLParser(encoding="utf-8", no_network=True))
+    rows, budget = [], 4
+    for block in doc.xpath('//div[@class="archive-item-content"][.//h2]'):
+        title = block.xpath("string(.//h2)")
+        url = block.xpath("string(.//a/@href)")
+        if not re.fullmatch(r"https://www\.bromptontech\.com/news/[a-z0-9-]{3,180}/", url):
+            continue
+        if url in known:
+            rows.append(report("brompton", url, title, known[url].day))
+            continue
+        if not budget:
+            continue
+        budget -= 1
+        page = fetch_article(url)
+        if not page:
+            continue
+        detail = html.fromstring(page, parser=html.HTMLParser(encoding="utf-8", no_network=True))
+        text = detail.xpath('string(//*[contains(@class,"block-subtitle")])').strip()
+        stamp = re.sub(r"(?<=\d)(?:st|nd|rd|th)\b", "", text)
+        try:
+            day = datetime.strptime(stamp, "%d %B, %Y").date().isoformat()
+            rows.append(report("brompton", url, title, day))
+        except ValueError:
+            continue
+    if not rows:
+        raise ValueError("no dated news")
     return rows

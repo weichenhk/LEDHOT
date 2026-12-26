@@ -153,18 +153,28 @@ function companyIntro(k) {
        <a href="${safeLink(vendor.news)}" ${external}>官方动态</a>
        ${actionLink({view:"sources",tab:"directory",company:k},"公众号与渠道")}
        <button class="text-button" data-action="rss">${icon("rss",15)}订阅</button></div>`:""}
+      ${vendor?`<div class="peer-panel"><div class="peer-tabs">
+          ${actionLink(toPro({company:k,lens:state.lens}),"本公司动态",!state.peers?"chosen":"")}
+          ${actionLink(toPro({company:k,lens:state.lens,peers:"1"}),"从这家公司看同行",state.peers?"chosen":"")}
+        </div>${state.peers?`<div class="peer-hint"><h3>${esc(brandName(k))}业务相关的外部信号</h3>
+        <p>以下是按公开产品线提出的观察问题，不代表公司内部判断。选中任一岗位，可缩小报道范围。</p>
+        ${Object.entries(data.control.roles).filter(([role])=>!state.lens||role===state.lens).map(([role,label])=>`<p><b>${esc(label)}</b>${esc(data.control.perspectives[k][role])}</p>`).join("")}
+        </div>`:""}</div>`:""}
     </section>`;
 }
 function proHome(){
   const brand=state.company;
-  const rows=proList.filter(e=>(!brand||e.control.companies.includes(brand)) &&
+  const profile=state.peers&&data.control.perspectives[brand];
+  const rows=proList.filter(e=>(profile ?
+      !e.control.companies.includes(brand) && e.control.companies.length && profile.desks.some(k=>data.desks[k].ids.includes(e.id)) :
+      !brand || e.control.companies.includes(brand)) &&
     (!state.lens||e.control.roles.includes(state.lens)) && (!state.signal||e.control.signal===state.signal));
   const intro=brand ? companyIntro(brand) :
     `<div class="columns top">${hero()}${companyPanel()}</div>
      <div class="mobile-brands">${data.control.primary.map(k=>actionLink(toPro({company:k}),esc(brandName(k)))).join("")}</div>`;
   return intro+`<div class="columns below">
     <section class="feed panel pro-feed" id="feed">
-      <div class="section-bar feed-bar"><h2>${icon("radio",21)}显控动态</h2>
+      <div class="section-bar feed-bar"><h2>${icon("radio",21)}${profile?"同行动态":"显控动态"}</h2>
         <span class="updated">${activeFilter()?rows.length+" 条":stamp(data.updated)+" 更新"}</span>
         ${lensTabs()}
       </div>
@@ -202,7 +212,7 @@ function catalogPage() {
     <div class="section-bar"><h2>产品与版本跟踪</h2>${actionLink(toPro({company:state.company}),"显控动态","soft")}</div>
     <p class="hint">只对比厂商公开页面。首次采集建立基线，之后新出现的名称列为目录变化。旧版本重新上架、改名也可能触发，日期不代表首发。</p>
     ${companyLinks("catalog")}
-    <div class="panel catalogue-log"><h3>近 45 天新出现的条目</h3>
+    <div class="panel catalogue-log"><div class="section-bar"><h3>近 45 天新出现的条目</h3><button class="text-button" data-rss-file="versions.xml">${icon("rss",16)} 复制 RSS</button></div>
       ${changes.length?changes.map(x=>`<p>${esc(x.day)} · ${esc(brandName(x.company))} · ${esc(x.name)} · ${esc(x.names.join("、"))}</p>`).join(""):
         '<p>还没有检测到新增条目。以下是目前可核对的目录。</p>'}</div>
     ${["软件版本","固件目录","产品目录"].map(kind=>{
@@ -219,6 +229,8 @@ function catalogPage() {
 }
 function catalogNote(c) {
   if(c.id==="nova-lct" && c.values.some(v=>v.includes("5.9.4"))) return `<p class="catalog-note"><b>V5.9.4 现场提醒</b> 下发配置文件时会一并下发低延迟状态。曾单独开启过的箱体，应在操作后逐一复核。<a href="https://mirror.novastar.wiki/NovaLCT%20V5.9.4%20Release%20Notes.pdf#page=28" ${external}>英文说明镜像，第 28 页</a></p>`;
+  if(c.id==="brompton-soft") return `<p class="catalog-note">请分开核对稳定版与 Beta 测试版。各版适用的处理器和接收卡可能不同，升级前请先阅读对应发布说明。</p>`;
+  if(c.id==="nova-vmp" && c.values.some(v=>v.includes("V1.5.1"))) return `<p class="catalog-note"><b>V1.5.1 升级前</b> 发布说明要求配套控制器版本，较旧的控制器固件可能需要分步升级。先按型号核对升级路径。<a href="https://coex.novastar.wiki/en/Solution/en/Release-Note" ${external}>版本说明与兼容表</a></p>`;
   if(c.id==="color-setting" && c.values.includes("LEDSetting V2.6")) return `<p class="catalog-note"><b>V2.6 更新说明</b> 列有 HCF10 等接收卡适配、固件管理、智能伽马表测量及四维色彩校正。<a href="https://www.colorlightinside.com/product/download/381" ${external}>查看原文</a></p>`;
   return "";
 }
@@ -337,7 +349,7 @@ function downloadText(filename,text,type){
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 function feedOptions(){
-  const feeds=[["专业显控","control.xml"],["新品发布","products.xml"],["技术进展","technology.xml"],
+  const feeds=[["专业显控","control.xml"],["产品与软件目录变化","versions.xml"],["新品发布","products.xml"],["技术进展","technology.xml"],
     ...data.control.primary.map(k=>[brandName(k),"feeds/"+k+".xml"]),
     ...Object.entries(data.desks).map(([k,d])=>[d.name,"feeds/"+k+".xml"])];
   return `<h3>按专题或公司订阅</h3>
@@ -358,14 +370,19 @@ function minePage(){
   if(tab==="clips")return controls+`<div class="columns"><section class="feed panel" id="feed">
     <div class="section-bar"><h2>选题夹</h2>${clips.length?'<button class="soft" data-packet>导出 Markdown</button>':""}</div>
     <p class="hint">打开资讯详情，选择“加入选题夹”。可把多个案例、原文和待核问题整理成一份写作资料。内容仅保存在本机。</p>
+    <div class="studio-entry"><div><b>从读者问题到专栏初稿</b><p>带入本机选中的报道，查读者需求，写作并复制排版正文。</p></div><a class="primary" href="column/" ${external}>打开写作台</a></div>
     ${clips.length?clips.map(e=>article(getStory(e.id),{compact:true,pro:true})).join(""):placeholder("还没有素材","先挑一个要解决的问题，再选择相关报道。")}
     </section><aside>${deskPanel()}${studyPanel()}</aside></div>`;
   const selected=universe.filter(e=>follows.some(f=>matchesWatch(e,f)));
+  const additions=data.control.catalogs.flatMap(c=>c.changes.filter(x=>follows.some(f=>
+    (f.type==="company" && f.id===c.company) || (f.type==="desk" && f.id==="cards") ||
+    (f.type==="q" && normalized(x.names.join(" ")).includes(normalized(f.id))))).map(x=>({c,x})));
   return controls+`<div class="columns"><section class="feed panel" id="feed">
     <div class="section-bar"><h2>关注动态</h2>${follows.some(x=>x.type!=="q")?'<button class="soft" data-opml>导出 OPML</button>':""}</div>
     <p class="hint">符合任一关注条件的资讯会出现在这里，同一事件只出现一次。关注保存在本机，刷新页面获取新动态。OPML 可把公司和专题订阅导入阅读器，关键词只在本站过滤。</p>
     <div class="applied">${follows.map(({type,id})=>`<button data-follow="${type}" data-key="${esc(id)}" title="取消关注">${esc(followName({type,id}))} ${icon("close",14)}</button>`).join("")}</div>
     <form id="watch-form"><input name="term" placeholder="关注关键词，如 低延迟 或 VWC3" maxlength="60" required aria-label="关注关键词"><button class="primary">添加</button></form>
+    ${additions.length?`<div class="catalogue-log"><h3>关注的目录有变化</h3>${additions.map(({c,x})=>`<p>${esc(x.day)} · ${actionLink({view:"catalog",company:c.company},esc(brandName(c.company)))} · ${esc(x.names.join("、"))}</p>`).join("")}</div>`:""}
     ${selected.length?timeList(selected):`<div class="empty"><h3>${follows.length?"暂时没有匹配的报道":"从公司或专题开始"}</h3><p>也可以直接添加关键词。</p>${actionLink({view:"topics"},"选择专题","soft")}</div>`}
     </section><aside>${companyPanel()}${deskPanel()}${studyPanel()}</aside></div>`;
 }
@@ -385,7 +402,7 @@ function handleSpecial(event,el) {
   } else if ("packet" in a) downloadText("LEDHOT-"+today+".md",clipMarkdown(),"text/markdown;charset=utf-8");
   else if ("opml" in a) downloadText("LEDHOT.opml",opml(),"text/xml;charset=utf-8");
   else if ("copyRss" in a) copyText(data.site+$("#rss-select").value,"订阅地址已复制");
-  else if (a.rssFile) copyText(data.site+a.rssFile,"专题 RSS 已复制");
+  else if (a.rssFile) copyText(data.site+a.rssFile,"订阅地址已复制");
   else if ("copyList" in a) copyText([data.desks[state.desk].name,...data.desks[state.desk].checks.map(x=>"□ "+x)].join("\n"),"已复制核对清单");
   else if ("example" in a) {
     a.example.split(",").forEach((v,i)=>$("#"+["box-w","box-h","depth","frame"][i]).value=v);updateLab();
@@ -400,7 +417,7 @@ function handleSpecial(event,el) {
   return true;
 }
 function changeSpecial(el) {
-  if(el.id==="company") navigate({company:el.value},{scroll:true});
+  if(el.id==="company") navigate({company:el.value,peers:data.control.primary.includes(el.value)?state.peers:""},{scroll:true});
   else if(el.id==="rss-select") $(".rss-custom").textContent=data.site+el.value;
   else if(["box-w","box-h","depth","frame"].includes(el.id)) updateLab();
   else return false;
