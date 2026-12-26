@@ -77,6 +77,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 2. 在 **Actions** 中启用工作流，手动运行 **Publish LEDHOT**。公开项目使用标准 Linux runner，部署到对应的 GitHub Pages 项目地址。独立域名需要另行配置 `SITE_URL`。
 3. 成功后检查 **window、build、deploy、archive** 四个任务，再用 `python tools/check_site.py --url https://你的账号.github.io/仓库名/` 验证。Fork 后需检查定时触发是否已启用。
 
+仓库管理者可双击 [Refresh-Public-Site.cmd](Refresh-Public-Site.cmd) 手动刷新**公网**。它使用 GitHub CLI 触发远端已有的采集与发布，随后核对公网版本。不会推送本机修改或稿件。只想在本地查看时，请用上方的本机研究台。
+
 贡献入口见 [CONTRIBUTING.md](CONTRIBUTING.md)。新增一个来源时，请带上真实的公开入口、可核对的日期和可离线复跑的解析测试。
 
 ## 致谢与许可
