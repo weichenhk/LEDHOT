@@ -395,6 +395,28 @@
       "HDSet V4.0.39.16"
     ]
   },
+  "kommander-t": {
+    "changes": [],
+    "known": [
+      "kapollo智慧管理平台(移动端)v2.10",
+      "kommandert0_v7.0.105(国事版)",
+      "kommandert0_v8.2.149",
+      "kommandert1_v7.0.105(国事版)",
+      "kommandert1_v8.2.149",
+      "kommandert3_v7.0.105(国事版)",
+      "kommandert3_v8.2.149"
+    ],
+    "since": "2026-12-26",
+    "values": [
+      "Kommander T0_V7.0.105（国事版）",
+      "Kommander T1_V7.0.105（国事版）",
+      "Kommander T3_V7.0.105（国事版）",
+      "Kommander T0_V8.2.149",
+      "Kommander T1_V8.2.149",
+      "Kommander T3_V8.2.149",
+      "Kapollo智慧管理平台 (移动端) V2.10"
+    ]
+  },
   "kystar-card": {
     "changes": [],
     "known": [
