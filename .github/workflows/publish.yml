@@ -1,0 +1,108 @@
+name: Publish LEDHOT
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "37 */2 * * *"
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: "python -m pip install --only-binary=:all: -r requirements.txt"
+      - name: Check logic and client syntax
+        run: |
+          python -m unittest discover -s tests -v
+          node --check web/app.js
+      - name: Load the last published index
+        run: |
+          mkdir -p .cache
+          repository="https://github.com/$GITHUB_REPOSITORY.git"
+          previous="$(git ls-remote --heads "$repository" refs/heads/data)"
+          if [[ -n "$previous" ]]; then
+            git fetch --no-tags --depth=1 "$repository" refs/heads/data
+            git show FETCH_HEAD:reports.json > .cache/reports.json
+          fi
+      - name: Collect and build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [[ -z "$SITE_URL" ]]; then unset SITE_URL; fi
+          python -m ledhot.build
+          python tools/check_site.py
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+          retention-days: 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports
+          path: .cache/reports.json
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: build
+    timeout-minutes: 8
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  archive:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Switch to the data branch
+        run: |
+          previous="$(git ls-remote --heads origin refs/heads/data)"
+          if [[ -n "$previous" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/data
+            git switch -c data FETCH_HEAD
+          else
+            git switch --orphan data
+          fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: reports
+          path: .
+      - name: Keep changed public metadata only
+        run: |
+          test -s reports.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- reports.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh LED headline index'
+            git push origin HEAD:refs/heads/data
+          fi
