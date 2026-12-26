@@ -51,6 +51,30 @@
       "会议录播摄像系统"
     ]
   },
+  "brompton-soft": {
+    "changes": [],
+    "known": [
+      "tesseraprocessorsoftware3.2.6",
+      "tesseraprocessorsoftware3.3.1",
+      "tesseraprocessorsoftware3.3.2",
+      "tesseraprocessorsoftware3.4.9",
+      "tesseraprocessorsoftware3.5.1",
+      "tesseraprocessorsoftware3.5.2",
+      "tesseraprocessorsoftware3.5.4beta3",
+      "tesseraprocessorsoftware3.6beta1"
+    ],
+    "since": "2026-12-26",
+    "values": [
+      "Tessera Processor Software 3.5.2",
+      "Tessera Processor Software 3.5.4 BETA 3",
+      "Tessera Processor Software 3.6 BETA 1",
+      "Tessera Processor Software 3.5.1",
+      "Tessera Processor Software 3.4.9",
+      "Tessera Processor Software 3.3.2",
+      "Tessera Processor Software 3.3.1",
+      "Tessera Processor Software 3.2.6"
+    ]
+  },
   "color-model": {
     "changes": [],
     "known": [
@@ -435,6 +459,22 @@
       "UltraRes L Series",
       "Luminate Ultra W Series",
       "Mantis Series New"
+    ]
+  },
+  "mooncell-card": {
+    "changes": [],
+    "known": [
+      "a308",
+      "a708/a75e/a712/a716",
+      "c10s/c12s",
+      "l4spro/l8s/a10x/m10d"
+    ],
+    "since": "2026-12-26",
+    "values": [
+      "L4S Pro/L8S/A10X/M10D",
+      "A708/A75E/A712/A716",
+      "A308",
+      "C10S/C12S"
     ]
   },
   "nova-card": {
