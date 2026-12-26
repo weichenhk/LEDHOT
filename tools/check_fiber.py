@@ -97,9 +97,13 @@ def exercise(browser, url, width, shots):
                   "逐口分箱", "不含备份", "报价", "HCF10 · 待确认", "XA100 OPT · 待确认", "不能套用"):
         assert value in text, value
     for path in ("/10g/10g-capacity.webp", "#why-choose-10g", "#specifications", "#receiving-card",
-                 "/technology/15622.html", "3_1798164536.jpg", "4_1798164586.jpg"):
+                 "/technology/15622.html", "OutputCard#interface"):
         link = tool.locator(f'a[href$="{path}"]').first
         assert link.get_attribute("href") in text and link.get_attribute("target") == "_blank", path
+    assert "support.colorlightinside.com" not in text and "图 3" in text and "图 4" in text
+    for figure in ("图 3", "图 4"):
+        link = tool.locator("table a").filter(has_text=figure)
+        assert link.get_attribute("href").endswith("/technology/15622.html")
     if shots:
         (shots / f"fiber-{width}-checklist.txt").write_text(text, encoding="utf-8", newline="\n")
 
@@ -111,6 +115,27 @@ def exercise(browser, url, width, shots):
     el("#theme").click()
     expect(el("html")).to_have_attribute("data-theme", "dark")
     snap("dark")
+    # Two optical links have enough pixels, but fit only 24 of the 25 whole cabinets.
+    size("wall", 5120, 2560)
+    size("box", 1024, 512)
+    el("#frame").select_option("60")
+    el("#depth").select_option("8")
+    expect(el("#pixel-limit")).to_contain_text("至少 2 个")
+    expect(el("#box-limit")).to_contain_text("至少 3 个")
+    packed = copy("[data-copy-fiber]")
+    assert "共 25 箱" in packed and "最多 12 整箱" in packed and "整箱不跨口 · 至少 3 个" in packed
+    size("wall", 6144, 3072)
+    expect(el("#box-limit")).to_contain_text("至少 3 个")
+    expect(el(".board-alert")).to_contain_text("17,694,720 像素。整屏总量已超出单板上限")
+    size("wall", 5120, 2560)
+    expect(el(".board-alert")).to_have_count(0)
+    el("#depth").select_option("12")
+    expect(wall).to_contain_text("13,194,440")
+    el("#depth").select_option("8")
+    el("#box-w").fill("1023")
+    expect(el("#box-limit")).to_contain_text("无法整箱拼齐")
+    size("box", 5120, 2560)
+    expect(el("#box-limit")).to_contain_text("单口放不下一箱")
     # Exactly one port, then one pixel-wide column beyond that port.
     for hz, row in [(60, [6597, 4947, 4398]), (120, [3298, 2473, 2199])]:
         el("#frame").select_option(str(hz))
@@ -130,7 +155,7 @@ def exercise(browser, url, width, shots):
     second = copy("[data-copy-list]")
     assert "2473×3000" in second and "至少 3 个" in second and "8,294,400" not in second
 
-    for field, target, stable in [("wall-w", wall, box), ("box-h", box, wall)]:
+    for field, target, stable in [("wall-w", wall, box), ("box-h", box, el("#pixel-limit"))]:
         original = el("#" + field).input_value()
         previous = stable.inner_text()
         for bad in ("", "0", "-1", "32769", "2.5"):

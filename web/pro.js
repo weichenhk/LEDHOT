@@ -316,9 +316,8 @@ const fiberSources={
   chart:["Max Loading Capacity per 10G Fiber","https://coex.novastar.wiki/10g/10g-capacity.webp"],
   xa:["XA100 OPT · Specifications / Maximum Resolution","https://coex.novastar.wiki/en/RV-Card/XA100-OPT#specifications"],
   orientation:["方案页 · Receiving Card","https://coex.novastar.wiki/en/Solution/10G-Solution#receiving-card"],
-  hcf:["HCF10 · Massive Single-Card Loading Capacity / Ultra-High Bandwidth","https://en.colorlightinside.com/news/technology/15622.html"],
-  fig3:["图 3 · P0.6 · 12 bit · 960×540 · 60 Hz","https://support.colorlightinside.com/uploads/%E5%9B%BE3_1798164536.jpg"],
-  fig4:["图 4 · P0.7 · 12 bit · 768×432 · 120 Hz","https://support.colorlightinside.com/uploads/%E5%9B%BE4_1798164586.jpg"]
+  board:["MX_4×10G SFP+ 输出板 · Interface","https://coex.novastar.wiki/en/Sub-Card/MX_4%C3%9710GSFP+OutputCard#interface"],
+  hcf:["HCF10 · Massive Single-Card Loading Capacity / Ultra-High Bandwidth","https://en.colorlightinside.com/news/technology/15622.html"]
 };
 const fiberLink=(key,label)=>`<a href="${fiberSources[key][1]}" ${external}>${label}</a>`;
 const fiberFields=["box-w","box-h","depth","frame","wall-w","wall-h"];
@@ -362,8 +361,8 @@ function fiberTool(){
     <div class="comparison"><table aria-label="两款接收卡的单卡带载和直连条件">
       <thead><tr><th scope="col">对照项</th><th scope="col">诺瓦 XA100 OPT</th><th scope="col">卡莱特 HCF10</th></tr></thead>
       <tbody>
-        <tr><th scope="row">单卡<br>60 Hz</th><td>PWM 驱动 IC<br>8 / 10 bit 为 1024×512<br>12 bit 为 620×512</td><td>12 bit 为 960×540<br>${fiberLink("fig3","图 3 · P0.6")}</td></tr>
-        <tr><th scope="row">单卡<br>120 Hz</th><td>所引规格未列，需确认</td><td>12 bit 为 768×432<br>${fiberLink("fig4","图 4 · P0.7")}</td></tr>
+        <tr><th scope="row">单卡<br>60 Hz</th><td>PWM 驱动 IC<br>8 / 10 bit 为 1024×512<br>12 bit 为 620×512</td><td>12 bit 为 960×540<br>${fiberLink("hcf","原文图 3 · P0.6")}</td></tr>
+        <tr><th scope="row">单卡<br>120 Hz</th><td>所引规格未列，需确认</td><td>12 bit 为 768×432<br>${fiberLink("hcf","原文图 4 · P0.7")}</td></tr>
         <tr><th scope="row">待核条件</th><td>${fiberLink("orientation","方案页 Receiving Card")}另写 512×1024，未绑定同一工况，不能据此认定可旋转。</td><td>8 / 10 bit 单卡带载待核。单光口最高 650 万像素，未注明位深和帧率。</td></tr>
         <tr><th scope="row">直连示例</th><td>MX2000 Pro 或 MX6000 Pro 配 MX_4×10G SFP+ 输出板。箱体间可用光纤或短距 DAC。</td><td>U3 Max 直连 HCF10，该段可省去外置光电转换器。</td></tr>
       </tbody>
@@ -379,6 +378,18 @@ function dimensionDiagram(w,h,limits,name,scale){
     ${rect(a,b,"#e0e7f5")}${rect(w,h,"#e97432")}${rect(Math.min(w,a),Math.min(h,b),"#6087f7")}${rect(a,b,"none","#224bb0")}
    </svg><small>${w>a?`宽超 ${w-a} 列`:`宽余 ${a-w} 列`} · ${h>b?`高超 ${h-b} 行`:`高余 ${b-h} 行`}</small>`;
 }
+function wholeBoxLimit(w,h,wallW,wallH,capacity){
+  if(wallW%w || wallH%h){
+    return ["无法整箱拼齐",`整屏 ${wallW}×${wallH} 无法按 ${w}×${h} 的完整箱体铺满。请核对实际行列和异形箱。`];
+  }
+  const cols=wallW/w, rows=wallH/h, boxes=cols*rows;
+  const perPort=Math.floor(capacity/(w*h));
+  if(!perPort)return ["单口放不下一箱","一只箱体的像素已超过单口上限，须另核分区与接线。"];
+  return [
+    `至少 ${Math.ceil(boxes/perPort)} 个主用发送光口`,
+    `${cols} 列 × ${rows} 行，共 ${boxes} 箱。按像素预算，每口最多 ${perPort} 整箱。`
+  ];
+}
 function calculate(w,h,bits,hz,wallW,wallH){
   const valid=(x,y)=>[x,y].every(n=>Number.isInteger(n)&&n>=1&&n<=32768);
   const number=n=>n.toLocaleString("zh-CN");
@@ -390,19 +401,30 @@ function calculate(w,h,bits,hz,wallW,wallH){
     return {wall:message,card:message,checklist:""};
   }
 
-  // Only the wall pixel count enters the lower bound. No box packing or failover.
-  let wall=error("整屏"),card=error("箱体"),ports="",receivers=[];
-  const boundary="仅按总像素算下限，不含备份。逐口分箱后可能需要更多光口。板卡和画布仍须核对，主控台数和报价待定。";
+  let wall=error("整屏"),card=error("箱体"),ports="",packing=[],board="",receivers=[];
+  const boundary="仅估主用端口下限，不含备份。逐口分箱、串接、接收卡适配和画布仍须核对，实际可能需要更多光口。";
   const colorPort="卡莱特 HCF10 介绍仅列单光口最高 650 万像素，未注明位深和帧率，不能套用 COEX 口数。";
   if(valid(wallW,wallH)){
     const total=wallW*wallH, count=Math.ceil(total/capacity);
+    // Use the board-wide specification, never the 1G receiver table next to it.
+    const boardCap=bits===12?13194440:17694720;
+    const over=hz===60&&total>boardCap;
+    const tooWide=wallW>16384||wallH>16384;
+    board=hz===60?`${bits} bit、60 Hz 时单板最多 ${number(boardCap)} 像素。${over?"整屏总量已超出单板上限。":""}`:
+      "单板总量表未列 120 Hz，不能凭四个接口判断一块板够用。";
+    if(tooWide)board+="整屏宽或高超过单板 16,384 像素的边长上限。";
     const minimum=`至少 ${count} 个主用发送光口`;
     const arithmetic=`${number(total)} 像素 ÷ ${number(capacity)} 像素/口，向上取整`;
-    ports=`诺瓦 COEX · ${minimum}。${arithmetic}。`;
-    wall=`<h3>诺瓦 COEX <strong>${minimum}</strong></h3>
-      <p>${arithmetic}。${fiberLink("chart",mode+" 单口原图")}</p>
+    ports=`诺瓦 COEX · 按总像素，${minimum}。${arithmetic}。`;
+    if(valid(w,h))packing=wholeBoxLimit(w,h,wallW,wallH,capacity);
+    wall=`<h3>诺瓦 COEX · ${mode} ${fiberLink("chart","单口原图")}</h3>
+      <div class="port-limits"><div id="pixel-limit"><b>按总像素</b><strong>${minimum}</strong>
+      <p>${arithmetic}。</p></div>
+      <div id="box-limit"><b>整箱不跨口</b><strong>${packing[0]||"请核对箱体尺寸"}</strong>
+      ${packing.length?`<p>${packing[1]}</p>`:""}</div></div>
       ${bits===8 && hz===60?'<p class="hint">此档正文写 650 万，按图中 659.7 万试算。</p>':""}
-      <p>${boundary}</p><p class="hint">${colorPort} ${fiberLink("hcf","原文")}</p>`;
+      <p class="${over||tooWide?"board-alert":"hint"}">${fiberLink("board","以 MX_4×10G SFP+ 输出板为例")}，${board}</p>
+      <p>${boundary}主控台数和报价待定。</p><p class="hint">${colorPort} ${fiberLink("hcf","原文")}</p>`;
   }
   if(valid(w,h)){
     const nova=hz===60?[bits===12?620:1024,512]:null;
@@ -431,7 +453,7 @@ function calculate(w,h,bits,hz,wallW,wallH){
     const hcfNote=`厂商图示为 12 bit、${figure.join("×")}、${hz} Hz。`+
       (color?"":`${bits} bit 单卡带载未确认，${w>figure[0]||h>figure[1]?"目标也超过图示尺寸":"不能沿用图示尺寸"}。`);
     const xa=compare("XA100 OPT",nova,xaNote,fiberLink("xa","规格表")+(portrait?" · "+fiberLink("orientation","方案页"):""));
-    const hcf=compare("HCF10",color,hcfNote,hz===60?fiberLink("fig3","图 3 · P0.6"):fiberLink("fig4","图 4 · P0.7"));
+    const hcf=compare("HCF10",color,hcfNote,fiberLink("hcf",hz===60?"原文图 3 · P0.6":"原文图 4 · P0.7"));
     card=`<h3>用一只箱体试算</h3>
       <p>${w}×${h}，共 ${number(w*h)} 像素 · ${mode}</p>
       <div class="rect-compare${Boolean(nova)!==Boolean(color)?" single":""}">${xa}${hcf}</div>
@@ -441,20 +463,22 @@ function calculate(w,h,bits,hz,wallW,wallH){
   const checklist=ports && receivers.length ? [
     "10G 光纤直连 · 项目核对清单","项目 ______　核对人 ______　日期 ______",
     `整屏 ${wallW}×${wallH}，单箱 ${w}×${h}（${number(w*h)} 像素）。视频 ${mode}，屏体刷新率另核。`,
-    "",ports,boundary,"COEX 按单口原图计算，8 bit、60 Hz 的正文为 650 万，图中为 659.7 万。",colorPort,
+    "",ports,"整箱不跨口 · "+packing.join("。"),"以 MX_4×10G SFP+ 输出板为例，"+board,boundary+"主控台数和报价待定。",
+    "COEX 按单口原图计算，8 bit、60 Hz 的正文为 650 万，图中为 659.7 万。",colorPort,
     "","单箱按一张卡、固定宽高对照，尺寸在范围内不保证兼容。",...receivers,"",
     "□ 分厂家确认主控、输入输出板、固件版本和信号格式，索取目标工况的单口与单卡带载表。",
     "□ 检查箱体、驱动 IC、扫描方式和 HUB。画出每个主备口的分箱和接线，复核画布与逐串负载。",
     "□ 逐段核对光模块、光纤类型与距离、跳线和备份。旧网线箱体是否仍需转换器？",
     `□ 在目标链路验证 ${mode} 实际生效，检查映射、断链切换与恢复，再确认物料。`,
     "","厂商资料 · 2026-12-26 核对，未做同台实测",
-    ...Object.values(fiberSources).map(([name,url])=>name+"　"+url)
+    ...Object.values(fiberSources).map(([name,url])=>name+"　"+url),
+    "HCF10 原文单卡小节中的两张配图均标 12 bit。图 3 为 P0.6、960×540、60 Hz，图 4 为 P0.7、768×432、120 Hz。"
   ].join("\n"):"";
   return {wall,card,checklist};
 }
 function updateLab(changed=""){
   const result=calculate(...fiberValues().map(Number));
-  if(!changed.startsWith("box-")) $("#port-result").innerHTML=result.wall;
+  $("#port-result").innerHTML=result.wall;
   if(!changed.startsWith("wall-")) $("#capacity-result").innerHTML=result.card;
 }
 function topicPage(){
@@ -489,9 +513,10 @@ function topicPage(){
        ${versionPanel()}${deskPanel()}${studyPanel()}
       </aside></div></section>`;
 }
+const clipLabel=on=>icon(on?"check":"copy",16)+(on?"已加入选题夹":"加入选题夹");
 function clipButton(e) {
   const on=clips.some(c=>c.id===e.id);
-  return `<button class="soft" data-clip="${esc(e.id)}" aria-pressed="${on}">${icon(on?"check":"copy",16)}${on?"已加入选题夹":"加入选题夹"}</button>`;
+  return `<button class="soft" data-clip="${esc(e.id)}" aria-pressed="${on}">${clipLabel(on)}</button>`;
 }
 function clipMarkdown(){
   const clean=s=>String(s||"").replace(/[\r\n]+/g," ").replace(/[\\<>\[\]*_]/g,"\\$&");
@@ -586,7 +611,12 @@ function handleSpecial(event,el) {
     const e=getStory(a.clip),has=clips.some(c=>c.id===a.clip);
     clips=has?clips.filter(c=>c.id!==a.clip):[e,...clips];
     const ok=memory.write("clips",clips);
-    el.outerHTML=clipButton(e);
+    // The same story can be shown both in a timeline and the open dialog.
+    for(const button of all("[data-clip][aria-pressed]")){
+      if(button.dataset.clip!==a.clip)continue;
+      button.setAttribute("aria-pressed",String(!has));
+      button.innerHTML=clipLabel(!has);
+    }
     if(state.view==="saved") container.innerHTML=minePage();
     toast(ok?(has?"已移出选题夹":"已保存到“我的 · 选题夹”"):"存储空间不足，刷新后会丢失");
   } else if ("packet" in a) downloadText("LEDHOT-"+today+".md",clipMarkdown(),"text/markdown;charset=utf-8");
