@@ -125,8 +125,30 @@ function pathFor(params) {
   // A file: document cannot use pushState to change from the file to its directory.
   return location.protocol === "file:" ? "index.html" : "./";
 }
+// Keep the reader's place on this history entry, never in a shared link.
+function readingPosition() {
+  return {
+    count, activeSlide, filtersOpen,
+    undated: !!$(".at-undated[open]"),
+    expanded: all(".at-event[data-identity] details[open]")
+      .map(el=>el.closest("[data-identity]").dataset.identity)
+  };
+}
+function reopenMovements(position) {
+  const undated=$(".at-undated");
+  if(undated && position?.undated)undated.open=true;
+  if(!position?.expanded?.length)return;
+  for(const entry of all(".at-event[data-identity]")) {
+    const detail=entry.querySelector(".at-content > details");
+    if(detail && position.expanded.includes(entry.dataset.identity))detail.open=true;
+  }
+}
+function rememberPage() {
+  history.replaceState({...history.state,position:readingPosition()},"");
+}
 function navigate(patch, {fresh=false,scroll=false,replace=false}={}) {
   const next = { ...(fresh ? {} : state), story:"", ...patch };
+  if(!replace)rememberPage();
   if (D.open) D.close();
   history[replace ? "replaceState" : "pushState"]({}, "", pathFor(next));
   state=route();
@@ -135,10 +157,36 @@ function navigate(patch, {fresh=false,scroll=false,replace=false}={}) {
   render();
   if (scroll) window.scrollTo(0,0);
 }
-const normalized = t => t.normalize("NFKC").toLowerCase().replace(/[\s./_‐—-]+/g,"");
-const searchable = e => normalized([e.title,e.summary,e.category,...e.tags,...(e.control?.companies||[]).map(c=>data.control.brands[c]),...e.reports.flatMap(r=>[r.title,sourceName(r.source)])].join(" "));
+// Keep dotted numbers and slash lists intact. A literal term cannot span two fields.
+const searchForm = (s,separator) => String(s??"").normalize("NFKC").toLowerCase()
+  .replace(/(?<![a-z\d.])\d{1,3}(?:,\d{3})+(?!\d)/g,n=>n.replaceAll(",",""))
+  .replace(/\b(micro|mini)[\s_‐‑–—-]+led\b/g,"$1led")
+  .replace(/[\s_‐‑–—-]+/g,(gap,i,t)=>/\d/.test(t[i-1])&&/\d/.test(t[i+gap.length])?"-":separator);
+const searchText = s => searchForm(s,"");
+// Preserve word starts as well as compact compound names. "Cree" must not
+// match the middle of "Screens", even when the same title contains "LED".
+const searchFields = values => values.map(s=>{
+  const words=searchForm(s," ");
+  return words.includes(" ")?words+" "+words.replaceAll(" ",""):words;
+}).join(" ");
+function searchTerms(q) {
+  return q.normalize("NFKC").replace(/\b(micro|mini)\s+led\b/gi,"$1led")
+    .split(/\s+/).map(searchText).filter(w=>/[\p{L}\p{N}]/u.test(w)).map(w=>{
+    const literal=w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    // 2.6 is neither the tail of 2.2.6 nor the start of 2.60. VP8 is not VP8000M.
+    const start=/^\d/.test(w)?"(?<!\\d|\\d\\.)":/^[a-z]{4,}$/.test(w)?"(?<![a-z])":"";
+    return new RegExp(start+literal+(/\d$/.test(w)?"(?!\\d|\\.\\d)":""));
+  });
+}
+const hasTerms = (text,terms) => terms.length>0 && terms.every(t=>t.test(text));
+const searchable = e => searchFields([
+  e.title,e.summary,e.category==="新品发布"?"产品动态":e.category,e.badge,...e.tags,
+  ...(e.references||[]).map(([label])=>label),
+  ...(e.control?.companies||[]).flatMap(co=>[data.control.brands[co],atlasCo(co)?co:""]),
+  ...e.reports.flatMap(r=>[r.title,sourceName(r.source)])
+]);
 const queryIndex = new Map(universe.map(e=>[e.id,searchable(e)]));
-function matches(e) {
+function matches(e,terms) {
   const { q,category,source,topic,range,language } = state;
   if (category && category !== e.category) return false;
   if (topic && !e.tags.includes(topic)) return false;
@@ -148,15 +196,49 @@ function matches(e) {
     return (!source || r.source === source) && (!language || (language==="official" ? s?.kind==="厂商官网" : s?.language===language));
   })) return false;
   if (!q) return true;
-  const text = queryIndex.get(e.id) || searchable(e);
-  return q.split(/\s+/).every(term => text.includes(normalized(term)));
+  return hasTerms(queryIndex.get(e.id)||searchable(e),terms);
+}
+function searchSections(q,terms) {
+  const match=values=>hasTerms(searchFields(values),terms);
+  const catalog=catalogMatches(match,q), chart=atlasMatches(match);
+  const items=catalog.reduce((n,c)=>n+c.values.length,0);
+  const records=chart.lines.length+chart.events.length+chart.history.length+chart.relations.length;
+  const news=universe.filter(e=>hasTerms(queryIndex.get(e.id),terms)).length;
+  return {catalog,chart,items,records,news};
+}
+function searchLinks({catalog,chart,items,records,news},compact=false) {
+  const {view,q}=state;
+  const block=(target,label,example="")=>`<div class="search-scope">
+    ${actionLink({view:target,q},label+icon("right",14),"search-total")}${compact?"":example}</div>`;
+  const first=catalog[0];
+  const hit=label=>esc(label)+" "+icon("right",13);
+  const product=first?actionLink({view:"catalog",company:first.company,q},
+    hit(brandName(first.company)+" · "+first.values[0]),"search-hit"):"";
+  return `<div class="search-links${compact?" compact":""}" role="group" aria-label="其他栏目中的匹配">
+    ${view==="catalog"?"":block("catalog",`产品与版本 ${items} 项`,product)}
+    ${view==="atlas"?"":block("atlas",`公司图谱 ${records} 条`,atlasShortcuts(chart,hit))}
+    ${view==="home"?"":block("home",`全部资讯 ${news} 条`)}
+  </div>`;
+}
+function searchEmpty(related,valid) {
+  if(!valid)return placeholder("请输入文字或数字","可以搜索公司、型号或版本号。",true);
+  if(related.news)return `<div class="empty search-empty">当前筛选下没有匹配的资讯。${actionLink({view:"home",q:state.q},`查全部资讯（${related.news} 条）`)}</div>`;
+  if(related.items||related.records)return '<p class="search-empty">暂无匹配的资讯，可查看上方资料。</p>';
+  return placeholder("没有找到匹配内容","试试公司名、产品系列或其他关键词。",true);
 }
 function bookmark(e, label=false) {
   const on = isSaved(e.id), text = on ? "取消收藏" : "收藏";
   return `<button class="bookmark ${label?"soft":"tool"}" data-action="save" data-id="${esc(e.id)}" aria-pressed="${on}" title="${text}" aria-label="${text}">${icon("bookmark",18)}${label ? (on?"已收藏":"收藏") : ""}</button>`;
 }
-function category(e) {
-  return `<span class="category c${data.categories.indexOf(e.category)}">${esc(e.category)}</span>`;
+// Old bookmarks can outlive the edition in which they were saved.
+const badgeOf = e => e.badge || e.control?.stage || (e.category==="新品发布"?"产品动态":e.category);
+const dateOf = e => e.dateline || "报道日期 "+e.day;
+const dateLines = e => dateOf(e).split(" · ").map(part=>`<span>${esc(part)}</span>`).join("");
+function category(e,detail=false) {
+  // General news keeps the reader's category. The legacy product filter also
+  // includes exhibitions and updates, so its key must never label a story.
+  const label=detail||e.category==="新品发布"||e.badge==="版本待核"?badgeOf(e):e.category;
+  return `<span class="category c${data.categories.indexOf(e.category)}">${esc(label)}</span>`;
 }
 function linkToStory(e, content, cls="") {
   return `<a class="${cls}" href="${storyUrl(e.id)}" data-story="${esc(e.id)}">${content}</a>`;
@@ -173,10 +255,10 @@ function hero() {
   const e = stories.get(list[activeSlide]);
   const pos = activeSlide+1;
   return `<section class="hero slide-${pos}" aria-label="行业焦点" aria-roledescription="轮播图">
-    <div class="hero-top"><span class="focus-tag">${icon("bolt",14)} ${state.view==="control"?"显控焦点":"行业焦点"}</span><span>${esc(state.view==="control" ? (e.control?.stage || e.category) : e.category)} · ${e.day.slice(5).replace("-","/")}</span></div>
+    <div class="hero-top"><span class="focus-tag">${icon("bolt",14)} ${state.view==="control"?"显控焦点":"行业焦点"}</span><span>${esc(badgeOf(e))} · ${e.day.slice(5).replace("-","/")}</span></div>
     <div class="hero-body" aria-live="polite">
       <h2 class="${e.title.length>32?"long":""}">${linkToStory(e,esc(e.title).replace(/(\d+(?:\.\d+)? (?:米级|英寸|尼特)|(?:Micro|Mini) LED|4K COB|接收卡|10G 光纤直连|XA100 OPT|控制器|会议室)/g,'<span class="unit">$1</span>'))}</h2>
-      ${e.summary ? `<p>${esc(e.summary)}</p>` : `<p>${md(e.day)} · ${esc(sourceName(e.reports[0].source))}${e.tags.length?" · "+esc(e.tags.join(" / ")):""}</p>`}
+      ${e.summary ? `<p>${esc(e.summary).replace(/(\d+×\d+@\d+ Hz|\d+ bit)/g,'<span class="unit">$1</span>')}</p>` : `<p>${md(e.day)} · ${esc(sourceName(e.reports[0].source))}${e.tags.length?" · "+esc(e.tags.join(" / ")):""}</p>`}
     </div>
     <div class="hero-bottom">
       ${linkToStory(e,"查看详情"+icon("arrow",16),"hero-more")}
@@ -241,6 +323,9 @@ function subscribe() {
 function article(e,{compact=false,daily=false,pro=false}={}) {
   const report=e.reports[0];
   const more=e.reports.length>1;
+  const others=daily&&more?[...new Set(e.reports.slice(1).map(r=>sourceName(r.source)))]
+    .filter(name=>name!==sourceName(report.source)):[];
+  const coverage=(others.length?"另见 "+others.slice(0,2).join("、")+" · 共 ":"")+e.reports.length+" 篇报道";
   return `<article class="event ${compact?"compact":""}" data-article="${esc(e.id)}">
     <div class="event-inner">
       <div class="event-head">${pro && e.control?stageBadge(e):category(e)}
@@ -249,9 +334,10 @@ function article(e,{compact=false,daily=false,pro=false}={}) {
       ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : ""}
       ${pro ? angleLine(e) : ""}
       <div class="meta">
-        <time datetime="${esc(e.day)}" title="最近报道日期">${compact?esc(e.day.slice(5).replace("-","/")):esc(e.time || (daily?"":dayTag(e.day)))}</time>
+        <time datetime="${esc(e.day)}" title="${esc(dateOf(e))}">${esc(compact||e.dateline?.includes("最近报道日")?dateOf(e):e.time || (daily?"":dayTag(e.day)))}</time>
         <a class="original" href="${safeLink(report.url)}" title="在新窗口打开原文" ${external}>${esc(sourceName(report.source))} ${icon("external",12)}</a>
-        ${more ? linkToStory(e,`${e.reports.length} 篇报道`,"more-sources") : ""}
+        ${more ? linkToStory(e,esc(coverage),"more-sources") : ""}
+        ${state.view==="saved" && state.tab==="clips"?`<button class="text-button" data-clip="${esc(e.id)}" aria-label="移出选题夹　${esc(e.title)}">移出选题夹</button>`:""}
         <span class="row-tags">${pro && e.control?.companies?.length ? e.control.companies.slice(0,2).map(k=>actionLink(toPro({company:k}),esc(brandName(k)),"tag")).join("") : tags(e)}</span>
       </div>
     </div>
@@ -273,7 +359,10 @@ function filterRow() {
   const filters = [topic,source,language,range].filter(Boolean).length;
   return `<div class="filters">
     <div class="chips" role="group" aria-label="资讯分类">
-      ${["",...data.categories].map(c=>`<button data-category="${esc(c)}" aria-label="${esc(c||"全部")}" aria-pressed="${category===c}">${esc(c.slice(0,2)||"全部")}<span>${esc(c.slice(2))}</span></button>`).join("")}
+      ${["",...data.categories].map(c=>{
+        const label=c==="新品发布"?"产品动态":c||"全部";
+        return `<button data-category="${esc(c)}" aria-label="${esc(label)}" aria-pressed="${category===c}">${esc(label.slice(0,2))}<span>${esc(label.slice(2))}</span></button>`;
+      }).join("")}
     </div>
     <button class="filter-toggle" data-action="filter" aria-label="筛选" aria-expanded="${filtersOpen}">${icon("filter",16)}<span>筛选</span>${filters?` (${filters})`:""}</button>
   </div>
@@ -290,28 +379,35 @@ function feed() {
   const archive = view==="saved";
   const constrained = !!(q || topic || source || range || language || category);
   const base = archive ? saved.map(e=>stories.get(e.id)||e) : sort ? data.hot.map(id=>stories.get(id)) : q || source ? universe : data.events;
-  const list=base.filter(matches);
+  const terms=searchTerms(q);
+  const list=base.filter(e=>matches(e,terms));
+  const related=q&&!archive?searchSections(q,terms):null;
   const subset=list.slice(0,count);
-  const heading=archive?"我的收藏":q?"搜索结果":topic?topic:source?sourceName(source):sort?"本周热榜":"最新资讯";
+  const empty=()=>related?searchEmpty(related,terms.length):archive&&!constrained?
+    placeholder("还没有收藏","点击资讯右侧的书签图标，下次就能在这里找到它。"):
+    placeholder("没有找到符合条件的资讯","试试其他关键词，或放宽时间和来源限制。",true);
+  const heading=archive?"我的收藏":q?"资讯":topic?topic:source?sourceName(source):sort?"本周热榜":"最新资讯";
   const groups = sort || archive ? "" : [...groupBy(subset,"day")].map(([day,items])=>
     `<section class="group"><div class="day"><h3>${icon("calendar",15)}${md(day)}</h3>${dayTag(day)}<span></span></div>
      ${items.map(e=>article(e)).join("")}</section>`).join("");
   return `<section class="feed panel" id="feed">
+    ${related?`<div class="search-heading">
+      <button data-remove="q" title="移除关键词" aria-label="移除关键词 ${esc(q)}">${esc(q)} ${icon("close",13)}</button>
+      ${terms.length?followButton("q",q):""}</div>
+      ${searchLinks(related,list.length>1||!related.items&&!related.records)}`:""}
     <div class="section-bar feed-bar">
       <h2>${archive?icon("bookmark",21):q?icon("search",21):icon("radio",21)}${esc(heading)}</h2>
-      ${!constrained && !archive ? `<span class="updated" title="北京时间，每两小时尝试采集">${stamp(data.updated)} 更新</span>` : `<span class="updated">${list.length} 条</span>`}
+      ${!constrained && !archive ? `<span class="updated" title="每两小时尝试采集">北京时间 ${stamp(data.updated)} 更新</span>` : `<span class="updated">${list.length} 条</span>`}
       ${archive?"":`<div class="sort"><button data-sort="" aria-pressed="${!sort}">最新</button><button data-sort="hot" aria-pressed="${!!sort}">热门</button></div>`}
     </div>
     ${archive?'<p class="hint">收藏保存在当前浏览器，清除站点数据后会丢失。</p>':""}
-    ${(q||topic||source||range||language)?`<div class="applied">${[
-      ["q",q],["topic",topic],["source",source?sourceName(source):""],["range",range?`近 ${range} 天`:""],
+    ${(archive&&q||topic||source||range||language)?`<div class="applied">${[
+      ["q",archive?q:""],["topic",topic],["source",source?sourceName(source):""],["range",range?`近 ${range} 天`:""],
       ["language",({zh:"中文原文",en:"英文原文",official:"厂商官网"})[language]]
     ].filter(([,v])=>v).map(([k,v])=>`<button data-remove="${k}" title="移除条件">${esc(v)} ${icon("close",13)}</button>`).join("")}
     <button class="text-button" data-action="clear">清空</button></div>`:""}
-    ${q?followButton("q",q):""}${filterRow()}
-    ${!list.length ? archive && !constrained ? placeholder("还没有收藏","点击资讯右侧的书签图标，下次就能在这里找到它。") :
-      placeholder("没有找到符合条件的资讯","试试其他关键词，或放宽时间和来源限制。",true) :
-      groups || subset.map(e=>article(e,{compact:true})).join("")}
+    ${archive&&q&&terms.length?followButton("q",q):""}${filterRow()}
+    ${!list.length?empty():groups || subset.map(e=>article(e,{compact:true})).join("")}
     ${list.length>count ? `<button class="load" data-action="more">加载更多 ${icon("down",16)}<span>${count} / ${list.length}</span></button>`:
       list.length>0?`<div class="end">共 ${list.length} 条资讯</div>`:""}
   </section>`;
@@ -338,11 +434,14 @@ function daily() {
         </div>
       </div>
       <div class="digest-meta">
-        <span>${weekday(day)} · ${list.length} 条精选 · ${pubs.size} 家出版方</span>
-        <button class="text-button" data-action="copy-day">${icon("copy",15)}复制简报</button>
+        <span>${list.length} 条精选 · ${list.reduce((n,e)=>n+e.reports.length,0)} 篇报道 · ${pubs.size} 家出版方</span>
+        <div class="digest-actions">
+          <button class="text-button" data-action="copy-day">${icon("copy",15)}复制简报</button>
+          <button class="text-button" data-action="copy-day-short" title="仅保留当天的报道链接">复制短版</button>
+        </div>
       </div>
       ${list.map(e=>article(e,{daily:true})).join("")}
-      <p class="hint">按报道日期组稿，每期最多 8 条。有新报道时会更新，日期菜单仅列出有资讯的日子。</p>
+      <p class="hint">按最近报道日组稿，每期最多 8 条。出版方按全部关联报道去重，补充出处另列。多篇报道可能引用同一份材料。日期菜单只列有资讯的日子。</p>
     </section>
     <aside>${subscribe()}${trends()}</aside>
   </div>`;
@@ -409,11 +508,11 @@ function story(e) {
     return;
   }
   dialog(`<div class="story">
-    <div class="story-label">${category(e)}<span>${esc(e.day)}</span></div>
+    <div class="story-label">${category(e,true)}<div>${dateLines(e)}</div></div>
     <h2 id="dialog-title">${esc(e.title)}</h2>
     ${e.summary ? `<p class="story-note">${esc(e.summary)}</p>` : ""}
     <div class="story-tags">${tags(e,6)}</div>
-    <div class="line-buttons">${bookmark(e,true)}${clipButton(e)}<button class="soft" data-action="copy-story" data-id="${esc(e.id)}">${icon("link",16)}复制链接</button></div>
+    <div class="line-buttons">${bookmark(e,true)}${clipButton(e)}<button class="soft" data-action="copy-story" data-id="${esc(e.id)}">${icon("link",16)}复制本文链接</button></div>
     ${storyContext(e)}<div class="story-sources"><h3>相关报道 <small>${e.reports.length}</small></h3>
       ${e.reports.map(r=>`<a href="${safeLink(r.url)}" ${external} class="report">
         <div><span>${esc(sourceName(r.source))} · ${esc(sources.get(r.source)?.kind)} · ${esc(r.day)} ${esc(r.time)}</span><strong>${esc(r.title)}</strong></div>${icon("external",18)}</a>`).join("")}
@@ -423,8 +522,10 @@ function story(e) {
   </div>`);
 }
 function openStory(id) {
-  history.pushState({overlay:true},"",pathFor({...state,story:id}));
+  rememberPage();
+  history.pushState({overlay:true,position:history.state.position},"",pathFor({...state,story:id}));
   state=route();
+  document.title=titleOfPage();
   story(getStory(id));
 }
 function closeDialog() {
@@ -434,6 +535,7 @@ function closeDialog() {
     else {
       state.story="";
       history.replaceState({},"",pathFor(state));
+      document.title=titleOfPage();
     }
   }
 }
@@ -460,11 +562,18 @@ async function copyText(text,done) {
     else { dialog('<h2 id="dialog-title">请手动复制</h2>'); D.append(field); field.select(); }
   }
 }
-function copyDay() {
+function copyDay(short=false) {
   const day=state.day||days[0];
   const text=data.briefs[day].map((id,i)=>{
     const e=stories.get(id);
-    return [`${i+1}. ${e.title}`,e.summary,e.reports[0].url].filter(Boolean).join("\n");
+    if(short) {
+      const latest=e.reports.find(r=>r.day===e.day)||e.reports[0];
+      return `${i+1}. ${e.title}\n${dateOf(e)} · ${badgeOf(e)}\n${sourceName(latest.source)}  ${latest.url}`;
+    }
+    return [`${i+1}. ${e.title}`,`${badgeOf(e)} · ${dateOf(e)}`,e.summary,
+      ...e.reports.map(r=>`${sourceName(r.source)} · ${r.day}  ${r.url}`),
+      ...e.references.map(([name,url])=>`补充出处 · ${name}  ${url}`)
+    ].filter(Boolean).join("\n");
   }).join("\n\n");
   return copyText(`LEDHOT 每日简报 · ${day}\n\n${text}\n\n${data.site}?view=daily&day=${day}`,"已复制本期简报");
 }
@@ -485,7 +594,8 @@ function toggleSave(id) {
 }
 function render() {
   searchInput.value=state.q;
-  searchInput.placeholder=state.view==="atlas"?"查型号、业务或公司…":"搜索公司、技术…";
+  searchInput.placeholder="搜型号、版本、资讯…";
+  searchInput.setAttribute("aria-label","搜索资讯、公司、技术、型号和版本");
   all("nav a").forEach(a=>{
     if(a.dataset.view===(state.view==="catalog"?"control":state.view)) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
@@ -537,19 +647,27 @@ function endSearch() {
 function showResults() {
   const q = searchInput.value.trim();
   endSearch();
-  navigate({view:state.view==="atlas"?"atlas":"home",q},{fresh:true,scroll:true});
+  const {view,company}=state;
+  if(view==="home") navigate({q},{scroll:true});
+  else navigate(view==="catalog"?{view,company,q}:{view:view==="atlas"?"atlas":"home",q},{fresh:true,scroll:true});
 }
 $("#search").addEventListener("submit",e=>{e.preventDefault();showResults();});
 searchInput.addEventListener("search",()=>{if(!searchInput.value && state.q) showResults();});
-window.addEventListener("popstate",()=>{
+window.addEventListener("popstate",event=>{
   const old={...state,story:""};
   state=route();
   if (D.open) D.close();
   if (pathFor(old)===pathFor({...state,story:""})) {
+    document.title=titleOfPage();
     if (state.story) story(getStory(state.story));
     return;
   }
-  count=20; render();
+  const position=event.state?.position;
+  count=position?.count||20;
+  activeSlide=position?.activeSlide||0;
+  filtersOpen=!!position?.filtersOpen;
+  render();
+  reopenMovements(position);
 });
 D.addEventListener("close",()=>{
   if (!D.open) document.body.classList.remove("locked");
@@ -602,6 +720,7 @@ document.addEventListener("click",e=>{
     case "previous-day": navigate({day:days[days.indexOf(state.day||days[0])+1]});break;
     case "next-day": navigate({day:days[days.indexOf(state.day||days[0])-1]});break;
     case "copy-day": copyDay();break;
+    case "copy-day-short": copyDay(true);break;
     case "copy-story": copyText(stories.has(a.id)?data.site+storyUrl(a.id):getStory(a.id).reports[0].url,"链接已复制");break;
     case "copy-feed": copyText(data.site+a.file,"订阅地址已复制");break;
     case "search": openSearch();break;

@@ -5,6 +5,7 @@
       "https://www.ledinside.cn/news/20261225-63382.html"
     ],
     "title": "上影东方发布 10 米级 4K COB 电影屏",
+    "milestone": {"label": "发布会日期", "day": "2026-12-24"},
     "summary": "这块屏宽 10.24 米，点间距 2.5 毫米，由京东方珠海产线生产。它支持最高 144 Hz 刷新率和主动式 3D 放映。",
     "category": "新品发布",
     "feature": 17
@@ -16,6 +17,7 @@
       "https://www.ledinside.com/news/2026/12/2026_12_24_02"
     ],
     "title": "厦大红光 Micro LED 像素越小，效率反而越高",
+    "milestone": {"label": "论文发表日", "day": "2026-12-02"},
     "summary": "厦大披露，约 615 nm 下，器件从 30 μm 缩至 2.5 μm，峰值外量子效率由 13.2% 升至 21.5%。外媒报道的 25.7% 对应 610 nm。",
     "category": "技术进展",
     "feature": 11,
@@ -48,8 +50,8 @@
     "links": [
       "https://www.ledinside.cn/news/20261225-63387.html"
     ],
-    "title": "一周回顾｜Micro LED 走进车灯、微显示与影院",
-    "summary": "本周跟踪三类进展，涵盖自适应远光灯、智能眼镜微显示器和 LED 电影屏。",
+    "title": "一周回顾｜Micro LED 车灯与微显示、两款 LED 电影屏",
+    "summary": "车灯与微显示部分介绍 Micro LED 应用。影院部分介绍上影东方 COBALED 电影屏和华夏利亚德 MiP 透声屏。光通信部分还涉及源杰科技、剑桥科技、英集芯与云南锗业。",
     "category": "市场研究"
   },
   {
@@ -58,7 +60,14 @@
       "https://www.ledinside.cn/news/20261225-63386.html"
     ],
     "title": "六家芯片与封装厂商谈 RGB Mini LED 电视",
-    "summary": "集邦咨询预计，2026 年全球 Mini LED 背光电视出货量约 2,878 万台，其中 RGB 方案有望超过 200 万台。",
+    "milestone": {"label": "预测公布日", "day": "2026-11-16"},
+    "summary": "集邦咨询预计，2026 年全球 Mini LED 背光电视出货量约 2,878 万台，其中 RGB-Mini LED 背光电视（含 Micro RGB）有望超过 200 万台。",
+    "references": [
+      [
+        "集邦咨询 11 月 16 日原始预测 · 含 Micro RGB 机型",
+        "https://www.trendforce.com/presscenter/news/20261116-13306.html"
+      ]
+    ],
     "category": "市场研究"
   },
   {
@@ -68,8 +77,15 @@
       "https://www.microled-info.com/leicas-new-flagship-rangefinding-binoculars-use-red-microled-microdisplay"
     ],
     "title": "徕卡把红光 Micro LED 装进测距望远镜",
-    "summary": "Geovid Max 10×42 用一块 640×480 像素的微显示器，在观察视野中叠加距离和方向等信息。",
-    "category": "应用案例"
+    "milestone": {"label": "全球开售日", "day": "2026-09-17"},
+    "summary": "Geovid Max 10×42 在视野中用 640×480 像素的红光微显示器叠加测距信息。徕卡在 9 月已宣布开售。",
+    "category": "应用案例",
+    "references": [
+      [
+        "徕卡 Geovid Max 公告 · 上市时间与显示规格",
+        "https://leica-camera.com/fr-FR/press/leica-geovid-max-10x42"
+      ]
+    ]
   },
   {
     "id": "goerpixel-jinan",

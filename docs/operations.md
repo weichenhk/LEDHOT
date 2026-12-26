@@ -61,7 +61,7 @@ GitHub 展示工作流已启用，只能说明配置当前可用。在[信源库
 | [api/atlas.json](https://weichenhk.github.io/LEDHOT/api/atlas.json) | 公司、产品线、沿革、定期报告、解读、待核线索，详见[图谱维护](company-atlas.md) |
 | [feeds/rivals.xml](https://weichenhk.github.io/LEDHOT/feeds/rivals.xml) | 诺瓦、灰度、卡莱特和凯视达的解读及待核线索，保留实际日期类型与原文 |
 | [control.xml](https://weichenhk.github.io/LEDHOT/control.xml) | 最近 60 条专业显控消息 |
-| [products.xml](https://weichenhk.github.io/LEDHOT/products.xml)、[technology.xml](https://weichenhk.github.io/LEDHOT/technology.xml) | 新品、技术分类 |
+| [products.xml](https://weichenhk.github.io/LEDHOT/products.xml)、[technology.xml](https://weichenhk.github.io/LEDHOT/technology.xml) | 产品动态、技术进展。产品动态包括展会展示和下载页更新 |
 | `feeds/novastar.xml`、`feeds/fiber.xml`、`versions.xml` | 各公司和各专题单独订阅，页面可复制链接 |
 | [feed.xml](https://weichenhk.github.io/LEDHOT/feed.xml) | 最近 60 个事件，链接指向原始报道 |
 | [daily.xml](https://weichenhk.github.io/LEDHOT/daily.xml) | 最近 30 期简报，链接指向所选日期 |
@@ -70,6 +70,10 @@ GitHub 展示工作流已启用，只能说明配置当前可用。在[信源库
 | `?q=接收卡`、`?topic=Micro+LED`、`?category=技术进展` | 可分享的搜索或过滤条件 |
 
 `events` 为近 45 天的全行业事件，`archive` 为更早的专业显控事件。`control.ids` 及 `desks.<slug>.ids` 引用这两组中的事件。`control.catalogs` 包含产品目录与近期变化。`updated` 为带时区的构建时间。每条 `events[]` 包含 `id`、`title`、`summary`、`category`、`tags`、最近一篇的 `day` 与 `time`、最早一篇的 `firstDay`、去重后的出版方数 `publishers`、`reports` 原始记录和可选 `references`。每篇记录的 `source` 指向 `sources[].id`。`focus`、`hot` 与 `briefs` 中存放事件 ID。事件 ID 用于本期索引内定位，归并纠正和滚动淘汰后可能变化，引用以原始 URL 为准。
+
+**日期和分类如何引用**　`category` 为兼容原有链接保留历史筛选值，包括“新品发布”。这类记录也包括软件和展会消息。读者看到的变化性质取 `badge`，日期说明取 `dateline`。RSS 的单条分类也使用 `badge`。`day` 仍用于按最近报道日排序，第一条 `reports` 可能是更早的中文厂商原文。导出时逐条保留来源和日期。
+
+有可靠原件时，可在既有编辑条目中补充 `"milestone": {"label": "论文发表日", "day": "2026-12-02"}` 和对应出处。公司图谱已有一条对应解读时，优先使用那条解读的日期依据。仅有报道日期时保留报道日期。
 
 ## 网站没刷新，先看哪一层
 
