@@ -155,19 +155,30 @@ function navigate(patch, {fresh=false,scroll=false,replace=false}={}) {
   if (scroll) window.scrollTo(0,0);
 }
 // Keep dotted numbers and slash lists intact. A literal term cannot span two fields.
-const searchText = s => String(s??"").normalize("NFKC").toLowerCase()
-  .replace(/[\s_‐‑–—-]+/g,(gap,i,t)=>/\d/.test(t[i-1])&&/\d/.test(t[i+gap.length])?"-":"");
-const searchFields = values => values.map(searchText).join(" ");
+const searchForm = (s,separator) => String(s??"").normalize("NFKC").toLowerCase()
+  .replace(/(?<![a-z\d.])\d{1,3}(?:,\d{3})+(?!\d)/g,n=>n.replaceAll(",",""))
+  .replace(/\b(micro|mini)[\s_‐‑–—-]+led\b/g,"$1led")
+  .replace(/[\s_‐‑–—-]+/g,(gap,i,t)=>/\d/.test(t[i-1])&&/\d/.test(t[i+gap.length])?"-":separator);
+const searchText = s => searchForm(s,"");
+// Preserve word starts as well as compact compound names. "Cree" must not
+// match the middle of "Screens", even when the same title contains "LED".
+const searchFields = values => values.map(s=>{
+  const words=searchForm(s," ");
+  return words.includes(" ")?words+" "+words.replaceAll(" ",""):words;
+}).join(" ");
 function searchTerms(q) {
-  return q.normalize("NFKC").split(/\s+/).map(searchText).filter(w=>/[\p{L}\p{N}]/u.test(w)).map(w=>{
+  return q.normalize("NFKC").replace(/\b(micro|mini)\s+led\b/gi,"$1led")
+    .split(/\s+/).map(searchText).filter(w=>/[\p{L}\p{N}]/u.test(w)).map(w=>{
     const literal=w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
     // 2.6 is neither the tail of 2.2.6 nor the start of 2.60. VP8 is not VP8000M.
-    return new RegExp((/^\d/.test(w)?"(?<!\\d|\\d\\.)":"")+literal+(/\d$/.test(w)?"(?!\\d|\\.\\d)":""));
+    const start=/^\d/.test(w)?"(?<!\\d|\\d\\.)":/^[a-z]{4,}$/.test(w)?"(?<![a-z])":"";
+    return new RegExp(start+literal+(/\d$/.test(w)?"(?!\\d|\\.\\d)":""));
   });
 }
 const hasTerms = (text,terms) => terms.length>0 && terms.every(t=>t.test(text));
 const searchable = e => searchFields([
-  e.title,e.summary,e.category,...e.tags,
+  e.title,e.summary,e.category==="新品发布"?"产品动态":e.category,e.badge,...e.tags,
+  ...(e.references||[]).map(([label])=>label),
   ...(e.control?.companies||[]).flatMap(co=>[data.control.brands[co],atlasCo(co)?co:""]),
   ...e.reports.flatMap(r=>[r.title,sourceName(r.source)])
 ]);
@@ -380,7 +391,7 @@ function feed() {
     ${related?`<div class="search-heading">
       <button data-remove="q" title="移除关键词" aria-label="移除关键词 ${esc(q)}">${esc(q)} ${icon("close",13)}</button>
       ${terms.length?followButton("q",q):""}</div>
-      ${searchLinks(related,!!list.length||!related.items&&!related.records)}`:""}
+      ${searchLinks(related,list.length>1||!related.items&&!related.records)}`:""}
     <div class="section-bar feed-bar">
       <h2>${archive?icon("bookmark",21):q?icon("search",21):icon("radio",21)}${esc(heading)}</h2>
       ${!constrained && !archive ? `<span class="updated" title="每两小时尝试采集">北京时间 ${stamp(data.updated)} 更新</span>` : `<span class="updated">${list.length} 条</span>`}

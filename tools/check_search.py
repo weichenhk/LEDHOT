@@ -163,6 +163,26 @@ def exercise(page, base, width, theme, shots):
     expect(el("#feed .event").first).to_be_visible()
     expect(el(".search-hit")).to_have_count(0)
     fit("news")
+
+    def news_ids(query):
+        search(query)
+        while el("#feed .load").count():
+            el("#feed .load").click()
+        return el("#feed .event").evaluate_all("rows => rows.map(e=>e.dataset.article)")
+
+    micro = news_ids("Micro LED")
+    assert micro == news_ids("MicroLED") == news_ids("Micro-LED")
+    assert "rgb-mini-forecast" not in micro  # Micro RGB and Mini LED are separate terms.
+    available = {e["id"] for e in data["events"] + data["archive"]}
+    if "xmu-red-ingan" in available:
+        for query in ("厦门大学", "厦大", "Xiamen University", "21.5%"):
+            assert "xmu-red-ingan" in news_ids(query)
+    if "rgb-mini-forecast" in available:
+        forecast = news_ids("2878")
+        assert "rgb-mini-forecast" in forecast and forecast == news_ids("2,878")
+    if "cree-xd14" in available:
+        cree = news_ids("Cree LED")
+        assert "cree-xd14" in cree and "hcf10" not in cree
     search("NovaStar")
     tagged = {e["id"] for e in data["events"] + data["archive"]
               if "novastar" in (e.get("control") or {}).get("companies", [])}
