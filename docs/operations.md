@@ -60,6 +60,24 @@ GitHub 展示工作流已启用，只能说明配置当前可用。检查运行�
 
 `events` 为近 45 天的全行业事件，`archive` 为更早的专业显控事件。`control.ids` 及 `desks.<slug>.ids` 引用这两组中的事件。`control.catalogs` 包含产品目录与近期变化。`updated` 为带时区的构建时间。每条 `events[]` 包含 `id`、`title`、`summary`、`category`、`tags`、最近一篇的 `day` 与 `time`、最早一篇的 `firstDay`、去重后的出版方数 `publishers`、`reports` 原始记录和可选 `references`。每篇记录的 `source` 指向 `sources[].id`。`focus`、`hot` 与 `briefs` 中存放事件 ID。事件 ID 用于本期索引内定位，归并纠正和滚动淘汰后可能变化，引用以原始 URL 为准。
 
+## 网站没刷新，先看哪一层
+
+| 可见现象 | 从哪里查 | 下一步 |
+| --- | --- | --- |
+| 没有定时事件 | [只列 schedule](https://github.com/weichenhk/LEDHOT/actions/workflows/publish.yml?query=event%3Aschedule) | 查默认分支、工作流是否启用和 GitHub 服务状态。没有事件就没有执行到 Python 的时段判断。 |
+| 定时检查成功，但其他任务跳过 | 打开 `window` 日志 | 查看上次成功时间是否已经在当前两小时周期内。这种跳过符合设计。 |
+| 出现排队、失败或计费提示 | 打开该次运行的注释和各 job 的日志 | 核对运行器、仓库可见性、账单类型、缓存和产物。 |
+| 新版已经部署，但厂商没有新消息 | 比较 [站点索引](https://weichenhk.github.io/LEDHOT/api/v1.json) 的更新时间和[信源库](https://weichenhk.github.io/LEDHOT/?view=sources) | 先分清来源失败、没有符合条件的消息和已合并的重复报道。 |
+
+本站默认使用公开仓库中的标准 GitHub 托管 Ubuntu 运行器。[GitHub Actions 计费规则](https://docs.github.com/en/billing/concepts/product-billing/github-actions)区分免费标准运行器和需要计费的计算、存储。公开仓库的标准运行器不扣每月包含的计算额度。不能因为其他项目用完了额度，就推断这里没有定时事件。GitHub 调度可能延迟或丢弃，请分别核对事件、运行结果和发布后的时间。
+
+## 哪些部分可以独立迁移
+
+- **采集和编译**使用 Python，读取登记来源，输出静态目录。换网站托管商并不会改变采集触发方式。要保留版本变化历史，迁移时一起保留公开元数据分支。
+- **公开站点**可以直接搬运 `dist/`，并重新配置部署根地址和订阅地址。已有订阅者需要稳定域名或长期重定向。把公开的 JSON、RSS 和有原始出处的资料与私有账户数据隔离。
+- **商业服务**上线前检查 [GitHub Pages 使用限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)。以商业交易或商业 SaaS 为主要目的的服务要使用适合该用途的托管。若有付费内容，权限判断、支付回调、会员数据和内容访问均在服务端完成。静态页面只隐藏按钮无法保护已经公开的 JSON。
+- **评估备用触发方式**时，先核对所在账户的共享额度。按当前 [Workers 限制](https://developers.cloudflare.com/workers/platform/limits/)，免费计划每个账户有 5 个定时触发器，单次最多 50 个外部子请求，不能原封不动在一次免费调用里请求本站 60 个登记入口。若由外部服务只负责通知 GitHub 开工，还要处理 [Actions 写权限](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)、防止双触发和凭据轮换。不得把个人登录令牌打包进前端或发布物。迁移时勿修改其他应用的路由、全局限额或 DNS。
+
 ## 故障与回退
 
 - **个别来源不可用**时沿用仍在保留期内的历史，信源库显示本次状态，Actions 日志给出入口和失败原因。检查源站的访问规则和列表结构，不绕过验证码、登录或付费墙。
