@@ -136,6 +136,11 @@ thead{background:var(--soft)}
 .roles span{display:block;font-size:14px;color:var(--muted)}
 .tool p{font-size:15px}
 .print-note{display:none}
+.rfq-preview,.quote-notes,.uhd-fit{min-width:0;grid-column:1/-1;margin:12px 0}
+.rfq-preview summary,.quote-notes summary,.uhd-fit summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;padding:7px 0}
+.rfq-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 14px/1.65 "Segoe UI",Arial,sans-serif;color:var(--text)}
+.quote-notes label{display:block;color:var(--text);font-size:14px;margin-top:8px}
+.quote-notes textarea{display:block;width:100%;resize:vertical;border-radius:8px;border:1px solid var(--muted);padding:8px 10px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
 .quote-views{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .quote-views button{min-height:44px;padding:6px 12px;border-radius:8px;color:var(--accent);font-size:15px;font-weight:600}
 .quote-views button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
@@ -283,6 +288,8 @@ html:lang(zh) .reader h1,html:lang(zh) .reader h2{letter-spacing:0;line-height:1
   .quote-views,#my-quotes>p,[data-calc=wall]>p:not(.print-note){display:none}
   .reader [data-summary]{margin:20pt;padding:22pt;border-radius:0}
   [data-summary] .print-note{display:block}
+  .quote-notes,.uhd-fit:not([open]){display:none}
+  [data-notes-print] p{margin:4pt 0;font-size:10pt;overflow-wrap:anywhere}
   [data-summary] p.print-note{font-size:10pt;border-top:1px solid var(--line);padding-top:10pt;margin:16pt 0 0}
   [data-summary] .fields{margin:14pt 0;gap:10pt}
   [data-summary] [data-print-value] input{display:none}

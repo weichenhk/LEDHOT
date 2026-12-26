@@ -69,7 +69,8 @@
           <h2>Related guides</h2>
           <div class="related">
             {% for slug in ['calculator','quotes','vx','h2'] if slug != key %}
-              <a href="{{ links[slug] }}"><small>{{ pages[slug].section }}</small>{{ pages[slug].title }}</a>
+              {% set separate = key == 'calculator' and slug == 'vx' %}
+              <a href="{{ links[slug] }}"{% if separate %} target="_blank" rel="noopener noreferrer"{% endif %}><small>{{ pages[slug].section }}{% if separate %} · new tab ↗{% endif %}</small>{{ pages[slug].title }}</a>
             {% endfor %}
           </div>
         </aside>

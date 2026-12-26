@@ -102,6 +102,7 @@ def page_links(offline: bool, root: str = "") -> dict[str, str]:
 
 def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None:
     news = english_news(data["events"])
+    rfq_text = (out / "led-wall-rfq.txt").read_text(encoding="utf-8-sig")
     for key, page in PAGES.items():
         folder = out / page.path
         folder.mkdir(parents=True, exist_ok=True)
@@ -110,7 +111,7 @@ def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None
             page=page, key=key, pages=PAGES, links=page_links(data["offline"], root),
             root=root, cn=root + ("index.html" if data["offline"] else ""),
             canonical=data["site"] + page.path, repo=data["repo"], hashes=hashes,
-            news=news, offline=data["offline"], edition=data["updated"][:10],
+            news=news, offline=data["offline"], edition=data["updated"][:10], rfq_text=rfq_text,
         )
         (folder / "index.html").write_text(document, encoding="utf-8")
     (out / "en" / "feed.xml").write_bytes(english_feed(data["site"], news))
