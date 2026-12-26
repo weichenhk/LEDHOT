@@ -127,6 +127,9 @@ def exercise(page, base, width, theme, shots):
     search("2.2.6")
     tags("LEDSetting V2.2.6")
     expect(el(".catalog-note")).to_have_count(0)
+    if "A10s Plus-N" in catalogs["nova-card"]["values"]:
+        search("A10s Plus-N")
+        expect(el(".catalog-entry .product-tags").get_by_text("A10s Plus-N", exact=True).first).to_be_visible()
     for q in ("VP1", "VP80", "HD-VP13", "VP3060", "V2.60", "594", "V2.6 V2.2.6", "DH7508SDH7512S"):
         search(q)
         expect(el(".catalog-entry")).to_have_count(0)
