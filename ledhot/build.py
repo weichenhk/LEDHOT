@@ -117,6 +117,36 @@ def last_read(status, key, now, previous):
     return None
 
 
+def label_stories(edition, notes):
+    """Keep stable filter keys separate from what the evidence says happened."""
+    by_story = {}
+    for change in edition["atlas"]["changes"]:
+        if change["story"]:
+            by_story.setdefault(change["story"], []).append(change)
+    for story in edition["events"] + edition["archive"]:
+        changes = by_story.get(story["id"], [])
+        stage = (story.get("control") or {}).get("stage")
+        category = "产品动态" if story["category"] == "新品发布" else story["category"]
+        # Multiple firm-specific interpretations stay in the detail view.
+        change = changes[0] if len(changes) == 1 else None
+        story["badge"] = change["kind"] if change else stage or category
+        day = story["day"]
+        primary = story["reports"][0]
+        milestone = notes.get(primary["url"], {}).get("milestone")
+        label, when = "报道日期", day
+        if change and change["day"]:
+            label, when = change["clock"], change["day"]
+        elif milestone:
+            label, when = milestone["label"], date.fromisoformat(milestone["day"]).isoformat()
+        elif stage == "下载页更新":
+            label, when = "下载页日期", primary["day"]
+        elif primary["day"] != day:
+            label, when = "主来源日期", primary["day"]
+        story["dateline"] = f"{label} {when}"
+        if when != day:
+            story["dateline"] += " · 最近报道日 " + day
+
+
 def model(rows, states, now, notes, *, offline=False, catalogs=None, previous=None):
     site, repo = site_config()
     result = editorial(rows, notes, now.date())
@@ -124,6 +154,7 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None, previous=No
     result["control"]["directory"] = json.loads((ROOT / "data" / "channels.json").read_text(encoding="utf-8"))
     result["control"]["perspectives"] = json.loads((ROOT / "data" / "perspectives.json").read_text(encoding="utf-8"))
     result["atlas"] = attach(result)
+    label_stories(result, notes)
     result["seat"] = json.loads((ROOT / "data" / "seat.json").read_text(encoding="utf-8"))
     result["desks"] = desks(result["events"] + result["archive"])
     sources = []
@@ -166,7 +197,8 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
     elif topic == "control":
         title, page, feed = "专业显控", "?view=control", "control.xml"
     elif topic:
-        title, page = topic, "?view=home&category=" + quote(topic)
+        title = "产品动态" if topic == "新品发布" else topic
+        page = "?view=home&category=" + quote(topic)
         feed = "products.xml" if topic == "新品发布" else "technology.xml"
     ET.SubElement(channel, "title").text = "LEDHOT · " + title
     ET.SubElement(channel, "link").text = base + page
@@ -244,7 +276,8 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
         for day, ids in list(data["briefs"].items())[:30]:
             stories = [events[k] for k in ids]
             url = base + "?view=daily&day=" + day
-            text = "\n".join(f"{i}. {e['title']}" for i, e in enumerate(stories, 1))
+            text = "\n".join(f"{i}. 【{e['badge']}】{e['title']}（{e['dateline']}）"
+                             for i, e in enumerate(stories, 1))
             item(f"{day} · {stories[0]['title']} 等 {len(ids)} 条" if len(ids) > 1 else f"{day} · {stories[0]['title']}",
                  url, url, text, day, "")
     elif topic != "versions":
@@ -262,13 +295,13 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
             url = base + "?story=" + e["id"]
             names = list(dict.fromkeys(SOURCES[r["source"]].name for r in e["reports"]))
             # A direct publisher link stays useful beyond our rolling index.
-            content = [e["summary"]]
+            content = [e["dateline"], e["summary"]]
             if role and role in e["control"]["angles"]:
                 content.append("编辑建议　" + e["control"]["angles"][role])
             content.append(" · ".join(names))
             node = item(e["title"], e["reports"][0]["url"], url, "\n".join(content).strip(),
                         e["day"], e["time"])
-            ET.SubElement(node, "category").text = e["category"]
+            ET.SubElement(node, "category").text = e["badge"]
     nodes = channel.findall("item")
     for node in nodes:
         channel.remove(node)

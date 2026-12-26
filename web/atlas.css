@@ -14,6 +14,13 @@
 .at-door{color:var(--muted);font-size:14px;margin:-4px 0 18px;gap:17px;padding-inline:2px}
 .at-door a{gap:4px}
 .at-door a:first-child{font-weight:650;color:var(--ink)}
+.at-door a.at-utility{display:none}
+@media(max-width:860px){
+  .at-door a.at-map-link,.at-door span{display:none}
+  .at-door{justify-content:space-between;gap:6px}
+  .at-door a.at-utility{display:inline-flex}
+  .at-door a{font-size:13px;min-height:34px}
+}
 .at-door span{margin-right:auto}
 .at-head{justify-content:space-between;padding:1px 0 22px;gap:14px}
 .at-head h2{font-size:28px;margin-bottom:7px}
@@ -21,6 +28,10 @@
 .at-head-tools{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .at-head-tools small{font-size:12px}
 .at-head .soft{background:var(--surface);border:1px solid var(--border)}
+.at-head .at-subscriptions{margin:0}
+.at-subscriptions summary{padding:7px 0}
+.at-subscriptions[open] .at-head-tools{padding:6px 0}
+.at-timeline .at-links button{min-height:32px}
 .at-tabs{gap:30px;border-bottom:1px solid var(--border);margin:0 0 20px;font-weight:600}
 .at-tabs a{padding:4px 1px 11px;position:relative;color:var(--text)}
 .at-tabs .selected{color:var(--blue)}
@@ -239,7 +250,10 @@
   .at-rev-head span:nth-child(2),.at-seg>span{text-align:left}
   .at-share progress{min-width:10px;flex:1}
   .at-yoy{font-size:13px}
-  .at-filters{align-items:flex-start;gap:6px;display:grid;grid-template-columns:1fr 1fr 1fr}
+  .at-timeline .at-head p{display:none}
+  .at-timeline .at-head h2{margin-bottom:0}
+  .at-filters{align-items:flex-start;gap:6px;display:grid;grid-template-columns:1.28fr 1fr .88fr}
+  .at-filters>.at-more{grid-column:1/-1}
   .at-filters label{display:block;min-width:0}
   .at-filters label>span{display:block;font-size:12px;margin-bottom:5px}
   .at-filters label svg{bottom:11px;right:5px}
@@ -296,6 +310,8 @@
   .at-share progress{display:none}
   .at-switch a{padding-inline:5px;font-size:12px}
   .at-filters select{font-size:12px}
+  .at-timeline .at-filters{grid-template-columns:1fr 1fr}
+  .at-timeline .at-filters label:first-child{grid-column:1/-1}
   .at-grid tr>td,.at-grid tbody tr:last-child>td{grid-template-columns:78px minmax(0,1fr)}
   .at-mobile-name{padding-left:8px}
   .at-tabs{font-size:13px}

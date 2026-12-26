@@ -39,7 +39,7 @@ function composedPage() {
 }
 function stageBadge(e) {
   const index = data.control.signals.indexOf(e.control.signal);
-  return `<span class="category c${index}">${esc(e.control.stage)}</span>`;
+  return `<span class="category c${index}">${esc(badgeOf(e))}</span>`;
 }
 function angleLine(e) {
   const angle = e.control?.angles?.[state.lens];
@@ -205,10 +205,11 @@ function proHome(){
   return intro+(!brand?atlasEntry():"")+`<div class="columns below">
     <section class="feed panel pro-feed" id="feed">
       <div class="section-bar feed-bar"><h2>${icon("radio",21)}${profile?"同行动态":"显控动态"}</h2>
-        <span class="updated">${activeFilter()?rows.length+" 条":stamp(data.updated)+" 更新"}</span>
+        <span class="updated">${activeFilter()?rows.length+" 条":"北京时间 "+stamp(data.updated)+" 更新"}</span>
         ${lensTabs()}
       </div>
       ${proFilters()}
+      ${state.signal==="新品与升级"?'<p class="hint">这里也收录展会和下载页动态。是否发布或升级，见各条的标签与原文。</p>':""}
       ${state.lens||state.signal||profile?`<div class="scope-bar"><span>${esc(scopeName(scopeId(state)))}</span>${followButton("scope",scopeId(state),true)}</div>`:""}
       ${state.lens?`<p class="hint perspective">${({product:"看产品能力和软硬件兼容条件",field:"看调试、备份与现场验收",business:"看客户需求、交付成本与业务变化"})[state.lens]}。蓝色文字为编辑建议。</p>`:""}
       ${timeList(rows)}
@@ -386,7 +387,7 @@ function clipMarkdown(){
     "- 读完能带走什么？用算例、检查表或明确的验证步骤回答。", "", "## 资料与边界",""];
   for(const c of clips) {
     const e=getStory(c.id);
-    lines.push("### "+clean(e.title),"",e.day+" · "+e.category,"",clean(e.summary || "请先阅读原文，尚无编译摘要。"),"");
+    lines.push("### "+clean(e.title),"",clean(dateOf(e))+" · "+clean(badgeOf(e)),"",clean(e.summary || "请先阅读原文，尚无编译摘要。"),"");
     lines.push(...atlasClip(e));
     for(const r of e.reports) lines.push("- "+r.day+" · "+clean(sourceName(r.source))+" · "+clean(r.title)+"  ", "  "+r.url);
     for(const [title,url] of e.references) lines.push("- "+clean(title)+"  ", "  "+url);
@@ -410,7 +411,7 @@ function portableFeed(f) {
   return "feeds/"+f.id+".xml";
 }
 function feedOptions(){
-  const feeds=[["专业显控","control.xml"],["四家显控公司动态","feeds/rivals.xml"],["产品与软件目录变化","versions.xml"],["新品发布","products.xml"],["技术进展","technology.xml"],
+  const feeds=[["专业显控","control.xml"],["四家显控公司动态","feeds/rivals.xml"],["产品与软件目录变化","versions.xml"],["产品动态","products.xml"],["技术进展","technology.xml"],
     ...Object.entries(data.control.roles).map(([k,v])=>[v+" · 专业显控","feeds/roles/"+k+".xml"]),
     ...data.control.primary.map(k=>[brandName(k),"feeds/"+k+".xml"]),
     ...Object.entries(data.desks).map(([k,d])=>[d.name,"feeds/"+k+".xml"])];
@@ -456,6 +457,7 @@ function handleSpecial(event,el) {
     event.preventDefault();
     navigate(Object.fromEntries(new URL(el.href).searchParams),{fresh:true,scroll:true});
   } else if ("peerBrief" in a) briefingDialog();
+  else if ("copyTimeline" in a) copyText(timelineURL(),"已复制当前时间线和筛选条件");
   else if ("briefCopy" in a) copyText($("#at-brief-text").value,"简报已复制");
   else if ("briefFile" in a) downloadText("LEDHOT-同行简报-"+today+".md","\ufeff"+$("#at-brief-text").value,"text/markdown;charset=utf-8");
   else if ("seatFile" in a||"seatCopy" in a) {
@@ -483,9 +485,9 @@ function handleSpecial(event,el) {
     a.example.split(",").forEach((v,i)=>$("#"+["box-w","box-h","depth","frame"][i]).value=v);updateLab();
   } else if ("lens" in a || "signal" in a) applyFilter("lens" in a?{lens:a.lens}:{signal:a.signal});
   else if ("more" in a) {
-    const prior=count;count+=20;const y=scrollY;
+    const prior=count,position=readingPosition();count+=20;const y=scrollY;
     const lab=$("#box-w")?["box-w","box-h","depth","frame"].map(key=>$("#"+key).value):null;
-    render();scrollTo(0,y);
+    render();reopenMovements(position);scrollTo(0,y);
     if(lab){["box-w","box-h","depth","frame"].forEach((k,i)=>$("#"+k).value=lab[i]);updateLab();}
     all("#feed .event h3 a")[prior]?.focus({preventScroll:true});
   } else return false;
