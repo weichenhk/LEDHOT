@@ -31,7 +31,14 @@
       {{ number('extraA','Offer A extras','') }}
       {{ number('extraB','Offer B extras','') }}
     </div>
-    <p class="fine">Your entries stay on this page. Save a PDF before leaving or reloading.</p>
+    <details class="quote-notes">
+      <summary>Label this comparison for your PDF (optional)</summary>
+      <label>Project reference and date<textarea rows="1" maxlength="72" autocomplete="off"></textarea></label>
+      <label>Offer A · supplier, revision and extras<textarea rows="2" maxlength="120" autocomplete="off"></textarea></label>
+      <label>Offer B · supplier, revision and extras<textarea rows="2" maxlength="120" autocomplete="off"></textarea></label>
+    </details>
+    <div class="print-note" data-notes-print></div>
+    <p class="fine">Your entries stay on this page. Save a PDF before leaving or reloading. Only include details intended for the recipient.</p>
   </div>
   <div id="worked-example" hidden>
     <p><strong>Worked example.</strong> These are the buyer’s prices with hypothetical charges for spares and delivery.</p>
@@ -50,7 +57,7 @@
   </div>
   <output aria-live="polite" aria-atomic="true"></output>
   <div class="commands">
-    <button type="button" data-reset>Clear all amounts</button>
+    <button type="button" data-reset>Clear amounts and notes</button>
     <button type="button" data-print disabled>Print or save PDF</button>
   </div>
   <p class="print-note">LEDHOT · Each total covers the price and extras entered for that offer. Check that both offers cover the same work, delivery and support period.</p>
@@ -66,7 +73,7 @@
 <div class="callout">
   <h2>Request comparable offers</h2>
   <p>Send the same requirements to both suppliers. Ask each to mark items as included, priced separately, excluded or awaiting evidence.</p>
-  {{ checklist(root, offline) }}
+  {{ checklist(root, offline, rfq_text) }}
 </div>
 <p>Keep unpriced items open. Reject a package that fails a mandatory requirement before comparing cost. For a live installation, arrange a separate qualified review of the structure, electrical design and site conditions.</p>
 {% endblock %}

@@ -18,8 +18,12 @@ ${{ "{:,.2f}".format(amount).removesuffix(".00") }}
 </div>
 {%- endmacro %}
 
-{% macro checklist(root, offline) -%}
+{% macro checklist(root, offline, text) -%}
+<details class="rfq-preview">
+  <summary>Read checklist here · <span lang="zh-CN">展开双语清单</span></summary>
+  <pre>{{ text }}</pre>
+</details>
 <a class="button" href="{{ root }}led-wall-rfq.txt" {% if offline %}target="_blank" rel="noopener noreferrer"{% else %}download{% endif %}>
-  {{ 'Open checklist' if offline else 'Download checklist' }} <span aria-hidden="true">{{ '↗' if offline else '↓' }}</span>
+  {{ 'Open text file' if offline else 'Download checklist' }} <span aria-hidden="true">{{ '↗' if offline else '↓' }}</span>
 </a>
 {%- endmacro %}

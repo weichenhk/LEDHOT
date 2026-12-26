@@ -24,11 +24,16 @@
     </svg>
     <output aria-live="polite"></output>
   </div>
+  <details class="uhd-fit">
+    <summary>Check your grid against 3,840 × 2,160</summary>
+    <p aria-live="polite"></p>
+  </details>
   {{ controls() }}
+  <p class="fine">Save a PDF before leaving or reloading. Controller comparisons open in a separate tab so your grid stays here.</p>
   <p class="print-note">LEDHOT · Port counts are minimums for active outputs. Check controller limits, signal settings, cable routes and backup ports separately.</p>
 </section>
 <noscript><p class="callout">Enable JavaScript to edit the grid, or use the worked examples below.</p></noscript>
-<h2>Will the grid match a 3,840 × 2,160 image?</h2>
+<h2>Worked example with 250 × 250 pixel cabinets</h2>
 <p>An exact native match requires whole cabinets on both axes. With 250 × 250 pixels per cabinet, 3,840 ÷ 250 = 15.36 columns and 2,160 ÷ 250 = 8.64 rows. Round up to <strong>16 × 9 cabinets</strong> to cover the image. The resulting 4,000 × 2,250 canvas has 160 extra pixels across and 90 extra pixels down.</p>
 <h2>Why 650,000 pixels per port can still leave a row out</h2>
 <p>In the <a href="https://oss.novastar.tech/uploads/2025/06/VX400-All-in-One-Controller-User-Manual-V1.3.0.pdf#page=16">NovaStar VX400 manual v1.3.0, Quick Configuration</a>, the first port may handle up to 650,000 pixels. That workflow also specifies matching cabinets, a connection order and counts in multiples of a whole row or column. Use the actual limits for your controller, bit depth and frame rate.</p>
@@ -52,5 +57,5 @@
   <li>Each grouping is a separate lower bound for active outputs under one uniform budget. If a row cannot fit, try columns or request a different map.</li>
   <li>Do not count reserved backup ports as active outputs. Check controller totals, receiver limits, input timing, cable order and failover separately. This tool does not approve a wiring plan.</li>
 </ul>
-<a class="text-link" href="{{ links.vx }}">Compare the three VX controllers <span aria-hidden="true">→</span></a>
+<a class="text-link" href="{{ links.vx }}" target="_blank" rel="noopener noreferrer">Compare the three VX controllers (new tab) <span aria-hidden="true">↗</span></a>
 {% endblock %}

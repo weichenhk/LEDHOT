@@ -77,6 +77,18 @@
     ]);
   }
 
+  function uhdCheck({cols, rows, px, py}) {
+    const wide = cols * px, high = rows * py;
+    if (wide === 3840 && high === 2160) return "This grid matches UHD exactly at native resolution.";
+    const x = Math.ceil(3840 / px), y = Math.ceil(2160 / py);
+    const match = x * px === 3840 && y * py === 2160;
+    const actual = "Your grid is " + fmt(wide) + " × " + fmt(high) + " px. ";
+    return actual + (match ?
+      "For an exact native match, use " + x + " columns and " + y + " rows of these cabinets." :
+      "These whole cabinets cannot match UHD exactly. Covering the image takes at least " +
+      x + " columns and " + y + " rows, giving " + fmt(x * px) + " × " + fmt(y * py) + " px.");
+  }
+
   const tools = {quotes, maintenance, h2, wall};
   for (const panel of document.querySelectorAll("[data-calc]")) {
     const key = panel.dataset.calc;
@@ -86,6 +98,8 @@
     const print = panel.querySelector("[data-print]");
     const reset = panel.querySelector("[data-reset]");
     const sample = panel.querySelector("#worked-example");
+    const notes = [...panel.querySelectorAll(".quote-notes textarea")];
+    const uhd = panel.querySelector(".uhd-fit p");
     const labelOf = input => input.labels[0].textContent.trim();
     function show(lines) {
       output.replaceChildren(...lines.map((line, i) => {
@@ -95,6 +109,14 @@
       }));
     }
     function update() {
+      if (notes.length) {
+        const printed = notes.filter(n => n.value.trim()).map(n => {
+          const line = document.createElement("p");
+          line.textContent = n.labels[0].textContent.trim() + " · " + n.value.trim();
+          return line;
+        });
+        panel.querySelector("[data-notes-print]").replaceChildren(...printed);
+      }
       if (sample && !sample.hidden) {
         const amounts = [...sample.querySelectorAll("data")];
         show(quotes(Object.fromEntries(amounts.map(el => [el.dataset.field, Number(el.value)]))));
@@ -118,6 +140,7 @@
       print.disabled = Boolean(invalid.length || missing.length);
       if (drawing) drawing.toggleAttribute("hidden", Boolean(invalid.length));
       if (invalid.length) {
+        if (uhd) uhd.textContent = "Check the highlighted values before comparing the grid.";
         const field = invalid[0];
         const label = labelOf(field);
         const range = field.min + "–" + fmt(+field.max);
@@ -134,11 +157,13 @@
         return;
       }
       const values = Object.fromEntries(inputs.map(el => [el.name, el.valueAsNumber]));
+      if (uhd) uhd.textContent = uhdCheck(values);
       show(tools[key](values, drawing));
     }
     const p2 = key === "wall" && new URLSearchParams(location.search).get("example") === "p2";
     const initial = p2 ? {px:250, py:250} : {};
     function preset(values) {
+      for (const field of notes) field.value = "";
       for (const input of inputs) input.value = values[input.name] ?? input.defaultValue;
       update();
     }
