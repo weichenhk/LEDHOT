@@ -14,6 +14,14 @@
 
 这个视角来自公开产品信息。我们没有代任一家企业表态。它也不构成已完成的职工调研。
 
+## 公司、品牌和合作关系分开查
+
+[品牌关系](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links)列出有原始资料支撑的主体。查诺瓦要同时看[北京嗨动](https://www.hynamic.cn/Page/page/catid/1/cid/2.html)，查小鸟要看[羽控](https://www.yukit.com.cn/products)，查凯视达还可看[湖南泊湾](https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html)。官网条目仍保留实际发布方，关注上层公司即可一起收到。合作公告单独标记，避免把伙伴当成子公司。
+
+- [诺瓦 2026 中报第 11 页](https://static.cninfo.com.cn/finalpage/2026-08-22/1225490168.PDF#page=11)介绍北京嗨动的泰山光纤坐席系统。[案例页](https://www.hynamic.cn/index.php/Cases/caseDetail/catid/8/id/19.html)进一步说明 KVM、解码、拼接和 LED 发送的组合。与[小鸟光纤坐席](https://www.digibird.com.cn/products/69)及[羽控 V 系列](https://www.yukit.com.cn/products/59)对照时，先把上墙、键鼠接管、备份和接收端兼容写成同一套项目任务。不能仅凭控制器的 IPMX 认证判断整套坐席能力。
+- [小鸟、利亚德与武汉利亚德羽控](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links&company=digibird&entity=joint)的路径由双方关联交易附注交叉核实。销售方、采购方和金额各自标注，不能叠加为一个项目的订单金额，也不能从“采购商品”推断具体型号。
+- 公司页面标注本轮登记来源是否读全。若遇连接问题，历史材料与上次完整读取时间分开显示。读取成功也不说明已覆盖公众号和所有新品。官方更新说明有时在下载页里，点链接查说明，系统只取公开文本，不下载软件。
+
 ## 两种时间，一条证据链
 
 - **变化时间线**按原始材料能确认的日期排序。厂商发布会、媒体报道、下载表更新、报告披露、首次观察分别标明。单篇材料可关联多条产品线。多项解读也可引用一份报告。
@@ -46,6 +54,6 @@
 
 ## 怎样贡献
 
-在 [profiles.json](../data/atlas/profiles.json) 中维护公司、代表产品、历史节点和关键词，在 [reports.json](../data/atlas/reports.json) 维护发行主体、期间、页码、原件哈希和收入原表，在 [changes.json](../data/atlas/changes.json) 写出原状、变化、影响、尚待核实的问题和来源。优先提供厂商、交易所或原始报告的公开 HTTPS 地址。不要提交客户工程、公众号登录参数、订阅读者数据、完整报告或私有稿件。
+在 [profiles.json](../data/atlas/profiles.json) 中维护公司、代表产品、历史节点和关键词，在 [reports.json](../data/atlas/reports.json) 维护发行主体、期间、页码、原件哈希和收入原表，在 [relationships.json](../data/atlas/relationships.json) 核对品牌、子公司和合作主体，在 [changes.json](../data/atlas/changes.json) 写出原状、变化、影响、尚待核实的问题和来源。优先提供厂商、交易所或原始报告的公开 HTTPS 地址。不要提交客户工程、公众号登录参数、订阅读者数据、完整报告或私有稿件。
 
 `python -m unittest discover -s tests -v` 检查业务线、跨表映射、页码、期间、合计与证据归属。`python tools/browser_check.py --widths 1440 390` 实测筛选、订阅、跳转、来源和文章材料。贡献前按[项目说明](../README.md)先执行一次构建。

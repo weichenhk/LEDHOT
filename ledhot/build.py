@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree as ET
 
+import requests
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from .atlas import attach
@@ -65,7 +66,44 @@ def guard(fetched: list[Report], states: dict, rows: list[Report], now: datetime
         raise RuntimeError("Unexpected loss of indexed articles")
 
 
-def model(rows, states, now, notes, *, offline=False, catalogs=None):
+def previous_edition(site):
+    """Read only a previous public timestamp. A broken site never blocks publication."""
+    with requests.Session() as s:
+        s.trust_env = False
+        s.proxies.update(requests.utils.get_environ_proxies(site))
+        try:
+            with s.get(site + "api/v1.json", stream=True, allow_redirects=False, timeout=(4, 10)) as res:
+                if res.status_code != 200:
+                    return {}
+                body = bytearray()
+                for chunk in res.iter_content(32 * 1024):
+                    if len(body) + len(chunk) > 6_000_000:
+                        return {}
+                    body.extend(chunk)
+                prior = json.loads(body)
+                return prior if isinstance(prior, dict) and prior.get("site") == site else {}
+        except (ValueError, OSError, requests.RequestException):
+            return {}
+
+
+def last_read(status, key, now, previous):
+    if status == "ok":
+        return now.isoformat(timespec="seconds")
+    if (not previous or previous.get("offline") is not False or
+            not isinstance(previous.get("sources"), list)):
+        return None
+    prior = next((v for v in previous["sources"] if isinstance(v, dict) and v.get("id")==key), {})
+    value = prior.get("lastFull") or (previous.get("updated") if prior.get("status")=="ok" else None)
+    try:
+        stamp = datetime.fromisoformat(value)
+        if stamp.utcoffset() is not None and stamp <= now:
+            return stamp.astimezone(BJT).isoformat(timespec="seconds")
+    except (ValueError, TypeError, OverflowError):
+        pass
+    return None
+
+
+def model(rows, states, now, notes, *, offline=False, catalogs=None, previous=None):
     site, repo = site_config()
     result = editorial(rows, notes, now.date())
     result["control"]["catalogs"] = catalogs or []
@@ -78,6 +116,7 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None):
         matching = [r for r in rows if r.source == key]
         info = source.info(key)
         info.update(states[key], count=len(matching), latest=max((r.day for r in matching), default=None))
+        info["lastFull"] = last_read(info.get("status"), key, now, previous)
         sources.append(info)
     survey = os.environ.get("SURVEY_URL", "")
     if not survey and repo == "https://github.com/" + DEFAULT_REPO and site == "https://weichenhk.github.io/LEDHOT/":
@@ -278,7 +317,10 @@ def build(args) -> None:
     if not args.offline:
         guard(fetched, states, rows, now, select(previous, [], now, notes))
     catalogs, history = evolve(samples, baseline, now.date())
-    data = model(rows, states, now, notes, offline=args.offline, catalogs=catalogs)
+    prior = None
+    if not args.offline and any(s["status"]!="ok" for s in states.values()):
+        prior = previous_edition(site_config()[0])
+    data = model(rows, states, now, notes, offline=args.offline, catalogs=catalogs, previous=prior)
     render(data, args.output)
     if not args.offline:
         snapshot(args.snapshot, rows)

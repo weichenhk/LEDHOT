@@ -359,6 +359,7 @@ function directory() {
         <div class="section-bar"><h3><a href="${safeLink(s.url)}" ${external}>${esc(s.name)} ${icon("external",15)}</a></h3>
           <span class="status ${esc(s.status)}">${statuses[s.status]}</span></div>
         <p>${esc(s.about)}</p>
+        ${["error","partial"].includes(s.status)?`<p class="at-source-warning">${esc(healthText(s))}</p>`:""}
         <div class="source-meta">
           <span>${s.language==="zh"?"中文":"英文"} · ${s.count} 篇${s.latest?` · 最新 ${s.latest.slice(5).replace("-","/")}`:""}</span>
           ${s.count ?`<a data-source="${esc(s.id)}" href="${pathFor({source:s.id})}">查看资讯 ${icon("right",14)}</a>`:

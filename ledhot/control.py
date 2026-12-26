@@ -12,14 +12,14 @@ from .sources import CONTROL_DAYS, SOURCES, Report
 # Keys are also public URL parameters. Brand matching intentionally does not
 # treat the common Chinese word for grayscale as the name of Huidu.
 BRANDS = {
-    "novastar": ("诺瓦星云", r"诺瓦(?:星云|自研|云|显控|控制)|Nova×BOE|\bNovaStar\b|COEX[-\s]|NovaLCT|COEX系列|诺瓦(?:$|[ ·｜，：])"),
-    "colorlight": ("卡莱特", r"卡莱特|Colorlight|LEDSetting|LEDVISION|\bHCF10\b"),
-    "kystar": ("凯视达", r"凯视达|Kystar|Kommander"),
-    "digibird": ("小鸟科技", r"小鸟科技|DigiBird|VWC[23]-"),
+    "novastar": ("诺瓦星云", r"嗨动视觉|北京嗨动|Hynamic|诺瓦(?:星云|自研|云|显控|控制)|Nova×BOE|\bNovaStar\b|COEX[-\s]|NovaLCT|COEX系列|诺瓦(?:$|[ ·｜，：])"),
+    "colorlight": ("卡莱特", r"卡莱特|络书智算|Colorlight|LEDSetting|LEDVISION|\bHCF10\b"),
+    "kystar": ("凯视达", r"凯视达|湖南泊湾|Kystar|Kommander"),
+    "digibird": ("小鸟科技", r"小鸟科技|羽控|YuKit|DigiBird|VWC[23]-"),
     "huidu": ("灰度科技", r"灰度科技|Huidu|小灰云|HDPlayer|HDSet(?:Pro)?\b"),
-    "tricolor": ("淳中科技", r"淳中科技|Tricolor淳中|\bCronos\s?Max\b|KLOUD-MV"),
+    "tricolor": ("淳中科技", r"淳中科技|安徽淳芯|Tricolor淳中|\bCronos\s?Max\b|KLOUD-MV"),
     "leyard": ("利亚德", r"利亚德|\bLeyard\b|\bPlanar (?:Mantis|UltraRes|Simplicity|DirectLight)"),
-    "unilumin": ("洲明科技", r"洲明|\bUnilumin\b|USphere\b"),
+    "unilumin": ("洲明科技", r"洲明|雷迪奥|ROE Visual|\bUnilumin\b|USphere\b"),
     "brompton": ("Brompton", r"Brompton|Tessera|SQ200"),
     "mooncell": ("摩西尔", r"摩西尔|Mooncell"),
     "absen": ("艾比森", r"艾比森|\bAbsen\b"),
@@ -81,6 +81,9 @@ def related(row: Report) -> bool:
         return bool(PRO.search(t) or re.search(
             r"LED|显控|显示|世界杯|影像|拼控|视频|拼接|系统|会议|一体机|画质|显示屏|"
             r"InfoComm|concert|Universe Series|video|display|controller|receiving|meeting|ISE 20|LEDSetting", t, re.I))
+    if key in ("hynamic", "yukit"):
+        return (not re.search("奖|来访|参访|感谢信|声明|走进",t)
+                and bool(re.search("坐席|拼接|信发|发布|新品|KVM|项目|展|论坛|控制|平台|超高清|视听|矩阵|调度|升级|灯光|招标|入围|分布式|LED|InfoComm|ISE\\s", t, re.I)))
     if key in ("kystar", "kommander", "huidu", "digibird", "tricolor"):
         return not re.search(r"揭牌|祝贺|喜报|圆满召开|节日|新春|节快乐", t)
     if key == "inavate":
@@ -109,6 +112,10 @@ def phase(row: Report, category: str) -> tuple[str, str]:
         return ("经营动向", "投资者问答" if "活动记录" in text else "公司公告")
     if row.source == "brompton" and re.search(r"studio|tour|keynote|events|sessions|inventory|live|hybrid", text, re.I):
         return "项目交付", "厂商案例"
+    if row.source == "hynamic" and "/Down/" in row.url:
+        return "新品与升级", "版本说明"
+    if "入围" in text:
+        return "经营动向", "入围信息"
     if row.source == "kommander" or "/Down/" in row.url:
         return "新品与升级", "下载页更新"
     if "/news/security.html" in row.url:

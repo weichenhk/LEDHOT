@@ -7,7 +7,8 @@ from ledhot.atlas import attach, filing_period, load_atlas, validate
 from ledhot.catalog import read_values
 from ledhot.sources import parse
 from ledhot.control import related, company_ids, phase
-from ledhot.build import rss
+from ledhot.build import rss, last_read
+from datetime import datetime, timezone
 
 
 def sample(key, co, title, day="2026-12-01", url="https://example.org/story"):
@@ -21,6 +22,19 @@ def edition(*stories, catalogs=()):
 
 
 class AtlasTest(unittest.TestCase):
+    def test_success_time_is_not_advanced_by_a_partial_collection(self):
+        now=datetime(2026,12,26,6,30,tzinfo=timezone.utc)
+        previous=dict(updated="2026-12-25T14:30:00+08:00",offline=False,
+                      sources=[{"id":"digibird","status":"ok"}])
+        last=last_read("error","digibird",now,previous)
+        self.assertEqual(last,previous["updated"])
+        previous["sources"][0].update(status="error",lastFull=last)
+        self.assertEqual(last_read("partial","digibird",now,previous),last)
+        self.assertIsNone(last_read("partial","novastar",now,previous))
+        previous["sources"][0].update(lastFull="2030-12-25T14:30:00+08:00")
+        self.assertIsNone(last_read("error","digibird",now,previous))
+        self.assertEqual(last_read("ok","digibird",now,previous),now.isoformat(timespec="seconds"))
+
     def test_real_financial_baseline(self):
         a = load_atlas()
         self.assertEqual(len(a["companies"]), 8)
@@ -111,6 +125,42 @@ class AtlasTest(unittest.TestCase):
     def test_year_precision_and_historic_counterexample(self):
         hx = load_atlas()["companies"]["huidu"]["history"]
         self.assertTrue(any(h["period"]=="2019" and "video" in h["lines"] for h in hx))
+
+    def test_affiliate_news_requires_real_date_and_publisher(self):
+        payload = """<a href="/index.php/content/detail/catid/1/cid/26/id/255.html">
+            <p class="index_news_text61">嗨动视觉入围音视频项目</p><p class="index_news_text63">2026-09-20</p></a>
+            <a href="/index.php/content/detail/catid/1/cid/26/id/256.html">
+              <p class="index_news_text61">嗨动视觉入围其他项目</p><img src="/2026-03-02/x.jpg"></a>"""
+        row, = parse("hynamic","hynamic",payload.encode())
+        self.assertEqual(row.day,"2026-09-20")
+        self.assertEqual(company_ids(row),["novastar"])
+        self.assertTrue(related(row))
+        fixture = """<script>{"id":"58","title":"羽控发布拼接控制设备","desc":"设备",
+                     "date":"2026-12-16 20:31:00"}</script>"""
+        row, = parse("yukit","yukit",fixture.encode())
+        self.assertEqual(row.url,"https://www.yukit.com.cn/news/58")
+        self.assertEqual(company_ids(row),["digibird"])
+        self.assertTrue(related(row))
+
+    def test_version_note_keeps_different_versions_on_the_same_page(self):
+        payload = """<div class="downloadTitle"><p>灵石可视化控制平台 V13.3.0</p>
+          <div class="downloadContent">2026.11.2 V13.3.0
+          配套设备 DCS3 V3.8.0
+          2026.8.19 V13.2.1
+          其他内容</div><a href="/sample.exe">下载</a></div>"""
+        rows=parse("hynamic","lingstone",payload.encode())
+        self.assertEqual([row.day for row in rows],["2026-11-02","2026-08-19"])
+        self.assertEqual(len({row.url for row in rows}),2)
+        self.assertTrue(all(".exe" not in row.url for row in rows))
+
+    def test_actual_competitor_context_not_just_a_protocol(self):
+        a=load_atlas()
+        lane=next(b for b in a["companies"]["novastar"]["branches"] if b["id"]=="network")
+        self.assertFalse(lane.get("integrated"))
+        self.assertIn("泰山 5U",[m for g in lane["groups"] for m in g["models"]])
+        joint=next(r for r in a["relationships"] if r["id"]=="joint")
+        self.assertEqual(len(joint["transactions"]),3)
+        self.assertEqual({t["report"] for t in joint["transactions"]},{"leyH","birdH"})
 
     def test_neeq_needs_the_expected_issuer(self):
         item = dict(codes=[dict(stock_code="874660", short_name="小鸟科技")],

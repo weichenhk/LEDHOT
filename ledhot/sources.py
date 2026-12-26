@@ -69,6 +69,10 @@ SOURCES = {
                        "Tessera 处理器、接收卡、虚拟拍摄与租赁演出。", (("brompton", "/latest/news/"),)),
     "novastar": Source("诺瓦星云", "https://www.novastar-led.cn", "厂商官网", "zh",
                        "LED 显示控制、视频处理及工程应用。", (("novastar", "/index/news/index.html"),)),
+    "hynamic": Source("嗨动视觉", "https://www.hynamic.cn", "厂商官网", "zh",
+                      "诺瓦星云全资子公司。公开新闻与灵石平台的带日期版本说明，包含坐席、拼接、会议与调度。",
+                      (("hynamic", "/index.php/Index/index.html"), ("lingstone", "/index.php/Down/down/catid/23.html")),
+                      "novastar"),
     "colorlight": Source("卡莱特国际站", "https://en.colorlightinside.com", "厂商官网", "en",
                          "处理器、光纤直连、接收卡及海外展会。", (
                              ("color", "/news/all/"), ("color", "/news/technology/"),
@@ -77,6 +81,9 @@ SOURCES = {
                       "显控产品、案例和解决方案。", (("color", "/news/all/"),), "colorlight"),
     "digibird": Source("小鸟科技", "https://www.digibird.com.cn", "厂商官网", "zh",
                        "拼接处理器、LED 显控、分布式、坐席和行业方案。", (("bird", "/news"),)),
+    "yukit": Source("羽控", "https://www.yukit.com.cn", "厂商官网", "zh",
+                    "小鸟科技旗下品牌。接收卡、发送器、二合一控制器、播控、校正与分布式系统。",
+                    (("yukit", "/news"), ("yukit", "/")), "digibird"),
     "kystar": Source("凯视达", "https://www.kystar.com.cn", "厂商官网", "zh",
                      "收发卡与控制系统、媒体服务器、演艺播控和软件版本。", (
                          ("kystar", "/Sketch/13.html"), ("kysoft", "/Down/82.html"))),
@@ -133,7 +140,7 @@ def source_url(source: str, href: str) -> str:
         if parts.path != "/corp/view/vCB_AllBulletinDetail.php" or not match or match[1] not in STOCKS:
             raise ValueError("unrecognized disclosure")
         return origin + parts.path + "?" + parts.query
-    if source in ("kystar", "tricolor", "kommander") and parts.fragment.startswith(":~:text="):
+    if source in ("kystar", "tricolor", "kommander", "hynamic") and parts.fragment.startswith(":~:text="):
         if not re.fullmatch(r":~:text=[\w.%~-]{1,900}", parts.fragment, re.ASCII):
             raise ValueError("invalid text fragment")
         return origin + parts.path + "#" + parts.fragment

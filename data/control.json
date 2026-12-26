@@ -983,5 +983,233 @@
       }
     },
     "references": []
+  },
+  {
+    "id": "hynamic-1330",
+    "title": "嗨动灵石 V13.3.0 新增分布式对接与分组，更新多类设备适配",
+    "links": [
+      "https://www.hynamic.cn/index.php/Down/down/catid/23.html#:~:text=2026.11.2%20V13.3.0"
+    ],
+    "summary": "更新说明列出对接 DCS3 V3.8.0、SSO 登录、分布式区域分组和新设备适配。注意事项同时列出 KVM 需使用 V5.0.4。",
+    "category": "技术进展",
+    "references": [
+      [
+        "平台产品页",
+        "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/15/id/10.html"
+      ]
+    ],
+    "control": {
+      "stage": "版本说明",
+      "signal": "新品与升级",
+      "angles": {
+        "field": "把 DCS3、KVM、播控和主控当前版本列在一张表里，再验证场景调用、单点登录与断链恢复。",
+        "business": "这是跨设备兼容范围的更新。只换管控端，既有工程和设备版本仍可能限制交付。"
+      }
+    }
+  },
+  {
+    "id": "hynamic-1321",
+    "title": "嗨动灵石 V13.2.1 修复媒体服务器模块反复进出后卡死等问题",
+    "links": [
+      "https://www.hynamic.cn/index.php/Down/down/catid/23.html#:~:text=2026.8.19%20V13.2.1"
+    ],
+    "summary": "版本说明把频繁进出媒体服务器模块导致卡死、部分 Windows 环境下启动后不显示窗口列入修复项。",
+    "category": "技术进展",
+    "references": [],
+    "control": {
+      "stage": "版本说明",
+      "signal": "新品与升级",
+      "angles": {
+        "field": "保留原工程与软件版本，在相同电脑连续进入、退出并切换节目，对比修复前后。",
+        "business": "这些是有原文可核实的具体修复，不能推导所有播控卡顿都由此引起。"
+      }
+    }
+  },
+  {
+    "id": "hynamic-1320",
+    "title": "灵石 V13.2.0 修复智能点播回显及图层信号状态问题",
+    "links": [
+      "https://www.hynamic.cn/index.php/Down/down/catid/23.html#:~:text=2026.7.10%20V13.2.0"
+    ],
+    "summary": "更新说明提到鸿蒙环境下 MD0 回显异常和图层信号显示异常的修复。",
+    "category": "技术进展",
+    "references": [],
+    "control": {
+      "stage": "版本说明",
+      "signal": "新品与升级",
+      "angles": {
+        "field": "对比主屏、回显窗和输入状态，记录每一步发生时间，再复测原来的切换动作。",
+        "business": "控制端状态出错不能直接判断输入源已断开。修复范围要对照系统版本和模块。"
+      }
+    }
+  },
+  {
+    "id": "hynamic-frame",
+    "title": "嗨动视觉披露中直机关音视频框架协议入围情况",
+    "links": [
+      "https://www.hynamic.cn/index.php/content/detail/catid/1/cid/26/id/255.html"
+    ],
+    "summary": "北京嗨动称入围 2026 年中直机关音视频框架协议采购项目，涉及 32 个标包。",
+    "category": "产业动态",
+    "references": [
+      [
+        "嗨动视觉公司简介",
+        "https://www.hynamic.cn/Page/page/catid/1/cid/2.html"
+      ]
+    ],
+    "control": {
+      "stage": "厂商披露",
+      "signal": "经营动向",
+      "angles": {
+        "field": "核对采购方的入围清单、后续成交公告和实际交付范围。",
+        "business": "入围是供应资格线索。不能将标包数当作实际中标数量，也不能推算销售收入。"
+      }
+    }
+  },
+  {
+    "id": "yukit-fire",
+    "title": "羽控披露 LC2620 搭配 30 块 E520X 的消防队大屏案例",
+    "links": [
+      "https://www.yukit.com.cn/news/58"
+    ],
+    "summary": "羽控在大兴安岭项目介绍中列出 P1.25 屏、一台 LC2620 二合一控制器和 30 块 E520X 接收卡。",
+    "category": "应用案例",
+    "references": [
+      [
+        "羽控 · 产品中心",
+        "https://www.yukit.com.cn/products"
+      ]
+    ],
+    "control": {
+      "stage": "厂商案例",
+      "signal": "项目交付",
+      "angles": {
+        "field": "核对箱体行列、卡的物理接口、主备走线和校正系数备份。",
+        "business": "这是一组实际公开的配套型号和数量。没有箱体排列、分辨率及备份拓扑，不能当作所有同间距屏的配比。"
+      }
+    }
+  },
+  {
+    "id": "yukit-portfolio",
+    "title": "羽控回顾小鸟科技进入 LED 显控的历程与七条产品线",
+    "links": [
+      "https://www.yukit.com.cn/news/57"
+    ],
+    "summary": "据羽控论坛报道，2021 年进入 LED 控制系统领域，2023 年正式发布 LED 产品。现有收发、校正、异步云发布、播控以及二合一控制器与拼接器。",
+    "category": "产业动态",
+    "references": [
+      [
+        "小鸟科技 · 品牌介绍",
+        "https://www.digibird.com.cn/about/profile"
+      ],
+      [
+        "2026中报 · 第 7 页",
+        "https://pdf.dfcfw.com/pdf/H2_AN202608251828403905_1.pdf#page=7"
+      ]
+    ],
+    "control": {
+      "stage": "厂商披露",
+      "signal": "经营动向",
+      "angles": {
+        "field": "看同一个项目里是分开下单还是整机交付，分别对应哪些服务和备件。",
+        "business": "设备、算法与系统集成跨越多个环节。七条产品线是厂商的产品分类，财报收入没有照这七类拆分。"
+      }
+    }
+  },
+  {
+    "id": "yukit-lc",
+    "title": "羽控发布 LC16、LC20 二合一控制器",
+    "links": [
+      "https://www.yukit.com.cn/news/10"
+    ],
+    "summary": "厂商分别列出 LC16、LC20 的 1,040 万和 1,300 万像素带载能力。",
+    "category": "新品发布",
+    "references": [
+      [
+        "LC 系列产品页",
+        "https://www.yukit.com.cn/products/97"
+      ]
+    ],
+    "control": {
+      "stage": "厂商发布",
+      "signal": "新品与升级",
+      "angles": {
+        "field": "确认带载条件、最大宽高、图层占用、接收端型号与备份模式。",
+        "business": "二者属于同一产品系列。整机带载不足以回答实际工程该怎么分配每个网口。"
+      }
+    }
+  },
+  {
+    "id": "yukit-cloud",
+    "title": "羽控云信发 V2.0 提及 AI 生图、垫播与回显",
+    "links": [
+      "https://www.yukit.com.cn/news/17"
+    ],
+    "summary": "官网新闻列表介绍 V2.0 中的 AI 生图发布、垫播和回显能力，未提供完整逐项变更对照。",
+    "category": "技术进展",
+    "references": [
+      [
+        "羽控新闻列表",
+        "https://www.yukit.com.cn/news"
+      ]
+    ],
+    "control": {
+      "stage": "厂商介绍",
+      "signal": "新品与升级",
+      "angles": {
+        "field": "让两套系统用相同门店范围演示一次改价、审批、定时撤回和断网恢复。",
+        "business": "同叫 AI 信发，生成整张海报与可编辑商品模板需要分开验证。不能把回显正常当成屏体实显正常。"
+      }
+    }
+  },
+  {
+    "id": "yukit-v20",
+    "title": "羽控 V 系列 20U 拼接器集成 LED 发送能力",
+    "links": [
+      "https://www.yukit.com.cn/news/21"
+    ],
+    "summary": "羽控发布 V 系列 20U 拼接器。官网将视频处理和发送卡功能合在同一架构内。",
+    "category": "新品发布",
+    "references": [
+      [
+        "V 系列产品页",
+        "https://www.yukit.com.cn/products/59"
+      ],
+      [
+        "羽控新闻列表",
+        "https://www.yukit.com.cn/news"
+      ]
+    ],
+    "control": {
+      "stage": "厂商发布",
+      "signal": "新品与升级",
+      "angles": {
+        "field": "核对可用槽位、混插限制、发送板卡与接收端适配，以及拼接器故障后主备接管方式。",
+        "business": "它影响外置控制设备与机柜空间。不能把拼接发送一体直接理解为完整的光纤 KVM 坐席。"
+      }
+    }
+  },
+  {
+    "id": "yukit-network",
+    "title": "羽控介绍星网三合一分布式的网络解码与 LED 拼接",
+    "links": [
+      "https://www.yukit.com.cn/news/19"
+    ],
+    "summary": "星网介绍中将网络解码与 LED 拼接放入同一阵列，节点页另列 UST13、UST20。",
+    "category": "技术进展",
+    "references": [
+      [
+        "星网编码节点",
+        "https://www.yukit.com.cn/products/62"
+      ]
+    ],
+    "control": {
+      "stage": "厂商方案",
+      "signal": "技术方案",
+      "angles": {
+        "field": "在多源上墙与预监同时工作时，分别验证网络负荷、场景切换与控制权限。",
+        "business": "这里的三合一讨论的是系统功能。不能与接收卡、电源和 HUB 板的物理集成混作一类。"
+      }
+    }
   }
 ]

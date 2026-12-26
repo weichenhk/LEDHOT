@@ -25,9 +25,15 @@ def download(session: requests.Session, url: str, *, robots=False) -> bytes:
     # Do not forward requests to hosts selected by a redirect.
     for attempt in range(3):
         try:
-            with session.get(url, timeout=(6, 14), stream=True, allow_redirects=False) as res:
+            # A slow rules page should not lose every source on this host. Give the final
+            # attempt a larger read window, never skip robots or follow a redirect.
+            timeout = (12, 26) if robots and attempt == 2 else (6, 14)
+            with session.get(url, timeout=timeout, stream=True, allow_redirects=False) as res:
                 if robots and res.status_code in (404, 410):
                     return b""
+                if res.status_code in (502, 503, 504) and attempt == 0 and not res.headers.get("Retry-After"):
+                    time.sleep(3)
+                    continue
                 if res.status_code != 200:
                     raise ValueError(f"HTTP {res.status_code}")
                 buf = bytearray()

@@ -185,6 +185,7 @@ function companyIntro(k) {
        <a href="${safeLink(vendor.news)}" ${external}>官方动态</a>
        ${actionLink({view:"sources",tab:"directory",company:k},"公众号与渠道")}
        <button class="text-button" data-action="rss">${icon("rss",15)}订阅</button></div>`:""}
+      ${atlasCo(k)?healthBox([k]):""}
       ${vendor?`<div class="peer-panel"><div class="peer-tabs">
           ${actionLink(toPro({company:k,lens:state.lens}),"本公司动态",!state.peers?"chosen":"")}
           ${actionLink(toPro({company:k,lens:state.lens,peers:"1"}),"从这家公司看同行",state.peers?"chosen":"")}

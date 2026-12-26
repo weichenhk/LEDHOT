@@ -67,6 +67,33 @@ def parse_pro(key: str, adapter: str, payload: bytes) -> list[Report]:
             number = a.get("href").rsplit("/", 1)[-1]
             if number in dates:
                 add(a.get("href"), a.xpath("string(.//h3)"), *dates[number])
+    elif adapter == "yukit":
+        # Featured news and the full list have different card layouts. Both expose
+        # complete news records with an ID and date in the initial page data.
+        fields = raw.replace('\\"', '"')
+        for number, title, day, clock in re.findall(
+                r'"id":"?(\d{1,8})"?,"title":"([^"]{1,170})","desc":[^{}]{0,1600}?"date":"(\d{4}-\d\d-\d\d) (\d\d:\d\d):\d\d"',
+                fields):
+            add("/news/" + number,title,day,clock)
+    elif adapter == "hynamic":
+        # The separate activity list has undated cards. Only the homepage carries
+        # labeled timestamps. Ignore dates embedded in image and upload paths.
+        for a in doc.xpath('//a[contains(@href,"/content/detail/")]'):
+            if not re.fullmatch(r"/index\.php/content/detail/catid/1/cid/26/id/\d+\.html", a.get("href","")):
+                continue
+            title = a.xpath('string(.//*[@class="index_news_text61" or @class="index_news_text65"])')
+            stamp = a.xpath('string(.//*[@class="index_news_text63" or @class="index_news_text66"])')
+            add(a.get("href"), title, stamp.strip())
+    elif adapter == "lingstone":
+        for block in doc.xpath('//div[@class="downloadTitle"][contains(./p,"灵石可视化控制平台")]'):
+            text = block.xpath('string(.//div[@class="downloadContent"])')
+            for stamp, version in re.findall(r"((?:20\d\d)\.\d{1,2}\.\d{1,2})\s+(V\d+\.\d+\.\d+)\b", text):
+                try:
+                    day = datetime.strptime(stamp,"%Y.%m.%d").date().isoformat()
+                except ValueError:
+                    continue
+                add("/index.php/Down/down/catid/23.html#:~:text=" + quote(stamp+" "+version,safe=""),
+                    "嗨动视觉 · 灵石可视化控制平台 " + version + " 更新说明",day)
     elif adapter == "kystar":
         for box in doc.xpath('//div[@class="con"][.//h4/a]'):
             a = box.xpath('.//h4/a')[0]

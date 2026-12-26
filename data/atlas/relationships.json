@@ -1,0 +1,387 @@
+[
+  {
+    "id": "hid",
+    "companies": [
+      "novastar"
+    ],
+    "entity": "北京嗨动 · HYNAMIC",
+    "type": "全资子公司",
+    "scope": "北京嗨动视觉科技有限公司做专业音视频系统。泰山光纤坐席、灵石可视化控制和西格玛分布式拼接都能在这个主体下追踪。",
+    "boundary": "泰山把 LED 发送、坐席和拼接放进一套系统。COEX 控制器的 IPMX 认证是另一件事。按机框和板卡核对，不能直接推断所有设备互通。",
+    "lines": {
+      "novastar": [
+        "network",
+        "platform",
+        "video",
+        "card"
+      ]
+    },
+    "evidence": [
+      {
+        "label": "公司说明",
+        "url": "https://www.hynamic.cn/Page/page/catid/1/cid/2.html"
+      },
+      {
+        "report": "novaH",
+        "page": 11
+      },
+      {
+        "label": "泰山产品",
+        "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/10/id/52.html"
+      },
+      {
+        "label": "版本说明",
+        "url": "https://www.hynamic.cn/index.php/Down/down/catid/23.html"
+      }
+    ],
+    "keywords": [
+      "北京嗨动",
+      "嗨动视觉",
+      "HYNAMIC",
+      "泰山",
+      "灵石",
+      "西格玛",
+      "易诚"
+    ],
+    "changes": [
+      "nova-taishan",
+      "hynamic-1330",
+      "hynamic-1321",
+      "hynamic-frame"
+    ]
+  },
+  {
+    "id": "yu",
+    "companies": [
+      "digibird"
+    ],
+    "entity": "羽控 · YuKit",
+    "type": "旗下品牌",
+    "scope": "小鸟科技官网将羽控列为子品牌。公开产品覆盖收发卡、二合一控制、拼接、工业校正、异步播放与云发布。小鸟中报同时列有深圳羽控这一子公司。",
+    "boundary": "品牌、深圳羽控科技有限责任公司和武汉利亚德羽控科技有限公司的名字接近。品牌文章不能直接归入某一法人的财务数字。",
+    "lines": {
+      "digibird": [
+        "card",
+        "video",
+        "network",
+        "media",
+        "image"
+      ]
+    },
+    "evidence": [
+      {
+        "label": "小鸟品牌介绍",
+        "url": "https://www.digibird.com.cn/about/profile"
+      },
+      {
+        "label": "羽控产品目录",
+        "url": "https://www.yukit.com.cn/products"
+      },
+      {
+        "label": "羽控新闻",
+        "url": "https://www.yukit.com.cn/news"
+      },
+      {
+        "report": "birdH",
+        "page": 89
+      }
+    ],
+    "keywords": [
+      "羽控",
+      "YuKit",
+      "E520X",
+      "LC2620",
+      "LT20",
+      "星网"
+    ],
+    "changes": [
+      "yukit-fire",
+      "yukit-lc",
+      "yukit-portfolio",
+      "yukit-cloud",
+      "yukit-v20"
+    ]
+  },
+  {
+    "id": "joint",
+    "companies": [
+      "digibird",
+      "leyard"
+    ],
+    "entity": "武汉利亚德羽控科技有限公司",
+    "type": "合营与参股",
+    "scope": "小鸟 2026 中报列作合营公司，利亚德同期中报列作参股公司。利亚德还将北京小鸟科技列为参股公司。可以从两份报告交叉核实。",
+    "boundary": "三行各自汇总了不同买卖双方的交易。不能把它们相加当作同一批货的销售额，也不能据此推断接收卡型号、售价、独家供应或最终用户。",
+    "lines": {
+      "digibird": [],
+      "leyard": []
+    },
+    "evidence": [
+      {
+        "report": "birdH",
+        "page": 93
+      },
+      {
+        "report": "leyH",
+        "page": 164
+      },
+      {
+        "report": "leyH",
+        "page": 165
+      }
+    ],
+    "keywords": [
+      "武汉利亚德羽控",
+      "小鸟科技",
+      "利亚德",
+      "关联采购"
+    ],
+    "changes": [],
+    "transactions": [
+      {
+        "seller": "北京小鸟科技",
+        "buyer": "武汉利亚德羽控",
+        "amount": 3970504.5,
+        "report": "birdH",
+        "page": 93,
+        "label": "销售商品"
+      },
+      {
+        "seller": "北京小鸟科技",
+        "buyer": "利亚德披露主体",
+        "amount": 6310613.4,
+        "report": "leyH",
+        "page": 165,
+        "label": "采购商品"
+      },
+      {
+        "seller": "武汉利亚德羽控",
+        "buyer": "利亚德披露主体",
+        "amount": 5731820.32,
+        "report": "leyH",
+        "page": 165,
+        "label": "采购商品"
+      }
+    ]
+  },
+  {
+    "id": "kap",
+    "companies": [
+      "kystar"
+    ],
+    "entity": "湖南泊湾 · Kommander",
+    "type": "全资子公司及品牌",
+    "scope": "凯视达官网列出湖南泊湾。泊湾的 Kommander 站单独提供播控服务器、软件、控台与备份切换相关资料。",
+    "boundary": "金卡、黑卡等控制系统软件使用另一条版本线。同一个播放器型号也可能有多个操作系统或业务分支。",
+    "lines": {
+      "kystar": [
+        "media",
+        "platform"
+      ]
+    },
+    "evidence": [
+      {
+        "label": "凯视达公司概况",
+        "url": "https://www.kystar.com.cn/About/9.html"
+      },
+      {
+        "label": "泊湾介绍",
+        "url": "https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html"
+      },
+      {
+        "label": "品牌软件表",
+        "url": "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html"
+      }
+    ],
+    "keywords": [
+      "泊湾",
+      "Kommander",
+      "Vimmander",
+      "播控"
+    ],
+    "changes": [
+      "kommander-t-series",
+      "kommander-dec",
+      "kystar-331"
+    ]
+  },
+  {
+    "id": "luoss",
+    "companies": [
+      "colorlight"
+    ],
+    "entity": "深圳络书智算科技有限公司",
+    "type": "控股子公司",
+    "scope": "卡莱特在 2026 年 12 月 2 日的调研记录中介绍了络书算衡平台。该子公司截至 2026 年 10 月累计营收 160.47 万元。",
+    "boundary": "不能把子公司累计金额直接认作某个软件项目、算力服务器订单或集团全部算力业务的收入。",
+    "lines": {
+      "colorlight": [
+        "more"
+      ]
+    },
+    "evidence": [
+      {
+        "report": "colorH",
+        "page": 12
+      },
+      {
+        "label": "项目资料",
+        "url": "https://www.colorlightinside.com/news/company/15050.html"
+      },
+      {
+        "label": "调研问答第 2 页",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225704458.PDF#page=2"
+      },
+      {
+        "label": "调研问答第 3 页",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225704458.PDF#page=3"
+      }
+    ],
+    "keywords": [
+      "络书智算",
+      "LuoSS",
+      "算力"
+    ],
+    "changes": [
+      "color-compute-delivery",
+      "ir-color"
+    ]
+  },
+  {
+    "id": "anlogic",
+    "companies": [
+      "huidu"
+    ],
+    "entity": "上海安路信息科技股份有限公司",
+    "type": "合作伙伴",
+    "scope": "灰度在 2026 年 3 月公布与安路的战略合作，提及基于 FPGA 的 LED 控制方案联合研发。",
+    "boundary": "合作声明不能证明股权关系或某款接收卡已采用指定芯片。待核板卡型号、量产版本和供应范围。",
+    "lines": {
+      "huidu": [
+        "card"
+      ]
+    },
+    "evidence": [
+      {
+        "label": "灰度公布合作信息",
+        "url": "https://www.huidu.cn/CnNews/60.html"
+      }
+    ],
+    "keywords": [
+      "安路",
+      "FPGA",
+      "芯片合作"
+    ],
+    "changes": [
+      "huidu-anlogic"
+    ]
+  },
+  {
+    "id": "chip",
+    "companies": [
+      "tricolor"
+    ],
+    "entity": "安徽淳芯科技有限公司",
+    "type": "全资子公司",
+    "scope": "淳中科技定期报告把安徽淳芯列为全资子公司，主要子公司表提到集成电路等业务。可结合专业芯片产品线追踪集团内部研发和产业化。",
+    "boundary": "集团的专业芯片产品收入和单个子公司收入各有统计范围。原件没有指明的型号不做逐款归属。",
+    "lines": {
+      "tricolor": [
+        "parts"
+      ]
+    },
+    "evidence": [
+      {
+        "report": "triH",
+        "page": 4
+      },
+      {
+        "report": "triA",
+        "page": 33
+      },
+      {
+        "report": "triH",
+        "page": 13
+      }
+    ],
+    "keywords": [
+      "淳芯",
+      "专业芯片",
+      "集成电路"
+    ],
+    "changes": []
+  },
+  {
+    "id": "planar",
+    "companies": [
+      "leyard"
+    ],
+    "entity": "Planar · 美国平达",
+    "type": "收购与品牌",
+    "scope": "利亚德 2025 年报回顾了 2015 年 11 月收购美国平达的背景。海外的 DirectLight 与 Mantis 产品动态要把 Planar 站点一起看。",
+    "boundary": "海外型号、渠道和认证与中国市场可能不同。专业显示还包括 LCD，先确认显示技术路线。",
+    "lines": {
+      "leyard": [
+        "display"
+      ]
+    },
+    "evidence": [
+      {
+        "report": "leyA",
+        "page": 19
+      },
+      {
+        "label": "Planar 产品目录",
+        "url": "https://www.planar.com/products/led-video-walls/"
+      }
+    ],
+    "keywords": [
+      "平达",
+      "Planar",
+      "DirectLight",
+      "Mantis"
+    ],
+    "changes": [
+      "leyard-mantis"
+    ]
+  },
+  {
+    "id": "roe",
+    "companies": [
+      "unilumin"
+    ],
+    "entity": "深圳市雷迪奥视觉技术有限公司",
+    "type": "子公司",
+    "scope": "洲明科技在中报中将雷迪奥列为子公司。追踪海外租赁显示和虚拟拍摄时，可同时核对 ROE Visual 的发布。",
+    "boundary": "集团智慧显示业务收入不能直接拆成这个品牌的出货或采购。展会联合演示也不代表排他合作。",
+    "lines": {
+      "unilumin": [
+        "display"
+      ]
+    },
+    "evidence": [
+      {
+        "report": "uniH",
+        "page": 5
+      },
+      {
+        "report": "uniH",
+        "page": 121
+      },
+      {
+        "label": "洲明参控股公司",
+        "url": "https://cn.unilumin.com/company"
+      },
+      {
+        "label": "洲明英文公司名录",
+        "url": "https://www.unilumin.com/joint-stock-company/"
+      }
+    ],
+    "keywords": [
+      "雷迪奥",
+      "ROE Visual",
+      "租赁显示"
+    ],
+    "changes": []
+  }
+]

@@ -4,7 +4,7 @@
 
 [专业显控](https://weichenhk.github.io/LEDHOT/) · [10G 规格对照与试算](https://weichenhk.github.io/LEDHOT/?view=topics&desk=fiber) · [产品与版本](https://weichenhk.github.io/LEDHOT/?view=catalog) · [公司渠道](https://weichenhk.github.io/LEDHOT/?view=sources&tab=directory) · [读者选题](https://ledhot-readers.wavy-ball-6587.chatgpt.site/)
 
-[公司图谱](https://weichenhk.github.io/LEDHOT/?view=atlas) · [四家最新变化](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline) · [历年沿革](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=history) · [分项收入与财报](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=reports) · [四家 RSS](https://weichenhk.github.io/LEDHOT/feeds/rivals.xml)
+[公司图谱](https://weichenhk.github.io/LEDHOT/?view=atlas) · [四家最新变化](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline) · [历年沿革](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=history) · [分项收入与财报](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=reports) · [品牌与交易关系](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links) · [四家 RSS](https://weichenhk.github.io/LEDHOT/feeds/rivals.xml)
 
 [全行业](https://weichenhk.github.io/LEDHOT/?view=home) · [显控 RSS](https://weichenhk.github.io/LEDHOT/control.xml) · [每日简报](https://weichenhk.github.io/LEDHOT/?view=daily) · [资讯 RSS](https://weichenhk.github.io/LEDHOT/feed.xml) · [简报 RSS](https://weichenhk.github.io/LEDHOT/daily.xml) · [公开 JSON](https://weichenhk.github.io/LEDHOT/api/v1.json)
 
@@ -37,7 +37,7 @@
 
 ## 消息从哪来
 
-专业显控跟踪诺瓦星云、卡莱特、凯视达、小鸟科技、灰度科技、淳中科技、利亚德和洲明科技，另有摩西尔、Brompton、聚积、晶台等厂商及海内外行业媒体。专业显控回看 365 天，全行业回看 45 天，按实际可获取数据逐步积累。公众号提供可核实的官网入口。可将公开文章链接添加到本机写作台，或经 GitHub 提交线索。本站未批量抓取微信内容。
+专业显控跟踪诺瓦星云、卡莱特、凯视达、小鸟科技、灰度科技、淳中科技、利亚德和洲明科技，同时覆盖嗨动视觉、羽控、Kommander 和 Planar 的独立入口，另有摩西尔、Brompton、聚积、晶台等厂商及海内外行业媒体。专业显控回看 365 天，全行业回看 45 天，按实际可获取数据逐步积累。公众号提供可核实的官网入口。可将公开文章链接添加到本机写作台，或经 GitHub 提交线索。本站未批量抓取微信内容。
 
 [信源库](https://weichenhk.github.io/LEDHOT/?view=sources) 显示每个来源的最近读取结果与收录量。来源可用并不代表近期一定有符合条件的报道。
 

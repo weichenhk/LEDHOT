@@ -54,7 +54,7 @@ def relevant(row: Report) -> bool:
     if NOISE.search(t):
         return False
     if row.source in {"itav","inavate","colorcn","colorlight","digibird","tricolor","huidu",
-                      "kystar","kommander","neeq","disclosures","novastar","leyard","brompton","mooncell","unilumincn","planar"}:
+                      "kystar","kommander","hynamic","yukit","neeq","disclosures","novastar","leyard","brompton","mooncell","unilumincn","planar"}:
         return related(row)
     if row.source == "nichia" and t.startswith("Newly Listed Products"):
         return True

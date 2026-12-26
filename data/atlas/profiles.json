@@ -51,7 +51,7 @@
       "legal": "北京小鸟科技股份有限公司",
       "market": "全国股转系统（新三板）",
       "code": "874660",
-      "intro": "从拼接处理、信号调度到分布式坐席和可视化管控，把多个设备交付成一套系统。",
+      "intro": "从专业视听的拼接、光纤坐席、分布式与管控平台，延伸到羽控品牌的收发卡、控制器、校正和播控。",
       "customers": "指挥中心、会议室、展览展示和商业显示的集成商及最终用户。",
       "delivery": "国内直销与经销并用，国际市场以经销为主。项目可同时包含硬件、控制平台和集成服务。",
       "disclosure": "中报把 LED 显示控制与拼接、矩阵、坐席等放进集中式设备。该类总额不可当作 LED 系统卡收入。",
@@ -71,14 +71,57 @@
         {
           "label": "公司与品牌沿革",
           "url": "https://www.digibird.com.cn/about/profile"
+        },
+        {
+          "label": "小鸟科技 · 品牌介绍",
+          "url": "https://www.digibird.com.cn/about/profile"
+        },
+        {
+          "label": "羽控 · 产品中心",
+          "url": "https://www.yukit.com.cn/products"
+        },
+        {
+          "label": "羽控业务历程",
+          "url": "https://www.yukit.com.cn/news/57"
         }
       ],
       "branches": [
         {
           "id": "card",
-          "title": "LED 智能显控",
+          "title": "羽控收发与 LED 显控",
           "role": "在屏端完成发送、接收和画面控制。拼接平台的发送板也参与这条链路。",
           "groups": [
+            {
+              "family": "羽控 · 接收卡",
+              "models": [
+                "E508S",
+                "E512",
+                "E516",
+                "E520X",
+                "增强型 E 系列",
+                "M 系列",
+                "H 系列"
+              ]
+            },
+            {
+              "family": "羽控 · 发送器",
+              "models": [
+                "LT102",
+                "LT104",
+                "LT106",
+                "LT220",
+                "LT20"
+              ]
+            },
+            {
+              "family": "羽控 · 二合一控制器",
+              "models": [
+                "LC16",
+                "LC20",
+                "LC2620",
+                "LC06 至 LC40 系列"
+              ]
+            },
             {
               "family": "屏体控制",
               "models": [
@@ -105,6 +148,30 @@
             {
               "report": "birdH",
               "page": 7
+            },
+            {
+              "label": "E 系列接收卡",
+              "url": "https://www.yukit.com.cn/products/56"
+            },
+            {
+              "label": "羽控 · 产品中心",
+              "url": "https://www.yukit.com.cn/products"
+            },
+            {
+              "label": "E520X 项目",
+              "url": "https://www.yukit.com.cn/news/58"
+            },
+            {
+              "label": "LT20 产品页",
+              "url": "https://www.yukit.com.cn/products/91"
+            },
+            {
+              "label": "LC 系列",
+              "url": "https://www.yukit.com.cn/products/97"
+            },
+            {
+              "label": "LC16 与 LC20",
+              "url": "https://www.yukit.com.cn/news/10"
             }
           ],
           "segments": [
@@ -112,7 +179,17 @@
           ],
           "patterns": [
             "LED智能显控",
-            "LED发送卡"
+            "LED发送卡",
+            "羽控接收卡",
+            "LC2620",
+            "E520X",
+            "接收卡",
+            "LT20",
+            "LT220",
+            "发送器",
+            "LC16",
+            "LC20",
+            "二合一控制器"
           ]
         },
         {
@@ -135,6 +212,17 @@
                 "光纤拼接矩阵",
                 "混合矩阵"
               ]
+            },
+            {
+              "family": "羽控 · 拼接与处理",
+              "models": [
+                "V 系列",
+                "20U 拼接器",
+                "E 系列",
+                "VL 矩阵",
+                "LC16",
+                "LC20"
+              ]
             }
           ],
           "check": "核对每个输入、图层与输出资源的组合上限，区分同机箱和跨机箱冗余。",
@@ -150,6 +238,18 @@
             {
               "report": "birdH",
               "page": 7
+            },
+            {
+              "label": "羽控 · 产品中心",
+              "url": "https://www.yukit.com.cn/products"
+            },
+            {
+              "label": "V 系列",
+              "url": "https://www.yukit.com.cn/products/59"
+            },
+            {
+              "label": "二合一控制器",
+              "url": "https://www.yukit.com.cn/news/10"
             }
           ],
           "segments": [
@@ -159,7 +259,10 @@
             "VWC",
             "拼接",
             "矩阵",
-            "8K采集"
+            "8K采集",
+            "二合一控制器",
+            "V系列20U",
+            "LC26"
           ]
         },
         {
@@ -167,6 +270,12 @@
           "title": "分布式与光纤坐席",
           "role": "在多个房间或坐席之间分发图像、声音与键鼠控制。光纤坐席和网络分布式需按形态分开选型。",
           "groups": [
+            {
+              "family": "光纤坐席",
+              "models": [
+                "高性能一体化光纤坐席"
+              ]
+            },
             {
               "family": "分布式",
               "models": [
@@ -177,9 +286,11 @@
               ]
             },
             {
-              "family": "光纤坐席",
+              "family": "羽控 · 星网分布式",
               "models": [
-                "高性能一体化光纤坐席"
+                "UST13",
+                "UST20",
+                "星网二合一拼接解码阵列"
               ]
             }
           ],
@@ -196,6 +307,14 @@
             {
               "report": "birdH",
               "page": 7
+            },
+            {
+              "label": "星网节点",
+              "url": "https://www.yukit.com.cn/products/62"
+            },
+            {
+              "label": "分布式方案",
+              "url": "https://www.yukit.com.cn/news/19"
             }
           ],
           "segments": [
@@ -208,7 +327,10 @@
             "坐席",
             "席位",
             "KVM",
-            "分布式"
+            "分布式",
+            "星网",
+            "UST13",
+            "UST20"
           ]
         },
         {
@@ -228,6 +350,18 @@
               "models": [
                 "XStar 播控系统"
               ]
+            },
+            {
+              "family": "羽控 · 异步播放与发布",
+              "models": [
+                "AP4K",
+                "AP2K",
+                "AP21",
+                "AP41",
+                "AC112",
+                "AS300",
+                "羽控云信发"
+              ]
             }
           ],
           "check": "节目与窗口的切换由哪个设备发起，跨设备场景能否一起恢复？",
@@ -243,13 +377,23 @@
             {
               "label": "公司与品牌沿革",
               "url": "https://www.digibird.com.cn/about/profile"
+            },
+            {
+              "label": "羽控 · 产品中心",
+              "url": "https://www.yukit.com.cn/products"
+            },
+            {
+              "label": "羽控新闻",
+              "url": "https://www.yukit.com.cn/news"
             }
           ],
           "segments": [],
           "patterns": [
             "DECS",
             "标牌",
-            "播控"
+            "播控",
+            "云信发",
+            "播放盒"
           ]
         },
         {
@@ -303,7 +447,7 @@
         },
         {
           "id": "image",
-          "title": "屏端画质处理",
+          "title": "校正设备与屏端画质",
           "role": "官网列示灰度精修、全灰阶校正和热力补偿，属于智能显控系统能力。",
           "groups": [
             {
@@ -313,6 +457,12 @@
                 "全灰阶校正",
                 "热力补偿"
               ]
+            },
+            {
+              "family": "羽控 · 工业级校正",
+              "models": [
+                "YK-SC 600 校正相机"
+              ]
             }
           ],
           "check": "不同批次模组更换后，系数、硬件版本与低灰效果能否复现？",
@@ -320,15 +470,24 @@
             {
               "label": "官网资料1",
               "url": "https://www.digibird.com.cn/products/75"
+            },
+            {
+              "label": "羽控 · 产品中心",
+              "url": "https://www.yukit.com.cn/products"
+            },
+            {
+              "label": "校正产品线",
+              "url": "https://www.yukit.com.cn/news/57"
             }
           ],
           "segments": [],
           "patterns": [
             "灰度精修",
             "热力补偿",
-            "校正"
-          ],
-          "integrated": true
+            "校正",
+            "YK-SC",
+            "工业级校正"
+          ]
         }
       ],
       "history": [
@@ -384,8 +543,13 @@
             {
               "label": "公司与品牌沿革",
               "url": "https://www.digibird.com.cn/about/profile"
+            },
+            {
+              "label": "羽控业务回顾",
+              "url": "https://www.yukit.com.cn/news/57"
             }
-          ]
+          ],
+          "note": "羽控在 2026 年回顾，2021 年进入 LED 控制系统领域，2023 年正式发布 LED 产品。"
         },
         {
           "period": "2023",
@@ -397,6 +561,10 @@
             {
               "label": "公司与品牌沿革",
               "url": "https://www.digibird.com.cn/about/profile"
+            },
+            {
+              "label": "羽控业务回顾",
+              "url": "https://www.yukit.com.cn/news/57"
             }
           ]
         },
@@ -429,6 +597,35 @@
             }
           ],
           "note": "需进一步核对产品版本、可用范围与实际交付。"
+        },
+        {
+          "period": "2026-04",
+          "lines": [
+            "card",
+            "video",
+            "media"
+          ],
+          "title": "羽控在同月披露 LC16 / LC20 和云信发 V2.0",
+          "evidence": [
+            {
+              "label": "羽控新闻",
+              "url": "https://www.yukit.com.cn/news"
+            }
+          ]
+        },
+        {
+          "period": "2026-12",
+          "lines": [
+            "card",
+            "video"
+          ],
+          "title": "羽控公开 LC2620 与 E520X 配套的项目案例",
+          "evidence": [
+            {
+              "label": "羽控案例",
+              "url": "https://www.yukit.com.cn/news/58"
+            }
+          ]
         }
       ]
     },
@@ -437,7 +634,7 @@
       "legal": "西安诺瓦星云科技股份有限公司",
       "market": "深交所创业板",
       "code": "301589",
-      "intro": "从收发控制延伸至视频处理、云端管理和 MLED 制造配套，连接屏厂与现场系统。",
+      "intro": "围绕 LED 收发与视频处理，提供播控、云发布、画质和制造配套。旗下北京嗨动面向指挥中心等场景做坐席和音视频系统。",
       "customers": "LED 显示屏企业及其工程、租赁、影院、会议和商业显示客户。",
       "delivery": "年报和中报均披露直销与经销。硬件、配屏软件、云平台与制造工具处在不同交付环节。",
       "disclosure": "三项核心业务为 LED 显示控制、视频处理、云端发布与管理。公司另列 MLED 配套为创新方向，未单独披露其收入。",
@@ -461,6 +658,14 @@
         {
           "label": "产品目录",
           "url": "https://www.novastar-led.cn/"
+        },
+        {
+          "report": "novaH",
+          "page": 11
+        },
+        {
+          "label": "嗨动视觉公司简介",
+          "url": "https://www.hynamic.cn/Page/page/catid/1/cid/2.html"
         }
       ],
       "branches": [
@@ -498,6 +703,12 @@
                 "NovaLCT",
                 "SmartLCT"
               ]
+            },
+            {
+              "family": "坐席中的 LED 发送",
+              "models": [
+                "泰山系列集成发送"
+              ]
             }
           ],
           "check": "观察传输从光电转换到箱体直连后，输出板、接收卡、HUB 和固件是否必须成套变更。",
@@ -521,6 +732,14 @@
             {
               "label": "COEX 产品组合 · PDF 第 16 页",
               "url": "https://oss.novastar.tech/uploads/2026/12/2026%20New%20Solution%20Brochure%EF%BC%88%E7%94%B5%E5%AD%90%E7%89%88%EF%BC%891214.pdf#page=16"
+            },
+            {
+              "report": "novaH",
+              "page": 11
+            },
+            {
+              "label": "泰山 5U、8U 与 14U",
+              "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/10/id/52.html"
             }
           ],
           "segments": [
@@ -537,7 +756,8 @@
             "接收卡",
             "发送卡",
             "主控",
-            "配屏"
+            "配屏",
+            "LED发送"
           ]
         },
         {
@@ -564,6 +784,18 @@
                 "VX1000 Pro",
                 "V-Can"
               ]
+            },
+            {
+              "family": "嗨动 · 拼接、矩阵与解码",
+              "models": [
+                "阿尔法",
+                "E 系列",
+                "B 系列",
+                "EMX",
+                "NMX",
+                "HMX",
+                "泰山集成拼接"
+              ]
             }
           ],
           "check": "外置拼接、发送一体化与板卡式方案，谁能在相同窗口负载下减少设备和切换延迟？",
@@ -583,6 +815,14 @@
             {
               "label": "官网资料4",
               "url": "https://www.novastar-led.cn/index/products/index/id/125.html"
+            },
+            {
+              "label": "嗨动视觉 · 电力调度案例",
+              "url": "https://www.hynamic.cn/index.php/Cases/caseDetail/catid/8/id/19.html"
+            },
+            {
+              "label": "嗨动产品目录",
+              "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/10/id/19.html"
             }
           ],
           "segments": [
@@ -594,14 +834,36 @@
             "拼接",
             "V-Can",
             "切换台",
-            "VX2000"
+            "VX2000",
+            "阿尔法",
+            "EMX",
+            "NMX",
+            "HMX"
           ]
         },
         {
           "id": "network",
-          "title": "网络视音频接入",
-          "role": "COEX 控制器支持开放标准接入是一项传输能力，不能由此推定完整坐席调度能力。",
+          "title": "光纤坐席与分布式系统",
+          "role": "北京嗨动有独立的泰山光纤坐席和分布式拼接产品。另有 COEX 网络视频接入能力，认证证据仅限相关设备。",
           "groups": [
+            {
+              "family": "北京嗨动 · 泰山光纤坐席",
+              "models": [
+                "泰山 5U",
+                "泰山 8U",
+                "泰山 14U"
+              ]
+            },
+            {
+              "family": "嗨动 · 分布式坐席拼接",
+              "models": [
+                "易诚",
+                "西格玛 SGA3410",
+                "SGA3200",
+                "SGS3400-10",
+                "SGS3400-20"
+              ]
+            },
             {
               "family": "标准接入",
               "models": [
@@ -610,7 +872,7 @@
               ]
             }
           ],
-          "check": "核实具体认证型号、收发方向、时钟同步与对端兼容清单。",
+          "check": "一套键鼠切换两台主机、同时上墙时，谁管理权限、传输、拼接和 LED 发送？任一路失效后分别怎样恢复？",
           "evidence": [
             {
               "report": "novaH",
@@ -619,15 +881,44 @@
             {
               "report": "novaH",
               "page": 17
+            },
+            {
+              "report": "novaH",
+              "page": 11
+            },
+            {
+              "label": "泰山 5U、8U 与 14U",
+              "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/10/id/52.html"
+            },
+            {
+              "label": "嗨动视觉 · 电力调度案例",
+              "url": "https://www.hynamic.cn/index.php/Cases/caseDetail/catid/8/id/19.html"
+            },
+            {
+              "label": "西格玛产品页",
+              "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/10/id/19.html"
+            },
+            {
+              "label": "灵石更新说明及配套版本",
+              "url": "https://www.hynamic.cn/index.php/Down/down/catid/23.html"
             }
           ],
-          "segments": [],
+          "segments": [
+            "视频处理系统"
+          ],
           "patterns": [
             "IPMX",
             "ST2110",
-            "AVoIP"
-          ],
-          "integrated": true
+            "AVoIP",
+            "泰山系列",
+            "光纤坐席",
+            "坐席",
+            "席位",
+            "KVM",
+            "西格玛",
+            "易诚",
+            "DCS3"
+          ]
         },
         {
           "id": "media",
@@ -648,6 +939,15 @@
                 "TU 系列",
                 "MBOX600 Pro"
               ]
+            },
+            {
+              "family": "嗨动 · 媒体服务器与播控",
+              "models": [
+                "EG 系列",
+                "MD 系列",
+                "缪斯",
+                "黛焰"
+              ]
             }
           ],
           "check": "内容播放、终端解码和现场窗口调度分别由谁保证？",
@@ -667,6 +967,14 @@
             {
               "report": "novaH",
               "page": 12
+            },
+            {
+              "label": "灵石更新说明及配套版本",
+              "url": "https://www.hynamic.cn/index.php/Down/down/catid/23.html"
+            },
+            {
+              "label": "产品目录",
+              "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/15/id/10.html"
             }
           ],
           "segments": [],
@@ -675,13 +983,16 @@
             "服务器",
             "异步",
             "播控",
-            "多媒体播放器"
+            "多媒体播放器",
+            "媒体服务器",
+            "智能点播",
+            "多媒体播控"
           ]
         },
         {
           "id": "platform",
-          "title": "基于云的信息发布与管理",
-          "role": "面向屏幕管理、节目发布和运行监测。监控接口和节目接口的机型支持不同。",
+          "title": "云发布管理与现场管控",
+          "role": "诺瓦云管理终端、节目与监测，嗨动的灵石等平台负责现场设备控制与协同。二者的功能、授权与兼容表需分别核对。",
           "groups": [
             {
               "family": "远程运维",
@@ -697,9 +1008,18 @@
                 "银河管理平台",
                 "星河智控平台"
               ]
+            },
+            {
+              "family": "嗨动 · 可视化控制与运维",
+              "models": [
+                "灵石",
+                "磐石",
+                "皓石",
+                "欧米伽"
+              ]
             }
           ],
-          "check": "终端能在线上被看到，是否也支持发节目、远程调试和日志回传？",
+          "check": "云端终端是否同时支持监控和节目发布？灵石和配套 KVM、播控、拼接及中控设备各需要什么版本？云管理收入不能覆盖这里的所有现场系统。",
           "evidence": [
             {
               "report": "novaH",
@@ -712,6 +1032,14 @@
             {
               "label": "官网资料3",
               "url": "https://www.novastar-led.cn/index/products/index/id/81.html"
+            },
+            {
+              "label": "灵石与磐石",
+              "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/15/id/10.html"
+            },
+            {
+              "label": "灵石更新说明及配套版本",
+              "url": "https://www.hynamic.cn/index.php/Down/down/catid/23.html"
             }
           ],
           "segments": [
@@ -721,7 +1049,12 @@
             "诺瓦云",
             "星河智控",
             "信息发布",
-            "云平台"
+            "云平台",
+            "灵石",
+            "磐石",
+            "欧米伽",
+            "可视化控制",
+            "可视化运维"
           ]
         },
         {
@@ -926,6 +1259,26 @@
           "note": "按报告所属年度标注，不作为 COEX 首发年。"
         },
         {
+          "period": "2026",
+          "lines": [
+            "network",
+            "video",
+            "card"
+          ],
+          "title": "中报披露北京嗨动推出泰山系列，融合光纤坐席、拼接和 LED 发送",
+          "evidence": [
+            {
+              "report": "novaH",
+              "page": 11
+            },
+            {
+              "label": "泰山 5U、8U 与 14U",
+              "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/10/id/52.html"
+            }
+          ],
+          "note": "报告只将推出时间限定在上半年。"
+        },
+        {
           "period": "2026-02",
           "lines": [
             "card",
@@ -938,7 +1291,21 @@
               "page": 10
             }
           ],
-          "note": "证书所指月份早于中报披露时间。"
+          "note": "同年中报也披露北京嗨动的泰山坐席系统。认证和系统产品是两类不同证据。"
+        },
+        {
+          "period": "2026-11",
+          "lines": [
+            "platform",
+            "network"
+          ],
+          "title": "灵石 V13.3.0 适配 DCS3 分布式系统和更多设备",
+          "evidence": [
+            {
+              "label": "原始资料",
+              "url": "https://www.hynamic.cn/index.php/Down/down/catid/23.html#:~:text=2026.11.2%20V13.3.0"
+            }
+          ]
         }
       ]
     },

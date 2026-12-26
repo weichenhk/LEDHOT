@@ -745,7 +745,7 @@
     "title": "MX2000 Pro 通过 IPMX 认证",
     "prior": "MX2000 Pro 属于 COEX 显示控制产品。",
     "delta": "中报写明 2026 年 2 月通过 IPMX 认证。时间轴按 8 月报告披露日排列。",
-    "impact": "从显示控制延伸到专业视听网络接入。不能由此推导已有完整的分布式 KVM 或权限管理系统。",
+    "impact": "IPMX 仅证明特定控制器的网络接入能力。诺瓦旗下北京嗨动另有泰山光纤坐席产品，系统能力要看另一份证据。",
     "check": "列出交换机、时钟、编码方式和对端设备，验证跨厂商互通。",
     "evidence": [
       {
@@ -754,6 +754,10 @@
       },
       {
         "report": "novaA",
+        "page": 11
+      },
+      {
+        "report": "novaH",
         "page": 11
       }
     ]
@@ -1070,6 +1074,323 @@
       {
         "report": "birdH",
         "page": 5
+      }
+    ]
+  },
+  {
+    "id": "nova-taishan",
+    "story": null,
+    "company": "novastar",
+    "lines": [
+      "network",
+      "card",
+      "video",
+      "platform"
+    ],
+    "kind": "能力扩展",
+    "day": "2026-08-22",
+    "clock": "报告披露日",
+    "title": "诺瓦旗下嗨动把 LED 发送与光纤坐席集成到泰山系列",
+    "prior": "诺瓦 2025 年报已经把分布式系统列在视频处理业务里。北京嗨动是全资子公司，主要服务指挥中心、会议室和展厅。",
+    "delta": "半年报披露嗨动在上半年推出泰山系列。官网列出 5U、8U、14U 三种机框，电力调度案例把 LED 发送、KVM 坐席、IPC 解码、拼接和矩阵切换放在一套系统中。",
+    "impact": "原本可分开选型的设备开始共用一套架构。与小鸟光纤坐席和拼接发送系统的交集在项目清单与操作流程，不能由此认定型号可直接互换。",
+    "check": "拿同一份信号源和屏体清单，核对上墙、键鼠接管、权限隔离、旧接收卡兼容和设备故障后的恢复，分别记录外置设备与板卡数量。",
+    "evidence": [
+      {
+        "report": "novaH",
+        "page": 11
+      },
+      {
+        "report": "novaA",
+        "page": 12
+      },
+      {
+        "label": "嗨动视觉公司简介",
+        "url": "https://www.hynamic.cn/Page/page/catid/1/cid/2.html"
+      },
+      {
+        "label": "泰山 5U、8U 与 14U",
+        "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/10/id/52.html"
+      },
+      {
+        "label": "嗨动视觉 · 电力调度案例",
+        "url": "https://www.hynamic.cn/index.php/Cases/caseDetail/catid/8/id/19.html"
+      }
+    ]
+  },
+  {
+    "id": "hynamic-1330",
+    "story": "hynamic-1330",
+    "company": "novastar",
+    "lines": [
+      "platform",
+      "network",
+      "video",
+      "media"
+    ],
+    "kind": "能力扩展",
+    "day": "2026-11-02",
+    "clock": "版本说明日",
+    "title": "嗨动灵石 V13.3.0 新增分布式对接与分组，更新多类设备适配",
+    "prior": "灵石负责可视化管控，项目中还会连接分布式、播控、视频与音频设备。",
+    "delta": "更新说明列出对接 DCS3 V3.8.0、SSO 登录、分布式区域分组和新设备适配。注意事项同时列出 KVM 需使用 V5.0.4。",
+    "impact": "这是跨设备兼容范围的更新。只换管控端，既有工程和设备版本仍可能限制交付。",
+    "check": "把 DCS3、KVM、播控和主控当前版本列在一张表里，再验证场景调用、单点登录与断链恢复。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.hynamic.cn/index.php/Down/down/catid/23.html#:~:text=2026.11.2%20V13.3.0"
+      },
+      {
+        "label": "平台产品页",
+        "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/15/id/10.html"
+      }
+    ]
+  },
+  {
+    "id": "hynamic-1321",
+    "story": "hynamic-1321",
+    "company": "novastar",
+    "lines": [
+      "platform",
+      "media"
+    ],
+    "kind": "明确修复",
+    "day": "2026-08-19",
+    "clock": "版本说明日",
+    "title": "嗨动灵石 V13.2.1 修复媒体服务器模块反复进出后卡死等问题",
+    "prior": "操作者进入媒体服务器模块、查看节目后再返回，可能在一次活动中重复很多次。",
+    "delta": "版本说明把频繁进出媒体服务器模块导致卡死、部分 Windows 环境下启动后不显示窗口列入修复项。",
+    "impact": "这些是有原文可核实的具体修复，不能推导所有播控卡顿都由此引起。",
+    "check": "保留原工程与软件版本，在相同电脑连续进入、退出并切换节目，对比修复前后。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.hynamic.cn/index.php/Down/down/catid/23.html#:~:text=2026.8.19%20V13.2.1"
+      }
+    ]
+  },
+  {
+    "id": "hynamic-1320",
+    "story": "hynamic-1320",
+    "company": "novastar",
+    "lines": [
+      "platform",
+      "media",
+      "video"
+    ],
+    "kind": "明确修复",
+    "day": "2026-07-10",
+    "clock": "版本说明日",
+    "title": "灵石 V13.2.0 修复智能点播回显及图层信号状态问题",
+    "prior": "控制界面回显、信号状态和大屏实显需要分开核对。",
+    "delta": "更新说明提到鸿蒙环境下 MD0 回显异常和图层信号显示异常的修复。",
+    "impact": "控制端状态出错不能直接判断输入源已断开。修复范围要对照系统版本和模块。",
+    "check": "对比主屏、回显窗和输入状态，记录每一步发生时间，再复测原来的切换动作。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.hynamic.cn/index.php/Down/down/catid/23.html#:~:text=2026.7.10%20V13.2.0"
+      }
+    ]
+  },
+  {
+    "id": "hynamic-frame",
+    "story": "hynamic-frame",
+    "company": "novastar",
+    "lines": [
+      "network",
+      "video",
+      "platform"
+    ],
+    "kind": "经营动向",
+    "day": "2026-09-20",
+    "clock": "官网文章日",
+    "title": "嗨动视觉披露中直机关音视频框架协议入围情况",
+    "prior": "专业视听系统通常覆盖拼接、分布式坐席、会议和音频等多个环节。",
+    "delta": "北京嗨动称入围 2026 年中直机关音视频框架协议采购项目，涉及 32 个标包。",
+    "impact": "入围是供应资格线索。不能将标包数当作实际中标数量，也不能推算销售收入。",
+    "check": "核对采购方的入围清单、后续成交公告和实际交付范围。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.hynamic.cn/index.php/content/detail/catid/1/cid/26/id/255.html"
+      },
+      {
+        "label": "嗨动视觉公司简介",
+        "url": "https://www.hynamic.cn/Page/page/catid/1/cid/2.html"
+      }
+    ]
+  },
+  {
+    "id": "yukit-fire",
+    "story": "yukit-fire",
+    "company": "digibird",
+    "lines": [
+      "card",
+      "video"
+    ],
+    "kind": "项目交付",
+    "day": "2026-12-16",
+    "clock": "案例披露日",
+    "title": "羽控披露 LC2620 搭配 30 块 E520X 的消防队大屏案例",
+    "prior": "二合一控制器和接收卡分属发送处理与箱体接收两个位置。",
+    "delta": "羽控在大兴安岭项目介绍中列出 P1.25 屏、一台 LC2620 二合一控制器和 30 块 E520X 接收卡。",
+    "impact": "这是一组实际公开的配套型号和数量。没有箱体排列、分辨率及备份拓扑，不能当作所有同间距屏的配比。",
+    "check": "核对箱体行列、卡的物理接口、主备走线和校正系数备份。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.yukit.com.cn/news/58"
+      },
+      {
+        "label": "羽控 · 产品中心",
+        "url": "https://www.yukit.com.cn/products"
+      }
+    ]
+  },
+  {
+    "id": "yukit-portfolio",
+    "story": "yukit-portfolio",
+    "company": "digibird",
+    "lines": [
+      "card",
+      "video",
+      "image",
+      "media"
+    ],
+    "kind": "经营动向",
+    "day": "2026-11-24",
+    "clock": "官网文章日",
+    "title": "羽控回顾小鸟科技进入 LED 显控的历程与七条产品线",
+    "prior": "小鸟长期提供控制室拼接、坐席、分布式和可视化系统。",
+    "delta": "据羽控论坛报道，2021 年进入 LED 控制系统领域，2023 年正式发布 LED 产品。现有收发、校正、异步云发布、播控以及二合一控制器与拼接器。",
+    "impact": "设备、算法与系统集成跨越多个环节。七条产品线是厂商的产品分类，财报收入没有照这七类拆分。",
+    "check": "看同一个项目里是分开下单还是整机交付，分别对应哪些服务和备件。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.yukit.com.cn/news/57"
+      },
+      {
+        "label": "小鸟科技 · 品牌介绍",
+        "url": "https://www.digibird.com.cn/about/profile"
+      },
+      {
+        "report": "birdH",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "yukit-lc",
+    "story": "yukit-lc",
+    "company": "digibird",
+    "lines": [
+      "card",
+      "video"
+    ],
+    "kind": "型号扩展",
+    "day": "2026-04-24",
+    "clock": "官网文章日",
+    "title": "羽控发布 LC16、LC20 二合一控制器",
+    "prior": "二合一控制器把视频处理和屏端发送放进一台设备，仍需配接收卡。",
+    "delta": "厂商分别列出 LC16、LC20 的 1,040 万和 1,300 万像素带载能力。",
+    "impact": "二者属于同一产品系列。整机带载不足以回答实际工程该怎么分配每个网口。",
+    "check": "确认带载条件、最大宽高、图层占用、接收端型号与备份模式。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.yukit.com.cn/news/10"
+      },
+      {
+        "label": "LC 系列产品页",
+        "url": "https://www.yukit.com.cn/products/97"
+      }
+    ]
+  },
+  {
+    "id": "yukit-cloud",
+    "story": "yukit-cloud",
+    "company": "digibird",
+    "lines": [
+      "media",
+      "platform"
+    ],
+    "kind": "能力扩展",
+    "day": "2026-04-21",
+    "clock": "官网文章日",
+    "title": "羽控云信发 V2.0 提及 AI 生图、垫播与回显",
+    "prior": "节目制作、云端投放和现场播放是不同的验收环节。",
+    "delta": "官网新闻列表介绍 V2.0 中的 AI 生图发布、垫播和回显能力，未提供完整逐项变更对照。",
+    "impact": "同叫 AI 信发，生成整张海报与可编辑商品模板需要分开验证。不能把回显正常当成屏体实显正常。",
+    "check": "让两套系统用相同门店范围演示一次改价、审批、定时撤回和断网恢复。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.yukit.com.cn/news/17"
+      },
+      {
+        "label": "羽控新闻列表",
+        "url": "https://www.yukit.com.cn/news"
+      }
+    ]
+  },
+  {
+    "id": "yukit-v20",
+    "story": "yukit-v20",
+    "company": "digibird",
+    "lines": [
+      "video",
+      "card"
+    ],
+    "kind": "型号扩展",
+    "day": "2026-03-28",
+    "clock": "官网文章日",
+    "title": "羽控 V 系列 20U 拼接器集成 LED 发送能力",
+    "prior": "拼接机框可以外接发送器，也可以在机框内提供发送能力。",
+    "delta": "羽控发布 V 系列 20U 拼接器。官网将视频处理和发送卡功能合在同一架构内。",
+    "impact": "它影响外置控制设备与机柜空间。不能把拼接发送一体直接理解为完整的光纤 KVM 坐席。",
+    "check": "核对可用槽位、混插限制、发送板卡与接收端适配，以及拼接器故障后主备接管方式。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.yukit.com.cn/news/21"
+      },
+      {
+        "label": "V 系列产品页",
+        "url": "https://www.yukit.com.cn/products/59"
+      },
+      {
+        "label": "羽控新闻列表",
+        "url": "https://www.yukit.com.cn/news"
+      }
+    ]
+  },
+  {
+    "id": "yukit-network",
+    "story": "yukit-network",
+    "company": "digibird",
+    "lines": [
+      "network",
+      "video"
+    ],
+    "kind": "能力扩展",
+    "day": "2026-02-28",
+    "clock": "官网文章日",
+    "title": "羽控介绍星网三合一分布式的网络解码与 LED 拼接",
+    "prior": "分布式传输与拼接上墙可以由不同设备完成。",
+    "delta": "星网介绍中将网络解码与 LED 拼接放入同一阵列，节点页另列 UST13、UST20。",
+    "impact": "这里的三合一讨论的是系统功能。不能与接收卡、电源和 HUB 板的物理集成混作一类。",
+    "check": "在多源上墙与预监同时工作时，分别验证网络负荷、场景切换与控制权限。",
+    "evidence": [
+      {
+        "label": "原始资料",
+        "url": "https://www.yukit.com.cn/news/19"
+      },
+      {
+        "label": "星网编码节点",
+        "url": "https://www.yukit.com.cn/products/62"
       }
     ]
   }

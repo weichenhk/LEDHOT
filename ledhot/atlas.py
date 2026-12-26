@@ -75,11 +75,12 @@ def validate(atlas):
     reports = check_reports(companies, atlas["reports"], as_of)
 
     def evidence(items, co):
+        owners = [co] if isinstance(co, str) else co
         need(items, f"No evidence: {co}")
         for item in items:
             if "report" in item:
                 r = reports[item["report"]]
-                need(r["company"] == co and 0 < item["page"] <= r["pages"], f"Report evidence: {co}")
+                need(r["company"] in owners and 0 < item["page"] <= r["pages"], f"Report evidence: {co}")
             else:
                 valid_link(item["url"])
                 need(item["label"], f"Source name: {co}")
@@ -123,11 +124,26 @@ def validate(atlas):
             need(c["day"] == reports[c["evidence"][0]["report"]]["published"], f"Disclosure date: {key}")
 
 
+    links = set()
+    for rel in atlas["relationships"]:
+        key, owners = rel["id"], rel["companies"]
+        need(key not in links and owners and set(owners)==rel["lines"].keys(), f"Invalid company link: {key}")
+        links.add(key)
+        need(set(rel.get("changes",[])) <= seen, f"Unknown related story: {key}")
+        evidence(rel["evidence"], owners)
+        for co in owners:
+            need(set(rel["lines"][co]) <= available[co], f"Invalid related business: {co}")
+        for deal in rel.get("transactions",[]):
+            need(deal["seller"] != deal["buyer"] and deal["amount"] > 0, f"Invalid transaction: {key}")
+            evidence([deal], owners)
+
+
 def load_atlas(directory=ATLAS):
     def read(name):
         return json.loads((directory / (name + ".json")).read_text(encoding="utf-8"))
 
-    atlas = {**read("profiles"), "reports": read("reports"), "changes": read("changes"), "kinds": KINDS}
+    atlas = {**read("profiles"), "reports": read("reports"), "changes": read("changes"),
+             "relationships": read("relationships"), "kinds": KINDS}
     validate(atlas)
     return atlas
 
@@ -178,7 +194,7 @@ def attach(edition):
                 continue
             leads.append(dict(company=co, story=event["id"], id="story-" + co + "-" + event["id"],
                               title=event["title"], day=event["day"], kind="报道待核",
-                              clock={"下载页更新":"下载页日期", "公司公告":"公告标注日",
+                              clock={"下载页更新":"下载页日期", "版本说明":"版本说明日", "公司公告":"公告标注日",
                                      "投资者问答":"记录披露日"}.get(event["control"].get("stage"),"报道日期"),
                               lines=locate(companies[co], event["title"]), periodEnd=period,
                               url=event["reports"][0]["url"]))
