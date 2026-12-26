@@ -51,13 +51,14 @@ function connectAtlas(model) {
   }
   for(const r of docs.values()){
     const values=r.segments.map(s=>s.name+" "+s.amount.toLocaleString("zh-CN",{minimumFractionDigits:2})+(r.segmentUnit||"元")
-      +(s.yoy==null?"":"（同比 "+s.yoy+"%）"));
+      +(s.alternative?"（分产品表同比 "+s.yoy+"%，销售表同比 "+s.alternative.yoy+"%）":s.yoy==null?"":"（同比 "+s.yoy+"%）"));
     const refs=[...new Set([r.totalPage,...r.segmentPages,...r.businessPages])].map(page=>resolve({report:r.id,page}));
     insert("report-"+r.id,r.story,r.company,r.published,brands[r.company]+" "+r.period,"定期报告",r.reading,[
       "报告原文　"+r.legal+" "+r.period+"，披露于 "+r.published,
       "营业收入　"+(r.quarter?"前三季度累计 ":"")+r.total.toLocaleString("zh-CN",{minimumFractionDigits:2})+" 元（同比 "+r.yoy+"%）",
       ...(r.quarter?["第三季度单季　"+r.quarter.total.toLocaleString("zh-CN",{minimumFractionDigits:2})+" 元（同比 "+r.quarter.yoy+"%）"]:[]),
       ...(values.length?["分项　"+values.join("，")]:[]),
+      ...(r.compareNote?["同期比较　"+r.compareNote]:[]),
       "口径提醒　"+r.caveat
     ],refs);
   }

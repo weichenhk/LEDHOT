@@ -50,7 +50,7 @@ def check_reports(companies, reports, as_of):
         need(len({s["name"] for s in rows}) == len(rows), f"Duplicate segment: {key}")
         need(bool(rows) == bool(r["segmentPages"]), f"Missing segment citation: {key}")
         if rows:
-            scale = {"元": 1, "亿元": 100_000_000}[r.get("segmentUnit", "元")]
+            scale = {"元": 1, "万元": 10_000, "亿元": 100_000_000}[r.get("segmentUnit", "元")]
             amount = sum(Decimal(str(s["amount"])) for s in rows) * scale
             # Each independently rounded two-decimal value can differ by at most half a unit
             # of its last digit. Do not force rounded figures to add up to 100% of revenue.
@@ -64,6 +64,7 @@ def check_reports(companies, reports, as_of):
             if half:
                 diff = Decimal(str(half["total"])) + Decimal(str(r["quarter"]["total"])) - Decimal(str(r["total"]))
                 need(abs(diff) <= Decimal(".01"), f"Q3 revenue does not reconcile: {co}")
+    validate_comparisons(periods)
     return unique
 
 
@@ -211,5 +212,89 @@ def attach(edition):
     for company in companies.values():
         for b in company["branches"]:
             b.pop("patterns")
+    atlas["comparisons"] = comparisons(atlas["reports"])
     atlas["leads"] = sorted(leads, key=lambda x: x["day"], reverse=True)
     return atlas
+
+
+def _growth(current, old):
+    return (Decimal(str(current)) / Decimal(str(old)) - 1) * 100
+
+
+def _verify_rate(current, old, rate, label):
+    if old > 0:
+        need(abs(_growth(current,old)-Decimal(str(rate))) <= Decimal(".011"),
+             f"Published YoY does not reconcile with prior period: {label}")
+
+
+def _share(report, row):
+    if row.get("share") is not None:
+        return Decimal(str(row["share"]))
+    units = {"元":1, "万元":10_000, "亿元":100_000_000}
+    return Decimal(str(row["amount"])) * units[report.get("segmentUnit","元")] * 100 / Decimal(str(report["total"]))
+
+
+def validate_comparisons(periods):
+    """Pair the same issuer and period one year earlier. Check whole reports and exact yuan rows."""
+    for (co, end), current in periods.items():
+        previous = periods.get((co,end.replace(year=end.year-1)))
+        if not previous:
+            continue
+        label = current["id"]
+        for section in ("total","quarter"):
+            if section=="quarter" and not (current.get("quarter") and previous.get("quarter")):
+                continue
+            a,b = (current,previous) if section=="total" else (current["quarter"],previous["quarter"])
+            _verify_rate(a["total"], b["total"], a["yoy"], label+" "+section)
+        if not current["segments"]:
+            continue
+        older = {s["name"]:s for s in previous["segments"]}
+        used = set()
+        exact = all(r.get("segmentUnit","元")=="元" for r in (previous,current))
+        for row in current["segments"]:
+            keys = row.get("priorRows",[row["name"]])
+            need(keys and len(set(keys))==len(keys) and not used.intersection(keys),
+                 f"Duplicate comparison: {label}")
+            if "priorRows" in row:
+                need(all(k in older for k in keys) and current.get("compareNote"),
+                     f"No comparable base: {label}")
+            if any(k not in older for k in keys):
+                continue
+            used.update(keys)
+            old = [older[k] for k in keys]
+            base = sum(Decimal(str(s["amount"])) for s in old)
+            alt = row.get("alternative")
+            if alt:
+                need(alt["page"] in current["segmentPages"] and current.get("compareNote") and
+                     "yoy" in row and alt["yoy"] != row["yoy"], "Unexplained rate difference")
+            rate = alt["yoy"] if alt else row.get("yoy")
+            if exact and rate is not None:
+                _verify_rate(row["amount"],base,rate,label+" "+row["name"])
+
+
+def comparisons(reports):
+    """Keep published values unchanged. Calculate share changes using unrounded amounts where possible."""
+    old = {(r["company"],r["periodEnd"]):r for r in reports}
+    paired = {}
+    for now in reports:
+        end = date.fromisoformat(now["periodEnd"])
+        before = old.get((now["company"],end.replace(year=end.year-1).isoformat()))
+        if not before:
+            continue
+        groups = {s["name"]:s for s in before["segments"]}
+        rows = []
+        for seg in now["segments"]:
+            labels = seg.get("priorRows",[seg["name"]])
+            if any(name not in groups for name in labels):
+                continue
+            prior_share = sum(_share(before,groups[name]) for name in labels)
+            share = _share(now,seg)
+            old_value = sum(Decimal(str(groups[n]["amount"])) for n in labels)
+            row = dict(name=seg["name"], previous=float(old_value),
+                       then=round(float(prior_share),2), now=round(float(share),2),
+                       points=round(float(share-prior_share),2))
+            if "priorRows" in seg:
+                row["base"] = labels
+            rows.append(row)
+        paired[now["id"]] = dict(previous=before["id"],segments=rows)
+    return paired

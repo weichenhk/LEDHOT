@@ -172,6 +172,10 @@
             {
               "label": "LC16 与 LC20",
               "url": "https://www.yukit.com.cn/news/10"
+            },
+            {
+              "report": "birdPA",
+              "page": 5
             }
           ],
           "segments": [
@@ -250,6 +254,10 @@
             {
               "label": "二合一控制器",
               "url": "https://www.yukit.com.cn/news/10"
+            },
+            {
+              "report": "birdPA",
+              "page": 5
             }
           ],
           "segments": [
@@ -315,6 +323,10 @@
             {
               "label": "分布式方案",
               "url": "https://www.yukit.com.cn/news/19"
+            },
+            {
+              "report": "birdPA",
+              "page": 5
             }
           ],
           "segments": [
@@ -569,6 +581,21 @@
           ]
         },
         {
+          "period": "2024",
+          "lines": [
+            "card",
+            "video",
+            "network"
+          ],
+          "title": "年报已将 LED 显示控制归在集中式设备中",
+          "evidence": [
+            {
+              "report": "birdPA",
+              "page": 5
+            }
+          ]
+        },
+        {
           "period": "2025",
           "lines": [
             "media",
@@ -740,6 +767,10 @@
             {
               "label": "泰山 5U、8U 与 14U",
               "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/10/id/52.html"
+            },
+            {
+              "report": "novaPA",
+              "page": 15
             }
           ],
           "segments": [
@@ -901,6 +932,10 @@
             {
               "label": "灵石更新说明及配套版本",
               "url": "https://www.hynamic.cn/index.php/Down/down/catid/23.html"
+            },
+            {
+              "report": "novaPA",
+              "page": 16
             }
           ],
           "segments": [
@@ -1243,6 +1278,30 @@
             }
           ],
           "note": "不能由此推算具体型号的销量。"
+        },
+        {
+          "period": "2024",
+          "lines": [
+            "card",
+            "video",
+            "network"
+          ],
+          "title": "年报列出 COEX、MX6000 Pro 及分布式系统",
+          "note": "至少在这一年度已有产品记录，不推断各个型号的上市时间。",
+          "evidence": [
+            {
+              "report": "novaPA",
+              "page": 15
+            },
+            {
+              "report": "novaPA",
+              "page": 16
+            },
+            {
+              "report": "novaPA",
+              "page": 19
+            }
+          ]
         },
         {
           "period": "2025",
@@ -1999,6 +2058,10 @@
             {
               "label": "官网资料4",
               "url": "https://en.colorlightinside.com/news/Exhibition/14209.html"
+            },
+            {
+              "report": "colorPH",
+              "page": 11
             }
           ],
           "segments": [
@@ -2047,6 +2110,10 @@
             {
               "label": "官网资料3",
               "url": "https://en.colorlightinside.com/"
+            },
+            {
+              "report": "colorPH",
+              "page": 11
             }
           ],
           "segments": [],
@@ -2152,6 +2219,10 @@
             {
               "label": "官网资料2",
               "url": "https://www.colorlightinside.com/"
+            },
+            {
+              "report": "colorPH",
+              "page": 11
             }
           ],
           "segments": [],
@@ -2192,6 +2263,10 @@
             {
               "label": "官网资料2",
               "url": "https://www.colorlightinside.com/"
+            },
+            {
+              "report": "colorPH",
+              "page": 11
             }
           ],
           "segments": [],
@@ -2310,6 +2385,22 @@
             }
           ],
           "note": "公司在 12 月问答中明确，络书智算成立于 2025 年 10 月。"
+        },
+        {
+          "period": "2025-03",
+          "lines": [
+            "video",
+            "network",
+            "platform",
+            "image"
+          ],
+          "title": "中报回顾深圳发布会，介绍 Universe、DS 分布式、AX 会议屏等",
+          "evidence": [
+            {
+              "report": "colorPH",
+              "page": 11
+            }
+          ]
         },
         {
           "period": "2026",
@@ -2995,8 +3086,8 @@
           "title": "发布寒烁、宙斯、雷神三款自研芯片",
           "evidence": [
             {
-              "label": "2024 年报第 10 页",
-              "url": "https://static.cninfo.com.cn/finalpage/2025-04-23/1223216003.PDF#page=10"
+              "report": "triPA",
+              "page": 10
             }
           ],
           "note": "年度报告将专业芯片、人工智能产品列为当年的新增业务来源。"

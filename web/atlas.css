@@ -384,3 +384,30 @@
   .at-connected{gap:6px 10px}
   .at-connected a{font-size:13px}
 }
+
+.at-same{border:1px solid var(--border);border-radius:13px;padding:17px 19px 15px;margin:18px 0 6px;font-size:14px}
+.at-same .at-tip{margin:8px 0}
+.at-same .at-insight{border-left:3px solid var(--accent);padding:5px 0 5px 12px;font-weight:500;margin:11px 0 9px}
+.at-same table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;font-variant-numeric:tabular-nums;table-layout:fixed}
+.at-same th,.at-same td{border-bottom:1px solid var(--line);text-align:right;padding:11px 5px}
+.at-same th:first-child{width:34%;text-align:left}
+.at-same th:last-child{width:18%}
+.at-same th{font-weight:500}
+.at-same b{font-weight:650}
+.at-same small{display:block;font-size:12px;color:var(--muted);margin-top:2px;font-weight:400}
+.at-same thead th{background:var(--pale);font-size:13px;color:var(--muted)}
+.at-same th:last-child,.at-same td:last-child{padding-right:10px}
+.at-up{color:var(--good)}
+.at-down{color:var(--warn)}
+.at-alt{grid-column:1/-1;text-align:left;font-size:13px;margin:6px 0;color:var(--text)}
+@media(max-width:620px){
+  .at-same{padding:11px}
+  .at-same table{font-size:13px}
+  .at-same thead th{font-size:12px}
+  .at-same th:first-child{width:25%}
+  .at-same th:last-child{width:20%}
+  .at-same td small{display:none}
+  .at-same th,.at-same td,.at-same th:last-child,.at-same td:last-child{padding:9px 3px}
+  .at-same .at-row h3{font-size:16px}
+  .at-same .at-row a{font-size:12px}
+}

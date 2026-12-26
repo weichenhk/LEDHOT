@@ -3,7 +3,7 @@ import json
 import unittest
 from xml.etree import ElementTree as ET
 
-from ledhot.atlas import attach, filing_period, load_atlas, validate
+from ledhot.atlas import attach, comparisons, filing_period, load_atlas, validate
 from ledhot.catalog import read_values
 from ledhot.sources import parse
 from ledhot.control import related, company_ids, phase
@@ -97,6 +97,29 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(len(a["leads"]), 1)
         self.assertEqual(a["leads"][0]["clock"], "首次观察日")
         self.assertEqual(a["leads"][0]["lines"], ["card"])
+
+    def test_prior_period_and_conflicting_basis(self):
+        atlas=load_atlas()
+        self.assertGreaterEqual(len(atlas["reports"]),34)
+        data={r["id"]:r for r in atlas["reports"]}
+        pairs=comparisons(atlas["reports"])
+        self.assertEqual(pairs["novaH"]["previous"],"novaPH")
+        self.assertEqual(pairs["colorA"]["previous"],"colorPA")
+        self.assertEqual(pairs["colorQ"]["previous"],"colorPQ")
+        self.assertEqual(pairs["colorH"]["segments"][0]["points"],-4.0)
+        self.assertEqual(pairs["colorH"]["segments"][1]["points"],0.97)
+        self.assertEqual(data["leyA"]["segments"][-1]["yoy"],-27.57)
+        self.assertEqual(data["uniH"]["segments"][0]["alternative"],{"page":28,"yoy":-3.54})
+        self.assertEqual(pairs["uniA"]["segments"][1]["previous"],510566140.32)
+        self.assertEqual(pairs["leyH"]["segments"][0]["points"],-2.58)
+        # Last year's revenue share once got mistaken for the YoY growth in a PDF.
+        data["leyA"]["segments"][-1]["yoy"]=0.35
+        with self.assertRaisesRegex(ValueError,"YoY"):
+            validate(atlas)
+        data["leyA"]["segments"][-1]["yoy"]=-27.57
+        data["uniH"]["segments"][0].pop("alternative")
+        with self.assertRaisesRegex(ValueError,"YoY"):
+            validate(atlas)
 
     def test_disclosure_deduplication(self):
         self.assertEqual(filing_period("诺瓦星云：2026年半年度报告"), "2026-06-30")

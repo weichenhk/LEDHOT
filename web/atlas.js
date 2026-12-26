@@ -348,7 +348,7 @@ function atPage(r,page,label) {
   return outLink(r.url+"#page="+page,label||"第 "+page+" 页");
 }
 function reportSegments(r) {
-  const company=atlasCo(r.company), rounded=r.segmentUnit==="亿元";
+  const company=atlasCo(r.company), rounded=!!r.segmentUnit;
   if(!r.segments.length) {
     const fallback=facts(r.company).find(other=>other.periodEnd<r.periodEnd&&other.segments.length);
     return `<div class="at-empty">这期只摘录整体营收，不能据此推算每种产品的销售额。
@@ -360,19 +360,20 @@ function reportSegments(r) {
     ${r.segments.map(s=>{
       const share=atShare(r,s);
       const lines=company.branches.filter(b=>b.segments.includes(s.name));
-      const amount=rounded?s.amount.toFixed(2)+" 亿元":money(s.amount);
+      const amount=rounded?s.amount.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+r.segmentUnit:money(s.amount);
       return `<div class="at-seg"><div class="at-seg-name"><b>${esc(s.name)}</b>
         ${s.page?atPage(r,s.page,"P"+s.page):""}</div>
         <span title="${rounded?amount:amountText(s.amount)}">${amount}</span>
         <div class="at-share"><progress aria-label="${esc(s.name)}收入占比" value="${share}" max="100"></progress>${share.toFixed(2)}%</div>
         <div>${yoy(s.yoy)}</div>
+        ${s.alternative?`<div class="at-alt">两处披露　${atPage(r,s.page,"分产品表")} ${yoy(s.yoy)}　${atPage(r,s.alternative.page,"销售表")} ${yoy(s.alternative.yoy)}。下方按销售表同名基数比较。</div>`:""}
         ${lines.length?`<div class="at-seg-links">关联业务　${lines.map(b=>coEntry(r.company,b.id,esc(b.title))).join("")}</div>`:""}
       </div>`;
     }).join("")}
-    <p class="at-tip">${rounded?"金额与占比按公司披露的亿元口径展示，分项四舍五入后合计可能有差异。":"占比按分项金额除以本期营业收入计算，显示时四舍五入。"}
+    <p class="at-tip">${rounded?"金额与占比按公司披露的"+r.segmentUnit+"口径展示，分项四舍五入后合计可能有差异。":"占比按分项金额除以本期营业收入计算，显示时四舍五入。"}
       同比用上年同期口径，未摘录不表示为零。同一报表行可能覆盖多条业务，不能重复相加。</p>
     <details><summary>查看原始金额与页码</summary>${r.segments.map(s=>`<div class="at-raw">${esc(s.name)}
-      <span>${rounded?s.amount.toFixed(2)+" 亿元":amountText(s.amount)}</span>${atPage(r,s.page||r.segmentPages[0])}</div>`).join("")}</details>
+      <span>${rounded?s.amount.toFixed(2)+" "+esc(r.segmentUnit):amountText(s.amount)}</span>${atPage(r,s.page||r.segmentPages[0])}</div>`).join("")}</details>
   </div>`;
 }
 function financials(co) {
@@ -396,6 +397,7 @@ function financials(co) {
       ${r.quarter?`<div><small>第三季度单季 · 同比</small><div class="at-value">${money(r.quarter.total)} ${yoy(r.quarter.yoy)}</div>
         <small>${amountText(r.quarter.total)} · ${atPage(r,r.totalPage)}</small></div>`:""}
       <p>${esc(r.reading)}</p></div>
+      ${yearPair(r)}
       ${reportSegments(r)}
       <div class="at-note">${icon("info",16)}<p>${esc(r.caveat)}</p></div></section>
     <aside class="panel at-fin-aside">
@@ -557,4 +559,34 @@ function comparisonGuide(chain) {
   if(!task)return "";
   return `<div class="at-guide"><b>共同涉及的业务</b>
     ${changeLink(task,"诺瓦旗下北京嗨动把 LED 发送放进光纤坐席，会改变哪些设备的选型？")}${icon("right",14)}</div>`;
+}
+
+function yearPair(r) {
+  const same=atlas().comparisons?.[r.id];
+  if(!same)return "";
+  const before=reportOf(same.previous);
+  const quarterly=!!r.quarter;
+  const rows=same.segments.map(x=>{
+    const unit=before.segmentUnit||"元";
+    const oldAmount=unit==="元"?money(x.previous):x.previous.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+unit;
+    const sign=x.points>0?"+":"";
+    const current=r.segments.find(t=>t.name===x.name);
+    const nowAmount=r.segmentUnit?current.amount.toFixed(2)+" "+r.segmentUnit:money(current.amount);
+    return `<tr><th scope="row">${esc(x.name)}${x.base?`<small>上期合并比较<br>${esc(x.base.join(" + "))}</small>`:""}</th>
+      <td><b>${x.then.toFixed(2)}%</b><small>${oldAmount}</small></td>
+      <td><b>${x.now.toFixed(2)}%</b><small>${nowAmount}</small></td>
+      <td class="${x.points>0?"at-up":x.points<0?"at-down":""}">${sign}${x.points.toFixed(2)}</td></tr>`;
+  }).join("");
+  return `<div class="at-same"><div class="at-row"><h3>${quarterly?"对照上年同期":"业务比重怎么变了"}</h3>
+     ${filingLink(before,"看"+esc(before.period)+"原表 "+icon("arrow",14),"at-more")}</div>
+     <p class="at-tip">${esc(before.period)} → ${esc(r.period)} · 同期${quarterly?"累计":""}营业收入从 ${money(before.total)} 到 ${money(r.total)}。</p>
+     ${r.compareNote?`<p class="at-insight">${esc(r.compareNote)}</p>`:""}
+     ${quarterly&&before.quarter?`<p>第三季度单季从 ${money(before.quarter.total)} 到 ${money(r.quarter.total)}。</p>`:""}
+     ${rows?`<table><thead><tr><th>产品分类</th><th>${esc(before.period)}</th><th>${esc(r.period)}</th><th>变化<small>百分点</small></th></tr></thead>
+       <tbody>${rows}</tbody></table>
+       <p class="at-tip">按各期营业收入计算占比，差值单位为百分点。披露为约数时取原报告占比。未能确认可比口径的行不直接配对。差值先算后取整，可能与展示值相差 0.01。</p>`:""}
+     <div class="at-proof">${[before,r].map(rep=>{
+       const pages=rep.segmentPages.length?rep.segmentPages:[rep.totalPage];
+       return pages.map(page=>atPage(rep,page,rep.period+" · 第 "+page+" 页")).join("");
+     }).join("")}</div></div>`;
 }
