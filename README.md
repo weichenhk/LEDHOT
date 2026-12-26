@@ -2,7 +2,7 @@
 
 **给 LED 系统卡、视频处理与工程交付从业者的开源情报站。** 查厂商最新动作，核对不同规格的适用条件，按岗位和关注方向筛掉无关报道。
 
-[专业显控](https://weichenhk.github.io/LEDHOT/) · [10G 规格对照与试算](https://weichenhk.github.io/LEDHOT/?view=topics&desk=fiber) · [产品与版本](https://weichenhk.github.io/LEDHOT/?view=catalog) · [公司渠道](https://weichenhk.github.io/LEDHOT/?view=sources&tab=directory) · [读者选题](https://ledhot-readers.wavy-ball-6587.chatgpt.site/)
+[专业显控](https://weichenhk.github.io/LEDHOT/) · [10G 规格对照与试算](https://weichenhk.github.io/LEDHOT/?view=topics&desk=fiber) · [产品与版本](https://weichenhk.github.io/LEDHOT/?view=catalog) · [公司渠道](https://weichenhk.github.io/LEDHOT/?view=sources&tab=directory) · [读者选题](https://ledhot-readers.wavy-ball-6587.chatgpt.site/) · [坐席与拼接核对单](https://weichenhk.github.io/LEDHOT/?view=topics&desk=av)
 
 [公司图谱](https://weichenhk.github.io/LEDHOT/?view=atlas) · [四家最新变化](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline) · [历年沿革](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=history) · [分项收入与财报](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=reports) · [品牌与交易关系](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links) · [四家 RSS](https://weichenhk.github.io/LEDHOT/feeds/rivals.xml)
 
@@ -46,6 +46,12 @@
 [筛选规则](ledhot/editor.py) 覆盖显示屏、Micro LED、Mini LED、驱动控制、芯片封装、照明、车载、近眼显示与光通信。规则会排除纯 OLED 和常见活动宣传。相近标题可自动归组。[编辑补充](data/notes.json) 用来提供跨语言对应、中文标题、重点摘要及延伸出处。[显控规则](ledhot/control.py)、[专题规则](ledhot/topics.py)和[显控编译](data/control.json)均可查阅。未补充的报道保留原题，自动分类和归组可能有误。初版没有付费模型依赖。
 
 [了解排序、数据结构、部署与故障恢复](docs/operations.md) · [推荐来源或纠错](https://github.com/weichenhk/LEDHOT/issues/new/choose)
+
+## 本机研究台
+
+[日常更新](Update-Research.cmd)会对照主站和公告索引，标出上次运行后新见的材料。要立刻核查四家官网，可用 [Check-Four.cmd](Check-Four.cmd)。从浏览器打开 `research-work/index.html`，可以查报告原页、看金额匹配、记待核问题和导出选题。
+
+默认不调用模型。可选 Windows x64 本地 Qwen 和 llama.cpp，不依赖付费 API。标题用规则筛选，原文段落由模型选择，判断保留原件与页码。[准备方法、运行方式与核对边界](docs/local-research.md)
 
 ## 本地运行
 

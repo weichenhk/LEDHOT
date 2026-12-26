@@ -22,3 +22,4 @@ jobs:
           node --check web/pro.js
           node --check web/atlas.js
           node --check column/studio.js
+          node --check research/desk.js

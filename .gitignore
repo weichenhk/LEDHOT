@@ -11,6 +11,7 @@ node_modules/
 Thumbs.db
 dist/
 column-work/
+research-work/
 outputs/
 editorial-private/
 *.local.json

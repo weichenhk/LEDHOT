@@ -1,0 +1,130 @@
+[
+  {
+    "id": "kystar-331",
+    "company": "kystar",
+    "kind": "版本待核",
+    "source": "原题",
+    "input": "凯视达下载中心 · 凯视达控制系统软件V3.3.1（金卡+黑卡+二合一）（最新版）",
+    "url": "https://www.kystar.com.cn/Down/82.html#:~:text=%E5%87%AF%E8%A7%86%E8%BE%BE%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E8%BD%AF%E4%BB%B6V3.3.1%EF%BC%88%E9%87%91%E5%8D%A1%2B%E9%BB%91%E5%8D%A1%2B%E4%BA%8C%E5%90%88%E4%B8%80%EF%BC%89%EF%BC%88%E6%9C%80%E6%96%B0%E7%89%88%EF%BC%89"
+  },
+  {
+    "id": "nova-h23",
+    "company": "novastar",
+    "kind": "版本待核",
+    "source": "原题",
+    "input": "诺瓦星云H系列旗舰拼控V2.3.0升级发布",
+    "url": "https://www.itavcn.cn/news/202611/20261125/79957.shtml"
+  },
+  {
+    "id": "kommander-dec",
+    "company": "kystar",
+    "kind": "版本待核",
+    "source": "原题",
+    "input": "凯视达下载中心 · Kommander 360 8.2.150",
+    "url": "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander%20360%208.2.150"
+  },
+  {
+    "id": "hcf10",
+    "company": "colorlight",
+    "kind": "无法判断",
+    "source": "原题",
+    "input": "HCF10 | Low-Power 10G Direct Fiber Solution for LED Screens",
+    "url": "https://en.colorlightinside.com/news/technology/15622.html"
+  },
+  {
+    "id": "color-ise",
+    "company": "colorlight",
+    "kind": "公开展示",
+    "source": "原题",
+    "input": "ISE 2026 | Colorlight's First Exhibition of 2026",
+    "url": "https://en.colorlightinside.com/news/Exhibition/14209.html"
+  },
+  {
+    "id": "color-compute-delivery",
+    "company": "colorlight",
+    "kind": "项目交付",
+    "source": "原题",
+    "input": "教育领域首个384超节点！卡莱特交付中国电信某学院智算平台项目",
+    "url": "https://www.colorlightinside.com/news/company/15050.html"
+  },
+  {
+    "id": "ir-color",
+    "company": "colorlight",
+    "kind": "经营披露",
+    "source": "原题",
+    "input": "卡莱特：2026年12月2日投资者关系活动记录表",
+    "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=301391&id=12738645"
+  },
+  {
+    "id": "bird-listing-progress",
+    "company": "digibird",
+    "kind": "经营披露",
+    "source": "原题",
+    "input": "关于北京小鸟科技股份有限公司向不特定合格投资者公开发行股票并在北京证券交易所上市辅导工作进展报告(第十二期)",
+    "url": "https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202610151830506171&pageIndex=1"
+  },
+  {
+    "id": "ir-nova",
+    "company": "novastar",
+    "kind": "经营披露",
+    "source": "原题",
+    "input": "诺瓦星云：关于全资子公司投资建设未来显示湾区科技园项目的进展公告",
+    "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=301589&id=12635279"
+  },
+  {
+    "id": "novalct-594-fix",
+    "company": "novastar",
+    "kind": "明确修复",
+    "source": "公开资料摘意",
+    "input": "NovaLCT V5.9.4 修复 DP3269S 配置文件回读失败。",
+    "url": "https://mirror.novastar.wiki/NovaLCT%20V5.9.4%20Release%20Notes.pdf#page=27"
+  },
+  {
+    "id": "ledsetting-26",
+    "company": "colorlight",
+    "kind": "能力扩展",
+    "source": "公开资料摘意",
+    "input": "LEDSetting V2.6 新增 HCF10 接收卡支持。",
+    "url": "https://www.colorlightinside.com/product/download/381"
+  },
+  {
+    "id": "color-hc6",
+    "company": "colorlight",
+    "kind": "型号发布",
+    "source": "公开资料摘意",
+    "input": "公司推出了 U3 Max 视频拼接器、A20E 等核心新品。",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-15/1225475535.PDF#page=11"
+  },
+  {
+    "id": "nova-ipmx",
+    "company": "novastar",
+    "kind": "能力扩展",
+    "source": "公开资料摘意",
+    "input": "2026 年 2 月，COEX 系列控制器 MX2000Pro 通过 IPMX 认证。",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-22/1225490168.PDF#page=10"
+  },
+  {
+    "id": "color-compute",
+    "company": "colorlight",
+    "kind": "业务探索",
+    "source": "公开资料摘意",
+    "input": "公司通过络书智算探索 AI 算力调度优化方向。",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-15/1225475535.PDF#page=12"
+  },
+  {
+    "id": "huidu-isle",
+    "company": "huidu",
+    "kind": "公开展示",
+    "source": "公开资料摘意",
+    "input": "灰度在 ISLE 展会上展示接收卡、电源与 HUB 板三合一集成方案。",
+    "url": "https://www.huidu.cn/CnNews/59.html"
+  },
+  {
+    "id": "huidu-ai",
+    "company": "huidu",
+    "kind": "型号发布",
+    "source": "公开资料摘意",
+    "input": "灰度科技发布 R8s 接收卡、VP 系列处理器和 H 系列播放器。",
+    "url": "https://www.huidu.cn/CnNews/1060.html"
+  }
+]
