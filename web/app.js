@@ -344,6 +344,16 @@ function daily() {
     <aside>${subscribe()}${trends()}</aside>
   </div>`;
 }
+function releaseMethod(){
+  const labels={push:"代码或资料推送",workflow_dispatch:"手动刷新",schedule:"定时采集",offline:"离线预览",local:"本机构建",other:"其他构建"};
+  const run=data.publication;
+  if(!run||!Object.hasOwn(labels,run.trigger))return "";
+  return `<div class="quick-links release-method">
+    <span>本期更新方式　<strong>${labels[run.trigger]}</strong></span>
+    ${run.run?outLink(run.run,"查看本期运行记录"):""}
+    ${outLink(data.repo+"/actions/workflows/publish.yml?query=event%3Aschedule","只看定时记录")}
+  </div>`;
+}
 function directory() {
   if(state.tab==="directory")return '<div class="section-bar"><h2>官方渠道</h2>'+actionLink({view:"sources"},"全部信源","soft")+'</div>'+companyLinks("sources")+channels();
   const statuses = {ok:"正常",partial:"部分可用",error:"暂不可用",offline:"离线预览"};
@@ -354,6 +364,7 @@ function directory() {
       <div class="quick-links">${actionLink({view:"sources",tab:"directory"},"厂商和公众号")}<a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>推荐信源 ${icon("external",15)}</a></div>
     </div>
     <p class="hint">北京时间 ${data.updated.slice(0,16).replace("T"," ")} · ${healthy} / ${data.sources.length} 个来源全部入口可用。采集正常时也可能尚无符合条件的报道。</p>
+    ${releaseMethod()}
     ${["行业媒体","厂商官网","公开披露"].map(kind=>`<h3 class="source-heading">${kind}</h3>
       <div class="source-grid">${data.sources.filter(s=>s.kind===kind).map(s=>`<article class="source-card panel">
         <div class="section-bar"><h3><a href="${safeLink(s.url)}" ${external}>${esc(s.name)} ${icon("external",15)}</a></h3>

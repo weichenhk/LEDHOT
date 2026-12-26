@@ -43,6 +43,20 @@ def site_config() -> tuple[str, str]:
     return base, "https://github.com/" + repo
 
 
+def publication(repo: str, offline: bool) -> dict:
+    """Describe only the job that generated this edition, not a scheduling guarantee."""
+    trigger = os.environ.get("GITHUB_EVENT_NAME","")
+    run = os.environ.get("GITHUB_RUN_ID","")
+    if offline:
+        return {"trigger":"offline","run":""}
+    if os.environ.get("GITHUB_ACTIONS")!="true":
+        return {"trigger":"local","run":""}
+    if trigger not in ("push","workflow_dispatch","schedule"):
+        return {"trigger":"other","run":""}
+    url = f"{repo}/actions/runs/{run}" if run.isascii() and run.isdigit() else ""
+    return {"trigger":trigger,"run":url}
+
+
 def snapshot(path: Path, rows: list[Report]) -> None:
     # Stable, line-oriented JSON keeps the data branch diffs small.
     path.parent.mkdir(exist_ok=True, parents=True)
@@ -125,7 +139,7 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None, previous=No
     if survey and (urlsplit(survey).scheme != "https" or not urlsplit(survey).netloc):
         raise ValueError("SURVEY_URL must be HTTPS")
     return dict(version=API_VERSION, site=site, repo=repo, survey=survey, updated=now.isoformat(timespec="seconds"),
-                offline=offline, retention=RETENTION, sources=sources, **result)
+                offline=offline, publication=publication(repo,offline), retention=RETENTION, sources=sources, **result)
 
 
 def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", desk: str = "", role: str = "") -> bytes:

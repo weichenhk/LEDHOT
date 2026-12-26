@@ -1,9 +1,22 @@
 import unittest
+from unittest.mock import patch
+from ledhot.build import publication
 from datetime import datetime
 from tools.refresh_due import due, BJT
 
 
 class PublicationWindow(unittest.TestCase):
+    def test_each_publication_links_to_its_actual_cause(self):
+        repo="https://github.com/example/LEDHOT"
+        for trigger in ("push","workflow_dispatch","schedule"):
+            with patch.dict("os.environ",dict(GITHUB_ACTIONS="true",GITHUB_EVENT_NAME=trigger,GITHUB_RUN_ID="456")):
+                self.assertEqual(publication(repo,False),{"trigger":trigger,"run":repo+"/actions/runs/456"})
+                self.assertEqual(publication(repo,True),{"trigger":"offline","run":""})
+        with patch.dict("os.environ",dict(GITHUB_ACTIONS="true",GITHUB_EVENT_NAME="schedule",GITHUB_RUN_ID="/bad")):
+            self.assertEqual(publication(repo,False)["run"],"")
+        with patch.dict("os.environ",{},clear=True):
+            self.assertEqual(publication(repo,False)["trigger"],"local")
+
     def test_first_tick_or_catch_up(self):
         first=datetime(2026,12,26,12,13,tzinfo=BJT)
         backup=first.replace(hour=13)

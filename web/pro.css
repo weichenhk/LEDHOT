@@ -6,6 +6,8 @@ nav{gap:clamp(17px,2vw,31px);margin-left:clamp(28px,3.65vw,56px)}
 .quick-links a,.quick-links button,.company-foot a,.channel-box>.hint a,.catalog-entry a,.fiber-tool a{color:var(--blue)}
 .quick-links a:hover,.quick-links button:hover,.catalog-entry a:hover,.fiber-tool a:hover{text-decoration:underline;text-underline-offset:4px}
 .mobile-brands{display:none}
+.directory .release-method{margin:12px 0 20px;line-height:1.7;color:var(--muted)}
+.release-method strong{font-weight:600;color:var(--ink)}
 .companies,.version-side,.compare-card,.study-panel,.desk-side,.check-card{padding:21px 23px}
 .companies{display:flex;flex-direction:column;min-height:304px}
 .companies h2,.version-side h2,.study-panel h2,.desk-side h2,.check-card h2{font-size:17px}

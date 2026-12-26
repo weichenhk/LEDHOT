@@ -8,7 +8,7 @@ GitHub 每小时第 13 和 43 分钟尝试启动时间检查。每个北京时�
 
 **管理者手动刷新。** 在本机已登录 GitHub CLI 且有此仓库的运行权限时，双击根目录的 [Refresh-Public-Site.cmd](../Refresh-Public-Site.cmd)，或运行 `python tools/publish_once.py --publish`。它只运行当前 GitHub origin 的公开主分支工作流，不打包本机文件。遇到运行中任务，先等待该任务。发送响应丢失时只查结果，不自动重复提交。无参数运行只查询状态，用 `--watch 运行编号` 可复查上一次发布。自定义域名的管理者请在本机设置与站点一致的 `SITE_URL`。
 
-GitHub 展示工作流已启用，只能说明配置当前可用。检查运行历史中的 `event=schedule` 以及实际部署结果，才能确认定时更新。仅有手动触发或代码推送记录时，按公网采集时间判断新鲜度，也可用本机研究台补查厂商。
+GitHub 展示工作流已启用，只能说明配置当前可用。在[信源库](https://weichenhk.github.io/LEDHOT/?view=sources)查看本期的触发方式与运行链接，或读取公开 JSON 的 `publication.trigger` 和 `publication.run`。检查运行历史中的 `event=schedule` 以及实际部署结果，才能确认定时更新。仅有手动触发或代码推送记录时，按公网采集时间判断新鲜度，也可用本机研究台补查厂商。
 
 1. **build** 使用只读仓库权限，执行测试、加载上一版索引、读取信源并检查发布文件。只接受注册域名的文章链接，仅公司公告保留受限编号及页码参数，下载或产品列表可保留原文定位片段。未设永久访问密钥。
 2. **deploy** 通过 GitHub 自带的 Pages 权限发布静态文件，不从网络执行采集到的内容。
