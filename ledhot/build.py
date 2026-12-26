@@ -86,13 +86,16 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None):
                 offline=offline, retention=RETENTION, sources=sources, **result)
 
 
-def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", desk: str = "") -> bytes:
+def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", desk: str = "", role: str = "") -> bytes:
     base = data["site"]
     root = ET.Element("rss", version="2.0")
     channel = ET.SubElement(root, "channel")
     title, page, feed = "LED 行业资讯", "?view=home", "feed.xml"
     if daily:
         title, page, feed = "每日简报", "?view=daily", "daily.xml"
+    elif role:
+        title = "专业显控 · " + data["control"]["roles"][role]
+        page, feed = "?lens=" + role, "feeds/roles/" + role + ".xml"
     elif desk:
         title = data["desks"][desk]["name"]
         page, feed = "?view=topics&desk=" + desk, "feeds/" + desk + ".xml"
@@ -147,7 +150,9 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
                  url, url, text, day, "")
     elif topic != "versions":
         items = data["events"]
-        if desk:
+        if role:
+            items = [events[i] for i in data["control"]["ids"] if role in events[i]["control"]["roles"]]
+        elif desk:
             items = [events[i] for i in data["desks"][desk]["ids"]]
         elif company or topic == "control":
             items = [events[i] for i in data["control"]["ids"]
@@ -158,7 +163,11 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
             url = base + "?story=" + e["id"]
             names = list(dict.fromkeys(SOURCES[r["source"]].name for r in e["reports"]))
             # A direct publisher link stays useful beyond our rolling index.
-            node = item(e["title"], e["reports"][0]["url"], url, (e["summary"] + "\n" + " · ".join(names)).strip(),
+            content = [e["summary"]]
+            if role and role in e["control"]["angles"]:
+                content.append("编辑建议　" + e["control"]["angles"][role])
+            content.append(" · ".join(names))
+            node = item(e["title"], e["reports"][0]["url"], url, "\n".join(content).strip(),
                         e["day"], e["time"])
             ET.SubElement(node, "category").text = e["category"]
     nodes = channel.findall("item")
@@ -192,6 +201,9 @@ def render(data: dict, out: Path) -> None:
     (out / "products.xml").write_bytes(rss(data, topic="新品发布"))
     (out / "technology.xml").write_bytes(rss(data, topic="技术进展"))
     (out / "feeds").mkdir(exist_ok=True)
+    (out / "feeds" / "roles").mkdir(exist_ok=True)
+    for role in data["control"]["roles"]:
+        (out / "feeds" / "roles" / (role + ".xml")).write_bytes(rss(data, role=role))
     for key in data["control"]["primary"]:
         (out / "feeds" / (key + ".xml")).write_bytes(rss(data, company=key))
     for slug in data["desks"]:

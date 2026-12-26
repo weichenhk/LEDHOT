@@ -70,6 +70,10 @@ def parse_pro(key: str, adapter: str, payload: bytes) -> list[Report]:
         for box in doc.xpath('//div[./p/time and .//h2/a]'):
             a = box.xpath(".//h2/a")[0]
             add(a.get("href", ""), a.text_content(), box.xpath("string(./p/time/@datetime)")[:10])
+    elif adapter == "kingcn":
+        for a in doc.xpath('//a[h2 and p[contains(@class,"time")]]'):
+            add(a.get("href", ""), a.xpath("string(./h2)"),
+                a.xpath('string(./p[contains(@class,"time")])').strip())
     elif adapter == "mooncell":
         for a in doc.xpath('//a[starts-with(@href,"/news/company/")][.//div[@class="time"]]'):
             day = a.xpath('string(.//div[@class="time"]/span)').strip().replace("/", "-")

@@ -4,8 +4,8 @@
 let follows=[],clips=[],proList=[];
 function initPro() {
   const list = memory.read("follow",[]);
-  follows = Array.isArray(list) ? list.filter(x=>x && typeof x.id==="string" && x.id.length<=100 &&
-    (x.type==="q" || (x.type==="company" && Object.hasOwn(data.control.brands,x.id)) ||
+  follows = Array.isArray(list) ? list.filter(x=>x && typeof x.id==="string" && x.id.length<=160 &&
+    (x.type==="q" || (x.type==="scope" && decodeScope(x.id)) || (x.type==="company" && Object.hasOwn(data.control.brands,x.id)) ||
       (x.type==="desk" && Object.hasOwn(data.desks,x.id)))) : [];
   const items = memory.read("clips",[]);
   clips = Array.isArray(items) ? items.filter(e=>e && /^[a-z0-9-]+$/.test(e.id) && typeof e.title==="string" &&
@@ -56,13 +56,41 @@ function storyContext(e) {
       .map(([k,d])=>actionLink({view:"topics",desk:k},esc(d.name),"soft")).join("")}
   </div>`;
 }
+function scopeId(s) {
+  return [s.company, s.peers && data.control.primary.includes(s.company) ? "1":"", s.lens, s.signal].join("|");
+}
+function decodeScope(id) {
+  const parts=id.split("|");
+  if (parts.length!==4) return null;
+  const [company,peers,lens,signal]=parts;
+  if(!company&&!lens&&!signal || company&&!Object.hasOwn(data.control.brands,company) ||
+      peers&&(peers!=="1"||!data.control.primary.includes(company)) ||
+      lens&&!Object.hasOwn(data.control.roles,lens) || signal&&!data.control.signals.includes(signal)) return null;
+  return {company,peers,lens,signal};
+}
+function scopeName(id) {
+  const s=decodeScope(id);
+  if(!s)return "";
+  const who=s.peers?"从"+brandName(s.company)+"看同行":brandName(s.company);
+  return [who,data.control.roles[s.lens],s.signal].filter(Boolean).join(" · ");
+}
+function scopeMatches(e,s){
+  const pro=e.control;
+  if(!pro||!s)return false;
+  const profile=s.peers && data.control.perspectives[s.company];
+  if(profile) {
+    if(pro.companies.includes(s.company)||!pro.companies.length||!profile.desks.some(k=>data.desks[k].ids.includes(e.id)))return false;
+  } else if(s.company&&!pro.companies.includes(s.company)) return false;
+  return (!s.lens||pro.roles.includes(s.lens)) && (!s.signal||pro.signal===s.signal);
+}
 function followName({type,id}) {
+  if(type==="scope")return scopeName(id);
   return type==="company"?brandName(id):type==="desk"?data.desks[id]?.name || id:id;
 }
 function followButton(type,id,short=false) {
   const on=follows.some(x=>x.type===type&&x.id===id);
   const title=esc(followName({type,id}));
-  return `<button data-follow="${esc(type)}" data-key="${esc(id)}" class="follow ${short?"short":""}" aria-label="${on?"取消关注":"关注"}${title}" aria-pressed="${on}">${on?icon("check",15):'<span aria-hidden="true">＋</span>'}${on?"已关注":type==="q"?"关注关键词":"关注"}</button>`;
+  return `<button data-follow="${esc(type)}" data-key="${esc(id)}" class="follow ${short?"short":""}" aria-label="${on?"取消关注":"关注"}${title}" aria-pressed="${on}">${on?icon("check",15):'<span aria-hidden="true">＋</span>'}${on?"已关注":type==="q"?"关注关键词":type==="scope"?"关注当前筛选":"关注"}</button>`;
 }
 function toggleFollow(type,id) {
   const on=follows.some(x=>x.type===type&&x.id===id);
@@ -74,6 +102,7 @@ function toggleFollow(type,id) {
   toast(!ok?"浏览器禁止存储，仅本次有效":on?"已取消关注":"已添加到“我的关注”");
 }
 function matchesWatch(e,f) {
+  if(f.type==="scope") return scopeMatches(e,decodeScope(f.id));
   if(f.type==="company") return e.control?.companies.includes(f.id);
   if(f.type==="desk") return data.desks[f.id].ids.includes(e.id);
   return f.id.split(/\s+/).every(v=>(queryIndex.get(e.id)||"").includes(normalized(v)));
@@ -165,10 +194,7 @@ function companyIntro(k) {
 function proHome(){
   const brand=state.company;
   const profile=state.peers&&data.control.perspectives[brand];
-  const rows=proList.filter(e=>(profile ?
-      !e.control.companies.includes(brand) && e.control.companies.length && profile.desks.some(k=>data.desks[k].ids.includes(e.id)) :
-      !brand || e.control.companies.includes(brand)) &&
-    (!state.lens||e.control.roles.includes(state.lens)) && (!state.signal||e.control.signal===state.signal));
+  const rows=proList.filter(e=>scopeMatches(e,state));
   const intro=brand ? companyIntro(brand) :
     `<div class="columns top">${hero()}${companyPanel()}</div>
      <div class="mobile-brands">${data.control.primary.map(k=>actionLink(toPro({company:k}),esc(brandName(k)))).join("")}</div>`;
@@ -179,6 +205,7 @@ function proHome(){
         ${lensTabs()}
       </div>
       ${proFilters()}
+      ${state.lens||state.signal||profile?`<div class="scope-bar"><span>${esc(scopeName(scopeId(state)))}</span>${followButton("scope",scopeId(state),true)}</div>`:""}
       ${state.lens?`<p class="hint perspective">${({product:"看产品能力和软硬件兼容条件",field:"看调试、备份与现场验收",business:"看客户需求、交付成本与业务变化"})[state.lens]}。蓝色文字为编辑建议。</p>`:""}
       ${timeList(rows)}
     </section>
@@ -189,7 +216,7 @@ function channels(){
   const ids=state.company && data.control.primary.includes(state.company)?[state.company]:data.control.primary;
   return `<section class="channel-box">
     <h2>厂商渠道与公众号</h2>
-    <p class="hint">自动读取公开网页、产品或版本列表及部分公司披露。微信栏目提供官方查找路径，未自动同步公众号。公众号文章可<a href="${safeLink(data.repo)}/issues/new?template=tip.yml" ${external}>提交原文线索</a>。</p>
+    <p class="hint">自动读取公开网页、产品或版本列表及部分公司披露。微信栏目提供官方查找路径，未自动同步公众号。可在<a href="column/" ${external}>写作台</a>的“找素材”里将公众号文章存为本机线索，也可<a href="${safeLink(data.repo)}/issues/new?template=tip.yml" ${external}>提交原文线索</a>。</p>
     <div class="source-grid">${ids.map(k=>{
       const v=data.control.directory[k];
       return `<article class="source-card panel"><div class="section-bar"><h3>${actionLink(toPro({company:k}),esc(v.name))}</h3>
@@ -236,17 +263,17 @@ function catalogNote(c) {
 }
 
 function fiberCard(){
-  return `<aside class="panel compare-card">
+  return `<section class="panel compare-card">
     <span>选型专题 &nbsp; / &nbsp; 10G</span>
     <h2>同样是 650 万像素，<br>一张接收卡能带多少？</h2>
     <p>诺瓦 XA100 OPT 与卡莱特 HCF10 的单口、单卡和位深条件。</p>
     ${actionLink({view:"topics",desk:"fiber"},"查看规格对照与算例","soft")}
-  </aside>`;
+  </section>`;
 }
 function fiberTool(){
   return `<section class="panel fiber-tool">
     <div class="section-bar"><h2>两款 10G 接收卡，按条件对照</h2></div>
-    <p>下表来自厂商公开资料，未做同台实测。两边写的 650 万都是单光口指标。还需分别核对单卡宽高、驱动 IC、位深与帧率。</p>
+    <p>下表按 2026 年 12 月 26 日核对的厂商公开资料整理，未做同台实测。两边写的 650 万都是单光口指标。还需分别核对单卡宽高、驱动 IC、位深与帧率。</p>
     <div class="comparison"><table>
       <thead><tr><th>对照项</th><th>诺瓦 XA100 OPT</th><th>卡莱特 HCF10</th></tr></thead>
       <tbody>
@@ -274,6 +301,19 @@ function fiberTool(){
     </div>
   </section>`;
 }
+function dimensionDiagram(w,h,limits,name,scale){
+  const caption=esc(name)+" · "+(limits?limits.join("×"):"未列尺寸");
+  if(!limits) return `<div class="rect-card"><b>${caption}</b><span>暂无该帧率下的规格</span></div>`;
+  const [a,b]=limits;
+
+  const x=(256-scale*Math.max(a,w))/2,y=(148-scale*Math.max(b,h))/2;
+  const rect=(width,height,fill,edge="none")=>`<rect x="${x}" y="${y}" width="${width*scale}" height="${height*scale}" fill="${fill}" stroke="${edge}" stroke-width="1.5"/>`;
+  return `<div class="rect-card"><b>${caption}</b>
+   <svg viewBox="0 0 256 148" role="img" aria-label="${esc(name)} 规格 ${a} 乘 ${b}，目标 ${w} 乘 ${h}">
+    ${rect(a,b,"#e0e7f5")}${rect(w,h,"#e97432")}${rect(Math.min(w,a),Math.min(h,b),"#6087f7")}${rect(a,b,"none","#224bb0")}
+   </svg><small>${w>a?`宽超 ${w-a} 列`:`宽余 ${a-w} 列`} · ${h>b?`高超 ${h-b} 行`:`高余 ${b-h} 行`}</small>
+  </div>`;
+}
 function calculate(w,h,bits,hz){
   if(![w,h].every(n=>Number.isInteger(n)&&n>=1&&n<=32768)||![8,10,12].includes(bits)||![60,120].includes(hz)) return "<p>请输入 1 至 32768 之间的整数宽高。</p>";
   function fit(a,b,specific) {
@@ -284,9 +324,15 @@ function calculate(w,h,bits,hz){
     return specific?"在 "+a+"×"+b+" 的公开尺寸范围内，仍须验证映射与驱动。":
       "未超过 "+a+"×"+b+" 的公开上限。该页未给出 "+bits+" bit 同时达到这一带载的条件，请确认。";
   }
-  const n=hz===120?"所引资料没有这组 120 Hz 条件，无法判断。":fit(bits===12?620:1024,512,true);
-  const c=hz===120?fit(768,432,false):fit(960,540,false);
+  const maxNova=hz===60?[bits===12?620:1024,512]:null;
+  const maxColor=hz===60?[960,540]:[768,432];
+  const scale=Math.min(236/Math.max(w,maxNova?.[0]||0,maxColor[0]),132/Math.max(h,maxNova?.[1]||0,maxColor[1]));
+  const n=hz===120?"所引资料没有这组 120 Hz 条件，无法判断。":fit(...maxNova,true);
+  const c=fit(...maxColor,false);
   return `<strong>共 ${(w*h).toLocaleString("zh-CN")} 像素 · ${bits} bit · ${hz} Hz</strong>
+    <div class="rect-compare">${dimensionDiagram(w,h,maxNova,"XA100 OPT",scale)}
+    ${dimensionDiagram(w,h,maxColor,"HCF10",scale)}</div>
+    <div class="rect-key"><span>重合区域</span><span>尺寸余量</span><span>超出范围</span></div>
     <p><b>XA100 OPT</b> ${n}</p><p><b>HCF10</b> ${c}</p>`;
 }
 function updateLab(){
@@ -348,8 +394,18 @@ function downloadText(filename,text,type){
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
+function portableFeed(f) {
+  if(f.type==="q")return "";
+  if(f.type==="scope") {
+    const s=decodeScope(f.id);
+    if(!s||s.company||s.signal||s.peers)return "";
+    return "feeds/roles/"+s.lens+".xml";
+  }
+  return "feeds/"+f.id+".xml";
+}
 function feedOptions(){
   const feeds=[["专业显控","control.xml"],["产品与软件目录变化","versions.xml"],["新品发布","products.xml"],["技术进展","technology.xml"],
+    ...Object.entries(data.control.roles).map(([k,v])=>[v+" · 专业显控","feeds/roles/"+k+".xml"]),
     ...data.control.primary.map(k=>[brandName(k),"feeds/"+k+".xml"]),
     ...Object.entries(data.desks).map(([k,d])=>[d.name,"feeds/"+k+".xml"])];
   return `<h3>按专题或公司订阅</h3>
@@ -359,7 +415,7 @@ function feedOptions(){
     <div class="rss-custom">${esc(data.site)}control.xml</div>`;
 }
 function opml(){
-  const items=follows.filter(f=>f.type!=="q").map(f=>`<outline type="rss" text="${esc(followName(f))}" xmlUrl="${esc(data.site)}feeds/${esc(f.id)}.xml"/>`);
+  const items=follows.filter(portableFeed).map(f=>`<outline type="rss" text="${esc(followName(f))}" xmlUrl="${esc(data.site+portableFeed(f))}"/>`);
   return `<?xml version="1.0" encoding="utf-8"?><opml version="2.0"><head><title>LEDHOT</title></head><body>${items.join("")}</body></opml>`;
 }
 function minePage(){
@@ -378,9 +434,9 @@ function minePage(){
     (f.type==="company" && f.id===c.company) || (f.type==="desk" && f.id==="cards") ||
     (f.type==="q" && normalized(x.names.join(" ")).includes(normalized(f.id))))).map(x=>({c,x})));
   return controls+`<div class="columns"><section class="feed panel" id="feed">
-    <div class="section-bar"><h2>关注动态</h2>${follows.some(x=>x.type!=="q")?'<button class="soft" data-opml>导出 OPML</button>':""}</div>
-    <p class="hint">符合任一关注条件的资讯会出现在这里，同一事件只出现一次。关注保存在本机，刷新页面获取新动态。OPML 可把公司和专题订阅导入阅读器，关键词只在本站过滤。</p>
-    <div class="applied">${follows.map(({type,id})=>`<button data-follow="${type}" data-key="${esc(id)}" title="取消关注">${esc(followName({type,id}))} ${icon("close",14)}</button>`).join("")}</div>
+    <div class="section-bar"><h2>关注动态</h2>${follows.some(portableFeed)?'<button class="soft" data-opml>导出 OPML</button>':""}</div>
+    <p class="hint">每条组合筛选需要同时满足所选条件。多条关注取并集，重复事件只显示一次。关注保存在本机。OPML 可带走单独的公司、岗位和专题，关键词与组合筛选只在本站生效。</p>
+    <div class="applied">${follows.map(({type,id})=>`<button data-follow="${type}" data-key="${esc(id)}" title="取消关注" aria-label="取消关注${esc(followName({type,id}))}">${esc(followName({type,id}))} ${icon("close",14)}</button>`).join("")}</div>
     <form id="watch-form"><input name="term" placeholder="关注关键词，如 低延迟 或 VWC3" maxlength="60" required aria-label="关注关键词"><button class="primary">添加</button></form>
     ${additions.length?`<div class="catalogue-log"><h3>关注的目录有变化</h3>${additions.map(({c,x})=>`<p>${esc(x.day)} · ${actionLink({view:"catalog",company:c.company},esc(brandName(c.company)))} · ${esc(x.names.join("、"))}</p>`).join("")}</div>`:""}
     ${selected.length?timeList(selected):`<div class="empty"><h3>${follows.length?"暂时没有匹配的报道":"从公司或专题开始"}</h3><p>也可以直接添加关键词。</p>${actionLink({view:"topics"},"选择专题","soft")}</div>`}

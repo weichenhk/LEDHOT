@@ -62,6 +62,8 @@ def related(row: Report) -> bool:
     t, key = row.title, row.source
     if IGNORED.search(t):
         return False
+    if key == "kingcn":
+        return bool(SUPPLY.search(t) or PRO.search(t) or re.search("器件|封装|显示技术|灯驱|显示一致性", t))
     if key == "brompton":
         return True
     if key == "mooncell":

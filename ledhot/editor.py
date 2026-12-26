@@ -29,7 +29,7 @@ LED = re.compile(
     r"|\blighting\b|\bheadlamps?\b|\bheadlights?\b|phosphor|光显|虚拟拍摄|裸眼3D", re.I,
 )
 NOISE = re.compile(
-    r"邀请函|欢迎参加|报名|日程公布|嘉宾揭晓|大会邀|招聘|荣获|喜报|获评|荣膺|荣誉|奖项|中奖|抽奖|"
+    r"邀请函|欢迎参加|报名|日程公布|嘉宾揭晓|大会邀|招聘|荣获|喜报|获评|荣膺|荣誉|奖项|中奖|抽奖|揽获.*奖|备受.*好评|"
     r"顺利召开|闭幕|胜利召开|盛大开幕|盛大启幕|成功举办|会务通知|早鸟|会员招募|论坛预告|"
     r"early bird|register now|audio brief|latest members|awards?\b|showroom opening|"
     r"led by |at the helm|– ES$|where to meet|are available$|seeks .*engineers|^new on microled-info", re.I,

@@ -48,9 +48,12 @@ def verify(read, public=False):
         doc = ET.fromstring(read(f"feeds/{name}.xml"))
         assert doc.findtext("./channel/title"),name
     assert ET.fromstring(read("versions.xml")).find("./channel/title") is not None
+    for role in api["control"]["roles"]:
+        doc = ET.fromstring(read(f"feeds/roles/{role}.xml"))
+        assert api["control"]["roles"][role] in doc.findtext("./channel/title")
     studio = html.fromstring(read("column/index.html").decode("utf-8"))
     config = json.loads(studio.xpath("string(//script[@id='payload'])"))
-    assert not config["drafts"] and not config["private"] and not config["workbook"]
+    assert not config["drafts"] and not config["private"] and not config["workbook"] and not config["figures"]
     assert config["edition"] == api["updated"] and config["questions"]
     ET.fromstring(read("sitemap.xml"))
     print(f"{api['updated']} · {len(reports)} reports, {len(ids)} stories, {len(api['briefs'])} editions")

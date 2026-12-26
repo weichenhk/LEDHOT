@@ -12,6 +12,16 @@ let storageOK=true;
 function read(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback;}catch{return fallback;}}
 let articles=payload.articles;
 const desk=read(key,{});
+let clippings=Array.isArray(desk.clippings)?desk.clippings.filter(v=>v&&/^clip-[0-9-]+$/.test(v.id)&&typeof v.title==="string"&&link(v.reports?.[0]?.url)!=="#"):[];
+function addClippings(){
+  const ids=new Set(articles.map(e=>e.id));
+  for(const e of clippings){
+    sources[e.id]=e.publisher;
+    if(!ids.has(e.id))articles.unshift(e);
+    if(topics[e.desk]&&!topics[e.desk].ids.includes(e.id))topics[e.desk].ids.unshift(e.id);
+  }
+}
+addClippings();
 let saved=Array.isArray(desk.documents)?desk.documents.filter(s=>s&&typeof s.markdown==="string"&&typeof s.name==="string"):[];
 const templates=payload.drafts.map((d,i)=>({...d,id:"A"+(i+1)}));
 const siteClips=read("ledhot.1.clips",[]);
@@ -42,7 +52,7 @@ function toast(text){
 }
 function save(){
   try {
-    localStorage.setItem(key, JSON.stringify({documents:saved,selected:[...selected],active:active?.id,currentQ:currentQ.id,poll}));
+    localStorage.setItem(key, JSON.stringify({documents:saved,clippings,selected:[...selected],active:active?.id,currentQ:currentQ.id,poll}));
     storageOK=true;
   } catch {storageOK=false;}
   $("#mode").textContent=storageOK?(payload.private?"本机稿件":"本机保存"):"请导出备份";
@@ -106,7 +116,7 @@ function problemList(){
 function evidence(e){
   return `<article class="evidence"><div class="row"><span>${esc(e.day)}</span><span>${esc(e.control?.stage||e.category)}</span><span>${esc(sources[e.reports[0].source])}</span></div>
     <h3>${esc(e.title)}</h3>${e.summary?`<p>${esc(e.summary)}</p>`:""}
-    <div class="tail"><a href="${link(sourceURL(e))}" ${open}>核对原文</a>
+    <div class="tail"><a href="${link(sourceURL(e))}" ${open}>核对原文</a>${e.local?`<button class="mini" data-forget="${esc(e.id)}">移除本机线索</button>`:""}
     <button class="soft" aria-pressed="${selected.has(e.id)}" data-pick="${esc(e.id)}">${selected.has(e.id)?"已选，点此移出":"加入材料"}</button></div></article>`;
 }
 function matches(){
@@ -120,7 +130,7 @@ function results(){
 function materials(){
   return `<div class="heading"><div><small>写作素材</small><h1>先定问题，再选支撑它的原文</h1>
     <p id="edition">资料快照 ${esc(payload.edition.slice(0,16).replace("T"," "))}。选择会保留在当前浏览器。刷新资料时只读取 LEDHOT 的公开数据。</p></div>
-    <div class="row"><button data-action="update">刷新资料</button><button data-action="import">导入选题夹</button></div></div>
+    <div class="row"><button data-action="update">刷新资料</button><button data-action="import">导入选题夹</button><button class="primary" data-action="add-note">补充公众号或外部资料</button></div></div>
     <div class="layout"><aside>
       <section class="card selected">${note(currentQ)}
         <button data-tab="questions">换一个问题</button></section>
@@ -200,9 +210,33 @@ function formatArticle(raw){
   }
   return '<section style="padding:0 3px;font-family:-apple-system,BlinkMacSystemFont,Microsoft YaHei,sans-serif">'+out.join("")+"</section>";
 }
+function getFigure() {
+ return active?.image && Object.hasOwn(payload.figures,active.image)?payload.figures[active.image]:null;
+}
+function illustrated(source){
+ const html=formatArticle(source);
+ if(!getFigure())return html;
+ const doc=document.createElement("div");doc.innerHTML=html;
+ const fig=document.createElement("figure");
+ fig.className="story-art";
+ const img=document.createElement("img");img.src=getFigure();img.alt=active.image.replace(/\.png$/,"");
+ fig.append(img);
+ const heading=[...doc.querySelectorAll("h2")].find(h=>h.textContent===active.insertBefore);
+ if(heading)heading.before(fig);else doc.append(fig);
+ return doc.innerHTML;
+}
+async function copyPicture(){
+ const encoded=getFigure();if(!encoded)return;
+ const body=atob(encoded.split(",")[1]);
+ const bytes=Uint8Array.from(body,x=>x.charCodeAt(0));
+ try{
+  await navigator.clipboard.write([new ClipboardItem({"image/png":new Blob([bytes],{type:"image/png"})})]);
+  toast("已复制配图，请在目标段落单独粘贴");
+ }catch{toast("此浏览器无法复制图片，请用“下载配图”");}
+}
 function preview(){
  const source=active?.markdown||"";
- return `<div id="story-content"><h1 id="headline">${esc(title(source))}</h1><article id="copybody">${formatArticle(source)}</article></div>`;
+ return `<div id="story-content"><h1 id="headline">${esc(title(source))}</h1><article id="copybody">${illustrated(source)}</article></div>`;
 }
 function checks(){
  const lines=["读者问题有出处，未把个案写成行业比例","关键参数和日期已对照原文","明确标注假设、适用条件和验证缺口","随文工具已试用，数字可以复算","无客户私料、内部截图或未授权引语"];
@@ -230,6 +264,7 @@ function editor(){
       <div class="paper-head"><div class="row"><button data-show="preview" aria-pressed="${editorMode==="preview"}">预览</button><button data-show="edit" aria-pressed="${editorMode==="edit"}">编辑</button></div>
        <div class="row"><button data-action="title">复制标题</button><button class="primary" data-action="body">复制公众号正文</button></div></div>
       <div class="stats" id="stats">${stats()}</div>
+      ${getFigure()?`<div class="art-tools"><span>正文与配图分别复制，图示位置见预览。</span><button class="mini" data-action="copy-art">复制配图</button><a download="${esc(active.image)}" href="${getFigure()}">下载配图</a></div>`:""}
       <div class="writing ${editorMode}">${editorMode==="edit"?`<textarea id="markdown" aria-label="Markdown 稿件" spellcheck="false">${esc(active.markdown)}</textarea>`:""}
         <div id="print">${preview()}</div></div>
     </section></div>`;
@@ -281,6 +316,47 @@ function revealPaper(){
 function navigate(next) {
  tab=next;limit=24;save();render();window.scrollTo(0,0);
 }
+function clipForm(){
+ pop(`<h2>补充公众号或外部资料</h2>
+ <p>只存于本机。先核对公众号主体、标题和日期，保留公开原文链接。不要填写内部资料、登录链接或个人信息。</p>
+ <div class="entry-form"><label>来源或公众号<input id="clip-publisher" maxlength="48" placeholder="官方账号名称"></label>
+ <label>标题<input id="clip-title" maxlength="160" placeholder="保留原标题"></label>
+ <label>公开原文链接<input id="clip-url" type="url" maxlength="1200" placeholder="https://mp.weixin.qq.com/s/…"></label>
+ <label>原文日期<input id="clip-day" type="date" max="${today()}"></label>
+ <label>归入专题<select id="clip-desk">${Object.entries(topics).map(([id,d])=>`<option value="${esc(id)}" ${id===(topics[group]?group:currentQ.desk)?"selected":""}>${esc(d.name)}</option>`).join("")}</select></label>
+ <label>你的摘记（选填）<textarea id="clip-summary" maxlength="400" placeholder="用自己的话概括变化与待确认的问题"></textarea></label></div>
+ <button class="primary" data-action="keep-note">加入本机选题材料</button>`);
+}
+function keepClip(){
+ const value=id=>$("#clip-"+id).value.trim();
+ const publisher=value("publisher"), raw=value("url"), title=value("title"), day=value("day"), desk=value("desk");
+ if(!publisher||!title||!day||day>today()||!topics[desk]){toast("请核对来源、标题、原文日期和专题");return;}
+ let url;
+ try{
+   const u=new URL(raw);
+   if(u.protocol!=="https:"||u.username||u.password||u.port||!u.hostname.includes("."))throw Error();
+   u.hash="";
+   if(u.hostname==="mp.weixin.qq.com"){
+     if(/^\/s\/[a-zA-Z0-9_-]+$/.test(u.pathname))u.search="";
+     else if(u.pathname==="/s"&&["__biz","mid","idx","sn"].every(k=>u.searchParams.get(k))){
+       for(const k of [...u.searchParams.keys()])if(!["__biz","mid","idx","sn"].includes(k))u.searchParams.delete(k);
+     }else throw Error();
+   }
+   if([...u.searchParams.keys()].some(k=>/token|secret|password|session|ticket|signature|auth/i.test(k)))throw Error();
+   url=u.href;
+   if(link(url)==="#")throw Error();
+ }catch{toast("请粘贴 HTTPS 公开原文，微信请使用文章分享链接");return;}
+ const existing=articles.find(e=>e.reports.some(r=>r.url===url));
+ if(existing)selected.add(existing.id);
+ else {
+   const id="clip-"+Date.now();
+   const row={id,title,publisher,day,desk,local:true,category:"本机线索",summary:value("summary"),tags:[topics[desk].name],control:null,references:[],
+     reports:[{title,source:id,url,day}]};
+   clippings.push(row);addClippings();selected.add(id);
+ }
+ panel.close();group="picked";finder="";navigate("reports");
+ toast(!storageOK?"浏览器存储不可用，请及时导出":existing?"该原文已经收录，已选中":"已加入，仅存于本机");
+}
 function docProof(){
  const q=question(active.problem);
  const linked=(active.refs||[]).map(story).filter(Boolean);
@@ -301,7 +377,7 @@ async function update(){
   articles=[...data.events,...data.archive];
   const known=new Set(articles.map(e=>e.id));
   for(const item of old)if(!known.has(item.id))articles.push(item);
-  Object.assign(topics,data.desks);
+  Object.assign(topics,data.desks);addClippings();
   data.sources.forEach(s=>sources[s.id]=s.name);
   payload.edition=data.updated;
   render();toast("已读入最新一期。所选旧资料仍可在本次页面使用。");
@@ -347,6 +423,13 @@ document.addEventListener("click",event=>{
  const a=btn.dataset;
  if(a.tab){navigate(a.tab);return;}
  if(a.q){currentQ=question(a.q);group=currentQ.desk;finder="";navigate("reports");return;}
+ if(a.forget){
+   const id=a.forget;
+   if(!clippings.some(x=>x.id===id))return;
+   selected.delete(id);clippings=clippings.filter(x=>x.id!==id);articles=articles.filter(x=>x.id!==id);
+   for(const d of Object.values(topics))d.ids=d.ids.filter(v=>v!==id);
+   save();render();toast("已移除本机线索，已写入文稿的内容保留");return;
+ }
  if(a.pick){
    const y=scrollY;
    if(selected.has(a.pick))selected.delete(a.pick);else selected.add(a.pick);
@@ -359,6 +442,8 @@ document.addEventListener("click",event=>{
   case "more":limit+=30;$("#results").innerHTML=results();break;
   case "close":panel.close();break;
   case "update":update();break;
+  case "add-note":clipForm();break;
+  case "keep-note":keepClip();break;
   case "votes":pollResults();break;
   case "only":group="picked";finder="";limit=24;render();break;
   case "unpick":selected.clear();group=currentQ.desk;finder="";save();render();break;
@@ -367,6 +452,7 @@ document.addEventListener("click",event=>{
   case "packet":download("LEDHOT-选题资料-"+currentQ.id+".md","# LEDHOT 写作素材\n\n"+packageText());break;
   case "title":copy(title(active.markdown));break;
   case "body":bodyCopy();break;
+  case "copy-art":copyPicture();break;
   case "import":$("#file").click();break;
   case "export":download(title(active.markdown)+".md",active.markdown);break;
   case "rebuild":

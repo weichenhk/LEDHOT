@@ -92,6 +92,11 @@ def run(browser, url, width, shots):
     assert el(".event").count() > 0
     el('[data-lens="business"]').click()
     expect(el('.peer-hint p b')).to_have_count(1)
+    el('.scope-bar [data-follow]').click()
+    expect(el('.scope-bar [data-follow]')).to_have_attribute("aria-pressed","true")
+    el('nav [data-view="control"]').click()
+    el('[data-lens="product"]').click()
+    el('.scope-bar [data-follow]').click()
     el('nav [data-view="topics"]').click()
     expect(el(".desk-card")).to_have_count(8)
     el('.desk-card h3 a').first.click()
@@ -109,11 +114,12 @@ def run(browser, url, width, shots):
     el('.mine-tabs a').nth(1).click()
     el('#watch-form input').fill('HCF10')
     el('#watch-form button').click()
-    expect(el('.feed .applied button')).to_have_count(3)
+    expect(el('.feed .applied button')).to_have_count(5)
     with page.expect_download() as bundle:
         el('[data-opml]').click()
     opml = bundle.value.path().read_text("utf8")
     assert "fiber.xml" in opml and "unilumin.xml" in opml and "HCF10" not in opml
+    assert "roles/product.xml" in opml and "digibird|" not in opml
     el('footer a[href="?view=catalog"]').click()
     assert el('.catalog-entry').count() >= 12
     el('nav [data-view="home"]').click()
@@ -177,6 +183,23 @@ def run(browser, url, width, shots):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     # Use a fresh URL to verify cross-page clipboard and article selection.
     page.goto(url+"column/",wait_until="load",timeout=50000)
+    expect(el("#num")).to_contain_text("1")
+    # Validate the local public-account clipping path without publishing a tip.
+    el("[data-action=add-note]").click()
+    el("#clip-publisher").fill("测试账号")
+    el("#clip-title").fill("测试原文标题")
+    el("#clip-day").fill("2026-01-01")
+    el("#clip-url").fill("https://example.com/x?access_token=placeholder")
+    el("[data-action=keep-note]").click()
+    expect(el("#pop-toast")).to_contain_text("HTTPS")
+    el("#clip-url").fill("https://mp.weixin.qq.com/s/editorial-demo?from=groupmessage")
+    el("[data-action=keep-note]").click()
+    page.reload()
+    el('nav [data-tab=reports]').click()
+    el('[data-action=only]').click()
+    expect(el("#num")).to_contain_text("2")
+    expect(el('.evidence a[href="https://mp.weixin.qq.com/s/editorial-demo"]')).to_have_count(1)
+    el('[data-forget]').click()
     expect(el("#num")).to_contain_text("1")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     el('[data-action="compose"]').click()

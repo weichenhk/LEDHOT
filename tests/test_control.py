@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 from ledhot.build import model, rss
 from ledhot.catalog import CHANNELS, evolve, read_values
 from ledhot.control import company_ids, PRIMARY, related
-from ledhot.editor import load_notes, relevant, select
+from ledhot.editor import editorial, load_notes, relevant, select
 from ledhot.sources import BJT, SOURCES, parse, report, source_url
 
 
@@ -168,3 +168,22 @@ class SpecialistSourcesTest(unittest.TestCase):
             self.assertIn("NovaLCT 5.1",node.findtext("description"))
             self.assertIn("未确认发布日期",node.findtext("description"))
         self.assertFalse(ET.fromstring(rss(data,company="kystar")).findall("./channel/item"))
+
+    def test_role_feeds_include_relevant_editor_notes(self):
+        a=sample("itav","COEX-10G 光纤直连解决方案发布",day="2026-12-10",
+                 path="/news/202612/20261210/79977.shtml")
+        b=sample("disclosures","诺瓦星云：2026年三季度报告",day="2026-12-01",
+                 path="/corp/view/vCB_AllBulletinDetail.php?stockid=301589&id=2134567")
+        info=model([a,b],{k:{} for k in SOURCES},datetime(2026,12,12,tzinfo=BJT),load_notes())
+        field=ET.fromstring(rss(info,role="field"))
+        self.assertEqual(len(field.findall("./channel/item")),1)
+        self.assertIn("编辑建议",field.findtext("./channel/item/description"))
+        business=ET.fromstring(rss(info,role="business"))
+        self.assertEqual(len(business.findall("./channel/item")),2)
+
+    def test_publisher_local_language_variants_share_a_vote(self):
+        cn='<a href="/p.html"><h2>晶台新款户外 MiP LED 器件</h2><p class="time news">2026-12-17</p></a>'
+        r,=parse("kingcn","kingcn",cn.encode())
+        english=sample("kinglight",r.title,day=r.day)
+        d=editorial([r,english],{},date(2026,12,18))
+        self.assertEqual(d["events"][0]["publishers"],1)

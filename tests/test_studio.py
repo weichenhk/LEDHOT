@@ -28,6 +28,7 @@ class StudioTest(unittest.TestCase):
         self.assertFalse(data["private"])
         self.assertEqual(data["drafts"],[])
         self.assertFalse(data["workbook"])
+        self.assertFalse(data["figures"])
         self.assertTrue(data["questions"])
         self.assertTrue(all(q["desk"] in data["topics"] for q in data["questions"]))
         self.assertTrue(all(q["url"].startswith("https://") for q in read_questions()))

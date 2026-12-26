@@ -35,7 +35,19 @@ def render_studio(data: dict, output: Path, *, private=False, drafts=(), workboo
     valid_desks = set(data["desks"])
     if any(item["desk"] not in valid_desks for item in questions):
         raise ValueError("A reader problem points to an unknown desk")
-    payload = dict(site=data["site"], survey=data.get("survey",""), private=private, workbook=workbook,
+    figures = {}
+    for draft in drafts:
+        name = draft.get("image")
+        if not name:
+            continue
+        image = (output.parent / name).resolve()
+        if image.parent != output.parent.resolve() or image.suffix.lower() != ".png":
+            raise ValueError("Only companion PNGs in the output folder are supported")
+        raw = image.read_bytes()
+        if not raw.startswith(b"\x89PNG\r\n\x1a\n") or len(raw) > 3_000_000:
+            raise ValueError("Expected a PNG under 3 MB")
+        figures[name] = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+    payload = dict(figures=figures, site=data["site"], survey=data.get("survey",""), private=private, workbook=workbook,
                    edition=data["updated"], questions=questions, drafts=list(drafts),
                    topics=data["desks"], brands=data["control"]["brands"],
                    sources={s["id"]:s["name"] for s in data["sources"]},

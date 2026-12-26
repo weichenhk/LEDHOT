@@ -171,3 +171,17 @@ dialog p{margin:9px 0;font-size:14px}
  .shelf button:not(.picked) small{display:none}
  .desk-name{white-space:nowrap}
 }
+
+.entry-form{display:grid;gap:12px;margin:20px 0}
+.entry-form label{display:grid;gap:5px;font-size:14px;font-weight:600}
+.entry-form input,.entry-form select,.entry-form textarea{border:1px solid #d7dfed;border-radius:8px;min-width:0;width:100%;padding:9px 11px;font-size:15px;font-weight:400;background:white}
+.entry-form textarea{resize:vertical;min-height:75px}
+@media(max-width:1220px){.heading{flex-wrap:wrap;gap:14px}}
+
+
+.story-art{margin:18px 0 23px}
+.story-art img{display:block;max-width:100%;max-height:810px;margin:auto;height:auto;border:1px solid #e1e7ef;border-radius:9px}
+.art-tools{display:flex;align-items:center;gap:12px;justify-content:flex-end;flex-wrap:wrap;padding:9px 22px;border-bottom:1px solid #e7edf6;font-size:13px}
+.art-tools span{margin-right:auto;color:var(--muted)}
+.art-tools button{font-size:13px}
+@media(max-width:600px){.art-tools{padding:9px 14px;gap:6px 13px}}
