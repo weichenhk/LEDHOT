@@ -132,10 +132,25 @@ function navigate(patch, {fresh=false,scroll=false,replace=false}={}) {
   render();
   if (scroll) window.scrollTo(0,0);
 }
-const normalized = t => t.normalize("NFKC").toLowerCase().replace(/[\s./_‐—-]+/g,"");
-const searchable = e => normalized([e.title,e.summary,e.category,...e.tags,...(e.control?.companies||[]).map(c=>data.control.brands[c]),...e.reports.flatMap(r=>[r.title,sourceName(r.source)])].join(" "));
+// Keep dotted numbers and slash lists intact. A literal term cannot span two fields.
+const searchText = s => String(s??"").normalize("NFKC").toLowerCase()
+  .replace(/[\s_‐‑–—-]+/g,(gap,i,t)=>/\d/.test(t[i-1])&&/\d/.test(t[i+gap.length])?"-":"");
+const searchFields = values => values.map(searchText).join(" ");
+function searchTerms(q) {
+  return q.normalize("NFKC").split(/\s+/).map(searchText).filter(w=>/[\p{L}\p{N}]/u.test(w)).map(w=>{
+    const literal=w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    // 2.6 is neither the tail of 2.2.6 nor the start of 2.60. VP8 is not VP8000M.
+    return new RegExp((/^\d/.test(w)?"(?<!\\d|\\d\\.)":"")+literal+(/\d$/.test(w)?"(?!\\d|\\.\\d)":""));
+  });
+}
+const hasTerms = (text,terms) => terms.length>0 && terms.every(t=>t.test(text));
+const searchable = e => searchFields([
+  e.title,e.summary,e.category,...e.tags,
+  ...(e.control?.companies||[]).flatMap(co=>[data.control.brands[co],atlasCo(co)?co:""]),
+  ...e.reports.flatMap(r=>[r.title,sourceName(r.source)])
+]);
 const queryIndex = new Map(universe.map(e=>[e.id,searchable(e)]));
-function matches(e) {
+function matches(e,terms) {
   const { q,category,source,topic,range,language } = state;
   if (category && category !== e.category) return false;
   if (topic && !e.tags.includes(topic)) return false;
@@ -145,8 +160,35 @@ function matches(e) {
     return (!source || r.source === source) && (!language || (language==="official" ? s?.kind==="厂商官网" : s?.language===language));
   })) return false;
   if (!q) return true;
-  const text = queryIndex.get(e.id) || searchable(e);
-  return q.split(/\s+/).every(term => text.includes(normalized(term)));
+  return hasTerms(queryIndex.get(e.id)||searchable(e),terms);
+}
+function searchSections(q,terms) {
+  const match=values=>hasTerms(searchFields(values),terms);
+  const catalog=catalogMatches(match,q), chart=atlasMatches(match);
+  const items=catalog.reduce((n,c)=>n+c.values.length,0);
+  const records=chart.lines.length+chart.events.length+chart.history.length+chart.relations.length;
+  const news=universe.filter(e=>hasTerms(queryIndex.get(e.id),terms)).length;
+  return {catalog,chart,items,records,news};
+}
+function searchLinks({catalog,chart,items,records,news},compact=false) {
+  const {view,q}=state;
+  const block=(target,label,example="")=>`<div class="search-scope">
+    ${actionLink({view:target,q},label+icon("right",14),"search-total")}${compact?"":example}</div>`;
+  const first=catalog[0];
+  const hit=label=>esc(label)+" "+icon("right",13);
+  const product=first?actionLink({view:"catalog",company:first.company,q},
+    hit(brandName(first.company)+" · "+first.values[0]),"search-hit"):"";
+  return `<div class="search-links${compact?" compact":""}" role="group" aria-label="其他栏目中的匹配">
+    ${view==="catalog"?"":block("catalog",`产品与版本 ${items} 项`,product)}
+    ${view==="atlas"?"":block("atlas",`公司图谱 ${records} 条`,atlasShortcuts(chart,hit))}
+    ${view==="home"?"":block("home",`全部资讯 ${news} 条`)}
+  </div>`;
+}
+function searchEmpty(related,valid) {
+  if(!valid)return placeholder("请输入文字或数字","可以搜索公司、型号或版本号。",true);
+  if(related.news)return `<div class="empty search-empty">当前筛选下没有匹配的资讯。${actionLink({view:"home",q:state.q},`查全部资讯（${related.news} 条）`)}</div>`;
+  if(related.items||related.records)return '<p class="search-empty">暂无匹配的资讯，可查看上方资料。</p>';
+  return placeholder("没有找到匹配内容","试试公司名、产品系列或其他关键词。",true);
 }
 function bookmark(e, label=false) {
   const on = isSaved(e.id), text = on ? "取消收藏" : "收藏";
@@ -287,28 +329,35 @@ function feed() {
   const archive = view==="saved";
   const constrained = !!(q || topic || source || range || language || category);
   const base = archive ? saved.map(e=>stories.get(e.id)||e) : sort ? data.hot.map(id=>stories.get(id)) : q || source ? universe : data.events;
-  const list=base.filter(matches);
+  const terms=searchTerms(q);
+  const list=base.filter(e=>matches(e,terms));
+  const related=q&&!archive?searchSections(q,terms):null;
   const subset=list.slice(0,count);
-  const heading=archive?"我的收藏":q?"搜索结果":topic?topic:source?sourceName(source):sort?"本周热榜":"最新资讯";
+  const empty=()=>related?searchEmpty(related,terms.length):archive&&!constrained?
+    placeholder("还没有收藏","点击资讯右侧的书签图标，下次就能在这里找到它。"):
+    placeholder("没有找到符合条件的资讯","试试其他关键词，或放宽时间和来源限制。",true);
+  const heading=archive?"我的收藏":q?"资讯":topic?topic:source?sourceName(source):sort?"本周热榜":"最新资讯";
   const groups = sort || archive ? "" : [...groupBy(subset,"day")].map(([day,items])=>
     `<section class="group"><div class="day"><h3>${icon("calendar",15)}${md(day)}</h3>${dayTag(day)}<span></span></div>
      ${items.map(e=>article(e)).join("")}</section>`).join("");
   return `<section class="feed panel" id="feed">
+    ${related?`<div class="search-heading">
+      <button data-remove="q" title="移除关键词" aria-label="移除关键词 ${esc(q)}">${esc(q)} ${icon("close",13)}</button>
+      ${terms.length?followButton("q",q):""}</div>
+      ${searchLinks(related,!!list.length||!related.items&&!related.records)}`:""}
     <div class="section-bar feed-bar">
       <h2>${archive?icon("bookmark",21):q?icon("search",21):icon("radio",21)}${esc(heading)}</h2>
       ${!constrained && !archive ? `<span class="updated" title="北京时间，每两小时尝试采集">${stamp(data.updated)} 更新</span>` : `<span class="updated">${list.length} 条</span>`}
       ${archive?"":`<div class="sort"><button data-sort="" aria-pressed="${!sort}">最新</button><button data-sort="hot" aria-pressed="${!!sort}">热门</button></div>`}
     </div>
     ${archive?'<p class="hint">收藏保存在当前浏览器，清除站点数据后会丢失。</p>':""}
-    ${(q||topic||source||range||language)?`<div class="applied">${[
-      ["q",q],["topic",topic],["source",source?sourceName(source):""],["range",range?`近 ${range} 天`:""],
+    ${(archive&&q||topic||source||range||language)?`<div class="applied">${[
+      ["q",archive?q:""],["topic",topic],["source",source?sourceName(source):""],["range",range?`近 ${range} 天`:""],
       ["language",({zh:"中文原文",en:"英文原文",official:"厂商官网"})[language]]
     ].filter(([,v])=>v).map(([k,v])=>`<button data-remove="${k}" title="移除条件">${esc(v)} ${icon("close",13)}</button>`).join("")}
     <button class="text-button" data-action="clear">清空</button></div>`:""}
-    ${q?followButton("q",q):""}${filterRow()}
-    ${!list.length ? archive && !constrained ? placeholder("还没有收藏","点击资讯右侧的书签图标，下次就能在这里找到它。") :
-      placeholder("没有找到符合条件的资讯","试试其他关键词，或放宽时间和来源限制。",true) :
-      groups || subset.map(e=>article(e,{compact:true})).join("")}
+    ${archive&&q&&terms.length?followButton("q",q):""}${filterRow()}
+    ${!list.length?empty():groups || subset.map(e=>article(e,{compact:true})).join("")}
     ${list.length>count ? `<button class="load" data-action="more">加载更多 ${icon("down",16)}<span>${count} / ${list.length}</span></button>`:
       list.length>0?`<div class="end">共 ${list.length} 条资讯</div>`:""}
   </section>`;
@@ -482,7 +531,8 @@ function toggleSave(id) {
 }
 function render() {
   searchInput.value=state.q;
-  searchInput.placeholder=state.view==="atlas"?"查型号、业务或公司…":"搜索公司、技术…";
+  searchInput.placeholder="搜型号、版本、资讯…";
+  searchInput.setAttribute("aria-label","搜索资讯、公司、技术、型号和版本");
   all("nav a").forEach(a=>{
     if(a.dataset.view===(state.view==="catalog"?"control":state.view)) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
@@ -534,7 +584,9 @@ function endSearch() {
 function showResults() {
   const q = searchInput.value.trim();
   endSearch();
-  navigate({view:state.view==="atlas"?"atlas":"home",q},{fresh:true,scroll:true});
+  const {view,company}=state;
+  if(view==="home") navigate({q},{scroll:true});
+  else navigate(view==="catalog"?{view,company,q}:{view:view==="atlas"?"atlas":"home",q},{fresh:true,scroll:true});
 }
 $("#search").addEventListener("submit",e=>{e.preventDefault();showResults();});
 searchInput.addEventListener("search",()=>{if(!searchInput.value && state.q) showResults();});

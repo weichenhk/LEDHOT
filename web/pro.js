@@ -107,7 +107,7 @@ function matchesWatch(e,f) {
   if(f.type==="scope") return scopeMatches(e,decodeScope(f.id));
   if(f.type==="company") return e.control?.companies.includes(f.id);
   if(f.type==="desk") return data.desks[f.id].ids.includes(e.id);
-  return f.id.split(/\s+/).every(v=>(queryIndex.get(e.id)||"").includes(normalized(v)));
+  return hasTerms(queryIndex.get(e.id)||"",searchTerms(f.id));
 }
 function companyPanel(){
   return `<section class="panel companies"><div class="section-bar">
@@ -234,20 +234,49 @@ function channels(){
 }
 function companyLinks(view) {
   return `<div class="brand-nav">${[["","全部"],...data.control.primary.map(k=>[k,brandName(k)])]
-    .map(([k,v])=>actionLink({view,tab:state.tab,company:k},esc(v),state.company===k?"chosen":"")).join("")}</div>`;
+    .map(([k,v])=>actionLink({view,tab:state.tab,company:k,q:state.q},esc(v),state.company===k?"chosen":"")).join("")}</div>`;
+}
+const catalogKinds=["软件版本","固件目录","产品目录"];
+function catalogMatches(match,q) {
+  // Each source value counts once, including compact lists. Prefer a named product
+  // over its variants and firmware (e.g. BR840 before BR840 Pro) in shortcuts.
+  const words=q.normalize("NFKC").split(/\s+/).map(searchText);
+  return data.control.catalogs.map(c=>{
+    const shared=[brandName(c.company),c.company,c.kind];
+    const key=words.filter(w=>!shared.some(s=>searchText(s).includes(w))).join("");
+    const exact=v=>searchText(v)===key;
+    const values=c.values.filter(v=>match([...shared,c.name,...modelFields(c.company,v)]));
+    values.sort((a,b)=>Number(exact(b))-Number(exact(a)));
+    return {...c,values,direct:exact(values[0])||c.name.split(/\s+/).some(exact)};
+  }).filter(c=>c.values.length).sort((a,b)=>Number(b.direct)-Number(a.direct)||
+    catalogKinds.indexOf(a.kind)-catalogKinds.indexOf(b.kind));
+}
+function catalogSearch(related,terms,filtered) {
+  const {company,q}=state;
+  const n=filtered.reduce((sum,c)=>sum+c.values.length,0);
+  const all=company&&related.items>n?actionLink({view:"catalog",q},`查全部厂商（${related.items} 项）`,"text-button"):"";
+  return `<div class="search-heading"><h3>${esc(company?brandName(company):"全部厂商")} · “${esc(q)}” · ${n} 项</h3>
+    ${actionLink({view:"catalog",company},"清除搜索","text-button")}</div>
+    ${!n?`<p class="search-empty">${terms.length?"当前目录没有匹配项。":"请输入文字或数字。"}${all}</p>`:all}`;
 }
 function catalogPage() {
-  const filtered=data.control.catalogs.filter(c=>!state.company||c.company===state.company);
+  const terms=searchTerms(state.q);
+  const related=state.q?searchSections(state.q,terms):null;
+  const filtered=(related?related.catalog:data.control.catalogs).filter(c=>!state.company||c.company===state.company);
+  const kinds=related?[...new Set(filtered.map(c=>c.kind))]:catalogKinds;
+  const single=filtered.length===1;
+  const links=related?searchLinks(related,!related.records||filtered.length>1):"";
   const changes=filtered.flatMap(c=>c.changes.map(x=>({...x,...{company:c.company,name:c.name,url:c.url}}))).sort((a,b)=>b.day.localeCompare(a.day));
   return `<section class="catalog">
     <div class="section-bar"><h2>产品与版本跟踪</h2>${actionLink(toPro({company:state.company}),"显控动态","soft")}</div>
     <p class="hint">只对比厂商公开页面。首次采集建立基线，之后新出现的名称列为目录变化。旧版本重新上架、改名也可能触发，日期不代表首发。</p>
     ${companyLinks("catalog")}
-    <div class="panel catalogue-log"><div class="section-bar"><h3>近 45 天新出现的条目</h3><button class="text-button" data-rss-file="versions.xml">${icon("rss",16)} 复制 RSS</button></div>
+    ${related?catalogSearch(related,terms,filtered):`<div class="panel catalogue-log"><div class="section-bar"><h3>近 45 天新出现的条目</h3><button class="text-button" data-rss-file="versions.xml">${icon("rss",16)} 复制 RSS</button></div>
       ${changes.length?changes.map(x=>`<p>${esc(x.day)} · ${esc(brandName(x.company))} · ${esc(x.name)} · ${esc(x.names.join("、"))}
         ${versionClues(atlas().leads.find(c=>c.url===x.url&&c.day===x.day&&c.kind==="目录变化"))}</p>`).join(""):
-        '<p>还没有检测到新增条目。以下是目前可核对的目录。</p>'}</div>
-    ${["软件版本","固件目录","产品目录"].map(kind=>{
+        '<p>还没有检测到新增条目。以下是目前可核对的目录。</p>'}</div>`}
+    ${single?"":links}
+    ${kinds.map(kind=>{
       const rows=filtered.filter(x=>x.kind===kind);
       if(!rows.length)return "";
       return `<h3 class="source-heading">${kind}</h3><div class="catalog-grid">${rows.map(c=>`<section class="panel catalog-entry">
@@ -255,7 +284,7 @@ function catalogPage() {
         <p>${c.ok?"本次读取正常":c.values.length?"沿用上次成功记录":"暂不可用"}${c.since?" · "+esc(c.since)+" 起跟踪":""}</p>
         <div class="product-tags">${c.values.slice(0,4).map(v=>`<span>${esc(v)}</span>`).join("")}</div>
         ${c.values.length>4?`<details><summary>查看其余 ${c.values.length-4} 条</summary><div class="product-tags">${c.values.slice(4).map(v=>`<span>${esc(v)}</span>`).join("")}</div></details>`:""}
-        ${catalogNote(c)}</section>`).join("")}</div>`;
+        ${catalogNote(c)}</section>`).join("")}${single?links:""}</div>`;
     }).join("")}
   </section>`;
 }
@@ -438,7 +467,7 @@ function minePage(){
   const selected=universe.filter(e=>follows.some(f=>matchesWatch(e,f)));
   const additions=data.control.catalogs.flatMap(c=>c.changes.filter(x=>follows.some(f=>
     (f.type==="company" && f.id===c.company) || (f.type==="desk" && f.id==="cards") ||
-    (f.type==="q" && normalized(x.names.join(" ")).includes(normalized(f.id))))).map(x=>({c,x})));
+    (f.type==="q" && x.names.some(v=>hasTerms(searchFields(modelFields(c.company,v)),searchTerms(f.id)))))).map(x=>({c,x})));
   return controls+`<div class="columns"><section class="feed panel" id="feed">
     <div class="section-bar"><h2>关注动态</h2>${follows.some(portableFeed)?'<button class="soft" data-opml>导出 OPML</button>':""}</div>
     ${viewerCompanies().length?`<div class="quick-links">${atlasLink("timeline","关注公司的变化时间线",{vs:viewerCompanies().join(",")})}
@@ -508,6 +537,7 @@ document.addEventListener("submit",e=>{
   if(e.target.id!=="watch-form")return;
   e.preventDefault();const term=e.target.elements.term.value.trim();
   if(!term)return;
+  if(!searchTerms(term).length){toast("关键词需要包含文字或数字");return;}
   if(follows.some(x=>x.type==="q"&&x.id===term)){toast("已关注这个关键词");return;}
   toggleFollow("q",term);
 });
