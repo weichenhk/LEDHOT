@@ -1,0 +1,144 @@
+"""Exercise the static site in Chromium, locally or at the public URL."""
+import argparse
+import functools
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def run(browser, url, width, shots):
+    page = browser.new_page(viewport={"width": width, "height": 918}, locale="zh-CN",
+                            permissions=["clipboard-read","clipboard-write"])
+    page.set_default_timeout(6500)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: errors.append(m.text) if m.type=="error" else None)
+    page.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status>=400 else None)
+    page.goto(url, wait_until="load", timeout=60000)
+    el = page.locator
+    expect(el(".hero")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert page.evaluate("document.querySelector('.chips').scrollWidth <= document.querySelector('.chips').clientWidth + 1") or width>640
+    count = el("article.event").count()
+    assert count > 0
+    if shots:
+        shots.mkdir(parents=True,exist_ok=True)
+        page.screenshot(path=shots/f"home-{width}.png")
+    if width == 1440:
+        first = el(".trends .topic-name").first.inner_text()
+        el("#period").select_option("30")
+        assert "30" in el(".trends .select-label").inner_text()
+        el(".trends .topic-name").first.click()
+        expect(el(".applied")).to_be_visible()
+        el('[data-action="clear"]').click()
+        expect(el(".hero")).to_be_visible()
+        assert first
+    initial = el(".hero h2").inner_text()
+    if el(".pager").count():
+        el('[data-action="next"]').click()
+        assert el(".hero h2").inner_text() != initial
+        el('[data-action="prev"]').click()
+        assert el(".hero h2").inner_text() == initial
+    el(".hero-more").click()
+    expect(el("dialog")).to_be_visible()
+    expect(el(".report").first).to_have_attribute("target","_blank")
+    story_url = page.url
+    assert "story=" in story_url
+    el("dialog .bookmark").click()
+    expect(el("dialog .bookmark")).to_have_attribute("aria-pressed","true")
+    el('[data-action="copy-story"]').click()
+    expect(el("#dialog-toast")).to_contain_text("复制")
+    page.keyboard.press("Escape")
+    page.wait_for_url(url)
+    el('nav [data-view="saved"]').click()
+    page.reload()
+    expect(el(".event")).to_have_count(1)
+    el(".event .bookmark").click()
+    expect(el(".empty")).to_be_visible()
+    el('nav [data-view="home"]').click()
+    if el(".load").count():
+        el(".load").click()
+        assert el("article.event").count()>count
+    el('[data-category="技术进展"]').click()
+    assert all(t=="技术进展" for t in el(".event .category").all_inner_texts())
+    el('.filter-toggle').click()
+    el('select[data-filter="language"]').select_option("official")
+    expect(el(".applied")).to_be_visible()
+    el('.applied [data-action="clear"]').click()
+    el('[data-sort="hot"]').click()
+    expect(el(".feed h2")).to_have_text("本周热榜")
+    if width<=760:
+        el('.mobile-search').click()
+    else:
+        page.keyboard.press("/")
+    expect(el('#search input')).to_be_focused()
+    el('#search input').fill("no-such-item-qzw-123-<>")
+    page.keyboard.press("Enter")
+    expect(el(".empty")).to_be_visible()
+    if width<=760:
+        el('.mobile-search').click()
+    el('#search input').fill("Micro LED")
+    page.keyboard.press("Enter")
+    expect(el(".event").first).to_be_visible()
+    el('nav [data-view="daily"]').click()
+    expect(el("#date")).to_be_visible()
+    if el("#date option").count()>1:
+        el('[data-action="previous-day"]').click()
+        assert "day=" in page.url
+        el('[data-action="next-day"]').click()
+    el('[data-action="copy-day"]').click()
+    expect(el('#toast')).to_contain_text("简报")
+    el('nav [data-view="sources"]').click()
+    expect(el(".source-card").first).to_be_visible()
+    el("[data-source]").first.click()
+    expect(el(".event").first).to_be_visible()
+    el('.actions [data-action="rss"]').click()
+    expect(el(".rss-dialog")).to_be_visible()
+    el('[data-action="copy-feed"]').first.click()
+    expect(el("#dialog-toast")).to_contain_text("复制")
+    page.keyboard.press("Escape")
+    el("#theme").click()
+    page.reload()
+    expect(el('html')).to_have_attribute("data-theme","dark")
+    el("nav [data-view=home]").click()
+    if shots:
+        page.screenshot(path=shots/f"dark-{width}.png")
+    page.goto(story_url)
+    expect(el("dialog")).to_be_visible()
+    el('[data-action="close"]').click()
+    expect(el("dialog")).not_to_be_visible()
+    assert "story=" not in page.url
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert not errors,errors
+    page.close()
+    print(f"OK {width}px: navigation, details, filters, bookmarks, RSS, digest, copy and theme",flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url")
+    parser.add_argument("--proxy")
+    parser.add_argument("--screenshots",type=Path)
+    parser.add_argument("--widths",nargs="+",type=int,default=[1440,390])
+    args = parser.parse_args()
+    if not args.url:
+        handler=functools.partial(Quiet,directory="dist")
+        server=ThreadingHTTPServer(("127.0.0.1",0), handler)
+        Thread(target=server.serve_forever,daemon=True).start()
+        args.url=f"http://127.0.0.1:{server.server_port}/"
+    with sync_playwright() as p:
+        browser=p.chromium.launch(proxy={"server": args.proxy} if args.proxy else None)
+        for width in args.widths:
+            run(browser,args.url,width,args.screenshots)
+        browser.close()
+
+
+if __name__=="__main__":
+    main()

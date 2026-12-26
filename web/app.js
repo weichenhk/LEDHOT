@@ -1,0 +1,602 @@
+"use strict";
+
+// All data is built into the page. Filters, search and bookmarks stay on the device.
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const data = JSON.parse($("#edition").textContent);
+const sources = new Map(data.sources.map(s => [s.id, s]));
+const stories = new Map(data.events.map(e => [e.id, e]));
+const days = Object.keys(data.briefs);
+const today = data.updated.slice(0, 10);
+const views = { home: "首页", daily: "每日简报", sources: "信源库", saved: "我的收藏" };
+const D = $("#dialog");
+const container = $("#main-content");
+const searchInput = $("#search input");
+const symbols = {
+  search:'<circle cx="10.7" cy="10.7" r="7.1"/><path d="m16.1 16.1 4.2 4.2"/>',
+  rss:'<circle cx="5" cy="19" r="1.25" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>',
+  bookmark:'<path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21z"/>',
+  github:'<path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.55v-2.14c-3.22.7-3.9-1.34-3.9-1.34-.52-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1 1.77 2.66 1.26 3.32.96.1-.76.4-1.26.73-1.56-2.57-.29-5.26-1.28-5.26-5.69 0-1.26.45-2.3 1.19-3.1-.12-.3-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.06.74.8 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.78 1.07.78 2.15v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  moon:'<path d="M20.9 14.1A9 9 0 0 1 9.9 3.1a9 9 0 1 0 11 11Z"/>',
+  left:'<path d="m15 6-6 6 6 6"/>',
+  right:'<path d="m9 6 6 6-6 6"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
+  external:'<path d="M5 19 19 5M6 5h13v13"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  close:'<path d="m6 6 12 12M6 18 18 6"/>',
+  link:'<path d="m8 11-3 3a4.24 4.24 0 0 0 6 6l3-3m-4-10 3-3a4.24 4.24 0 0 1 6 6l-3 3m-8 3 8-8"/>',
+  copy:'<rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H4.8A1.8 1.8 0 0 0 3 4.3v9A1.8 1.8 0 0 0 4.8 15H5"/>',
+  trending:'<path d="m2.5 17.5 7-7 4 4 8-8m-6 0h6v6"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18"/>',
+  filter:'<path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/>',
+  flame:'<path d="M12 22c-4.5 0-8-3.4-8-7.9 0-2.4 1-4.7 2.7-6.3.4 2 1.4 3 2.6 3.5C8.5 7 10.5 4.5 14 2c0 4.4 6 6.5 6 12.1 0 4.5-3.5 7.9-8 7.9Z"/><path d="M10.5 21c-2.3-2-1.9-4.5 1.7-7 .4 2.4 3.5 3.1 2 6.4"/>',
+  bolt:'<path fill="currentColor" stroke="none" d="m13.65 1.2-11 12.54c-.5.57-.1 1.46.66 1.46h6.57l-.97 7.1c-.12.81.9 1.23 1.41.65L21.2 10.16c.5-.57.1-1.44-.65-1.44h-6.28l.78-6.87a.8.8 0 0 0-1.4-.65Z"/>',
+  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  radio:'<path d="M4.5 4.5a10.6 10.6 0 0 0 0 15m15-15a10.6 10.6 0 0 1 0 15m-11.7-12a6.4 6.4 0 0 0 0 9m8.4-9a6.4 6.4 0 0 1 0 9"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/>',
+  check:'<path d="m4 12 5 5 11-11"/>',
+};
+const icon = (key, size=18) => `<svg class="icon i-${key}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${symbols[key]}</svg>`;
+const escapeText = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+})[ch]);
+const esc = escapeText;
+const safeLink = s => /^https:\/\/[a-z0-9.-]+\/[^\s\\]*$/i.test(s) ? esc(s) : "#";
+const external = 'target="_blank" rel="noopener noreferrer"';
+const button = (action,name,glyph,extra="") =>
+  `<button class="tool" data-action="${action}" title="${name}" aria-label="${name}" ${extra}>${icon(glyph)}</button>`;
+const parseDay = day => new Date(day + "T00:00:00Z");
+const plusDay = (day,n) => new Date(+parseDay(day) + n*864e5).toISOString().slice(0,10);
+const md = day => `${Number(day.slice(5,7))} 月 ${Number(day.slice(8))} 日`;
+const weekday = day => "星期"+"日一二三四五六"[parseDay(day).getUTCDay()];
+const stamp = iso => iso.slice(5, 16).replace("-", "/").replace("T", " ");
+const dayTag = day => day === today ? "今天" : day === plusDay(today,-1) ? "昨天" : weekday(day);
+const sourceName = id => sources.get(id)?.name || "原文来源";
+const getStory = id => stories.get(id) || saved.find(e => e.id === id);
+const storyUrl = id => `?story=${encodeURIComponent(id)}`;
+const groupBy = (list, key) => {
+  const groups = new Map();
+  for (const item of list) {
+    const k = item[key];
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(item);
+  }
+  return groups;
+};
+const memory = {
+  read(key, fallback) {
+    try { return JSON.parse(localStorage.getItem("ledhot.1."+key)) ?? fallback; }
+    catch { return fallback; }
+  },
+  write(key, value) {
+    try { localStorage.setItem("ledhot.1."+key, JSON.stringify(value)); return true; }
+    catch { return false; }
+  }
+};
+function readSaved() {
+  const items = memory.read("saved",[]);
+  return Array.isArray(items) ? items.filter(e => e && typeof e.id === "string" && /^[a-z0-9-]+$/.test(e.id) &&
+    Array.isArray(e.reports) && e.reports.length && Array.isArray(e.tags) && Array.isArray(e.references) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(e.day)) : [];
+}
+let saved = readSaved(), activeSlide = 0, trendDays = 7, count = 20, toastTimer;
+let filtersOpen = false;
+const isSaved = id => saved.some(e => e.id === id);
+function toast(message) {
+  const el = D.open ? $("#dialog-toast") : $("#toast");
+  el.textContent = message; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.hidden = true, 2400);
+}
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const dark = theme === "dark";
+  $("#theme").innerHTML = icon(dark ? "sun" : "moon",20);
+  $("#theme").setAttribute("aria-label",$("#theme").title = dark ? "切换浅色模式" : "切换深色模式");
+}
+function route() {
+  const q = new URLSearchParams(location.search);
+  const filter = (key,options) => options.includes(q.get(key)) ? q.get(key) : "";
+  return {
+    view:filter("view",Object.keys(views)) || "home",
+    category:filter("category",data.categories), topic:filter("topic",data.topics),
+    source:filter("source",[...sources.keys()]), q:(q.get("q") || "").slice(0,100).trim(),
+    day:filter("day",days), story:q.get("story") || "", sort:filter("sort",["hot"]),
+    language:filter("language",["zh","en","official"]), range:filter("range",["7","30"]),
+  };
+}
+let state = route();
+function pathFor(params) {
+  const query = new URLSearchParams();
+  for (const [key,val] of Object.entries(params)) {
+    if (val && !(key === "view" && val === "home")) query.set(key,val);
+  }
+  return query.size ? "?" + query : "./";
+}
+function navigate(patch, {fresh=false,scroll=false,replace=false}={}) {
+  const next = { ...(fresh ? {} : state), story:"", ...patch };
+  if (D.open) D.close();
+  history[replace ? "replaceState" : "pushState"]({}, "", pathFor(next));
+  state=route();
+  if (fresh) filtersOpen = false;
+  count=20;
+  render();
+  if (scroll) window.scrollTo(0,0);
+}
+const normalized = t => t.normalize("NFKC").toLowerCase().replace(/[\s./_‐—-]+/g,"");
+const searchable = e => normalized([e.title,e.summary,e.category,...e.tags,...e.reports.flatMap(r=>[r.title,sourceName(r.source)])].join(" "));
+const queryIndex = new Map(data.events.map(e=>[e.id,searchable(e)]));
+function matches(e) {
+  const { q,category,source,topic,range,language } = state;
+  if (category && category !== e.category) return false;
+  if (topic && !e.tags.includes(topic)) return false;
+  if (range && e.day < plusDay(today,1-Number(range))) return false;
+  if ((source || language) && !e.reports.some(r => {
+    const s = sources.get(r.source);
+    return (!source || r.source === source) && (!language || (language==="official" ? s?.kind==="厂商官网" : s?.language===language));
+  })) return false;
+  if (!q) return true;
+  const text = queryIndex.get(e.id) || searchable(e);
+  return q.split(/\s+/).every(term => text.includes(normalized(term)));
+}
+function bookmark(e, label=false) {
+  const on = isSaved(e.id), text = on ? "取消收藏" : "收藏";
+  return `<button class="bookmark ${label?"soft":"tool"}" data-action="save" data-id="${esc(e.id)}" aria-pressed="${on}" title="${text}" aria-label="${text}">${icon("bookmark",18)}${label ? (on?"已收藏":"收藏") : ""}</button>`;
+}
+function category(e) {
+  return `<span class="category c${data.categories.indexOf(e.category)}">${esc(e.category)}</span>`;
+}
+function linkToStory(e, content, cls="") {
+  return `<a class="${cls}" href="${storyUrl(e.id)}" data-story="${esc(e.id)}">${content}</a>`;
+}
+function tags(e,limit=2) {
+  return e.tags.slice(0,limit).map(t=>`<a class="tag" data-topic="${esc(t)}" href="${pathFor({topic:t})}"># ${esc(t)}</a>`).join("");
+}
+
+
+function hero() {
+  const e = stories.get(data.focus[activeSlide]);
+  const pos = activeSlide+1;
+  return `<section class="hero slide-${pos}" aria-label="行业焦点" aria-roledescription="轮播图">
+    <div class="hero-top"><span class="focus-tag">${icon("bolt",14)} 行业焦点</span><span>${esc(e.category)}</span></div>
+    <div class="hero-body" aria-live="polite">
+      <h2 class="${e.title.length>32?"long":""}">${linkToStory(e,esc(e.title).replace(/(\d+(?:\.\d+)? (?:米级|英寸|尼特)|(?:Micro|Mini) LED|4K COB)/g,'<span class="unit">$1</span>'))}</h2>
+      ${e.summary ? `<p>${esc(e.summary)}</p>` : `<p>${md(e.day)} · ${esc(sourceName(e.reports[0].source))}${e.tags.length?" · "+esc(e.tags.join(" / ")):""}</p>`}
+    </div>
+    <div class="hero-bottom">
+      ${linkToStory(e,"查看详情"+icon("arrow",16),"hero-more")}
+      ${data.focus.length>1 ? `<div class="pager">
+        <span class="slide-count"><strong>0${pos}</strong> / 0${data.focus.length}</span>
+        ${button("prev","上一个焦点","left")}${button("next","下一个焦点","right")}
+      </div>` : ""}
+    </div>
+  </section>`;
+}
+function sparkline(values,idx) {
+  const max = Math.max(1,...values);
+  const xy = values.map((a,i)=>[i*82/(values.length-1),23-a*19/max]);
+  const parts = xy.slice(1).map(([x,y],i)=>{
+    const [px,py] = xy[i], mid=(px+x)/2;
+    return `C${mid} ${py},${mid} ${y},${x} ${y}`;
+  });
+  const line = `M0 ${xy[0][1]} `+parts.join(" ");
+  const label = "按日收录数 "+values.join("、");
+  return `<svg width="86" height="26" viewBox="-1 0 86 26" class="spark" role="img" aria-label="${label}">
+    <title>${label}</title><defs><linearGradient id="spark-${idx}" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="currentColor" stop-opacity=".18"/><stop offset="100%" stop-color="currentColor" stop-opacity=".01"/>
+    </linearGradient></defs>
+    <path d="${line} L82 26 H0 Z" fill="url(#spark-${idx})"/>
+    <path d="${line}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="82" cy="${xy.at(-1)[1]}" r="2" fill="currentColor"/></svg>`;
+}
+function trends() {
+  const series = Array.from({length:trendDays},(_,i)=>plusDay(today,i+1-trendDays));
+  const trends = data.topics.map(name => {
+    const values = series.map(date=>data.events.filter(e=>e.day===date && e.tags.includes(name)).length);
+    return {name, values, n:values.reduce((a,b)=>a+b,0)};
+  }).filter(t=>t.n).sort((a,b)=>b.n-a.n).slice(0,5);
+  return `<section class="panel trends">
+    <div class="section-bar"><h2>${icon("trending",21)}热门话题</h2>
+      <label class="select-label">近 ${trendDays} 天 ${icon("down",14)}
+        <select id="period" aria-label="话题统计周期"><option value="7" ${trendDays===7?"selected":""}>近 7 天</option><option value="30" ${trendDays===30?"selected":""}>近 30 天</option></select>
+      </label>
+    </div>
+    <ol>${trends.map(({name,values,n},i)=>`<li><a href="${pathFor({topic:name})}" data-topic="${esc(name)}">
+      <em>0${i+1}</em><span class="topic-name">${esc(name)}</span>${sparkline(values,i)}<span class="volume">${n} <small>条</small></span>
+    </a></li>`).join("") || "<li>所选周期暂无数据</li>"}</ol>
+  </section>`;
+}
+function hotList() {
+  const rows = data.hot.map(id=>stories.get(id)).filter(e=>e.publishers>=2)
+    .sort((a,b)=>b.publishers-a.publishers || b.day.localeCompare(a.day)).slice(0,5);
+  if (!rows.length) return "";
+  return `<section class="panel hot-list">
+    <div class="section-bar"><h2>${icon("flame",21)}多源热点</h2><span class="muted">近 7 天</span></div>
+    <ol>${rows.map((e,i) => `<li>${linkToStory(e,`<span class="rank">${i+1}</span>
+      <div><h3>${esc(e.title)}</h3><p>${e.publishers} 家出版方 <span>·</span> ${e.reports.length} 篇报道</p></div>`)}</li>`).join("")}</ol>
+    <a data-view="sources" href="?view=sources" class="how">了解来源与排序 ${icon("right",14)}</a>
+  </section>`;
+}
+function subscribe() {
+  return `<section class="panel subscribe">
+    <h2>${icon("rss",20)}订阅 LEDHOT</h2><p>通过 RSS 阅读最新资讯或每日简报。</p>
+    <button class="soft" data-action="rss">获取订阅地址 ${icon("arrow",15)}</button>
+  </section>`;
+}
+function article(e,{compact=false,daily=false}={}) {
+  const report=e.reports[0];
+  const more=e.reports.length>1;
+  return `<article class="event ${compact?"compact":""}" data-article="${esc(e.id)}">
+    <div class="event-inner">
+      <div class="event-head">${category(e)}
+        <h3>${linkToStory(e,esc(e.title))}</h3>
+      </div>
+      ${e.summary ? `<p class="summary">${esc(e.summary)}</p>` : ""}
+      <div class="meta">
+        <time datetime="${esc(e.day)}" title="最近报道日期">${compact?esc(e.day.slice(5).replace("-","/")):esc(e.time || (daily?"":dayTag(e.day)))}</time>
+        <a class="original" href="${safeLink(report.url)}" title="在新窗口打开原文" ${external}>${esc(sourceName(report.source))} ${icon("external",12)}</a>
+        ${more ? linkToStory(e,`${e.reports.length} 篇报道`,"more-sources") : ""}
+        <span class="row-tags">${tags(e)}</span>
+      </div>
+    </div>
+    <div class="row-actions">${bookmark(e)}</div>
+  </article>`;
+}
+function placeholder(title,detail,reset=false) {
+  return `<section class="empty">
+    ${icon(reset?"search":"bookmark",27)}
+    <h3>${esc(title)}</h3><p>${esc(detail)}</p>
+    <button class="primary" ${reset?'data-action="clear"':'data-view="home"'}>${reset?"清空筛选":"浏览最新资讯"}</button>
+  </section>`;
+}
+function filterRow() {
+  const {category,topic,range,language,source} = state;
+  const opts = (items,active) => items.map(([value,label])=>`<option value="${esc(value)}" ${value===active?"selected":""}>${esc(label)}</option>`).join("");
+  const select = (key,label,items,active) => `<label><span class="sr-only">${label}</span>
+    <select data-filter="${key}" aria-label="${label}">${opts(items,active)}</select>${icon("down",14)}</label>`;
+  const filters = [topic,source,language,range].filter(Boolean).length;
+  return `<div class="filters">
+    <div class="chips" role="group" aria-label="资讯分类">
+      ${["",...data.categories].map(c=>`<button data-category="${esc(c)}" aria-label="${esc(c||"全部")}" aria-pressed="${category===c}">${esc(c.slice(0,2)||"全部")}<span>${esc(c.slice(2))}</span></button>`).join("")}
+    </div>
+    <button class="filter-toggle" data-action="filter" aria-label="筛选" aria-expanded="${filtersOpen}">${icon("filter",16)}<span>筛选</span>${filters?` (${filters})`:""}</button>
+  </div>
+  ${filtersOpen?`<div class="filter-extra">
+    ${select("topic","话题",[["","全部话题"],...data.topics.map(t=>[t,t])],topic)}
+    ${select("source","信源",[["","全部信源"],...data.sources.map(s=>[s.id,s.name])],source)}
+    ${select("language","来源类型",[["","全部原文"],["zh","含中文原文"],["en","含英文原文"],["official","含厂商官网"]],language)}
+    ${select("range","时间范围",[["","全部时间"],["7","近 7 天"],["30","近 30 天"]],range)}
+    <button class="text-button" data-action="clear">重置</button>
+  </div>`:""}`;
+}
+function feed() {
+  const {q,topic,source,sort,view,category,range,language} = state;
+  const archive = view==="saved";
+  const constrained = !!(q || topic || source || range || language || category);
+  const base = archive ? saved.map(e=>stories.get(e.id)||e) : sort ? data.hot.map(id=>stories.get(id)) : data.events;
+  const list=base.filter(matches);
+  const subset=list.slice(0,count);
+  const heading=archive?"我的收藏":q?"搜索结果":topic?topic:source?sourceName(source):sort?"本周热榜":"最新资讯";
+  const groups = sort || archive ? "" : [...groupBy(subset,"day")].map(([day,items])=>
+    `<section class="group"><div class="day"><h3>${icon("calendar",15)}${md(day)}</h3>${dayTag(day)}<span></span></div>
+     ${items.map(e=>article(e)).join("")}</section>`).join("");
+  return `<section class="feed panel" id="feed">
+    <div class="section-bar feed-bar">
+      <h2>${archive?icon("bookmark",21):q?icon("search",21):icon("radio",21)}${esc(heading)}</h2>
+      ${!constrained && !archive ? `<span class="updated" title="北京时间，每两小时尝试采集">${stamp(data.updated)} 更新</span>` : `<span class="updated">${list.length} 条</span>`}
+      ${archive?"":`<div class="sort"><button data-sort="" aria-pressed="${!sort}">最新</button><button data-sort="hot" aria-pressed="${!!sort}">热门</button></div>`}
+    </div>
+    ${archive?'<p class="hint">收藏保存在当前浏览器，清除站点数据后会丢失。</p>':""}
+    ${(q||topic||source||range||language)?`<div class="applied">${[
+      ["q",q],["topic",topic],["source",source?sourceName(source):""],["range",range?`近 ${range} 天`:""],
+      ["language",({zh:"中文原文",en:"英文原文",official:"厂商官网"})[language]]
+    ].filter(([,v])=>v).map(([k,v])=>`<button data-remove="${k}" title="移除条件">${esc(v)} ${icon("close",13)}</button>`).join("")}
+    <button class="text-button" data-action="clear">清空</button></div>`:""}
+    ${filterRow()}
+    ${!list.length ? archive && !constrained ? placeholder("还没有收藏","点击资讯右侧的书签图标，下次就能在这里找到它。") :
+      placeholder("没有找到符合条件的资讯","试试其他关键词，或放宽时间和来源限制。",true) :
+      groups || subset.map(e=>article(e,{compact:true})).join("")}
+    ${list.length>count ? `<button class="load" data-action="more">加载更多 ${icon("down",16)}<span>${count} / ${list.length}</span></button>`:
+      list.length>0?`<div class="end">共 ${list.length} 条资讯</div>`:""}
+  </section>`;
+}
+function home() {
+  const full = state.view === "home" && !state.q && !state.topic && !state.source;
+  return `${full?`<div class="columns top">${hero()}${trends()}</div>`:""}
+    <div class="columns below">${feed()}<aside>${full?hotList():trends()}${subscribe()}</aside></div>`;
+}
+
+function daily() {
+  const day = state.day || days[0], pos = days.indexOf(day);
+  const list = data.briefs[day].map(id=>stories.get(id));
+  const pubs = new Set(list.flatMap(e=>e.reports.map(r=>sources.get(r.source).publisher)));
+  return `<div class="columns">
+    <section class="panel briefing">
+      <div class="digest-top">
+        <div><span class="eyebrow">LEDHOT &nbsp; / &nbsp; DAILY</span><h2>每日简报</h2></div>
+        <div class="dates">
+          ${button("previous-day","上一期","left",pos===days.length-1?"disabled":"")}
+          <label class="select-label">${icon("calendar",16)}${day} ${icon("down",14)}
+          <select id="date" aria-label="选择简报日期">${days.map(date=>`<option value="${date}" ${date===day?"selected":""}>${date} ${weekday(date)}</option>`).join("")}</select></label>
+          ${button("next-day","下一期","right",pos===0?"disabled":"")}
+        </div>
+      </div>
+      <div class="digest-meta">
+        <span>${weekday(day)} · ${list.length} 条精选 · ${pubs.size} 家出版方</span>
+        <button class="text-button" data-action="copy-day">${icon("copy",15)}复制简报</button>
+      </div>
+      ${list.map(e=>article(e,{daily:true})).join("")}
+      <p class="hint">按报道日期组稿，每期最多 8 条。有新报道时会更新，日期菜单仅列出有资讯的日子。</p>
+    </section>
+    <aside>${subscribe()}${trends()}</aside>
+  </div>`;
+}
+function directory() {
+  const statuses = {ok:"正常",partial:"部分可用",error:"暂不可用",offline:"离线预览"};
+  const healthy = data.sources.filter(s=>s.status==="ok").length;
+  return `<section class="directory">
+    <div class="section-bar">
+      <h2>${icon("grid",22)}信源库</h2>
+      <a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>推荐信源 ${icon("external",15)}</a>
+    </div>
+    <p class="hint">北京时间 ${data.updated.slice(0,16).replace("T"," ")} · ${healthy} / ${data.sources.length} 个来源全部入口可用。采集正常时也可能尚无符合条件的报道。</p>
+    ${["行业媒体","厂商官网"].map(kind=>`<h3 class="source-heading">${kind}</h3>
+      <div class="source-grid">${data.sources.filter(s=>s.kind===kind).map(s=>`<article class="source-card panel">
+        <div class="section-bar"><h3><a href="${safeLink(s.url)}" ${external}>${esc(s.name)} ${icon("external",15)}</a></h3>
+          <span class="status ${esc(s.status)}">${statuses[s.status]}</span></div>
+        <p>${esc(s.about)}</p>
+        <div class="source-meta">
+          <span>${s.language==="zh"?"中文":"英文"} · ${s.count} 篇${s.latest?` · 最新 ${s.latest.slice(5).replace("-","/")}`:""}</span>
+          ${s.count ?`<a data-source="${esc(s.id)}" href="${pathFor({source:s.id})}">查看资讯 ${icon("right",14)}</a>`:
+            `<a href="${safeLink(s.feeds[0])}" ${external}>查看入口 ${icon("external",13)}</a>`}
+        </div>
+      </article>`).join("")}</div>`).join("")}
+    <div class="panel rules" id="rules">
+      <h2>收录与排序</h2>
+      <h3>什么会被收录</h3>
+      <p>LEDHOT 每两小时尝试读取公开的 RSS 和新闻列表，按标题筛选 LED 相关内容，覆盖显示、封装、照明、汽车与光互连。我们会过滤纯 OLED 新闻、活动招募和常见获奖稿。英文资料保留原题，部分资讯附中文编译和补充出处。</p>
+      <h3>如何读懂时间与热度</h3>
+      <p>首页按最近一篇报道的日期排列，时间统一为北京时间。只有日期的来源不补写时分，报道日期可能晚于产品发布或论文发表时间。收录范围为近 ${data.retention} 天，最多保留 1,600 篇报道。</p>
+      <p>相近标题按规则归组，也可通过开源仓库补充跨语言对应关系。多源热点按近七天事件的出版方数量排序，LED在线和 LEDinside 同属集邦，只计一家。多家报道可能来自同一份新闻稿。</p>
+      <p>话题图按日统计去重后的事件数，一件事可以属于多个话题。热门排序兼顾时效、出版方、厂商来源、具体参数和技术或新品属性。焦点和简报还会平衡类别，编辑可在短期内优先推荐。本站没有用点击量计算热度。</p>
+      <h3>如何纠错与使用数据</h3>
+      <p>本页显示本次读取状态。个别入口不可用时保留过往记录，大范围失败时继续提供上一版。归组、分类与翻译可能有误，厂商参数请以原始资料和实测为准。原文归各发布方所有。</p>
+      <p>站内搜索在本机执行。收藏与外观设置存于浏览器。页面托管方和点开的外部网站可能依据各自政策记录访问请求。</p>
+      <div class="line-buttons"><a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>提交纠错 ${icon("external",14)}</a>
+      <a class="soft" href="${safeLink(data.repo)}/blob/main/ledhot/editor.py" ${external}>阅读筛选规则 ${icon("external",14)}</a></div>
+    </div>
+  </section>`;
+}
+function dialog(html) {
+  D.innerHTML=`${button("close","关闭","close")}${html}<div id="dialog-toast" role="status" aria-live="polite" hidden></div>`;
+  if (!D.open) D.showModal();
+  D.scrollTop=0;
+  document.body.classList.add("locked");
+}
+function story(e) {
+  if (!e) {
+    dialog(`<h2 id="dialog-title">这条资讯已不在当前索引中</h2><p>网站保留最近 ${data.retention} 天的报道。可在首页尝试按公司或技术名搜索。</p><button class="primary" data-view="home">返回首页</button>`);
+    return;
+  }
+  dialog(`<div class="story">
+    <div class="story-label">${category(e)}<span>${esc(e.day)}</span></div>
+    <h2 id="dialog-title">${esc(e.title)}</h2>
+    ${e.summary ? `<p class="story-note">${esc(e.summary)}</p>` : ""}
+    <div class="story-tags">${tags(e,6)}</div>
+    <div class="line-buttons">${bookmark(e,true)}<button class="soft" data-action="copy-story" data-id="${esc(e.id)}">${icon("link",16)}复制链接</button></div>
+    <div class="story-sources"><h3>相关报道 <small>${e.reports.length}</small></h3>
+      ${e.reports.map(r=>`<a href="${safeLink(r.url)}" ${external} class="report">
+        <div><span>${esc(sourceName(r.source))} · ${esc(sources.get(r.source)?.kind)} · ${esc(r.day)} ${esc(r.time)}</span><strong>${esc(r.title)}</strong></div>${icon("external",18)}</a>`).join("")}
+      ${e.references.length ? `<h3>补充出处</h3>${e.references.map(([title,url])=>`<a class="report" href="${safeLink(url)}" ${external}>${esc(title)} ${icon("external",16)}</a>`).join("")}`:""}
+    </div>
+    <a href="${safeLink(data.repo)}/issues/new/choose" class="how" ${external}>反馈与纠错 ${icon("external",13)}</a>
+  </div>`);
+}
+function openStory(id) {
+  history.pushState({overlay:true},"",pathFor({...state,story:id}));
+  state=route();
+  story(getStory(id));
+}
+function closeDialog() {
+  if (D.open) D.close();
+  if (state.story) {
+    if (history.state?.overlay) history.back();
+    else {
+      state.story="";
+      history.replaceState({},"",pathFor(state));
+    }
+  }
+}
+function rssDialog() {
+  dialog(`<div class="rss-dialog">
+    <div class="rss-mark">${icon("rss",24)}</div>
+    <h2 id="dialog-title">订阅 LEDHOT</h2>
+    <p>复制下方链接，添加到你常用的 RSS 阅读器。</p>
+    ${[["最新资讯","feed.xml"],["每日简报","daily.xml"]].map(([name,file])=>`<h3>${name}</h3>
+      <div class="copy-row"><input readonly aria-label="${name}订阅地址" value="${esc(data.site+file)}">
+      <button class="soft" data-action="copy-feed" data-file="${file}">${icon("copy",16)}复制</button></div>`).join("")}
+    <a class="how" href="api/v1.json" ${external}>获取 JSON 数据 ${icon("external",14)}</a>
+  </div>`);
+}
+async function copyText(text,done) {
+  try { await navigator.clipboard.writeText(text); toast(done); }
+  catch {
+    const field=document.createElement("textarea");
+    field.value=text;
+    const parent = D.open?D:document.body;
+    parent.append(field); field.select();
+    if (document.execCommand("copy")) { field.remove(); toast(done); }
+    else { dialog('<h2 id="dialog-title">请手动复制</h2>'); D.append(field); field.select(); }
+  }
+}
+function copyDay() {
+  const day=state.day||days[0];
+  const text=data.briefs[day].map((id,i)=>{
+    const e=stories.get(id);
+    return [`${i+1}. ${e.title}`,e.summary,e.reports[0].url].filter(Boolean).join("\n");
+  }).join("\n\n");
+  return copyText(`LEDHOT 每日简报 · ${day}\n\n${text}\n\n${data.site}?view=daily&day=${day}`,"已复制本期简报");
+}
+
+function toggleSave(id) {
+  const was = isSaved(id);
+  if (!was && !getStory(id)) return;
+  saved=was?saved.filter(e=>e.id!==id):[getStory(id),...saved];
+  const persisted = memory.write("saved",saved);
+  toast(!persisted ? "浏览器存储不可用，本次更改仅保留到刷新前" : was?"已取消收藏":"已保存到我的收藏");
+  if (state.view==="saved") container.innerHTML=home();
+  for (const el of all("[data-action=save]").filter(el=>el.dataset.id===id)) {
+    el.setAttribute("aria-pressed", String(!was));
+    el.title=was?"收藏":"取消收藏";
+    el.setAttribute("aria-label",el.title);
+    if (el.classList.contains("soft")) el.innerHTML=icon("bookmark")+(was?"收藏":"已收藏");
+  }
+}
+function render() {
+  searchInput.value=state.q;
+  all("nav a").forEach(a=>{
+    if(a.dataset.view===state.view) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  document.title=state.view==="home"?"LEDHOT · LED 行业新闻、新品与技术进展":views[state.view]+" · LEDHOT";
+  container.innerHTML = state.view==="daily"?daily():state.view==="sources"?directory():home();
+  if (state.story) story(getStory(state.story));
+}
+function freshness() {
+  const stale = Date.now() - Date.parse(data.updated) > 6*3600000;
+  $("#notice").innerHTML = data.offline || stale ? `<div class="alert">${icon("info",17)}
+    ${data.offline?"离线预览，未进行本轮采集。":`此版已超过 6 小时未刷新，上次采集于 ${stamp(data.updated)}（北京时间）。`}
+    <button class="text-button" data-action="reload">重新加载</button></div>` : "";
+}
+function slide(delta) {
+  activeSlide=(activeSlide+delta+data.focus.length)%data.focus.length;
+  $(".hero").outerHTML=hero();
+  $(".hero [data-action="+(delta>0?"next":"prev")+"]").focus({preventScroll:true});
+}
+function applyFilter(patch,keepPosition=false) {
+  const anchor=$("#feed"), top=anchor?.getBoundingClientRect().top;
+  const focus=document.activeElement;
+  let selector="";
+  for (const name of ["filter","category","sort","action"]) {
+    if (focus?.dataset[name] !== undefined) selector=`[data-${name}="${CSS.escape(focus.dataset[name])}"]`;
+  }
+  navigate(patch);
+  const target=$("#feed");
+  if (top != null && target) {
+    const header=$(".site-header").offsetHeight+12;
+    window.scrollBy(0,target.getBoundingClientRect().top - (keepPosition?top:Math.max(header,top)));
+  }
+  if (selector) {
+    const active = $(selector);
+    active?.focus({preventScroll:true});
+    if (active?.hasAttribute("data-category")) active.scrollIntoView({block:"nearest",inline:"nearest"});
+  }
+}
+function openSearch() {
+  document.body.classList.add("searching");
+  searchInput.focus();
+  searchInput.select();
+}
+function endSearch() {
+  document.body.classList.remove("searching");
+  searchInput.blur();
+}
+function showResults() {
+  const q = searchInput.value.trim();
+  endSearch();
+  navigate({view:"home",q},{fresh:true,scroll:true});
+}
+$("#search").addEventListener("submit",e=>{e.preventDefault();showResults();});
+searchInput.addEventListener("search",()=>{if(!searchInput.value && state.q) showResults();});
+window.addEventListener("popstate",()=>{
+  const old={...state,story:""};
+  state=route();
+  if (D.open) D.close();
+  if (pathFor(old)===pathFor({...state,story:""})) {
+    if (state.story) story(getStory(state.story));
+    return;
+  }
+  count=20; render();
+});
+D.addEventListener("close",()=>{
+  if (!D.open) document.body.classList.remove("locked");
+});
+D.addEventListener("cancel",event=>{ event.preventDefault();closeDialog(); });
+D.addEventListener("click",e=>{
+  if(e.target!==D) return;
+  const r=D.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) closeDialog();
+});
+document.addEventListener("keydown",e=>{
+  if (D.open || e.isComposing) return;
+  if (e.key==="Escape" && (e.target===searchInput || document.body.classList.contains("searching"))) {
+    e.preventDefault(); searchInput.value=state.q; endSearch(); return;
+  }
+  if (["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key==="/") {e.preventDefault();openSearch();}
+  if (e.target.closest(".hero") && ["ArrowLeft","ArrowRight"].includes(e.key)) {
+    e.preventDefault();slide(e.key==="ArrowLeft"?-1:1);
+  }
+});
+document.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.id==="period") {
+    trendDays=Number(el.value); $(".trends").outerHTML=trends(); $("#period").focus({preventScroll:true});
+  } else if (el.id==="date") navigate({day:el.value});
+  else if(el.dataset.filter) applyFilter({[el.dataset.filter]:el.value});
+});
+document.addEventListener("click",e=>{
+  if (e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
+  if (!e.target.closest("#search")) endSearch();
+  const target=e.target.closest("a,button");
+  if (!target) return;
+  const a=target.dataset;
+  if (a.story) {e.preventDefault();openStory(a.story);return;}
+  if (a.view) {e.preventDefault();navigate({view:a.view},{fresh:true,scroll:true});return;}
+  if (a.source || a.topic) {
+    e.preventDefault(); navigate({source:a.source||"",topic:a.topic||""},{fresh:true,scroll:true});return;
+  }
+  if ("category" in a) {applyFilter({category:a.category});return;}
+  if ("sort" in a) {applyFilter({sort:a.sort});return;}
+  if (a.remove) {applyFilter({[a.remove]:""});return;}
+  if (!a.action) return;
+  e.preventDefault();
+  switch (a.action) {
+    case "prev": slide(-1);break;
+    case "next": slide(1);break;
+    case "previous-day": navigate({day:days[days.indexOf(state.day||days[0])+1]});break;
+    case "next-day": navigate({day:days[days.indexOf(state.day||days[0])-1]});break;
+    case "copy-day": copyDay();break;
+    case "copy-story": copyText(stories.has(a.id)?data.site+storyUrl(a.id):getStory(a.id).reports[0].url,"链接已复制");break;
+    case "copy-feed": copyText(data.site+a.file,"订阅地址已复制");break;
+    case "search": openSearch();break;
+    case "rss": rssDialog();break;
+    case "close": closeDialog();break;
+    case "save": toggleSave(a.id);break;
+    case "filter": filtersOpen=!filtersOpen;$("#feed").outerHTML=feed();$(".filter-toggle").focus({preventScroll:true});break;
+    case "more": {
+      const prior=count;count+=20;$("#feed").outerHTML=feed();
+      all("#feed .event h3 a")[prior]?.focus({preventScroll:true});break;
+    }
+    case "clear": navigate({view:state.view},{fresh:true,scroll:true});break;
+    case "reload": location.reload();break;
+    case "theme": {
+      const theme=document.documentElement.dataset.theme==="dark"?"light":"dark";
+      setTheme(theme);memory.write("theme",theme);break;
+    }
+  }
+});
+window.addEventListener("storage",e=>{
+  if(e.key==="ledhot.1.saved") {
+    saved=readSaved();
+    render();
+  }
+});
+all("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon,el.dataset.icon==="github"?21:19));
+setTheme(memory.read("theme","light")==="dark"?"dark":"light");
+render(); freshness();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)freshness();});
+setInterval(freshness, 60_000);

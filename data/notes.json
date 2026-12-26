@@ -1,0 +1,623 @@
+[
+  {
+    "id": "shanghai-cob-cinema",
+    "links": [
+      "https://www.ledinside.cn/news/20261225-63382.html"
+    ],
+    "title": "上影东方发布 10 米级 4K COB 电影屏",
+    "summary": "这块屏宽 10.24 米，点间距 2.5 毫米，由京东方珠海产线生产。它支持最高 144 Hz 刷新率和主动式 3D 放映。",
+    "category": "新品发布",
+    "feature": 17
+  },
+  {
+    "id": "xmu-red-ingan",
+    "links": [
+      "https://www.microled-info.com/xiamen-university-researchers-reach-peak-eqe-257-red-ingan-microleds-become",
+      "https://www.ledinside.com/news/2026/12/2026_12_24_02"
+    ],
+    "title": "厦大红光 Micro LED 像素越小，效率反而越高",
+    "summary": "厦大披露，约 615 nm 下，器件从 30 μm 缩至 2.5 μm，峰值外量子效率由 13.2% 升至 21.5%。外媒报道的 25.7% 对应 610 nm。",
+    "category": "技术进展",
+    "feature": 11,
+    "references": [
+      [
+        "厦门大学研究解读",
+        "https://cpst.xmu.edu.cn/info/1382/46261.htm"
+      ],
+      [
+        "Nature Photonics 论文",
+        "https://www.nature.com/articles/s41566-026-02058-z"
+      ]
+    ]
+  },
+  {
+    "id": "lexus-es-microled",
+    "links": [
+      "https://www.ledinside.cn/news/20261223-63356.html",
+      "https://www.china-led.net/news/202612/23/56319.html",
+      "https://www.ledinside.com/news/2026/12/2026_12_23_05",
+      "https://www.nichia.co.jp/en/newsroom/2026/2026_122201.html"
+    ],
+    "title": "雷克萨斯 ES 大灯用上约 1.6 万颗 Micro LED",
+    "summary": "日亚化学与英飞凌联合开发像素光源，小糸制作所将其装入自适应远光灯。逐像素控制能减少照向前车的光线。",
+    "category": "应用案例",
+    "feature": 6
+  },
+  {
+    "id": "inside-week-1225",
+    "links": [
+      "https://www.ledinside.cn/news/20261225-63387.html"
+    ],
+    "title": "一周回顾｜Micro LED 走进车灯、微显示与影院",
+    "summary": "本周跟踪三类进展，涵盖自适应远光灯、智能眼镜微显示器和 LED 电影屏。",
+    "category": "市场研究"
+  },
+  {
+    "id": "rgb-mini-forecast",
+    "links": [
+      "https://www.ledinside.cn/news/20261225-63386.html"
+    ],
+    "title": "六家芯片与封装厂商谈 RGB Mini LED 电视",
+    "summary": "集邦咨询预计，2026 年全球 Mini LED 背光电视出货量约 2,878 万台，其中 RGB 方案有望超过 200 万台。",
+    "category": "市场研究"
+  },
+  {
+    "id": "leica-geovid",
+    "links": [
+      "https://www.ledinside.cn/news/20261225-63381.html",
+      "https://www.microled-info.com/leicas-new-flagship-rangefinding-binoculars-use-red-microled-microdisplay"
+    ],
+    "title": "徕卡把红光 Micro LED 装进测距望远镜",
+    "summary": "Geovid Max 10×42 用一块 640×480 像素的微显示器，在观察视野中叠加距离和方向等信息。",
+    "category": "应用案例"
+  },
+  {
+    "id": "goerpixel-jinan",
+    "links": [
+      "https://www.ledinside.cn/news/20261224-63377.html",
+      "https://www.microled-info.com/goerpixel-lights-its-first-25-micron-microled-microdisplays-says-its-8-inch"
+    ],
+    "title": "歌尔视显点亮首批 Micro LED 与 Micro OLED 产品",
+    "summary": "歌尔视显称，两条产线已完成研发验证。8 英寸 Micro LED 产线的首批产品像素间距为 2.5 μm，面向智能眼镜等近眼显示设备。",
+    "category": "技术进展",
+    "feature": 2
+  },
+  {
+    "id": "hisense-e8t",
+    "links": [
+      "https://www.ledinside.cn/products/20261224-63376.html"
+    ],
+    "title": "海信发布 E8T 系列 RGB Mini LED 电视",
+    "summary": "E8T 和 E8T Pro 均有 75、85、100 英寸版本。系列最高配置支持 16,200 个控色分区，已于 12 月 23 日开启预售。",
+    "category": "新品发布"
+  },
+  {
+    "id": "ledil-amy-x",
+    "links": [
+      "https://led-professional.com/artikel/ledil-amy-x-deep-recessed-optics-cross-throwing-beam"
+    ],
+    "title": "LEDiL 推出适合深藏式灯具的 AMY-X 透镜",
+    "summary": "厂商模拟显示，透镜内缩 50 毫米时，AMY-50-WX 光学效率约为 82%，对照的常规 COB 透镜约为 56%。",
+    "category": "新品发布"
+  },
+  {
+    "id": "absen-public",
+    "links": [
+      "https://www.hangjianet.com/topic/1797840237462",
+      "https://www.ledinside.com/news/2026/12/2026_12_24_01"
+    ],
+    "title": "艾比森披露多国政府项目的整机显示应用",
+    "summary": "报道聚焦整机交付和产品认证对公共项目采购的影响。",
+    "category": "应用案例"
+  },
+  {
+    "id": "cq-transparent",
+    "links": [
+      "https://www.ledinside.cn/news/20261223-63360.html"
+    ],
+    "title": "重庆梁平柔性 LED 透明屏项目进入设备调试",
+    "summary": "一期规划 3 条产线，首条设备已到位，预计 2027 年春节后投产。年产 1.5 万平方米是一期规划产能。",
+    "category": "产业动态"
+  },
+  {
+    "id": "sanan-liquidity",
+    "links": [
+      "https://www.ledinside.cn/news/20261223-63355.html",
+      "https://www.china-led.net/news/202612/23/56318.html"
+    ],
+    "title": "三安光电拟动用不超过 6.8 亿元闲置募集资金临时补流",
+    "summary": "两家媒体同时关注了 Mini / Micro LED 项目的建设进度。",
+    "category": "产业动态"
+  },
+  {
+    "id": "osram-array",
+    "links": [
+      "https://www.ledinside.cn/products/20261218-63315.html",
+      "https://www.china-led.net/news/202612/23/56317.html"
+    ],
+    "title": "艾迈斯欧司朗推出面向入门级自适应远光灯的多像素 LED 阵列",
+    "category": "新品发布"
+  },
+  {
+    "id": "osram-ar",
+    "links": [
+      "https://www.ledinside.com/news/2026/12/2026_12_23_01"
+    ],
+    "title": "艾迈斯欧司朗拓展 Micro LED 面板研发和 AR 参考设计支持",
+    "category": "产业动态"
+  },
+  {
+    "id": "drammen",
+    "links": [
+      "https://led-professional.com/artikel/defining-the-identity-of-drammen-station-through-intelligent-lighting-controls"
+    ],
+    "title": "挪威德拉门车站改造引入智能照明控制",
+    "summary": "项目采用 Pharos 的建筑照明控制系统，配合站台等设施升级。",
+    "category": "应用案例"
+  },
+  {
+    "id": "tcl-guangming",
+    "links": [
+      "https://www.ledinside.cn/news/20261222-63346.html",
+      "https://www.hangjianet.com/topic/1797977213532"
+    ],
+    "title": "TCL 华星深圳 MLED 芯片项目一期地块挂牌",
+    "summary": "地块位于深圳光明区，占地约 9.3 万平方米，挂牌起始价 7,470 万元。约 125 亿元是项目规划总投资。",
+    "category": "产业动态"
+  },
+  {
+    "id": "kinglight-outdoor",
+    "links": [
+      "https://www.ledinside.cn/products/20261222-63347.html",
+      "https://www.hangjianet.com/topic/1797631532235",
+      "https://en.kinglight.com/blog/news/kinglight-outdoor-mip-led-packaging.html"
+    ],
+    "title": "晶台将 MiP 封装拓展到户外显示，覆盖 P0.93 至 P2.0",
+    "summary": "晶台公布的产品包括 0606-M2、1010-M2 和 1010-M3 等型号。媒体报道最高亮度可达 6,000 尼特。",
+    "category": "新品发布"
+  },
+  {
+    "id": "samsung-watch",
+    "links": [
+      "https://www.ledinside.cn/news/20261221-63334.html",
+      "https://www.hangjianet.com/topic/1797890763839",
+      "https://www.microled-info.com/samsung-starts-testing-microled-smartwatch-displays-samsung-displays-pilot-line"
+    ],
+    "title": "韩媒称三星开始测试智能手表用 Micro LED 屏",
+    "summary": "目前披露的是样品测试，能否替换现有 OLED 屏以及何时上市仍待确认。",
+    "category": "技术进展"
+  },
+  {
+    "id": "ksf-license",
+    "links": [
+      "https://led-professional.com/artikel/edison-innovations-ksf-phosphor-license-hgc-wuhan-mini-led"
+    ],
+    "title": "Edison Innovations 向武汉 HGC 授权 KSF 荧光粉专利",
+    "summary": "这种窄带红色荧光粉可用于扩大显示背光的色域。",
+    "category": "产业动态"
+  },
+  {
+    "id": "pudong-led",
+    "links": [
+      "https://www.ledinside.cn/news/20261222-63345.html"
+    ],
+    "title": "上海浦东落地一座采用 16 米 LED 透声屏的影厅",
+    "summary": "华夏利亚德披露，该影厅位于浦东万象天地 UME 影城，使用 4K MiP 电影屏。",
+    "category": "应用案例"
+  },
+  {
+    "id": "jinko-hd",
+    "links": [
+      "https://www.ledinside.cn/news/20261221-63335.html",
+      "https://www.hangjianet.com/topic/1797819677645",
+      "https://www.china-led.net/news/202612/21/56300.html"
+    ],
+    "title": "晶科电子完成 4 万像素 Micro LED 车灯模组开发",
+    "summary": "模组支持独立寻址和灰度调节，可用于自适应远光灯或车外投影。公司表示，量产将结合客户需求推进。",
+    "category": "技术进展"
+  },
+  {
+    "id": "fuzhou-bonding",
+    "links": [
+      "https://www.microled-info.com/fuzhou-university-researchers-bond-microleds-tft-backplane-70-c-nickel-plating"
+    ],
+    "title": "福州大学团队在 70 °C 镀镍液中完成 Micro LED 键合",
+    "summary": "研究人员在常压下将芯片连接到 TFT 背板，报告的样机像素良率为 99.5%。",
+    "category": "技术进展"
+  },
+  {
+    "id": "xingyao",
+    "links": [
+      "https://www.ledinside.cn/news/20261218-63319.html",
+      "https://www.hangjianet.com/topic/1797631532388",
+      "https://www.china-led.net/news/202612/18/56290.html"
+    ],
+    "title": "星钥半导体点亮垂直堆叠的单片全彩 Micro LED",
+    "summary": "公开报道披露了 8 英寸产线的点亮进展，规模交付情况仍需跟踪。",
+    "category": "技术进展"
+  },
+  {
+    "id": "tcl-163-india",
+    "links": [
+      "https://www.ledinside.cn/news/20261218-63317.html",
+      "https://www.hangjianet.com/topic/1797458779169"
+    ],
+    "title": "TCL 163 英寸 Micro LED 显示屏进入印度市场",
+    "category": "应用案例"
+  },
+  {
+    "id": "hkc-mini",
+    "links": [
+      "https://www.ledinside.cn/news/20261216-63298.html",
+      "https://www.hangjianet.com/topic/1797458779050"
+    ],
+    "title": "惠科以 20 亿元借款推进绵阳 Mini LED 项目",
+    "category": "产业动态"
+  },
+  {
+    "id": "hongli-backlight",
+    "links": [
+      "https://www.ledinside.cn/qiye/20261216-63302.html",
+      "https://www.hangjianet.com/topic/1797569226310"
+    ],
+    "title": "鸿利显示 Mini LED COB 背光灯板进入高端电竞显示器",
+    "category": "应用案例"
+  },
+  {
+    "id": "loxone",
+    "links": [
+      "https://led-professional.com/artikel/loxone-mr16-spots-24-v-bulbs-smart-lighting"
+    ],
+    "title": "Loxone 为智能照明系列增加 MR16 模组和 24 V 灯泡",
+    "summary": "新品覆盖多种灯座，并提供每米光通量最高 1,500 流明的 LED 灯带。",
+    "category": "新品发布"
+  },
+  {
+    "id": "hella",
+    "links": [
+      "https://led-professional.com/artikel/forvia-hella-chenzhi-joint-venture-automotive-lighting-chongqing"
+    ],
+    "title": "FORVIA HELLA 与辰致集团计划在重庆设立车灯合资公司",
+    "summary": "双方计划先为中国西部车企开发和生产前灯、尾灯。项目仍需通过相关审批。",
+    "category": "产业动态"
+  },
+  {
+    "id": "dlc",
+    "links": [
+      "https://led-professional.com/artikel/dlc-summit-2026-recap-scaling-lighting-controls"
+    ],
+    "title": "DLC 峰会讨论联网照明控制的额外节能潜力",
+    "summary": "会议介绍了在 LED 改造基础上增加联网控制的项目，也讨论了与暖通空调系统联动的可能性。",
+    "category": "技术进展"
+  },
+  {
+    "id": "favite",
+    "links": [
+      "https://www.microled-info.com/favite-microled-and-micro-oled-systems-reached-8-our-revenue-2026-customers"
+    ],
+    "title": "Favite 称 Micro LED 和 Micro OLED 设备占其 2026 年营收的 8%",
+    "category": "产业动态"
+  },
+  {
+    "id": "lg-rgbc",
+    "links": [
+      "https://www.ledinside.cn/qiye/20261218-63329.html",
+      "https://www.ledinside.cn/news/20261217-63308.html",
+      "https://www.microled-info.com/lg-show-116-inch-microled-backlit-lcd-tv-four-color-backlight-ces-2027"
+    ],
+    "title": "LG 展示 116 英寸四色背光电视，在 RGB 之外引入青色",
+    "summary": "MRGB99 采用 LCD 面板，新增的青色 LED 用于背光。",
+    "category": "新品发布"
+  },
+  {
+    "id": "nichia-optisolis",
+    "links": [
+      "https://www.ledinside.cn/qiye/20261218-63330.html",
+      "https://www.nichia.co.jp/en/newsroom/2026/2026_121401.html"
+    ],
+    "title": "日亚 Optisolis 系列 LED 用于高显色投射灯",
+    "category": "应用案例"
+  },
+  {
+    "id": "lumens-bios",
+    "links": [
+      "https://www.ledinside.cn/news/20261218-63318.html",
+      "https://www.microled-info.com/lumens-bios-and-soft-epi-target-30-eqe-red-ingan-microleds-2027-after"
+    ],
+    "title": "Lumens Bios 推进红光 InGaN Micro LED 研发",
+    "summary": "企业仿真得到的外量子效率最高为 24%。30% 是 2027 年的目标，实际器件表现仍待验证。",
+    "category": "技术进展"
+  },
+  {
+    "id": "sonygreen",
+    "links": [
+      "https://www.ledinside.cn/news/20261216-63295.html",
+      "https://www.china-led.net/news/202612/17/56277.html"
+    ],
+    "title": "索尼展示绿色 Micro LED 微显示原型，亮度达 600 万尼特",
+    "category": "技术进展"
+  },
+  {
+    "id": "nict-duv",
+    "links": [
+      "https://www.microled-info.com/nict-demonstrates-21-gbps-deep-uv-microled-wireless-link-without-any-external"
+    ],
+    "title": "日本 NICT 用深紫外 Micro LED 演示 2.1 Gbps 无线光链路",
+    "summary": "发射端无需外接透镜等光学器件。",
+    "category": "技术进展"
+  },
+  {
+    "id": "samsung-budget",
+    "links": [
+      "https://www.ledinside.cn/news/20261216-63297.html",
+      "https://www.microled-info.com/samsung-reportedly-plans-more-affordable-microled-backlit-lcd-tvs-2027"
+    ],
+    "title": "有消息称三星计划在 2027 年推出更低价的 Micro RGB 电视",
+    "category": "产业动态"
+  },
+  {
+    "id": "polar-devkit",
+    "links": [
+      "https://www.ledinside.cn/news/20261204-63197.html",
+      "https://www.microled-info.com/polar-light-technologies-launches-its-first-microled-development-kit",
+      "https://led-professional.com/artikel/polar-light-plt-green-dk-1-microled-development-kit"
+    ],
+    "title": "Polar Light 推出首款绿色 Micro LED 开发套件",
+    "summary": "PLT Green DK-1 配有 CMOS 背板及 MIPI、HDMI 接口，预计 2027 年初发货。",
+    "category": "新品发布"
+  },
+  {
+    "id": "rayneo-firefly",
+    "links": [
+      "https://www.hangjianet.com/topic/1797286126045",
+      "https://www.microled-info.com/rayneo-unveils-015-cc-full-color-microled-light-engine-debut-its-upcoming-io-ai"
+    ],
+    "title": "雷鸟创新发布体积 0.15 cm³ 的全彩 Micro LED 光引擎",
+    "summary": "厂商称 Firefly 2.0 光引擎的体积较前代缩小近六成，面向下一代智能眼镜。",
+    "category": "新品发布"
+  },
+  {
+    "id": "sanan-delay",
+    "links": [
+      "https://www.microled-info.com/sanan-delays-its-plans-produce-miniled-and-microled-chips-hubei"
+    ],
+    "title": "三安光电湖北 Mini LED 和 Micro LED 芯片项目进度推迟",
+    "category": "产业动态"
+  },
+  {
+    "id": "meidikai",
+    "links": [
+      "https://www.microled-info.com/meidikai-says-its-green-and-blue-microleds-are-now-mass-production-ar"
+    ],
+    "title": "美迪凯称单色绿光和蓝光 Micro LED 产品已进入量产",
+    "category": "产业动态"
+  },
+  {
+    "id": "wg-tgv",
+    "links": [
+      "https://www.microled-info.com/wg-tech-shows-136-inch-4k-microled-display-built-its-tgv-glass-packaging"
+    ],
+    "title": "沃格光电展示基于 TGV 玻璃基板的 136 英寸 4K Micro LED 屏",
+    "category": "新品发布"
+  },
+  {
+    "id": "fsa",
+    "links": [
+      "https://www.microled-info.com/researchers-use-fluidic-self-assembly-place-18-m-microleds-999-yield"
+    ],
+    "title": "流体自组装实验实现 18 μm Micro LED 芯片转移",
+    "summary": "德国研究团队报告，组装 60 秒时良率为 99.77%，延长至 75 秒时达到 99.92%。",
+    "category": "技术进展"
+  },
+  {
+    "id": "ennostar",
+    "links": [
+      "https://www.microled-info.com/avicena-partners-ennostar-manufacture-microled-products-its-lightbundle-optical",
+      "https://led-professional.com/artikel/ennostar-to-make-microleds-for-avicena-ai-optical-links"
+    ],
+    "title": "富采与 Avicena 合作生产面向光互连的 Micro LED 器件",
+    "category": "产业动态"
+  },
+  {
+    "id": "unilumin-dome",
+    "links": [
+      "https://www.ledinside.cn/news/20261127-63145.html",
+      "https://www.unilumin.com/news/company-news/unilumin-unveils-asias-highest-resolution-acoustically-transparent-led-dome.html"
+    ],
+    "title": "洲明在深圳交付直径 27 米的 16K 级 LED 透声球幕",
+    "category": "应用案例"
+  },
+  {
+    "id": "cree-xd14",
+    "links": [
+      "https://led-professional.com/artikel/cree-led-introduces-xlamp-xd14-ultra-compact-leds"
+    ],
+    "title": "Cree LED 发布 1.4 × 1.4 毫米的 XLamp XD14 系列",
+    "summary": "白光和彩色型号共用相同的封装尺寸，便于设计高密度 LED 阵列。",
+    "category": "新品发布"
+  },
+  {
+    "id": "ab-buy1",
+    "links": [
+      "https://www.hangjianet.com/topic/1797906983226"
+    ],
+    "title": "艾比森发布公共空间 LED 显示屏采购指南",
+    "category": "市场研究"
+  },
+  {
+    "id": "ab-buy2",
+    "links": [
+      "https://www.hangjianet.com/topic/1797220262167"
+    ],
+    "title": "艾比森发布企业与能源指挥中心 LED 显示屏采购指南",
+    "category": "市场研究"
+  },
+  {
+    "id": "nichiadec",
+    "links": [
+      "https://www.nichia.co.jp/en/newsroom/2026/2026_121501.html"
+    ],
+    "title": "日亚化学更新 12 月新品目录",
+    "category": "新品发布"
+  },
+  {
+    "id": "nichianov",
+    "links": [
+      "https://www.nichia.co.jp/en/newsroom/2026/2026_111701.html"
+    ],
+    "title": "日亚化学更新 11 月新品目录",
+    "category": "新品发布"
+  },
+  {
+    "id": "dc-led",
+    "links": [
+      "https://www.hangjianet.com/topic/1797977213366"
+    ],
+    "title": "户外 LED 显示屏的 AC/DC 整流外置，工程成本怎么算？",
+    "category": "技术进展"
+  },
+  {
+    "id": "micro-qd",
+    "links": [
+      "https://www.microled-info.com/researchers-develop-stable-efficient-quantum-dot-color-conversion-pixels-full"
+    ],
+    "title": "研究团队开发用于全彩 Micro LED 微显示器的量子点色转换像素",
+    "category": "技术进展"
+  },
+  {
+    "id": "micro-xfer",
+    "links": [
+      "https://www.microled-info.com/breaking-microled-mass-transfer-speed-barrier-how-continuous-flo-targets"
+    ],
+    "title": "Continuous-Flo 探索提高 Micro LED 巨量转移速度的新方法",
+    "category": "技术进展"
+  },
+  {
+    "id": "in-car",
+    "links": [
+      "https://www.microled-info.com/aumovio-puts-microleds-analog-pointer-its-hybrid-instrument-cluster-concept"
+    ],
+    "title": "AUMOVIO 将 Micro LED 集成到混合仪表盘的机械指针中",
+    "category": "应用案例"
+  },
+  {
+    "id": "micro-aled",
+    "links": [
+      "https://www.microled-info.com/spotlight-aledia-how-microleds-could-reshape-optical-interconnects"
+    ],
+    "title": "Aledia 探讨 Micro LED 在光互连中的应用",
+    "category": "技术进展"
+  },
+  {
+    "id": "playnitride",
+    "links": [
+      "https://www.microled-info.com/playnitride-lights-its-new-45-gen-microled-production-line-kunshan-china"
+    ],
+    "title": "PlayNitride 在昆山点亮新的 4.5 代 Micro LED 生产线",
+    "category": "产业动态"
+  },
+  {
+    "id": "light-roi",
+    "links": [
+      "https://led-professional.com/artikel/trilux-roi-industrial-lighting-what-pays-off"
+    ],
+    "title": "工业照明的投资回报，除了回收期还要看什么？",
+    "category": "市场研究"
+  },
+  {
+    "id": "led-hamburg",
+    "links": [
+      "https://en.kinglight.com/blog/optoelectronics-industry/hamburg-immersive-dooh-led-display-the-lighthouse.html"
+    ],
+    "title": "汉堡启用沉浸式户外 LED 屏 The Lighthouse",
+    "category": "应用案例"
+  },
+  {
+    "id": "led-handball",
+    "links": [
+      "https://en.kinglight.com/blog/optoelectronics-industry/absen-led-sports-floor-debuts-handball-venue-germany.html"
+    ],
+    "title": "艾比森 LED 地板屏亮相德国职业手球馆",
+    "category": "应用案例"
+  },
+  {
+    "id": "led-foshan",
+    "links": [
+      "https://en.kinglight.com/blog/kinglight-1820-led-powered-chainzone-1600sqm-ceiling-led-display.html"
+    ],
+    "title": "佛山超 1,600 平方米 LED 天幕采用晶台 1820 器件",
+    "category": "应用案例"
+  },
+  {
+    "id": "lighting-control",
+    "links": [
+      "https://led-professional.com/artikel/human-centric-lighting-how-light-supports-people-in-any-building"
+    ],
+    "title": "人因照明如何适应不同建筑空间？",
+    "category": "技术进展"
+  },
+  {
+    "id": "led-lens",
+    "links": [
+      "https://led-professional.com/artikel/tron-automated-lens-placement-led-modules"
+    ],
+    "title": "TRON 推出预装透镜的 LED 模组",
+    "category": "新品发布"
+  },
+  {
+    "id": "led-insight",
+    "links": [
+      "https://www.cree-led.com/news/an-integrators-guide-to-optimized-led-performance/"
+    ],
+    "title": "Cree LED 分享面向集成商的 LED 性能优化指南",
+    "category": "技术进展"
+  },
+  {
+    "id": "cree-x21",
+    "links": [
+      "https://led-professional.com/artikel/cree-led-introduces-xlamp-x21-multi-color-leds"
+    ],
+    "title": "Cree LED 推出 XLamp X21 多色 LED",
+    "category": "新品发布"
+  },
+  {
+    "id": "avicena-invest",
+    "links": [
+      "https://led-professional.com/artikel/avicena-raises-100-million-series-c-microled-optical-interconnects"
+    ],
+    "title": "Avicena 为 AI 光互连用 Micro LED 技术融资 1 亿美元",
+    "category": "产业动态"
+  },
+  {
+    "id": "rare-earth",
+    "links": [
+      "https://en.kinglight.com/blog/rare-earth-free-white-led.html"
+    ],
+    "title": "首尔半导体以 WICOP 3 技术开发无稀土白光 LED",
+    "category": "技术进展"
+  },
+  {
+    "id": "measure",
+    "links": [
+      "https://led-professional.com/artikel/151-megapixel-imaging-colorimeter-for-emitter-level-microled-characterization"
+    ],
+    "title": "1.51 亿像素成像色度计用于 Micro LED 单发光点检测",
+    "category": "新品发布"
+  },
+  {
+    "id": "cie",
+    "links": [
+      "https://led-professional.com/artikel/cie-workshop-road-lighting-2026-torino-results"
+    ],
+    "title": "CIE 道路照明专家建议更新并简化技术指南",
+    "category": "产业动态"
+  },
+  {
+    "id": "led-backlight",
+    "links": [
+      "https://led-professional.com/artikel/seoul-semiconductor-wicop-pixel-rgb-backlight-lcd-beyond-oled"
+    ],
+    "title": "首尔半导体展示用于液晶电视的 RGB 背光技术",
+    "category": "技术进展"
+  }
+]

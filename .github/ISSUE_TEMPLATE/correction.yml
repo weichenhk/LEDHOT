@@ -1,0 +1,18 @@
+name: 纠错与撤下请求
+description: 反馈失效链接、误合并、翻译或归类问题，或申请移除来源。
+title: "[纠错] "
+body:
+  - type: input
+    id: story
+    attributes:
+      label: 相关资讯或信源地址
+      description: 可使用详情页的“复制链接”。
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 需要更正的内容和依据
+      description: 请附公开可核对的出处。不要公开个人资料、内部文档或联系方式。
+    validations:
+      required: true

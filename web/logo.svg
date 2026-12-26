@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="#315bff">
+  <defs><rect id="p" width="5.8" height="5.8" rx="1.45"/></defs>
+  <use href="#p" x="0.5" y="7.8" opacity=".46"/><use href="#p" x="0.5" y="15.1" opacity=".72"/>
+  <use href="#p" x="7.8" y=".5" opacity=".62"/><use href="#p" x="7.8" y="7.8"/><use href="#p" x="7.8" y="15.1"/>
+  <use href="#p" x="7.8" y="22.4"/><use href="#p" x="7.8" y="29.7" opacity=".62"/>
+  <use href="#p" x="15.1" y="7.8"/><use href="#p" x="15.1" y="15.1"/><use href="#p" x="15.1" y="22.4"/><use href="#p" x="15.1" y="29.7"/>
+  <use href="#p" x="22.4" y="15.1"/><use href="#p" x="22.4" y="22.4"/><use href="#p" x="22.4" y="29.7" opacity=".75"/>
+  <use href="#p" x="29.7" y="22.4" opacity=".5"/><use href="#p" x="22.4" y=".5" opacity=".68"/><use href="#p" x="29.7" y="7.8"/>
+</svg>

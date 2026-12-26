@@ -1,0 +1,17 @@
+name: 推荐信源
+description: 推荐 LED 领域的公开 RSS 或带发布日期的新闻列表。
+title: "[信源] "
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 可公开访问的来源地址
+    validations:
+      required: true
+  - type: textarea
+    id: useful
+    attributes:
+      label: 这个来源在哪些方向特别有用？
+      description: 请附一至两条值得跟踪的公开报道。如了解采集或转载限制，也请注明。
+    validations:
+      required: true

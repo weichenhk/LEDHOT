@@ -1,0 +1,44 @@
+# 运行和维护 LEDHOT
+
+## 一次发布会做什么
+
+`main` 存代码、规则和编辑补充，`data` 分支的 `reports.json` 存滚动索引。部署目录是 `dist/`。发布任务由推送到 `main`、手动运行或 UTC 偶数小时第 37 分钟触发。北京时间也是偶数小时第 37 分钟。任务串行执行，避免两个版本同时写入。
+
+1. **build** 使用只读仓库权限，执行测试、加载上一版索引、读取信源并检查发布文件。只接受注册域名的文章链接，删除查询参数和锚点。未设永久访问密钥。
+2. **deploy** 通过 GitHub 自带的 Pages 权限发布静态文件，不从网络执行采集到的内容。
+3. **archive** 只在部署成功后，将发生变化的公开元数据提交到 `data`。这个分支不触发主分支的发布工作流。首次运行没有历史也能构建。
+
+
+本项目面向 GitHub 公开仓库。[Pages 配置](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)和[标准 GitHub 托管 runner](https://docs.github.com/en/billing/concepts/product-billing/github-actions)足以支持初始规模。注意 [Pages 使用限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)和[定时任务说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。高负载时触发可能延迟或被跳过。公开仓库连续 60 天没有活动时，GitHub 可能停用定时任务，可在 Actions 中重新启用。网站超过 6 小时未刷新会显示提示。
+
+## 数据与选稿
+
+- 采集器自报身份，先读 robots.txt，同一来源顺序访问，单个入口有大小、超时和重试限制。遇到明确禁止的路径就跳过，遇到 403 或 429 将停止本轮该来源的后续访问。下载只用于解析，正文不持久化。
+- 只收录近 45 个自然日、带日期且标题与 LED 相关的公开报道，最多 1,600 篇。日期来自 RSS 时间、公开列表日期或站点的日期型路径。首页是最近报道的时间线，原始事件有可能早于该日期。仅有日期时站内保留空的时分，RSS 的 `pubDate` 使用当地日界，便于阅读器排序。
+- 同一链接只保留一条。标题做 Unicode 归一化，再在 7 天内检查相同或高度相似的报道。数值及部分表示颜色、型号、进展或否定的词不同会阻止自动合并。仅与组内首条对照，避免传递合并。跨语言和复杂的同一事件可在 [notes.json](../data/notes.json) 明确指定。仅当已采集到至少一条对应报道时才使用补充内容。
+- 多源热点按不同出版方数量排序，计数对象是发布主体，不能说明记者独立核实过事实。热门排序中，额外出版方每家增加 3 分，最多计 3 家。厂商来源加 2 分，新品或技术加 2 分，包含特定数字单位及有摘要各加 1 分，每过一日扣 2.5 分。编辑推荐权重仅在最新报道当天和之后三个自然日有效。焦点与简报优先覆盖不同分类。
+- 简报基于当次可查的事件生成，按组内最新报道日期分组，后续报道和更正可能令历史简报变化。过期后可通过 `data` 的提交历史查回当时的原文链接。
+- 诊断时先比较信源列表、采集日志和过滤结果。来源有新闻但没有入选，可能是被排除的宣传、无明确日期或缺少 LED 相关信息。
+
+## 公开接口
+
+网站路径均相对项目根目录，独立部署可切换到自己的站点。
+
+| 路径 | 返回内容 |
+| --- | --- |
+| [api/v1.json](https://weichenhk.github.io/LEDHOT/api/v1.json) | 整个滚动索引及来源状态，无需令牌 |
+| [feed.xml](https://weichenhk.github.io/LEDHOT/feed.xml) | 最近 60 个事件，链接指向原始报道 |
+| [daily.xml](https://weichenhk.github.io/LEDHOT/daily.xml) | 最近 30 期简报，链接指向所选日期 |
+| `?story=<id>` | 查看事件摘要、全部报道和补充出处 |
+| `?view=daily&day=YYYY-MM-DD` | 当天的简报 |
+| `?q=接收卡`、`?topic=Micro+LED`、`?category=技术进展` | 可分享的搜索或过滤条件 |
+
+`updated` 为带时区的构建时间。每条 `events[]` 包含 `id`、`title`、`summary`、`category`、`tags`、最近一篇的 `day` 与 `time`、最早一篇的 `firstDay`、去重后的出版方数 `publishers`、`reports` 原始记录和可选 `references`。每篇记录的 `source` 指向 `sources[].id`。`focus`、`hot` 与 `briefs` 中存放事件 ID。事件 ID 用于本期索引内定位，归并纠正和滚动淘汰后可能变化，引用以原始 URL 为准。
+
+## 故障与回退
+
+- **个别来源不可用**时沿用仍在保留期内的历史，信源库显示本次状态，Actions 日志给出入口和失败原因。检查源站的访问规则和列表结构，不绕过验证码、登录或付费墙。
+- **工作流在 build 阶段停止**时网站保留上一版。当可读取来源不足半数、中文来源全部失败、本轮没有近七天可收录的报道、整期不足 8 篇，或本期相对有效历史异常减少超过 35%，检查 [Actions](https://github.com/weichenhk/LEDHOT/actions/workflows/publish.yml) 日志，排除原因后重跑。
+- **deploy 成功但 archive 失败**时页面已上线，检查 `contents: write` 及 `data` 分支保护。可以下载当次 reports 产物比对。切勿强推覆盖后来新增的索引。
+- **撤回代码变更**时在 `main` 用 `git revert <commit>` 恢复需要的版本后正常推送。**修正错误事件**时修改编辑补充或过滤规则并验证重建，避免删除历史后被同一个源再次采回。
+- 绑定自有域名后，将仓库 Actions 变量 `SITE_URL` 设为实际 HTTPS 站点根地址，含子目录。默认根据 `GITHUB_REPOSITORY` 推断地址。

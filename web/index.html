@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>LEDHOT · LED 行业新闻、新品与技术进展</title>
+  <meta name="description" content="追踪 LED 显示、Micro LED、Mini LED、封装、照明和车载技术。按事件汇集厂商及行业媒体报道，提供每日简报与 RSS。">
+  <meta property="og:title" content="LEDHOT · LED 行业资讯与每日简报">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ data.site }}">
+  <meta property="og:image" content="{{ data.site }}social.png">
+  <meta property="og:description" content="追踪 LED 行业新品、技术进展与应用，每条资讯可回到原文。">
+  <link rel="canonical" href="{{ data.site }}">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="LEDHOT 资讯" href="feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="LEDHOT 每日简报" href="daily.xml">
+  <link rel="stylesheet" href="style.css?v={{ hashes['style.css'] }}">
+  <link rel="preload" href="matrix.webp" as="image" fetchpriority="high">
+  <script defer src="app.js?v={{ hashes['app.js'] }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" data-view="home" aria-label="LEDHOT 首页">
+        <img width="32" height="32" src="logo.svg" alt="">
+        <span>LED<span>HOT</span></span>
+      </a>
+      <nav aria-label="主导航">
+        <a data-view="home" href="./">首页</a>
+        <a data-view="daily" href="?view=daily">每日简报</a>
+        <a data-view="sources" href="?view=sources">信源库</a>
+        <a data-view="saved" href="?view=saved">我的收藏</a>
+      </nav>
+      <div class="actions">
+        <form role="search" id="search" action="./" autocomplete="off">
+          <button aria-label="搜索" class="plain" type="submit" data-icon="search"></button>
+          <input name="q" type="search" placeholder="搜索公司、技术…" aria-label="搜索资讯、公司、技术" maxlength="100" enterkeyhint="search">
+          <kbd>/</kbd>
+        </form>
+        <button class="tool mobile-search" data-action="search" data-icon="search" aria-label="搜索资讯"></button>
+        <button class="tool" data-action="rss" data-icon="rss" aria-label="RSS 订阅" title="RSS 订阅"></button>
+        <a class="tool github" href="{{ data.repo }}" target="_blank" rel="noopener noreferrer" data-icon="github" aria-label="GitHub 源码" title="GitHub 源码"></a>
+        <button class="tool" id="theme" data-action="theme" data-icon="moon" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <h1 class="sr-only">LEDHOT · LED 行业资讯</h1>
+    <div id="notice"></div>
+    <div id="main-content">
+      <div class="panel no-js">
+        <h2>LED 行业最新资讯</h2>
+        <p>采集时间为北京时间 {{ data.updated[:16]|replace('T',' ') }}。<a href="feed.xml">订阅 RSS</a></p>
+        {% for event in data.events[:40] %}
+        <article>
+          <small>{{ event.day }} · {{ event.category }}</small>
+          <h3><a href="{{ event.reports[0].url }}" rel="noopener noreferrer">{{ event.title }}</a></h3>
+          {% if event.summary %}<p>{{ event.summary }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+  <footer class="shell">
+    <span>LEDHOT <b>·</b> 开源 LED 行业资讯</span>
+    <div>
+      <a href="?view=sources" data-view="sources">收录规则</a>
+      <a href="feed.xml" data-action="rss">RSS</a>
+      <a href="api/v1.json" target="_blank" rel="noopener">JSON</a>
+      <a href="{{ data.repo }}/issues/new/choose" target="_blank" rel="noopener noreferrer">反馈与纠错</a>
+      <a href="{{ data.repo }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="application/json" id="edition">{{ data|tojson }}</script>
+</body>
+</html>
