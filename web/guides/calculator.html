@@ -1,0 +1,53 @@
+{% extends "guides/base.html" %}
+{% from "guides/shared.html" import number, controls %}
+{% block lead %}Enter a rectangular grid of identical cabinets. Get physical dimensions, active area, native resolution and the minimum data ports for three ways of grouping cabinets.{% endblock %}
+{% block body %}
+<section class="tool" data-calc="wall" hidden aria-labelledby="wall-title">
+  <h2 id="wall-title">Build a cabinet grid</h2>
+  <p>Use one cabinet’s active dimensions and pixel counts. The starting budget is a VX400 quick-configuration example. Replace it with the value verified for your signal and hardware.</p>
+  <div class="fields">
+    {{ number('cols','Columns',10,500,1,1) }}
+    {{ number('rows','Rows',6,500,1,1) }}
+    {{ number('px','Pixels across each cabinet',128,8192,1,1) }}
+    {{ number('py','Pixels down each cabinet',128,8192,1,1) }}
+    {{ number('width','Cabinet width (mm)',500,10000,1) }}
+    {{ number('height','Cabinet height (mm)',500,10000,1) }}
+    {{ number('budget','Pixels per port',650000,100000000,1,1) }}
+    <button type="button" data-example="wall">Try 11 × 7 cabinets</button>
+  </div>
+  <div class="grid-result">
+    <svg class="screen" role="img" aria-label="Cabinet layout" viewBox="0 0 300 180" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <pattern id="tiles" patternUnits="userSpaceOnUse"><rect class="tile"/></pattern>
+      </defs>
+      <rect class="layout" fill="url(#tiles)"/>
+    </svg>
+    <output aria-live="polite"></output>
+  </div>
+  {{ controls() }}
+</section>
+<noscript><p class="callout">Enable JavaScript to edit the grid, or use the worked examples below.</p></noscript>
+<h2>Why 650,000 pixels per port can still leave a row out</h2>
+<p>In the <a href="https://oss.novastar.tech/uploads/2025/06/VX400-All-in-One-Controller-User-Manual-V1.3.0.pdf#page=16">NovaStar VX400 manual v1.3.0, Quick Configuration</a>, the first port may handle up to 650,000 pixels. That workflow also specifies matching cabinets, a connection order and counts in multiples of a whole row or column. Use the actual limits for your controller, bit depth and frame rate.</p>
+<p>For a 500 × 500 mm cabinet with 128 × 128 pixels, one cabinet uses 16,384 pixels. Divide 650,000 by 16,384 and round down. At most 39 whole cabinets fit within this pixel budget.</p>
+<div class="table-wrap">
+<table>
+  <caption>Same cabinet and port budget, different wall</caption>
+  <thead><tr><th>Cabinet grid</th><th>10 × 6</th><th>11 × 7</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Resolution</th><td>1,280 × 768</td><td>1,408 × 896</td></tr>
+    <tr><th scope="row">Whole cabinets</th><td>2 ports</td><td>2 ports</td></tr>
+    <tr><th scope="row">Full rows</th><td>2 ports</td><td>3 ports</td></tr>
+    <tr><th scope="row">Full columns</th><td>2 ports</td><td>3 ports</td></tr>
+  </tbody>
+</table>
+</div>
+<p>For 11 × 7, two groups of up to 39 could cover 77 cabinets by count. But only three full rows of 11 fit per port. The seventh row needs a third port. Running columns instead fits five per port and leaves the eleventh column for a third port too.</p>
+<h2>Use these numbers as a first check</h2>
+<ul>
+  <li>Multiply the grid counts by the cabinet’s actual pixel dimensions. Rounded pitch labels can give the wrong native canvas.</li>
+  <li>Each grouping is a separate lower bound for active outputs under one uniform budget. If a row cannot fit, try columns or request a different map.</li>
+  <li>Do not count reserved backup ports as active outputs. Check controller totals, receiver limits, input timing, cable order and failover separately. This tool does not approve a wiring plan.</li>
+</ul>
+<a class="text-link" href="{{ links.vx }}">Compare the three VX controllers <span aria-hidden="true">→</span></a>
+{% endblock %}

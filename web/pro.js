@@ -220,7 +220,7 @@ function channels(){
   const ids=state.company && data.control.primary.includes(state.company)?[state.company]:data.control.primary;
   return `<section class="channel-box">
     <h2>厂商渠道与公众号</h2>
-    <p class="hint">自动读取公开网页、产品或版本列表及部分公司披露。微信栏目提供官方查找路径，未自动同步公众号。可在<a href="column/" ${external}>写作台</a>的“找素材”里将公众号文章存为本机线索，也可<a href="${safeLink(data.repo)}/issues/new?template=tip.yml" ${external}>提交原文线索</a>。</p>
+    <p class="hint">自动读取公开网页、产品或版本列表及部分公司披露。微信栏目提供官方查找路径，未自动同步公众号。可在<a href="${studioPath}" ${external}>写作台</a>的“找素材”里将公众号文章存为本机线索，也可<a href="${safeLink(data.repo)}/issues/new?template=tip.yml" ${external}>提交原文线索</a>。</p>
     <div class="source-grid">${ids.map(k=>{
       const v=data.control.directory[k];
       return `<article class="source-card panel"><div class="section-bar"><h3>${actionLink(toPro({company:k}),esc(v.name))}</h3>
@@ -432,7 +432,7 @@ function minePage(){
   if(tab==="clips")return controls+`<div class="columns"><section class="feed panel" id="feed">
     <div class="section-bar"><h2>选题夹</h2>${clips.length?'<button class="soft" data-packet>导出 Markdown</button>':""}</div>
     <p class="hint">打开资讯详情，选择“加入选题夹”。可把多个案例、原文和待核问题整理成一份写作资料。内容仅保存在本机。</p>
-    <div class="studio-entry"><div><b>从读者问题到专栏初稿</b><p>带入本机选中的报道，查读者需求，写作并复制排版正文。</p></div><a class="primary" href="column/" ${external}>打开写作台</a></div>
+    <div class="studio-entry"><div><b>从读者问题到专栏初稿</b><p>带入本机选中的报道，查读者需求，写作并复制排版正文。</p></div><a class="primary" href="${studioPath}" ${external}>打开写作台</a></div>
     ${clips.length?clips.map(e=>article(getStory(e.id),{compact:true,pro:true})).join(""):placeholder("还没有素材","先挑一个要解决的问题，再选择相关报道。")}
     </section><aside>${deskPanel()}${studyPanel()}</aside></div>`;
   const selected=universe.filter(e=>follows.some(f=>matchesWatch(e,f)));

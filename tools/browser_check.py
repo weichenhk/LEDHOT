@@ -1,6 +1,7 @@
 """Exercise the static site in Chromium, locally or at the public URL."""
 import argparse
 import functools
+import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
@@ -180,7 +181,93 @@ def exercise_atlas(page, width, shots):
 
 
 
-def run(browser, url, width, shots):
+def exercise_guides(page, width, shots):
+    """Start at the Chinese edition. No outbound requests, submissions or real quotes."""
+    el = page.locator
+
+    def fit(name):
+        assert page.evaluate("""() => [document.documentElement, ...document.querySelectorAll('.table-wrap')]
+            .every(n=>n.scrollWidth <= n.clientWidth + 1)"""), (name, width)
+        if shots:
+            page.screenshot(path=shots/f"guide-{name}-{width}.png")
+
+    el("header .english").click()
+    expect(el("html")).to_have_attribute("lang", "en")
+    expect(el(".feature")).to_be_visible()
+    fit("home")
+    for button in el('.segments button').all():
+        button.click()
+        kind = button.get_attribute("data-filter")
+        assert el("[data-kind]:visible").count()
+        assert kind == "all" or all(r.get_attribute("data-kind") == kind for r in el("[data-kind]:visible").all())
+    rfq = el('a[href$="led-wall-rfq.txt"]')
+    if rfq.get_attribute("download") is not None:
+        with page.expect_download() as dl:
+            rfq.click()
+        checklist = dl.value.path().read_text(encoding="utf-8-sig")
+    else:
+        # Chromium opens a nearby file: link directly instead of downloading it.
+        with page.expect_popup() as reader:
+            rfq.click()
+        checklist = reader.value.locator("body").inner_text()
+        reader.value.close()
+    assert "Warranty" in checklist and "保修" in checklist
+    el(".feature").click()
+    fit("quotes")
+    expect(el("output")).to_contain_text("B costs $399 less")
+    el('[name="extraA"]').fill("1701")
+    expect(el("output")).to_contain_text("Equal totals")
+    el('[name="extraA"]').fill("1700.99")
+    expect(el("output")).to_contain_text("A costs $0.01 less")
+    el('[name="extraA"]').fill("")
+    expect(el("[data-print]")).to_be_disabled()
+    expect(el("output")).not_to_contain_text("costs")
+    el("[data-reset]").click()
+    expect(el("output")).to_contain_text("B costs $399 less")
+    el('.related a[href*="vx400"]').click()
+    fit("controllers")
+    el('a[href*="example=p2"]').click()
+    expect(el("output")).to_contain_text("3,750,000 pixels")
+    el("[data-example]").click()
+    expect(el("output")).to_contain_text("count · 2")
+    expect(el("output")).to_contain_text("full rows · 3")
+    expect(el("output")).to_contain_text("full columns · 3")
+    fit("calculator")
+    el('[name="budget"]').fill("100")
+    expect(el("output")).to_contain_text("One cabinet exceeds")
+    el('[name="budget"]').fill("-1")
+    expect(el(".screen")).to_be_hidden()
+    el("[data-reset]").click()
+    expect(el(".screen")).to_be_visible()
+    expect(el("output")).to_contain_text("983,040 pixels")
+    expect(el("output")).to_contain_text("15 m²")
+    el('.related a[href*="novastar-h2"]').click()
+    fit("h2")
+    expect(el("output")).to_contain_text("3,200,000 pixels short")
+    el('[name="width"]').fill("5200")
+    expect(el("output")).to_contain_text("At the published maximum")
+    el('.utilities a[lang="zh-CN"]').click()
+    el('footer a[href*="led-maintenance-cost"]').click()
+    fit("maintenance")
+    expect(el("output")).to_contain_text("20,100")
+    el('[name="recovery"]').fill("100")
+    expect(el("output")).to_contain_text("预计总成本 ¥4,500")
+    el('[name="recovery"]').fill("0")
+    expect(el("output")).to_contain_text("预计总成本 ¥43,500")
+    el('[name="recovery"]').fill("101")
+    expect(el("[data-print]")).to_be_disabled()
+    el(".brand").click()
+    expect(el(".hero")).to_be_visible()
+    if page.url.startswith("file:"):
+        el('nav [data-view="atlas"]').click()
+        expect(el(".at-grid")).to_be_visible()
+        el('nav [data-view="control"]').click()
+        expect(el(".hero")).to_be_visible()
+        assert page.url.endswith("/index.html")
+        expect(el('footer a[href^="column/"]')).to_have_attribute("href", "column/index.html")
+
+
+def run(browser, url, width, shots, guides_only=False):
     page = browser.new_page(viewport={"width": width, "height": 918}, locale="zh-CN",
                             permissions=["clipboard-read","clipboard-write"])
     page.set_default_timeout(6500)
@@ -199,6 +286,12 @@ def run(browser, url, width, shots):
     if shots:
         shots.mkdir(parents=True,exist_ok=True)
         page.screenshot(path=shots/f"home-{width}.png")
+    exercise_guides(page, width, shots)
+    assert not errors, errors
+    print(f"OK {width}px: language links, sources, RFQ, calculators and guides", flush=True)
+    if guides_only:
+        page.close()
+        return
     if width == 1440:
         expect(el(".companies .company-grid a")).to_have_count(8)
         el('nav [data-view="home"]').click()
@@ -217,6 +310,9 @@ def run(browser, url, width, shots):
         assert el(".hero h2").inner_text() != initial
         el('[data-action="prev"]').click()
         assert el(".hero h2").inner_text() == initial
+    # Offline language links use an explicit index.html. Closing the overlay
+    # must restore the address the reader was on, including that filename.
+    before_story = page.url
     el(".hero-more").click()
     expect(el("dialog")).to_be_visible()
     expect(el(".report").first).to_have_attribute("target","_blank")
@@ -229,7 +325,7 @@ def run(browser, url, width, shots):
     el('[data-action="copy-story"]').click()
     expect(el("#dialog-toast")).to_contain_text("复制")
     page.keyboard.press("Escape")
-    page.wait_for_url(url)
+    page.wait_for_url(before_story)
     el('nav [data-view="saved"]').click()
     page.reload()
     expect(el(".event")).to_have_count(1)
@@ -415,7 +511,9 @@ def main():
     parser.add_argument("--proxy")
     parser.add_argument("--screenshots",type=Path)
     parser.add_argument("--widths",nargs="+",type=int,default=[1440,390])
+    parser.add_argument("--guides-only",action="store_true")
     args = parser.parse_args()
+    local = not args.url
     if not args.url:
         handler=functools.partial(Quiet,directory="dist")
         server=ThreadingHTTPServer(("127.0.0.1",0), handler)
@@ -424,7 +522,10 @@ def main():
     with sync_playwright() as p:
         browser=p.chromium.launch(proxy={"server": args.proxy} if args.proxy else None)
         for width in args.widths:
-            run(browser,args.url,width,args.screenshots)
+            run(browser,args.url,width,args.screenshots, args.guides_only)
+        if local and json.loads(Path("dist/api/v1.json").read_bytes())["offline"]:
+            run(browser, Path("dist/index.html").resolve().as_uri(), 390, None, guides_only=True)
+            print("OK portable file navigation")
         browser.close()
 
 

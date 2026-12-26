@@ -1,0 +1,81 @@
+{% extends "guides/base.html" %}
+{% from "guides/shared.html" import checklist, offers, price %}
+{% block home %}
+<div class="headline">
+  <h1>LED wall guides &amp; news</h1>
+  <p>Buying from China, choosing processors and planning a display.</p>
+</div>
+<section class="front" aria-label="Featured guides">
+  <a href="{{ links.quotes }}" class="feature">
+    <span class="kicker">Buying guide <span class="dot">·</span> Outdoor P3.91</span>
+    <h2>Four quotes for the same 5 × 3 m LED wall</h2>
+    <p>The two lowest offers both promise five years of cover. What would erase the $1,301 gap?</p>
+    <div class="bars" aria-label="Four reported package prices in US dollars">
+      <small>Included processor · Full package price (USD)</small>
+      {% for code, model, years, amount in offers %}
+      <div><span>{{ model }}</span>
+        <svg height="8" width="100%" aria-hidden="true"><rect width="{{ amount / offers[-1][3] * 100 }}%" height="8" rx="2"/></svg>
+        <b>{{ price(amount) }}</b></div>
+      {% endfor %}
+    </div>
+    <span class="feature-link">Compare the quotes <span aria-hidden="true">→</span></span>
+  </a>
+  <div class="picks">
+    <a href="{{ links.calculator }}">
+      <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="2"/><path d="M12 6v20M20 6v20M3 16h26"/></svg></span>
+      <div><span class="kicker">Interactive tool</span><h2>LED wall calculator</h2><p>Size the grid and check how many complete rows fit on a port.</p></div>
+    </a>
+    <a href="{{ links.vx }}">
+      <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="8" rx="2"/><rect x="3" y="18" width="26" height="8" rx="2"/><path d="M8 10h1m4 0h1m5 0h5M8 22h1m4 0h1m5 0h5"/></svg></span>
+      <div><span class="kicker">Controller comparison</span><h2>VX400 vs VX600 vs VX1000</h2><p>See when a change in pixel pitch rules out the smaller controller.</p></div>
+    </a>
+    <a href="{{ links.h2 }}">
+      <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 27V9l11-5v23M16 12l11-4v19M2 27h28M10 12v2m0 5v2m11-5v1m0 4v1"/></svg></span>
+      <div><span class="kicker">Singapore project</span><h2>An Absen wall and a NovaStar H2</h2><p>Which output cards belong in the quote? One chassis has three published limits.</p></div>
+    </a>
+  </div>
+</section>
+<div class="watch" id="news">
+  <section aria-labelledby="news-heading" class="stories">
+    <div class="section-head">
+      <h2 id="news-heading">Industry news</h2>
+      {% if news %}
+      <div class="segments" role="group" aria-label="Filter sources" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {% for kind in ['Manufacturer','Trade press'] if news|selectattr('kind','equalto',kind)|list %}
+        <button type="button" data-filter="{{ kind }}" aria-pressed="false">{{ kind }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <p class="fine">{{ 'Offline snapshot' if offline else 'Source index' }} · {{ edition }} Beijing time · Original headlines link to their publishers.</p>
+    {% if news %}
+    <ul class="news-list">
+      {% for item in news %}
+      <li data-kind="{{ item.kind }}">
+        <time datetime="{{ item.day }}">{{ item.day }}</time>
+        <div><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }} <span aria-hidden="true">↗</span></a>
+          <p>{{ item.publisher }} <span>·</span> {{ item.kind }}</p></div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="empty">No recent English reports in this edition. The guides above are still available.</p>
+    {% endif %}
+  </section>
+  <aside class="sidebar">
+    <section class="download">
+      <span class="kicker">English + 中文</span>
+      <h2>Ask both suppliers the same questions</h2>
+      <p>Request a parts list, wiring map, spare inventory and repair terms in writing.</p>
+      {{ checklist(root, offline) }}
+    </section>
+    <section>
+      <h2>How we report</h2>
+      <p>LEDHOT is an independent publication about LED display systems. Guides cite documents and separate examples from reported facts.</p>
+      <p>News links are selected automatically from English sources. Manufacturer claims and press coverage can share the same origin.</p>
+      <a href="{{ root }}en/feed.xml">Subscribe via RSS</a>
+    </section>
+  </aside>
+</div>
+{% endblock %}

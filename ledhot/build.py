@@ -22,6 +22,7 @@ from .topics import desks
 from .studio import render_studio
 from .catalog import evolve, write_catalog
 from .editor import editorial, load_notes, read_history, select
+from .guides import PAGES, page_links, render_guides
 from .sources import BJT, RETENTION, SOURCES, Report
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -282,7 +283,9 @@ def render(data: dict, out: Path) -> None:
         raise ValueError("An empty edition is not publishable")
     out.mkdir(parents=True, exist_ok=True)
     # Only copy explicit public assets. Never publish a checkout, logs or raw HTML.
-    files = ["app.js", "style.css", "pro.js", "pro.css", "atlas.js", "atlas.css", "logo.svg", "matrix.webp", "matrix-2.webp", "matrix-3.webp", "social.png"]
+    files = ["app.js", "style.css", "pro.js", "pro.css", "atlas.js", "atlas.css",
+             "logo.svg", "matrix.webp", "matrix-2.webp", "matrix-3.webp", "social.png",
+             "guides.css", "guides.js", "led-wall-rfq.txt"]
     hashes = {}
     for name in files:
         src = ASSETS / name
@@ -291,8 +294,10 @@ def render(data: dict, out: Path) -> None:
     template = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(),
                            undefined=StrictUndefined)
     template.policies["json.dumps_kwargs"] = dict(ensure_ascii=False, separators=(",", ":"))
-    document = template.get_template("index.html").render(data=data, hashes=hashes)
+    document = template.get_template("index.html").render(
+        data=data, hashes=hashes, guides=page_links(data["offline"]))
     (out / "index.html").write_text(document, encoding="utf-8")
+    render_guides(template, data, out, hashes)
     (out / "feed.xml").write_bytes(rss(data, daily=False))
     (out / "daily.xml").write_bytes(rss(data, daily=True))
     (out / "control.xml").write_bytes(rss(data, topic="control"))
@@ -315,6 +320,11 @@ def render(data: dict, out: Path) -> None:
     base = data["site"]
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = base
+    for page in PAGES.values():
+        node = ET.SubElement(sitemap, "url")
+        ET.SubElement(node, "loc").text = base + page.path
+        if page.reviewed:
+            ET.SubElement(node, "lastmod").text = page.reviewed
     (out / "sitemap.xml").write_bytes(ET.tostring(sitemap, encoding="utf-8", xml_declaration=True))
     render_studio(data, out / "column" / "index.html")
     (out / ".nojekyll").touch()

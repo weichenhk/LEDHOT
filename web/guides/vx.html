@@ -1,0 +1,33 @@
+{% extends "guides/base.html" %}
+{% block lead %}The standard VX400, VX600 and VX1000 have four, six and ten Ethernet outputs. For the same 5 × 3 m screen, changing only the cabinet resolution can move the job across two controller limits.{% endblock %}
+{% block body %}
+<h2>Start with the model suffix</h2>
+<p>Ask for a photo of the label or a line item with the full model. These numbers apply to the three standard models in the linked documents. A related model with a different suffix needs its own specification.</p>
+<div class="table-wrap">
+<table>
+  <caption>Maximum total loading capacity from NovaStar</caption>
+  <thead><tr><th>Model</th><th>Ethernet ports</th><th>Max. total pixels</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">VX400</th><td>4</td><td>2,600,000</td><td><a href="https://oss.novastar.tech/uploads/2025/06/VX400-All-in-One-Controller-User-Manual-V1.3.0.pdf#page=8">Manual 1.3.0</a></td></tr>
+    <tr><th scope="row">VX600</th><td>6</td><td>3,900,000</td><td><a href="https://oss.novastar.tech/uploads/2025/04/VX600-All-in-One-Controller-Specifications-V1.7.1.pdf#page=2">Spec 1.7.1</a></td></tr>
+    <tr><th scope="row">VX1000</th><td>10</td><td>6,500,000</td><td><a href="https://oss.novastar.tech/uploads/2025/06/VX1000-All-in-One-Controller-User-Manual-V1.5.0.pdf#page=8">Manual 1.5.0</a></td></tr>
+  </tbody>
+</table>
+</div>
+<h2>What changes on a 5 × 3 m wall?</h2>
+<p>Hold the grid at ten columns and six rows of 500 mm square cabinets. Compare three hypothetical pixel pitches using the native pixel counts from the drawings. Assume a single controller for this first pass.</p>
+<ol class="steps">
+  <li><strong>128 × 128 per cabinet, about P3.91.</strong> A 1,280 × 768 canvas needs 983,040 pixels. All three pass the total-count screen. A supplier proposing ten outputs should explain the routing, input or future expansion requirement.</li>
+  <li><strong>250 × 250 per cabinet, P2.00.</strong> At 2,500 × 1,500, the wall needs 3,750,000 pixels. That exceeds the VX400 limit. The VX600 has 150,000 pixels left on paper, before checking the route.</li>
+  <li><strong>256 × 256 per cabinet, about P1.95.</strong> The canvas becomes 2,560 × 1,536 or 3,932,160 pixels. Just six more pixels along each cabinet edge take the wall 32,160 pixels beyond the VX600 maximum. Only the VX1000 clears this particular check.</li>
+</ol>
+<p>A total pixel count cannot prove that your source can deliver a native input at the specified timing. Check the connector, input format and scaling requirements separately.</p>
+<div class="callout">
+  <h2>Will a spare output fit?</h2>
+  <p>In the 250 × 250 example, a hypothetical 650,000-pixel budget allows ten whole cabinets per output. Six active outputs are the lower bound. Reserving one of six for backup leaves only five, even though the total pixel count fits.</p>
+  <a class="button" href="{{ links.calculator }}?example=p2">Test the P2 example <span aria-hidden="true">→</span></a>
+</div>
+<h2>Ask which failure the supplier will demonstrate</h2>
+<p><a href="https://oss.novastar.tech/uploads/2024/12/V-Can-Video-Control-Software-User-Manual-V3.8.0.pdf#page=13">V-Can 3.8.0, section 3.1.1.5</a> lists the three VX models for input hot backup with matching connector types. In the documented scenario, restoring the original input while the backup still has a signal leaves the backup active.</p>
+<p>Ask the supplier to demonstrate input loss, then a failed data cable and a failed processor as separate scenarios. Get the active and spare equipment list and the actual port map for your frame rate and bit depth before signing off.</p>
+{% endblock %}

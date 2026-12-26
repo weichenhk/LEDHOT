@@ -56,6 +56,7 @@ nav a[aria-current]{color:var(--blue);font-weight:650}
 nav a[aria-current]:after{content:"";position:absolute;width:28px;height:3px;border-radius:3px;background:var(--accent);bottom:0;left:50%;transform:translateX(-50%)}
 .actions{margin-left:auto;gap:7px}
 .actions .tool{width:35px}
+.actions .english{color:var(--blue);font-size:13px;font-weight:700}
 #search{background:var(--pale);border:1px solid transparent;border-radius:10px;height:38px;width:clamp(206px,19vw,266px);margin-right:11px;padding:0 9px 0 3px;gap:0;transition:border .2s}
 #search .plain{color:var(--muted);width:32px}
 #search input{width:100%;height:100%;background:none;border:none;min-width:0;padding:0 4px;font-size:13px}
@@ -406,6 +407,7 @@ body:has(dialog[open]) #toast{display:none}
   .alert{font-size:12px}
 }
 @media(max-width:370px){
+  .site-header .actions .github{display:none}
   .shell{width:calc(100% - 20px)}
   .chips button{padding-inline:3px;font-size:13px}
   .filters{gap:5px}

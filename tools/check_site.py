@@ -12,6 +12,36 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 
+def verify_guides(read, site, public):
+    """Check the advertised pages without running their JS or following external links."""
+    sitemap = ET.fromstring(read("sitemap.xml"))
+    locations = [node.text for node in sitemap.findall(".//{*}loc")]
+    assert len(locations) == len(set(locations)), "Duplicate sitemap URL"
+    assert site in locations
+    paths = ["en/", "en/compare-led-wall-quotes/", "en/led-wall-calculator/",
+             "en/novastar-vx400-vx600-vx1000/", "en/absen-novastar-h2/", "guides/led-maintenance-cost/"]
+    titles = set()
+    for path in paths:
+        url = site + path
+        assert url in locations, url
+        guide = html.fromstring(read(path if public else path + "index.html").decode("utf-8"))
+        assert guide.get("lang") == ("en" if path.startswith("en/") else "zh-CN"), path
+        assert guide.xpath('//link[@rel="canonical"]/@href') == [url], path
+        assert len(guide.xpath("//main//h1")) == 1 and guide.xpath("//main//h2"), path
+        assert "noindex" not in guide.xpath('string(//meta[@name="robots"]/@content)').lower()
+        title = guide.findtext("head/title")
+        assert title and title not in titles, path
+        titles.add(title)
+    feed = ET.fromstring(read("en/feed.xml"))
+    assert feed.findtext("channel/language") == "en"
+    urls = {i.text for i in feed.findall("channel/item/link")}
+    assert all(site + path in urls for path in paths if path.startswith("en/") and path != "en/")
+    for name in ("guides.js", "guides.css", "led-wall-rfq.txt"):
+        content = read(name)
+        assert len(content) > 300 and b"<!doctype" not in content[:50].lower(), name
+    print("guides", len(titles), "English feed", len(urls))
+
+
 def verify(read, public=False):
     raw = read("index.html")
     doc = html.fromstring(raw.decode("utf-8"))
@@ -61,7 +91,7 @@ def verify(read, public=False):
     config = json.loads(studio.xpath("string(//script[@id='payload'])"))
     assert not config["drafts"] and not config["private"] and not config["workbook"] and not config["figures"]
     assert config["edition"] == api["updated"] and config["questions"]
-    ET.fromstring(read("sitemap.xml"))
+    verify_guides(read, api["site"], public)
     print(f"{api['updated']} · {len(reports)} reports, {len(ids)} stories, {len(api['briefs'])} editions")
     print("sources", {s["id"]: s["status"] for s in api["sources"]})
 

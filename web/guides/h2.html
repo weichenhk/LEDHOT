@@ -1,0 +1,45 @@
+{% extends "guides/base.html" %}
+{% from "guides/shared.html" import number, controls, checklist %}
+{% block lead %}“Absen wall with NovaStar H2” identifies the screen brand and the processor family. To check the actual package, ask which sending cards fill the chassis and who will restore the wall after a repair.{% endblock %}
+{% block body %}
+<h2>Three names on a Singapore project</h2>
+<p><a href="https://www.inavateapac.com/case-studies/article/pacific-international-lines-singapore">Inavate APAC’s report on Pacific International Lines</a> describes an Absen A27 series LED wall at 1.2 mm pitch with NovaStar H2 processing in the PIL Academy. PAVE System took the buyer to showrooms. The <a href="https://www.pave.com.sg/pacific-international-lines-betterworks">integrator’s page</a> reproduces that report, so the two pages count as one project source.</p>
+<dl class="roles">
+  <dt>Absen <span lang="zh-CN">艾比森</span></dt><dd>Display hardware. Request the full panel model, receiving card revision and available same-batch spares.</dd>
+  <dt>NovaStar <span lang="zh-CN">诺瓦星云</span></dt><dd>Video processing. Ask for a slot-by-slot bill of materials and a drawing of the signal path.</dd>
+  <dt>PAVE System</dt><dd>Local integrator on this project. Establish which company accepts commissioning and repair responsibilities on yours.</dd>
+</dl>
+<h2>One chassis, three published capacities</h2>
+<p>The <a href="https://oss.novastar.tech/uploads/2025/06/H2-Video-Wall-Splicer-Specifications-V1.15.0.pdf#page=24">H2 specification v1.15.0, PDF page 24</a> lists a maximum of four input cards and two output cards. The <a href="https://oss.novastar.tech/uploads/2024/09/H2-Video-Wall-Splicer-Specifications-V1.14.0.pdf#page=23">earlier v1.14.0 table</a> shows the same three loading limits.</p>
+<div class="table-wrap">
+  <table>
+    <caption>Maximum for the complete H2 under each listed configuration</caption>
+    <thead><tr><th>Sending card type</th><th>System maximum</th><th>For 24 million pixels</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">H_16xRJ45<wbr>+2xfiber</th><td>20.8 million</td><td>Short by 3.2 million</td></tr>
+      <tr><th scope="row">H_20xRJ45</th><td>26 million</td><td>2 million headroom</td></tr>
+      <tr><th scope="row">H_4xfiber</th><td>41.6 million</td><td>17.6 million headroom</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The 24-million-pixel wall is a hypothetical check. The Singapore report does not specify its full card list or exact pixel count. Do not add the rows, apply a system limit to each card, or assume a partially filled frame reaches that figure.</p>
+<section class="tool" data-calc="h2" hidden aria-labelledby="h2-check">
+  <h3 id="h2-check">Check your canvas against the three limits</h3>
+  <div class="fields">
+    {{ number('width','Width in pixels',6000,100000,1,1) }}
+    {{ number('height','Height in pixels',4000,100000,1,1) }}
+  </div>
+  <output aria-live="polite"></output>
+  {{ controls() }}
+</section>
+<h2>Get the answer in writing</h2>
+<p>Ask for the installed card count, active and reserved outputs, optical modules, cables and any separate converters. Specify the actual frame rate and input bit depth. A project reference cannot tell you whether your quoted configuration meets those conditions.</p>
+<div class="callout">
+  <h3>Send this to the supplier</h3>
+  <p>Please list all H2 cards by slot and quantity. Provide a port map for this wall at the agreed signal format. Mark the backup outputs and price any additional conversion hardware separately.</p>
+  <p lang="zh-CN">请按槽位列出 H2 实配板卡型号和数量，并按本屏约定的信号格式提供逐口连接图。请标明备份口，另列需要增购的转换设备及价格。</p>
+  {{ checklist(root, offline) }}
+</div>
+<h2>Who handles a failed module?</h2>
+<p>Absen describes a <a href="https://www.absen.com/support/rma/">return process through a designated service point</a>. Confirm the repair destination for your own purchase, who pays freight, and who keeps the configuration and calibration records. Require a named party to demonstrate recovery on the installed system.</p>
+{% endblock %}

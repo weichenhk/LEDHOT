@@ -1,0 +1,25 @@
+{# Public buyer example from the source linked on the quote page. Package totals in USD. #}
+{% set offers = [('A', 'VX400', 5, 10555), ('B', 'CMS260', 5, 11856),
+                 ('C', 'VX600', 2, 15629.50), ('D', 'VX1000', 2, 24070)] %}
+{% macro price(amount) -%}
+${{ "{:,.2f}".format(amount).removesuffix(".00") }}
+{%- endmacro %}
+
+{% macro number(name, label, default, max=100000000, min=0, step='0.01') -%}
+<label>{{ label }}
+  <input name="{{ name }}" type="number" inputmode="{{ 'numeric' if step == 1 else 'decimal' }}" min="{{ min }}" max="{{ max }}" step="{{ step }}" value="{{ default }}" required autocomplete="off">
+</label>
+{%- endmacro %}
+
+{% macro controls(chinese=false) -%}
+<div class="commands">
+  <button type="button" data-reset>{{ '恢复算例' if chinese else 'Reset example' }}</button>
+  <button type="button" data-print>{{ '打印或保存 PDF' if chinese else 'Print or save PDF' }}</button>
+</div>
+{%- endmacro %}
+
+{% macro checklist(root, offline) -%}
+<a class="button" href="{{ root }}led-wall-rfq.txt" {% if offline %}target="_blank" rel="noopener noreferrer"{% else %}download{% endif %}>
+  {{ 'Open checklist' if offline else 'Download checklist' }} <span aria-hidden="true">{{ '↗' if offline else '↓' }}</span>
+</a>
+{%- endmacro %}

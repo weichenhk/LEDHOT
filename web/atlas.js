@@ -342,7 +342,7 @@ function isLead(c) {
   return atlas().kinds.lead.includes(c.kind);
 }
 function writeFrom(id) {
-  return `<a href="column/?material=${encodeURIComponent(id)}" ${external}>带到写作台 ${icon("external",13)}</a>`;
+  return `<a href="${studioPath}?material=${encodeURIComponent(id)}" ${external}>带到写作台 ${icon("external",13)}</a>`;
 }
 function splitProducts(c) {
   if(!c.facets?.length)return "";

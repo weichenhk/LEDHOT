@@ -47,6 +47,7 @@ const escapeText = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
 const esc = escapeText;
 const safeLink = s => /^https:\/\/[a-z0-9.-]+\/[^\s\\]*$/i.test(s) ? esc(s) : "#";
 const external = 'target="_blank" rel="noopener noreferrer"';
+const studioPath = location.protocol === "file:" ? "column/index.html" : "column/";
 const button = (action,name,glyph,extra="") =>
   `<button class="tool" data-action="${action}" title="${name}" aria-label="${name}" ${extra}>${icon(glyph)}</button>`;
 const parseDay = day => new Date(day + "T00:00:00Z");
@@ -120,7 +121,9 @@ function pathFor(params) {
   for (const [key,val] of Object.entries(params)) {
     if (val && !(key === "view" && val === "control")) query.set(key,val);
   }
-  return query.size ? "?" + query : "./";
+  if (query.size) return "?" + query;
+  // A file: document cannot use pushState to change from the file to its directory.
+  return location.protocol === "file:" ? "index.html" : "./";
 }
 function navigate(patch, {fresh=false,scroll=false,replace=false}={}) {
   const next = { ...(fresh ? {} : state), story:"", ...patch };

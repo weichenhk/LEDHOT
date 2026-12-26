@@ -31,12 +31,12 @@
   <a class="skip" href="#main">跳到主要内容</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="./" data-view="control" aria-label="LEDHOT 首页">
+      <a class="brand" href="{{ 'index.html' if data.offline else './' }}" data-view="control" aria-label="LEDHOT 首页">
         <img width="32" height="32" src="logo.svg" alt="">
         <span>LED<span>HOT</span></span>
       </a>
       <nav aria-label="主导航">
-        <a data-view="control" href="./" aria-label="专业显控"><span>专业</span>显控</a>
+        <a data-view="control" href="{{ 'index.html' if data.offline else './' }}" aria-label="专业显控"><span>专业</span>显控</a>
         <a data-view="atlas" href="?view=atlas" aria-label="公司图谱"><span>公司</span>图谱</a>
         <a data-view="home" href="?view=home">全行业</a>
         <a data-view="topics" href="?view=topics">专题</a>
@@ -45,6 +45,7 @@
         <a data-view="saved" href="?view=saved">我的</a>
       </nav>
       <div class="actions">
+        <a class="tool english" href="{{ guides.home }}" lang="en" aria-label="English guides" title="English guides">EN</a>
         <form role="search" id="search" action="./" autocomplete="off">
           <button aria-label="搜索" class="plain" type="submit" data-icon="search"></button>
           <input name="q" type="search" placeholder="搜索公司、技术…" aria-label="搜索资讯、公司、技术" maxlength="100" enterkeyhint="search">
@@ -77,9 +78,11 @@
   <footer class="shell">
     <span>LEDHOT <b>·</b> 开源 LED 行业资讯</span>
     <div>
+      <a href="{{ guides.maintenance }}">维保报价试算</a>
+      <a href="{{ guides.home }}" lang="en">English guides</a>
       {% if data.survey %}<a href="{{ data.survey }}" target="_blank" rel="noopener noreferrer">读者选题</a>{% endif %}
       <a href="?view=sources" data-view="sources">收录规则</a>
-      <a href="column/" target="_blank" rel="noopener noreferrer">写作台</a><a data-go href="?view=catalog">版本跟踪</a><a href="feed.xml" data-action="rss">RSS</a>
+      <a href="column/{{ 'index.html' if data.offline else '' }}" target="_blank" rel="noopener noreferrer">写作台</a><a data-go href="?view=catalog">版本跟踪</a><a href="feed.xml" data-action="rss">RSS</a>
       <a href="api/v1.json" target="_blank" rel="noopener">JSON</a>
       <a href="{{ data.repo }}/issues/new/choose" target="_blank" rel="noopener noreferrer">反馈与纠错</a>
       <a href="{{ data.repo }}" target="_blank" rel="noopener noreferrer">GitHub</a>

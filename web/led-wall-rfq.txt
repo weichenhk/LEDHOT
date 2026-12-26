@@ -1,0 +1,58 @@
+﻿LEDHOT    |    LED wall request for quotation    |    LED 显示屏询价核对单
+
+Send the same requirements to each supplier. Return a dated revision with
+each line marked Included / Extra (price) / Excluded / Evidence pending.
+请按相同的项目要求提交有日期和版本号的报价，逐项注明已含、另计及价格、
+不含或待补资料。请勿在公开讨论区上传客户报价或项目敏感信息。
+
+Project reference / 项目代号  __________________
+Delivery point / 交货地点      __________________
+Currency / 币种                __________________
+Use and environment / 场景     __________________
+Required date / 要求交期       __________________
+Active image size / 有效尺寸   __________________
+Source format, frame rate, bit depth / 信号格式、帧率及位深  __________________
+Backup required / 主备要求     __________________
+
+01  Screen and cabinets / 屏体与箱体
+List the exact panel model, pitch, active cabinet dimensions, native pixels
+per cabinet, grid, receiving cards, driver ICs and permitted substitutions.
+请列屏体型号、间距、单箱有效尺寸和像素、行列数、接收卡、驱动芯片及可替代物料。
+Evidence / 资料  Cabinet drawing and parts list / 箱体图与物料清单
+
+02  Processor and wiring / 控制器与连接
+List the full processor model, hardware revision, installed cards by slot,
+software and firmware. Map the active and backup ports. Price optics and
+converters separately. Specify what happens when an input or cable fails.
+请列控制器完整型号、硬件版本、各槽位板卡、软件及固件，附工作口和备份口连接图。
+光模块与转换设备请单列，说明输入或线缆故障时的行为。
+Evidence / 资料  Port map and test record / 逐口图与测试记录
+
+03  Handover / 交接
+Identify who keeps the screen mapping, configuration and calibration data.
+Describe one receiver replacement and recovery test.
+请说明屏体映射、配屏参数和校正数据的保管方，给出一次换卡恢复的验收办法。
+Evidence / 资料  File manifest and recovery record / 交接文件清单和恢复记录
+
+04  Spares / 备件
+List quantities and batch references for spare modules, power supplies and
+receivers. Specify restocking lead time and end-of-life substitutes.
+请列备用模组、电源和接收卡的数量、批次、补货时限及停产替代方案。
+Evidence / 资料  Inventory and replenishment costs / 库存与补货报价
+
+05  Warranty / 保修
+Confirm the start date, exclusions, service location, labour, return freight,
+loan equipment, response time and turnaround.
+请注明起保日、除外责任、维修地点、人工与往返运费承担方、周转设备和响应修复时限。
+Evidence / 资料  Written service and return terms / 售后及返修条款
+
+06  Delivered price / 交付价格
+Identify packaging, shipping, customs and tax responsibilities, site work,
+commissioning, training, payment milestones and offer validity. Show both
+the delivered and installed totals. List all buyer-supplied items.
+请列明箱包、运输、清关和税费承担方、现场工作、调试培训、付款节点、报价有效期，
+分别给出到货和安装完成的总价，注明买方需自备的物料及服务。
+Evidence / 资料  Revised quote and exclusions / 修订报价与除外清单
+
+Keep unknown costs open until documented. This worksheet does not certify
+a design or a supplier. / 费用待确认时请保留待核。本清单不构成方案验收或厂商背书。

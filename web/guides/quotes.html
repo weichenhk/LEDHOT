@@ -1,0 +1,46 @@
+{% extends "guides/base.html" %}
+{% from "guides/shared.html" import number, controls, checklist, offers, price %}
+{% block lead %}Two offers for the same size wall include five years of cover. The cheaper one saves $1,301 upfront. Find out who pays for replacements and return freight before counting that saving.{% endblock %}
+{% block body %}
+<h2>What the buyer had to compare</h2>
+<p>A <a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1n6syr3/led_wall_brands/">buyer shared four offers</a> for a 5 × 3 m outdoor P3.91 LED wall. All four reportedly included a video processor, hanging bars and shipping. We have the buyer’s summary only. These historical figures are examples, in US dollars, with suppliers anonymised.</p>
+<div class="table-wrap">
+<table>
+  <caption>Reported packages, sorted by price</caption>
+  <thead><tr><th>Offer</th><th>Model</th><th>Warranty</th><th>Package</th></tr></thead>
+  <tbody>
+    {% for code, model, years, amount in offers %}
+    <tr><th scope="row">{{ code }}</th><td>{{ model }}</td><td>{{ years }} years</td><td>{{ price(amount) }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<p>The biggest spread is $13,515. A more useful comparison starts with A and B. For the same job, location and support period, A loses its price advantage if the necessary extras on A exceed the extras on B by more than <strong>$1,301</strong>.</p>
+<h2>What would reverse the decision?</h2>
+<p>Suppose A needs $2,100 in spares and delivery charges, and B needs $400. The totals become $12,655 and $12,256. B now costs $399 less. The extras are invented for this example. The post does not say these items were missing.</p>
+<section class="tool" data-calc="quotes" hidden aria-labelledby="comparison">
+  <h3 id="comparison">Compare two offers in USD</h3>
+  <p>Use the same scope. Enter zero only for a confirmed zero cost. Figures stay in this tab.</p>
+  <div class="fields">
+    {{ number('baseA','Offer A · price',offers[0][3]) }}
+    {{ number('baseB','Offer B · price',offers[1][3]) }}
+    {{ number('extraA','A · necessary extras',2100) }}
+    {{ number('extraB','B · necessary extras',400) }}
+  </div>
+  <output aria-live="polite"></output>
+  {{ controls() }}
+</section>
+<h2>Find the missing line items</h2>
+<ol class="steps">
+  <li><strong>Fix the actual screen size.</strong> Ask for dimensions, the cabinet grid and native resolution. A 500 mm square cabinet with 128 × 128 pixels gives a 10 × 6 grid and 983,040 pixels in this example. Check <a href="{{ links.calculator }}">your own cabinet layout</a> instead of calculating from a rounded pitch label.</li>
+  <li><strong>Request actual model numbers.</strong> Get the receiver revision, processing unit, sending cards, planned frame rate and bit depth in writing. The three <a href="{{ links.vx }}">standard VX controllers</a> clear the example’s raw pixel count. That alone cannot explain the price difference.</li>
+  <li><strong>Check how the crew operates it.</strong> If B is a NovaStar CMS260 controlled by a Mac, <a href="https://oss.novastar.tech/uploads/2024/12/V-Can-Video-Control-Software-User-Manual-V3.8.0.pdf#page=5">V-Can 3.8.0, section 2.2</a> flags direct Ethernet control on macOS as unsupported. Ask for a demonstration with the shipping software. This limitation concerns control, not the video input.</li>
+  <li><strong>Trace one failure.</strong> If a module fails on Friday, where does it go on Monday? Who pays freight and labour? A warehouse address does not establish a local repair service. Ask for a return procedure, turnaround time and the quantity of same-batch spares.</li>
+</ol>
+<div class="callout">
+  <h2>Request comparable offers</h2>
+  <p>Send the same requirements to both suppliers. Ask each to mark items as included, priced separately, excluded or awaiting evidence.</p>
+  {{ checklist(root, offline) }}
+</div>
+<p>Keep unpriced items open. Reject a package that fails a mandatory requirement before comparing cost. For a live installation, arrange a separate qualified review of the structure, electrical design and site conditions.</p>
+{% endblock %}
