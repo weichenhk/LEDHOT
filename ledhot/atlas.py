@@ -170,6 +170,47 @@ def filing_period(title):
     return f"{match[1]}-{end}"
 
 
+# Require a recognizable product family as well as a version. "1.2.3" alone
+# can refer to hundreds of incompatible packages, including on the same site.
+FAMILY_VERSION = re.compile(
+    r"(kommander(?:云控(?:助手)?|t\d+|z\d+|360)|kystarpe|凯视达控制系统软件|ledsetting|"
+    r"novalct|vmp|hdsetpro|hdset|hdplayer|灵石可视化控制平台)"
+    r"(?:播控软件|软件|版本)?[（(]?v?(\d+(?:\.\d+){1,5})(?![.\d])",re.I)
+
+
+def version_keys(text):
+    value = unicodedata.normalize("NFKC", text).lower()
+    value = re.sub(r"[\s_—-]", "", value)
+    return {(family.removesuffix("助手"),version) for family,version in FAMILY_VERSION.findall(value)}
+
+
+def earlier_versions(edition, co, snapshot):
+    """Point to earlier references without asserting equal binaries, branches or compatibility."""
+    match = []
+    evidence = sorted(edition["events"]+edition["archive"], key=lambda e:e["day"])
+    for name in snapshot["names"]:
+        keys=version_keys(name)
+        if not keys:
+            continue
+        for event in evidence:
+            if co not in (event.get("control") or {}).get("companies",[]):
+                continue
+            for item in event["reports"]:
+                if item.get("day",event["day"]) >= snapshot["day"]:
+                    continue
+                overlap = version_keys(item["title"]) & keys
+                if overlap:
+                    _, number = sorted(overlap)[0]
+                    match.append(dict(name=name,version=number,title=event["title"],
+                                      story=event["id"],day=item.get("day",event["day"]),url=item["url"]))
+                    break
+            else:
+                continue
+            break
+    return match
+
+
+
 def attach(edition):
     atlas = load_atlas()
     companies = atlas["companies"]
@@ -218,7 +259,8 @@ def attach(edition):
             key = sha256((c["id"] + change["day"] + names).encode()).hexdigest()[:16]
             leads.append(dict(company=co, bucket="product", story=None, id="list-" + key, title=f"{c['name']} · {names}",
                               day=change["day"], kind="目录变化", clock="首次观察日",
-                              lines=locate(companies[co], names), url=c["url"]))
+                              lines=locate(companies[co], names), url=c["url"],
+                              priorVersions=earlier_versions(edition,co,change)))
     for company in companies.values():
         for b in company["branches"]:
             b.pop("patterns")

@@ -216,13 +216,21 @@
     "clock": "下载页日期",
     "title": "凯视达列出 Kommander 云控助手 2.13.426",
     "prior": "Kommander 现场播放与远程控制的职责不同。",
-    "delta": "云控助手 2.13.426 条目列出可用机型。",
-    "impact": "表明云端工具有独立版本节奏，不等于播放器内核也同步升级。",
+    "delta": "凯视达软件表以 12 月 15 日标注云控助手 2.13.426。12 月 26 日，泊湾的 Kommander 目录又出现同一版号，条目写有多语言支持。",
+    "impact": "同一产品线在两个入口出现相同版本号。后者是网站观察时间，不能算成又发布了一次，也没有确认两个安装包完全相同。",
     "check": "确认多台异构设备同时接入时的支持边界与断网行为。",
     "evidence": [
       {
         "label": "原始资料",
         "url": "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander%E4%BA%91%E6%8E%A7%E5%8A%A9%E6%89%8B%EF%BC%882.13.426%EF%BC%89%EF%BC%8C%E6%94%AF%E6%8C%81Z3%2FZ4%2FF2%2FKS920Plus%2FKS9X8%2FKS9000%2FKS9800%2FKE"
+      },
+      {
+        "label": "Kommander 下载页",
+        "url": "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html"
+      },
+      {
+        "label": "同日后续目录快照",
+        "url": "https://github.com/weichenhk/LEDHOT/blob/a1505b371617bc8692703c92010bf6f5718982d7/catalog.json#L532-L540"
       }
     ]
   },
@@ -936,8 +944,8 @@
     "day": "2026-12-15",
     "clock": "下载页日期",
     "prior": "凯视达旗下湖南泊湾负责 Kommander 播控。与 LED 接收卡控制软件分属不同产品线。",
-    "delta": "T0、T1、T3 在同一下载表中各有 7.0.105 国事版和 8.2.149 条目。",
-    "impact": "六个下载项对应三种设备和两条分支，不能推断存在六次独立升级，更不能仅凭版本大小跨分支安装。",
+    "delta": "初次记录到 T0、T1、T3 各有 7.0.105 国事版和 8.2.149，均标注 12 月 15 日。12 月 26 日稍后复查，T0 国事版不在当时展示的列表里。",
+    "impact": "六项对应三种机型和两条分支。当前列表暂未看到某一包，也不能据此推定厂商已经停止维护。",
     "check": "对照机型、安装分支、授权类型和现场工程格式，取得具体发行说明。",
     "evidence": [
       {
@@ -947,6 +955,14 @@
       {
         "label": "湖南泊湾与凯视达",
         "url": "https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html"
+      },
+      {
+        "label": "12 月 26 日较早的目录快照",
+        "url": "https://github.com/weichenhk/LEDHOT/blob/99593006673f1c276d6f76b2887ea0557d5e85dc/catalog.json#L525-L530"
+      },
+      {
+        "label": "同日后续目录快照",
+        "url": "https://github.com/weichenhk/LEDHOT/blob/a1505b371617bc8692703c92010bf6f5718982d7/catalog.json#L532-L540"
       }
     ]
   },

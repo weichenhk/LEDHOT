@@ -2825,10 +2825,14 @@
           "lines": [
             "media"
           ],
-          "title": "T 系列同列国事版与 8.2 分支",
+          "title": "T 系列曾并列国事版与 8.2 分支，当前下载表会变化",
           "evidence": [
             {
-              "label": "品牌下载表",
+              "label": "12 月 26 日较早的目录快照",
+              "url": "https://github.com/weichenhk/LEDHOT/blob/99593006673f1c276d6f76b2887ea0557d5e85dc/catalog.json#L525-L530"
+            },
+            {
+              "label": "Kommander 下载页",
               "url": "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html"
             }
           ],

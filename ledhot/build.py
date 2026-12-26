@@ -173,6 +173,10 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
         ET.SubElement(node, "description").text = content
         return node
 
+    def observed_before(lead):
+        return "".join(f" 另在 {e['day']} 的资料中见到相同产品线与版本号 {e['version']}。"
+                       f"尚未核实是否为同一安装包。{e['url']}" for e in lead.get("priorVersions",[])[:3])
+
     if topic == "versions" or company or topic == "control":
         # Catalogue changes use the observation date and a distinct GUID.
         # An initial baseline must never generate "new release" notifications.
@@ -183,8 +187,10 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
             key = sha256((c["id"] + x["day"] + names).encode()).hexdigest()[:16]
             group = data["control"]["brands"][c["company"]]
             label = f"{group} · {c['name']} · 目录新增记录"
+            prior = next((lead for lead in data.get("atlas",{}).get("leads",[])
+                          if lead["id"]=="list-"+key),{})
             node = item(label, c["url"], base + "catalog/" + key,
-                        f"首次观察到以下名称，尚未确认发布日期。{names}", x["day"], "")
+                        f"首次观察到以下名称，尚未确认发布日期。{names}"+observed_before(prior), x["day"], "")
             ET.SubElement(node, "category").text = "目录变化"
     if topic == "rivals":
         atlas = data["atlas"]
@@ -208,7 +214,7 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
                     pending.add(c["story"])
                     companies = events[c["story"]]["control"]["companies"]
                     name = "、".join(atlas["companies"][co]["name"] for co in companies if co in atlas["rivals"])
-                info.append("自动收录的线索，尚未确认变更内容或首发日期。")
+                info.append("自动收录的线索，尚未确认变更内容或首发日期。"+observed_before(c))
                 link = c["url"]
             entry = base + "?view=atlas&mode=timeline&pick=" + c["id"]
             info.append(entry)

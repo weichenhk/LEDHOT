@@ -69,6 +69,10 @@
 
 [坐席和上墙的对照工具](https://weichenhk.github.io/LEDHOT/?view=topics&desk=av)把三份公开资料映射到五项任务，保留各产品的原文入口。可勾选实际需要的动作，下载 Markdown 核对单。工具不提交项目数据，也不以功能条数给厂商排名。
 
+## 目录变化能说明什么
+
+一条真实记录是 Kommander 云控 2.13.426。凯视达下载表的标注日为 12 月 15 日。[12 月 26 日较早的独立站目录](https://github.com/weichenhk/LEDHOT/blob/99593006673f1c276d6f76b2887ea0557d5e85dc/catalog.json#L524-L532)与[随后记录](https://github.com/weichenhk/LEDHOT/blob/a1505b371617bc8692703c92010bf6f5718982d7/catalog.json#L532-L540)出现了差异。后一次列表多出云控的同版号，T0 国事版当时没有显示。页面记录首次观察时间，同时提示同一公司、同一产品线的同版号早已出现。不能据此证明两处安装包完全相同，也不能由某项暂时消失推断已停售。
+
 ## 怎样贡献
 
 在 [profiles.json](../data/atlas/profiles.json) 中维护公司、代表产品、历史节点和关键词，在 [reports.json](../data/atlas/reports.json) 维护发行主体、期间、页码、原件哈希和收入原表，在 [relationships.json](../data/atlas/relationships.json) 核对品牌、子公司和合作主体，在 [changes.json](../data/atlas/changes.json) 写出原状、变化、影响、尚待核实的问题和来源。优先提供厂商、交易所或原始报告的公开 HTTPS 地址。不要提交客户工程、公众号登录参数、订阅读者数据、完整报告或私有稿件。

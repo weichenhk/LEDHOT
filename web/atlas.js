@@ -363,13 +363,18 @@ function uniqueLeads(rows) {
   }
   return out;
 }
+function versionClues(lead){
+  return (lead?.priorVersions||[]).map(x=>`<span class="at-version-twin">
+    同版号早有记录 · ${esc(x.day)}　<a data-story="${esc(x.story)}" href="${esc(storyUrl(x.story))}">${esc(x.title)}</a>
+    <small>同一产品线的 ${esc(x.version)} 已出现，不能断定为同一安装包或又一次发布。</small></span>`).join("");
+}
 function changeCard(c,expanded=false) {
   const lead=isLead(c), filing=citedReport(c);
   const story=c.story&&stories.get(c.story);
   const path=c.lines.map(id=>coEntry(c.company,id,esc(branchOf(c.company,id).title))).join("");
   const note=c.kind==="目录变化"?"与上次成功采集的目录相比，新增了这些名称。尚未核实上市时间、适配范围和变动原因。":
     c.periodEnd?"发现定期报告标题，等待核对 PDF 原文与财务口径。":"自动收录的报道。业务归属由标题匹配，尚未核对变化性质。";
-  const review=lead?`<p class="at-tip">${note}</p>${outLink(c.url,"打开来源","at-more")}`:
+  const review=lead?`<p class="at-tip">${note}</p>${versionClues(c)}${outLink(c.url,"打开来源","at-more")}`:
     `<dl class="at-facts">${c.prior?`<dt>此前</dt><dd>${esc(c.prior)}</dd>`:""}
       <dt>${c.kind==="定期报告"?"报告要点":"变化"}</dt><dd>${esc(c.delta)}</dd>
       <dt>编辑判断</dt><dd>${esc(c.impact)}</dd>
@@ -436,6 +441,7 @@ function groupBrief(){
       const name=[candidate,...(candidate.also||[])].map(x=>atlasName(x.company)).join("、");
       const title=candidate.title.replace(/[\r\n<>[\]*_]/g," ").slice(0,215);
       head.push("",name+" · "+candidate.day+" "+candidate.clock+"　"+title,candidate.url);
+      for(const p of candidate.priorVersions||[])head.push("同产品线的 "+p.version+" 在 "+p.day+" 已有记录，不能推定为再次发布。",p.url);
     }
   }
   head.push("","查完整时间线　"+data.site+pathFor({...state,story:"",pick:""}));

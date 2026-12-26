@@ -439,3 +439,6 @@
 .at-brief p{font-size:14px;color:var(--muted);line-height:1.7;margin:9px 0 12px}
 .at-brief textarea{display:block;width:100%;height:min(410px,49vh);resize:vertical;border:1px solid var(--border);background:var(--pale);padding:15px;border-radius:12px;font-family:inherit;overflow-wrap:anywhere;line-height:1.7;font-size:14px;color:var(--text);margin-bottom:17px}
 .at-links .at-brief-btn{background:var(--blue-lite);color:var(--blue);border-radius:8px;padding:6px 10px;font-size:13px}
+.at-version-twin{display:block;padding:10px 13px;background:var(--blue-lite);font-size:14px;border-radius:9px;margin:8px 0;color:var(--text)}
+.at-version-twin a{color:var(--blue)}
+.at-version-twin small{display:block;color:var(--muted);font-size:13px;margin-top:5px}

@@ -244,7 +244,8 @@ function catalogPage() {
     <p class="hint">只对比厂商公开页面。首次采集建立基线，之后新出现的名称列为目录变化。旧版本重新上架、改名也可能触发，日期不代表首发。</p>
     ${companyLinks("catalog")}
     <div class="panel catalogue-log"><div class="section-bar"><h3>近 45 天新出现的条目</h3><button class="text-button" data-rss-file="versions.xml">${icon("rss",16)} 复制 RSS</button></div>
-      ${changes.length?changes.map(x=>`<p>${esc(x.day)} · ${esc(brandName(x.company))} · ${esc(x.name)} · ${esc(x.names.join("、"))}</p>`).join(""):
+      ${changes.length?changes.map(x=>`<p>${esc(x.day)} · ${esc(brandName(x.company))} · ${esc(x.name)} · ${esc(x.names.join("、"))}
+        ${versionClues(atlas().leads.find(c=>c.url===x.url&&c.day===x.day&&c.kind==="目录变化"))}</p>`).join(""):
         '<p>还没有检测到新增条目。以下是目前可核对的目录。</p>'}</div>
     ${["软件版本","固件目录","产品目录"].map(kind=>{
       const rows=filtered.filter(x=>x.kind===kind);

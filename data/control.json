@@ -239,13 +239,23 @@
       "https://www.kystar.com.cn/Down/82.html#:~:text=Kommander%E4%BA%91%E6%8E%A7%E5%8A%A9%E6%89%8B%EF%BC%882.13.426%EF%BC%89%EF%BC%8C%E6%94%AF%E6%8C%81Z3%2FZ4%2FF2%2FKS920Plus%2FKS9X8%2FKS9000%2FKS9800%2FKE"
     ],
     "title": "凯视达列出 Kommander 云控助手 2.13.426",
-    "summary": "版本条目列出多个适用型号。旧设备是否可用，需按官网支持列表核对。",
+    "summary": "凯视达列出了可用机型。12 月 26 日观察到 Kommander 独立站同样列出 2.13.426，不能按两个渠道统计成两次升级。",
     "category": "新品发布",
     "control": {
       "signal": "新品与升级",
       "stage": "下载页更新",
       "angles": {}
-    }
+    },
+    "references": [
+      [
+        "Kommander 下载页",
+        "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html"
+      ],
+      [
+        "同日后续目录快照",
+        "https://github.com/weichenhk/LEDHOT/blob/a1505b371617bc8692703c92010bf6f5718982d7/catalog.json#L532-L540"
+      ]
+    ]
   },
   {
     "id": "kommander-win7",
@@ -861,7 +871,7 @@
       "https://www.kommander.com.cn/news/downlist/pid/5/cid/15.html#:~:text=Kommander%20T3_V8.2.149"
     ],
     "title": "凯视达旗下 Kommander 列出 T0、T1、T3 的两条版本分支",
-    "summary": "泊湾下载表将 T0、T1、T3 的 7.0.105 国事版与 8.2.149 分列。日期为表中更新时间，同一组变更合并阅读。",
+    "summary": "12 月 15 日标注的下载表曾对三种机型分别列出两个版本分支。后一次记录未见 T0 的国事版，需以当前支持表为准。",
     "category": "产业动态",
     "control": {
       "signal": "新品与升级",
@@ -872,6 +882,14 @@
       }
     },
     "references": [
+      [
+        "12 月 26 日较早的目录快照",
+        "https://github.com/weichenhk/LEDHOT/blob/99593006673f1c276d6f76b2887ea0557d5e85dc/catalog.json#L525-L530"
+      ],
+      [
+        "同日后续目录快照",
+        "https://github.com/weichenhk/LEDHOT/blob/a1505b371617bc8692703c92010bf6f5718982d7/catalog.json#L532-L540"
+      ],
       [
         "品牌归属",
         "https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html"

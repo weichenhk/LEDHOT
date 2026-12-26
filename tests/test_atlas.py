@@ -107,6 +107,19 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(changes[0]["bucket"],"product")
         self.assertEqual(changes[0]["kind"],"报道待核")
 
+    def test_same_version_is_a_clue_only_with_matching_company_and_family(self):
+        def index(name):
+            event=sample("one","kystar","凯视达下载中心 · Kommander云控助手（2.13.426）",day="2026-12-15")
+            event["reports"][0].update(day=event["day"],title=event["title"])
+            channel=dict(id="kommander-t",company="kystar",name="播控",url="https://example.org/list",
+                         changes=[dict(day="2026-12-26",names=[name])])
+            info=attach(edition(event,catalogs=[channel]))
+            return next(c for c in info["leads"] if c["kind"]=="目录变化")["priorVersions"]
+        self.assertEqual(index("Kommander云控_ V2.13.426")[0]["day"],"2026-12-15")
+        self.assertFalse(index("Kommander Z1 V2.13.426"))
+        self.assertFalse(index("Kommander云控 V2.13.4261"))
+        self.assertFalse(index("某软件 2.13.426"))
+
     def test_catalogue_observation_keeps_its_date_type(self):
         common = dict(company="novastar", name="VMP", url="https://example.org/menu")
         a = attach(edition(catalogs=[
