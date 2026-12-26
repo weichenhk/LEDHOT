@@ -2,8 +2,8 @@
 {% from "guides/shared.html" import number, controls %}
 {% block lead %}Enter a rectangular grid of identical cabinets. Get physical dimensions, active area, native resolution and the minimum data ports for three ways of grouping cabinets.{% endblock %}
 {% block body %}
-<section class="tool" data-calc="wall" hidden aria-labelledby="wall-title">
-  <h2 id="wall-title">Build a cabinet grid</h2>
+<section class="tool" data-calc="wall" data-summary hidden aria-labelledby="wall-title">
+  <h2 id="wall-title">Cabinet grid and port estimates</h2>
   <p>Use one cabinet’s active dimensions and pixel counts. The starting budget is a VX400 quick-configuration example. Replace it with the value verified for your signal and hardware.</p>
   <div class="fields">
     {{ number('cols','Columns',10,500,1,1) }}
@@ -13,7 +13,7 @@
     {{ number('width','Cabinet width (mm)',500,10000,1) }}
     {{ number('height','Cabinet height (mm)',500,10000,1) }}
     {{ number('budget','Pixels per port',650000,100000000,1,1) }}
-    <button type="button" data-example="wall">Try 11 × 7 cabinets</button>
+    <button type="button" data-example="wall">Try 11 × 7 <small>Replaces all inputs</small></button>
   </div>
   <div class="grid-result">
     <svg class="screen" role="img" aria-label="Cabinet layout" viewBox="0 0 300 180" preserveAspectRatio="xMidYMid meet">
@@ -25,8 +25,11 @@
     <output aria-live="polite"></output>
   </div>
   {{ controls() }}
+  <p class="print-note">LEDHOT · Port counts are minimums for active outputs. Check controller limits, signal settings, cable routes and backup ports separately.</p>
 </section>
 <noscript><p class="callout">Enable JavaScript to edit the grid, or use the worked examples below.</p></noscript>
+<h2>Will the grid match a 3,840 × 2,160 image?</h2>
+<p>An exact native match requires whole cabinets on both axes. With 250 × 250 pixels per cabinet, 3,840 ÷ 250 = 15.36 columns and 2,160 ÷ 250 = 8.64 rows. Round up to <strong>16 × 9 cabinets</strong> to cover the image. The resulting 4,000 × 2,250 canvas has 160 extra pixels across and 90 extra pixels down.</p>
 <h2>Why 650,000 pixels per port can still leave a row out</h2>
 <p>In the <a href="https://oss.novastar.tech/uploads/2025/06/VX400-All-in-One-Controller-User-Manual-V1.3.0.pdf#page=16">NovaStar VX400 manual v1.3.0, Quick Configuration</a>, the first port may handle up to 650,000 pixels. That workflow also specifies matching cabinets, a connection order and counts in multiples of a whole row or column. Use the actual limits for your controller, bit depth and frame rate.</p>
 <p>For a 500 × 500 mm cabinet with 128 × 128 pixels, one cabinet uses 16,384 pixels. Divide 650,000 by 16,384 and round down. At most 39 whole cabinets fit within this pixel budget.</p>
