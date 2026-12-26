@@ -1,5 +1,5 @@
 {% extends "guides/base.html" %}
-{% from "guides/shared.html" import number, controls, checklist, offers, price %}
+{% from "guides/shared.html" import number, checklist, offers, price %}
 {% block lead %}Two offers for the same size wall include five years of cover. The cheaper one saves $1,301 upfront. Find out who pays for replacements and return freight before counting that saving.{% endblock %}
 {% block body %}
 <h2>What the buyer had to compare</h2>
@@ -16,20 +16,46 @@
 </table>
 </div>
 <p>The biggest spread is $13,515. A more useful comparison starts with A and B. For the same job, location and support period, A loses its price advantage if the necessary extras on A exceed the extras on B by more than <strong>$1,301</strong>.</p>
-<h2>What would reverse the decision?</h2>
-<p>Suppose A needs $2,100 in spares and delivery charges, and B needs $400. The totals become $12,655 and $12,256. B now costs $399 less. The extras are invented for this example. The post does not say these items were missing.</p>
-<section class="tool" data-calc="quotes" hidden aria-labelledby="comparison">
-  <h3 id="comparison">Compare two offers in USD</h3>
-  <p>Use the same scope. Enter zero only for a confirmed zero cost. Figures stay in this tab.</p>
-  <div class="fields">
-    {{ number('baseA','Offer A · price',offers[0][3]) }}
-    {{ number('baseB','Offer B · price',offers[1][3]) }}
-    {{ number('extraA','A · necessary extras',2100) }}
-    {{ number('extraB','B · necessary extras',400) }}
+<section class="tool" data-calc="quotes" data-summary hidden aria-labelledby="comparison">
+  <h2 id="comparison">Compare two offers in USD</h2>
+  <div class="quote-views" role="group" aria-label="Amounts to compare">
+    <button type="button" aria-pressed="true" aria-controls="my-quotes">My quotes</button>
+    <button type="button" aria-pressed="false" aria-controls="worked-example">Worked example</button>
   </div>
-  <output aria-live="polite"></output>
-  {{ controls() }}
+  <div id="my-quotes">
+    <h3 class="print-note">My quotes</h3>
+    <p id="quote-help">Use the same scope for both offers. Leave unknown costs blank. Enter <strong>0</strong> only for a confirmed zero cost.</p>
+    <div class="fields" role="group" aria-describedby="quote-help" aria-label="My offers in USD">
+      {{ number('baseA','Offer A price','') }}
+      {{ number('baseB','Offer B price','') }}
+      {{ number('extraA','Offer A extras','') }}
+      {{ number('extraB','Offer B extras','') }}
+    </div>
+    <p class="fine">Your entries stay on this page. Save a PDF before leaving or reloading.</p>
+  </div>
+  <div id="worked-example" hidden>
+    <p><strong>Worked example.</strong> These are the buyer’s prices with hypothetical charges for spares and delivery.</p>
+    <table>
+      <thead><tr><th>Offer</th><th>Price</th><th>Extras</th></tr></thead>
+      <tbody>
+        {% for code, model, years, amount in offers[:2] %}
+        {% set extras = 2100 if code == 'A' else 400 %}
+        <tr><th scope="row">{{ code }}</th>
+          <td><data data-field="base{{ code }}" value="{{ amount }}">{{ price(amount) }}</data></td>
+          <td><data data-field="extra{{ code }}" value="{{ extras }}">{{ price(extras) }}</data></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <output aria-live="polite" aria-atomic="true"></output>
+  <div class="commands">
+    <button type="button" data-reset>Clear all amounts</button>
+    <button type="button" data-print disabled>Print or save PDF</button>
+  </div>
+  <p class="print-note">LEDHOT · Each total covers the price and extras entered for that offer. Check that both offers cover the same work, delivery and support period.</p>
 </section>
+<noscript><p><strong>Worked example.</strong> Suppose spares and delivery add $2,100 to A and $400 to B. A would total $12,655 and B would total $12,256. In this example, B costs $399 less.</p></noscript>
 <h2>Find the missing line items</h2>
 <ol class="steps">
   <li><strong>Fix the actual screen size.</strong> Ask for dimensions, the cabinet grid and native resolution. A 500 mm square cabinet with 128 × 128 pixels gives a 10 × 6 grid and 983,040 pixels in this example. Check <a href="{{ links.calculator }}">your own cabinet layout</a> instead of calculating from a rounded pitch label.</li>
