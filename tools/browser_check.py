@@ -31,6 +31,28 @@ def exercise_atlas(page, width, shots):
 
     el("nav [data-view=atlas]").click()
     expect(el(".at-grid thead th")).to_have_count(6)
+    el(".at-editor summary").click()
+    el("#at-anchor").select_option("novastar")
+    expect(el("[data-rival][value=novastar]")).not_to_be_enabled()
+    for name in ("digibird", "tricolor"):
+        el(f"[data-rival][value={name}]").check()
+    for name in ("colorlight", "huidu", "kystar"):
+        el(f"[data-rival][value={name}]").uncheck()
+    el("[data-compare-set]").click()
+    expect(el(".at-grid thead th")).to_have_count(4)
+    expect(el(".at-grid thead th").nth(1)).to_contain_text("诺瓦")
+    expect(el(".at-grid thead th").nth(3)).to_contain_text("淳中")
+    with page.expect_download() as feed:
+        el("[data-group-opml]").click()
+    outlines=feed.value.path().read_text("utf8")
+    assert "digibird.xml" in outlines and "tricolor.xml" in outlines
+    assert "novastar.xml" not in outlines
+    el(".at-tabs a[href*='mode=timeline']").click()
+    expect(el(".at-stream h3").first).to_contain_text("小鸟科技、淳中科技")
+    page.reload()
+    expect(el(".at-stream h3").first).to_contain_text("小鸟科技、淳中科技")
+    fit()
+    el("nav [data-view=atlas]").click()
     expect(el(".at-comparison")).to_contain_text("小鸟科技")
     if el(".at-health").count():
         el(".at-health summary").click()

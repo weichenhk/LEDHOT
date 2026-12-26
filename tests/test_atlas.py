@@ -88,6 +88,11 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(a["leads"][1]["lines"], [])
         self.assertTrue(all(x["kind"] == "报道待核" for x in a["leads"]))
 
+    def test_new_products_in_filter_remain_unverified(self):
+        changes = attach(edition(sample("fresh","huidu","厂商发布新款接收卡")))["leads"]
+        self.assertEqual(changes[0]["bucket"],"product")
+        self.assertEqual(changes[0]["kind"],"报道待核")
+
     def test_catalogue_observation_keeps_its_date_type(self):
         common = dict(company="novastar", name="VMP", url="https://example.org/menu")
         a = attach(edition(catalogs=[
@@ -96,6 +101,7 @@ class AtlasTest(unittest.TestCase):
                  changes=[{"day": "2026-12-23", "names": ["VMP V1.1.1"]}])]))
         self.assertEqual(len(a["leads"]), 1)
         self.assertEqual(a["leads"][0]["clock"], "首次观察日")
+        self.assertEqual(a["leads"][0]["bucket"], "product")
         self.assertEqual(a["leads"][0]["lines"], ["card"])
 
     def test_prior_period_and_conflicting_basis(self):

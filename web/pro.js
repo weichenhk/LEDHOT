@@ -419,8 +419,8 @@ function feedOptions(){
       <button class="soft" data-copy-rss>${icon("copy",16)}复制</button></div>
     <div class="rss-custom">${esc(data.site)}control.xml</div>`;
 }
-function opml(){
-  const items=follows.filter(portableFeed).map(f=>`<outline type="rss" text="${esc(followName(f))}" xmlUrl="${esc(data.site+portableFeed(f))}"/>`);
+function opml(list=follows){
+  const items=list.filter(portableFeed).map(f=>`<outline type="rss" text="${esc(followName(f))}" xmlUrl="${esc(data.site+portableFeed(f))}"/>`);
   return `<?xml version="1.0" encoding="utf-8"?><opml version="2.0"><head><title>LEDHOT</title></head><body>${items.join("")}</body></opml>`;
 }
 function minePage(){
@@ -440,6 +440,8 @@ function minePage(){
     (f.type==="q" && normalized(x.names.join(" ")).includes(normalized(f.id))))).map(x=>({c,x})));
   return controls+`<div class="columns"><section class="feed panel" id="feed">
     <div class="section-bar"><h2>关注动态</h2>${follows.some(portableFeed)?'<button class="soft" data-opml>导出 OPML</button>':""}</div>
+    ${viewerCompanies().length?`<div class="quick-links">${atlasLink("timeline","关注公司的变化时间线",{vs:viewerCompanies().join(",")})}
+       ${atlasLink("history","关注公司的业务沿革",{vs:viewerCompanies().join(",")})}</div>`:""}
     <p class="hint">每条组合筛选需要同时满足所选条件。多条关注取并集，重复事件只显示一次。关注保存在本机。OPML 可带走单独的公司、岗位和专题，关键词与组合筛选只在本站生效。</p>
     <div class="applied">${follows.map(({type,id})=>`<button data-follow="${type}" data-key="${esc(id)}" title="取消关注" aria-label="取消关注${esc(followName({type,id}))}">${esc(followName({type,id}))} ${icon("close",14)}</button>`).join("")}</div>
     <form id="watch-form"><input name="term" placeholder="关注关键词，如 低延迟 或 VWC3" maxlength="60" required aria-label="关注关键词"><button class="primary">添加</button></form>
@@ -457,7 +459,9 @@ function handleSpecial(event,el) {
     if(!text)toast("先选择要验收的动作");
     else if("seatFile" in a)downloadText("LEDHOT-坐席与显控核对单.md","\ufeff"+text,"text/markdown;charset=utf-8");
     else copyText(text,"演示题已复制");
-  } else if ("watchRivals" in a) watchRivals();
+  } else if ("compareSet" in a||"useWatch" in a) choosePeers("useWatch" in a);
+  else if ("groupOpml" in a) downloadText("LEDHOT-companies.opml",opml(watchGroup().map(id=>({type:"company",id}))),"text/xml;charset=utf-8");
+  else if ("watchRivals" in a) watchRivals();
   else if (a.follow) toggleFollow(a.follow,a.key);
   else if (a.clip) {
     const e=getStory(a.clip),has=clips.some(c=>c.id===a.clip);
@@ -484,7 +488,8 @@ function handleSpecial(event,el) {
   return true;
 }
 function changeSpecial(el) {
-  if ("seat" in el.dataset) {
+  if(el.id==="at-anchor")updateAnchor();
+  else if ("seat" in el.dataset) {
     const picked=all("[data-seat]:checked").map(item=>item.value);
     memory.write("seat",picked);
     $(".seat-detail").innerHTML=seatQuestions(picked);

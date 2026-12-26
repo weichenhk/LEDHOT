@@ -14,6 +14,13 @@
 
 这个视角来自公开产品信息。我们没有代任一家企业表态。它也不构成已完成的职工调研。
 
+## 换成自己的观察名单
+
+在同行对照里展开“自选参照公司与同行”。例如[以诺瓦为参照，观察小鸟和淳中](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=compare&anchor=novastar&vs=digibird,tricolor)。应用后切到“变化时间线”或“业务沿革”，范围仍是选中的同行。参照公司单独显示，顶部按钮只关注选中的同行。
+
+- 自选名单和筛选条件可随网址收藏或分享。已关注名单本身保留在浏览器。自选组可导出 OPML 订阅文件，包含所选的公司 RSS。默认四家另有一个去重的合并 RSS。
+- “新品与改动”同时显示自动收录的相关报道和目录变化。未核实的条目保留“待核”或“目录变化”，不会自动成为新品判断。若只看已经确认的修复项，请按“明确修复”筛选。
+
 ## 公司、品牌和合作关系分开查
 
 [品牌关系](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links)列出有原始资料支撑的主体。查诺瓦要同时看[北京嗨动](https://www.hynamic.cn/Page/page/catid/1/cid/2.html)，查小鸟要看[羽控](https://www.yukit.com.cn/products)，查凯视达还可看[湖南泊湾](https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html)。官网条目仍保留实际发布方，关注上层公司即可一起收到。合作公告单独标记，避免把伙伴当成子公司。
