@@ -17,3 +17,21 @@
 ## 复核与分工
 
 主会话用同一批报道、目录和来源状态重建，先比对公开数据，再复现问题。改进会话不继承审查者的历史，各自在隔离的工作树实现一个任务。10G 会话负责规格、端口试算和核对单，搜索会话负责跨栏目发现及型号查找。主会话负责原始资料、日期、导出、返回路径、各期说明和合并验收。
+
+**另外三个新上下文做交接验收。** 只给它们固定候选页、身份、待回答的问题和操作边界。它们没有读作者方案、首轮报告或代码。
+
+| 验收任务 | 验收时发现的例外 | 处理与可重复检查 |
+| --- | --- | --- |
+| 产品经理（returning，`0a3c0c2`）查 VP12 和 H 系列，导出、切财报、在新浏览器还原筛选 | 从来源弹窗加入选题，原卡片按钮仍显示加入，再点会误删 | 两个方向同步状态。`tools/check_readers.py` 还会核对后退时第二批记录的展开位置、发布会与报道日期、季度与中报分项的出处。 |
+| 交付负责人（commissioning，`0a3c0c2`）核对实际签字前还差什么 | 卡莱特图片直链受限。按总像素够用的两个光口，装不下 25 个完整箱体。口数还受输出板限制。 | 进入[卡莱特文章](https://en.colorlightinside.com/news/technology/15622.html)的 Massive Single-Card Loading Capacity 小节。对照[诺瓦单口表](https://coex.novastar.wiki/en/Solution/10G-Solution#even-at-higher-bit-depth-the-loading-capacity-per-port-remains-impressive)和[四口输出板规格](https://coex.novastar.wiki/en/Sub-Card/MX_4%C3%9710GSFP+OutputCard#interface)。`tools/check_fiber.py` 复算两种下限、检查单板超限和清单内容。 |
+| 双语采购人（buyer，`0a6c5f4`）比较报价、看打印结果、按 P2 算例核对 UHD | 示例和项目价格已分开。离开网格查看控制器再后退，可能恢复示例。手机阅读 TXT 需横向滚动。 | 控制器对照从另一个标签打开。保留不存储项目数据的约定，刷新前须保存。英文试读分支的 `tools/browser_check.py --guides-only` 检查报价、预设、询价单和图像尺寸。 |
+
+## 可以亲自试的三个判断
+
+1. **10G 直连能否省掉转换器**。先核对同厂配套。[HCF10 配图](https://en.colorlightinside.com/news/technology/15622.html)分别标出 12 bit 下两组单卡示例，不能借用诺瓦的单口数据。按 COEX 的 8 bit、60 Hz 单口图表试算 5120×2560，1024×512 每箱。总量至少两口，每口只能分 12 个整箱，25 箱不跨口至少要三口。改为 6144×3072 时，三口总像素预算仍够，单块 MX_4×10G SFP+ 输出板的 17,694,720 像素上限已经不够。实际映射、主备和链路请用目标硬件验证。
+2. **资料能否被当作首发或实装证据**。[灰度的发布会](https://www.huidu.cn/CnNews/1060.html)和官网报道相差一天。[卡莱特北京演示](https://colorlightinside.com/news/exhibition/15040.html)与[曼谷展示](https://www.colorlightinside.com/news/exhibition/15048.html)各有记录，不能据此确定发货。[青海电力项目](https://www.hynamic.cn/index.php/Cases/caseDetail/catid/8/id/19.html)的输出清单写的是 DLP，不能用来证明现场已启用 LED 发送。
+3. **搜索和转述能否保留出处**。试查 VP12、HD-VP12、NovaLCT、厦门大学、Cree LED、2878。产品目录和图谱单独计数。12 月 25 日的[徕卡开售日](https://leica-camera.com/fr-FR/press/leica-geovid-max-10x42)、[集邦预测日期及所含机型](https://www.trendforce.com/presscenter/news/20261116-13306.html)应随导出保留。未选问题时生成资料汇编，手动选题后才套用相应背景。
+
+## 离线复测
+
+在项目根目录运行 `python -m unittest discover -s tests -v`。另有 Playwright 和 Chromium 时，`python tools/check_readers.py` 会生成小型日期样本并测试真实页面，无需联网。`python tools/check_fiber.py` 读取已构建的 `dist`。`python tools/check_search.py` 使用本轮有灰度目录及 2026 年样本的完整站点，未来目录改版或旧报道滚出索引时须区分数据变化与程序回归。

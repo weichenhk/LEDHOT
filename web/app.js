@@ -504,7 +504,7 @@ function dialog(html) {
 }
 function story(e) {
   if (!e) {
-    dialog(`<h2 id="dialog-title">这条资讯已不在当前索引中</h2><p>网站保留最近 ${data.retention} 天的报道。可在首页尝试按公司或技术名搜索。</p><button class="primary" data-view="home">返回首页</button>`);
+    dialog(`<h2 id="dialog-title">这条资讯已不在当前索引中</h2><p>全行业回看 ${data.retention} 天，专业显控回看 ${data.control.days} 天。可以按公司或型号继续查目录和图谱。</p><button class="primary" data-view="control">返回首页</button>`);
     return;
   }
   dialog(`<div class="story">

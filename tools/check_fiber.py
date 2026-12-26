@@ -96,7 +96,8 @@ def exercise(browser, url, width, shots):
     for value in ("3840×2160", "768×432", "10 bit · 120 Hz", "2,473,000", "至少 4 个主用发送光口",
                   "逐口分箱", "不含备份", "报价", "HCF10 · 待确认", "XA100 OPT · 待确认", "不能套用"):
         assert value in text, value
-    for path in ("/10g/10g-capacity.webp", "#why-choose-10g", "#specifications", "#receiving-card",
+    for path in ("#even-at-higher-bit-depth-the-loading-capacity-per-port-remains-impressive",
+                 "#why-choose-10g", "#specifications", "#receiving-card",
                  "/technology/15622.html", "OutputCard#interface"):
         link = tool.locator(f'a[href$="{path}"]').first
         assert link.get_attribute("href") in text and link.get_attribute("target") == "_blank", path
@@ -123,7 +124,7 @@ def exercise(browser, url, width, shots):
     expect(el("#pixel-limit")).to_contain_text("至少 2 个")
     expect(el("#box-limit")).to_contain_text("至少 3 个")
     packed = copy("[data-copy-fiber]")
-    assert "共 25 箱" in packed and "最多 12 整箱" in packed and "整箱不跨口 · 至少 3 个" in packed
+    assert "共 25 箱" in packed and "最多带 12 个整箱" in packed and "整箱不跨口 · 至少 3 个" in packed
     size("wall", 6144, 3072)
     expect(el("#box-limit")).to_contain_text("至少 3 个")
     expect(el(".board-alert")).to_contain_text("17,694,720 像素。整屏总量已超出单板上限")

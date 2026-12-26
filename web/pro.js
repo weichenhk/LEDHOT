@@ -313,7 +313,7 @@ const coexPorts={
 };
 const fiberSources={
   coex:["COEX 方案 · Why Choose 10G","https://coex.novastar.wiki/en/Solution/10G-Solution#why-choose-10g"],
-  chart:["Max Loading Capacity per 10G Fiber","https://coex.novastar.wiki/10g/10g-capacity.webp"],
+  chart:["COEX · Why Choose 10G 下的 Max Loading Capacity per 10G Fiber 表","https://coex.novastar.wiki/en/Solution/10G-Solution#even-at-higher-bit-depth-the-loading-capacity-per-port-remains-impressive"],
   xa:["XA100 OPT · Specifications / Maximum Resolution","https://coex.novastar.wiki/en/RV-Card/XA100-OPT#specifications"],
   orientation:["方案页 · Receiving Card","https://coex.novastar.wiki/en/Solution/10G-Solution#receiving-card"],
   board:["MX_4×10G SFP+ 输出板 · Interface","https://coex.novastar.wiki/en/Sub-Card/MX_4%C3%9710GSFP+OutputCard#interface"],
@@ -356,7 +356,7 @@ function fiberTool(){
       <thead><tr><th scope="col">万像素</th><th scope="col">8 bit</th><th scope="col">10 bit</th><th scope="col">12 bit</th></tr></thead>
       <tbody>${[60,120].map(hz=>`<tr><th scope="row">${hz} Hz</th>${[8,10,12].map(bits=>`<td>${coexPorts[hz][bits]/10000}</td>`).join("")}</tr>`).join("")}</tbody>
     </table></div>
-    <p class="hint">${fiberLink("coex","方案拓扑")}页的 Why Choose 10G 正文写 8 bit、60 Hz 为 650 万，${fiberLink("chart","单口原图")}列 659.7 万。试算按图中对应工况取值。</p>
+    <p class="hint">${fiberLink("coex","方案拓扑")}页的 Why Choose 10G 正文写 8 bit、60 Hz 为 650 万，${fiberLink("chart","单口带载表")}列 659.7 万。试算按表中对应工况取值。</p>
     <h3>两款 10G 接收卡，按条件对照</h3>
     <div class="comparison"><table aria-label="两款接收卡的单卡带载和直连条件">
       <thead><tr><th scope="col">对照项</th><th scope="col">诺瓦 XA100 OPT</th><th scope="col">卡莱特 HCF10</th></tr></thead>
@@ -387,7 +387,7 @@ function wholeBoxLimit(w,h,wallW,wallH,capacity){
   if(!perPort)return ["单口放不下一箱","一只箱体的像素已超过单口上限，须另核分区与接线。"];
   return [
     `至少 ${Math.ceil(boxes/perPort)} 个主用发送光口`,
-    `${cols} 列 × ${rows} 行，共 ${boxes} 箱。按像素预算，每口最多 ${perPort} 整箱。`
+    `${cols} 列 × ${rows} 行，共 ${boxes} 箱。按像素预算，每口最多带 ${perPort} 个整箱。`
   ];
 }
 function calculate(w,h,bits,hz,wallW,wallH){
@@ -417,7 +417,7 @@ function calculate(w,h,bits,hz,wallW,wallH){
     const arithmetic=`${number(total)} 像素 ÷ ${number(capacity)} 像素/口，向上取整`;
     ports=`诺瓦 COEX · 按总像素，${minimum}。${arithmetic}。`;
     if(valid(w,h))packing=wholeBoxLimit(w,h,wallW,wallH,capacity);
-    wall=`<h3>诺瓦 COEX · ${mode} ${fiberLink("chart","单口原图")}</h3>
+    wall=`<h3>诺瓦 COEX · ${mode} ${fiberLink("chart","单口带载表")}</h3>
       <div class="port-limits"><div id="pixel-limit"><b>按总像素</b><strong>${minimum}</strong>
       <p>${arithmetic}。</p></div>
       <div id="box-limit"><b>整箱不跨口</b><strong>${packing[0]||"请核对箱体尺寸"}</strong>
