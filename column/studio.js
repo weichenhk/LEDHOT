@@ -90,11 +90,15 @@ if(!payload.private && clipIds.length){
     currentQ=questions.find(q=>topics[q.desk]?.ids.some(id=>clipIds.includes(id)))||currentQ;
   }
 }
-const material=new URLSearchParams(location.search).get("material");
+const params=new URLSearchParams(location.search);
+const material=params.get("material");
+const requested=questions.find(q=>q.id===params.get("question"));
+if(requested){currentQ=requested;tab="reports";group=currentQ.desk;}
 const featured=material&&articles.find(e=>e.materials?.includes(material));
 if(featured){
   selected.add(featured.id);tab="reports";group="picked";
-  if(!desk.currentQ)currentQ=questions.find(q=>topics[q.desk]?.ids.includes(featured.id))||currentQ;
+  if(!requested&&!desk.currentQ)currentQ=questions.find(q=>q.materials?.includes(material))||
+    questions.find(q=>topics[q.desk]?.ids.includes(featured.id))||currentQ;
   if(location.protocol==="https:"||location.protocol==="http:")history.replaceState(null,"",location.pathname);
 }
 let poll=desk.poll||null;
@@ -148,8 +152,11 @@ async function copy(text,rich) {
 function sourceURL(e){
   return e.reports[0]?.url||"";
 }
+function preferred(q) {
+  return (q.materials||[]).map(id=>articles.find(e=>e.materials?.includes(id))).filter(Boolean);
+}
 function related(q) {
-  return articles.filter(e=>topics[q.desk]?.ids.includes(e.id));
+  return [...new Set([...preferred(q),...articles.filter(e=>topics[q.desk]?.ids.includes(e.id))])];
 }
 function qHeading(q){
   return `<div class="above"><span>${esc(q.kind)}</span>${esc(q.role)}</div><h3>${esc(q.question)}</h3>`;
@@ -173,7 +180,7 @@ function problemList(){
       <div class="tail"><span>${esc(topics[q.desk]?.name)} · ${related(q).length} 条资料</span><button data-q="${esc(q.id)}" class="soft">选这个问题</button></div></article>`).join("") || '<p>没有匹配的记录。请放宽岗位或证据类型。</p>'}</div>`;
 }
 function evidence(e){
-  return `<article class="evidence"><div class="row"><span>${esc(e.day)}</span><span>${esc(e.control?.stage||e.category)}</span><span>${esc(sources[e.reports[0].source])}</span></div>
+  return `<article class="evidence"><div class="row"><span>${esc(e.day)}</span>${preferred(currentQ).includes(e)?"<span>与问题直接相关</span>":""}<span>${esc(e.control?.stage||e.category)}</span><span>${esc(sources[e.reports[0].source])}</span></div>
     <h3>${esc(e.title)}</h3>${e.summary?`<p>${esc(e.summary)}</p>`:""}
     ${e.context?.length?`<details class="atlas-source"><summary>业务背景与证据</summary>
      ${e.context.map(line=>`<p>${esc(line)}</p>`).join("")}
@@ -182,7 +189,7 @@ function evidence(e){
     <button class="soft" aria-pressed="${selected.has(e.id)}" data-pick="${esc(e.id)}">${selected.has(e.id)?"已选，点此移出":"加入材料"}</button></div></article>`;
 }
 function matches(){
-  const list=group==="picked"?selectedArticles():group==="atlas"?articles.filter(e=>e.context):group?articles.filter(e=>topics[group]?.ids.includes(e.id)):articles;
+  const list=group==="picked"?selectedArticles():group==="atlas"?articles.filter(e=>e.context):group===currentQ.desk?related(currentQ):group?articles.filter(e=>topics[group]?.ids.includes(e.id)):articles;
   return list.filter(e=>!finder||flat([e.title,e.summary,...e.tags,...(e.context||[]),...(e.control?.companies||[]).map(s=>brands[s]),...e.reports.map(r=>r.title)].join(" ")).includes(flat(finder)));
 }
 function results(){

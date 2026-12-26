@@ -30,6 +30,10 @@ class StudioTest(unittest.TestCase):
         self.assertFalse(data["workbook"])
         self.assertFalse(data["figures"])
         self.assertTrue(data["questions"])
+        materials = {c["id"] for c in data["atlas"]["changes"]} | {"report-"+r["id"] for r in data["atlas"]["reports"]}
+        for question in data["questions"]:
+            self.assertTrue(set(question.get("materials",[])) <= materials)
+        self.assertIn("ir-color", next(q for q in data["questions"] if q["id"]=="Q20")["materials"])
         self.assertTrue(all(q["desk"] in data["topics"] for q in data["questions"]))
         self.assertTrue(all(q["url"].startswith("https://") for q in read_questions()))
         self.assertNotIn("Unpublished example",self.out.read_text("utf8"))

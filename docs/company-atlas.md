@@ -26,7 +26,7 @@
 | [HCF10](https://en.colorlightinside.com/news/technology/15622.html) 算全新业务吗 | [卡莱特中报第 11 页](https://static.cninfo.com.cn/finalpage/2026-08-15/1225475535.PDF#page=11)已列出 HC6。这次看到光纤进箱体的新型号。 | 同位深、帧率、驱动芯片下的能力和供货清单。没有替代旧款的结论。 |
 | [凯视达 V3.3.1](https://www.kystar.com.cn/Down/82.html) 修了什么 | 下载中心列出版本及适用系列。 | 发行说明、兼容范围与已解决问题。末位版本号不能证明只做修补。 |
 | 什么可标“明确修复” | [NovaLCT V5.9.4 修复列表第 27 页](https://mirror.novastar.wiki/NovaLCT%20V5.9.4%20Release%20Notes.pdf#page=27)点名 DP3269S 回读失败。 | 能复现的老版本、固件和工程配置。只给这一项定性。 |
-| 同一公司是否跨出原有业务 | [卡莱特公司简介](https://www.colorlightinside.com/about/index/)将算力与芯片生态追溯到 2025 年，[中报第 12 页](https://static.cninfo.com.cn/finalpage/2026-08-15/1225475535.PDF#page=12)进一步介绍络书智算。 | 独立收入、客户、持续订单。把它当作探索跟踪，避免把“AI 画质”也算成算力收入。 |
+| 同一公司是否跨出原有业务 | [卡莱特公司简介](https://www.colorlightinside.com/about/index/)将算力与芯片生态追溯到 2025 年，[中报第 12 页](https://static.cninfo.com.cn/finalpage/2026-08-15/1225475535.PDF#page=12)进一步介绍络书智算。 | [12 月调研记录第 3 页](https://static.cninfo.com.cn/finalpage/2026-12-02/1225704458.PDF#page=3)披露，截至 10 月络书智算累计营收 160.47 万元。仍需核对持续订单与集团合并口径。 |
 | 屏厂是否改变供应边界 | [洲明的中报解读](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline&pick=uni-gpmi)指出 GPMI 方案集成了发送、接收和转接部件。 | 适用整机、外购情况、服务替换边界。不能推断第三方系统卡已全部退出。 |
 
 ## 不用收入表给竞品硬排座次

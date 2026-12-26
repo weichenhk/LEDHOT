@@ -11,7 +11,11 @@
     "limit": "这位读者使用另一款处理器，不能据此推断 10G 的规格。",
     "tool": "按口、按卡、按宽高三道核对，附可改参数的例子。",
     "source": "Video Engineering · NovaStar 端口限制",
-    "url": "https://www.reddit.com/r/VIDEOENGINEERING/comments/1d4aesz/"
+    "url": "https://www.reddit.com/r/VIDEOENGINEERING/comments/1d4aesz/",
+    "materials": [
+      "coex-10g",
+      "hcf10"
+    ]
   },
   {
     "id": "Q02",
@@ -25,7 +29,12 @@
     "limit": "原帖在提问，未给定实际完整配置。A8s-N 参数不可套用到其他型号。",
     "tool": "演示像素总数满足但单边尺寸仍可能超出的反例。",
     "source": "Video Engineering · A8s-N 最大宽度",
-    "url": "https://www.reddit.com/r/VIDEOENGINEERING/comments/1ekn1m9/"
+    "url": "https://www.reddit.com/r/VIDEOENGINEERING/comments/1ekn1m9/",
+    "materials": [
+      "coex-10g",
+      "hcf10",
+      "ledsetting-26"
+    ]
   },
   {
     "id": "Q03",
@@ -67,7 +76,11 @@
     "limit": "单例，没有完整的维修记录，具体机型、校正数据来源和最终操作尚不清楚。",
     "tool": "交付一份换卡复核单，分开记录参数、亮度控制与校正数据。",
     "source": "Video Engineering · 换卡后的亮度差异",
-    "url": "https://www.reddit.com/r/VIDEOENGINEERING/comments/1rrzmzc/novastar_receiving_card_issue/"
+    "url": "https://www.reddit.com/r/VIDEOENGINEERING/comments/1rrzmzc/novastar_receiving_card_issue/",
+    "materials": [
+      "novalct-594-fix",
+      "huidu-ai"
+    ]
   },
   {
     "id": "Q06",
@@ -81,7 +94,10 @@
     "limit": "不凭照片判断硬件故障，也不把回帖中的调参经验当作结论。",
     "tool": "画一张色差分布图，区分整口、整箱、单模组和批次。",
     "source": "Video Engineering · 旧屏颜色差异",
-    "url": "https://www.reddit.com/r/VIDEOENGINEERING/comments/1loe2ie/"
+    "url": "https://www.reddit.com/r/VIDEOENGINEERING/comments/1loe2ie/",
+    "materials": [
+      "huidu-ai"
+    ]
   },
   {
     "id": "Q07",
@@ -151,7 +167,12 @@
     "limit": "采购方提出需求，并不意味着发生过在线黑屏事故。",
     "tool": "把心跳、日志、屏体报警与摄像头画面放在同一张表。",
     "source": "同济大学 · 弱电工程采购澄清",
-    "url": "https://czb.tongji.edu.cn/sggl/cgw/zbggNews.jsp?gglx=2&type=B&wid=202201240127403297"
+    "url": "https://czb.tongji.edu.cn/sggl/cgw/zbggNews.jsp?gglx=2&type=B&wid=202201240127403297",
+    "materials": [
+      "huidu-isle",
+      "huidu-spring",
+      "huidu-ai"
+    ]
   },
   {
     "id": "Q12",
@@ -165,7 +186,12 @@
     "limit": "文档证明能力存在边界，不能说明用户遇到问题的频率。",
     "tool": "做一张机型、版本、绑定、监控、发节目与日志能力的验证矩阵。",
     "source": "诺瓦云 · API 接入指南",
-    "url": "https://developer-cn.vnnox.com/"
+    "url": "https://developer-cn.vnnox.com/",
+    "materials": [
+      "huidu-isle",
+      "huidu-spring",
+      "huidu-ai"
+    ]
   },
   {
     "id": "Q13",
@@ -221,7 +247,12 @@
     "limit": "该项目最低备件比例是特定合同条款，没有证据表明是行业惯例。",
     "tool": "按总模组、工作卡数量、约定备份率与整件取整拆开报价。",
     "source": "宿迁学院 · 小型学术报告厅招标文件",
-    "url": "https://zbb.squ.edu.cn/info/1055/1234.htm"
+    "url": "https://zbb.squ.edu.cn/info/1055/1234.htm",
+    "materials": [
+      "bird-vwc3",
+      "uni-gpmi",
+      "huidu-isle"
+    ]
   },
   {
     "id": "Q17",
@@ -263,6 +294,32 @@
     "limit": "时序上的先后不能直接证明是软件导致。首要是找到可恢复的已知状态。",
     "tool": "提供变更前后时间线，逐项记录写过什么、目标范围和后续画面。",
     "source": "Video Engineering · 会场 LED 配屏异常",
-    "url": "https://www.reddit.com/r/VIDEOENGINEERING/comments/1xcp4wc/problem_with_led_tiles_and_novastar_controllers/"
+    "url": "https://www.reddit.com/r/VIDEOENGINEERING/comments/1xcp4wc/problem_with_led_tiles_and_novastar_controllers/",
+    "materials": [
+      "novalct-594-fix",
+      "ledsetting-26",
+      "kystar-331"
+    ]
+  },
+  {
+    "id": "Q20",
+    "checked": "2026-12-26",
+    "question": "同行的新业务做到哪一步，项目交付后已经有收入了吗？",
+    "role": "经营决策",
+    "pain": "market",
+    "desk": "business",
+    "kind": "厂商问答",
+    "evidence": "卡莱特 12 月 2 日的投资者活动记录中，第 5 问直接询问了络书智算是否已有收入，第 6 问追问相关设备的订单。",
+    "limit": "投资者当场提出的问题可以作为选题线索。子公司收入、项目总额和集团分项口径各异，不能推断同行普遍关注度。",
+    "tool": "列清业务主体、事件、时间范围、金额口径和下一份要找的证据。",
+    "source": "卡莱特 · 投资者关系活动记录 2026-003，第 3 页",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225704458.PDF#page=3",
+    "materials": [
+      "ir-color",
+      "color-compute-delivery",
+      "color-compute",
+      "report-colorH",
+      "report-colorQ"
+    ]
   }
 ]

@@ -326,6 +326,10 @@ def run(browser, url, width, shots):
     el("[data-action=compose]").click()
     text = el("#markdown").input_value()
     assert "DP3269S" in text and "日期未核实" in text and "#page=27" in text
+    page.goto(url+"column/?question=Q20",wait_until="load",timeout=50000)
+    expect(el(".selected h3").first).to_contain_text("项目交付")
+    expect(el(".evidence").first).to_contain_text("160.47")
+    expect(el(".evidence").nth(1)).to_contain_text("智算平台软件")
     assert not errors,errors
     page.close()
     print(f"OK {width}px: navigation, details, filters, bookmarks, RSS, comparison, clipboard, editor, digest, follow and theme",flush=True)

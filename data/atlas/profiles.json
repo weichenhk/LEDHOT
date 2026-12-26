@@ -1486,7 +1486,7 @@
       "intro": "以视频处理、收发控制和联网播放为主，向媒体服务器、校正检测、会议应用和算力方向延伸。",
       "customers": "LED 显示屏生产商、下游行业用户和工程伙伴。",
       "delivery": "接收卡与发送器用于屏体交付。处理器、云播放器和校正工具分别面向工程、运营与产线。",
-      "disclosure": "公司讲业务时将接收卡和发送器归为 LED 显示控制系统，财报产品表又拆成两项。算力探索另列，不把它并入显控业绩。",
+      "disclosure": "财报将接收卡、发送器分列。12 月问答另外披露络书智算的累计收入，不能与集团中报的分项直接相加。",
       "sources": [
         {
           "report": "colorA",
@@ -1511,6 +1511,10 @@
         {
           "label": "英文产品动态",
           "url": "https://en.colorlightinside.com/news/technology/"
+        },
+        {
+          "label": "12 月调研问答 · 第 3 页",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225704458.PDF#page=3"
         }
       ],
       "branches": [
@@ -1834,8 +1838,8 @@
         },
         {
           "id": "more",
-          "title": "算力配套探索",
-          "role": "中报单独介绍络书智算的算力调度与平台方向，需要与显控产品自身的 AI 功能区分。",
+          "title": "算力调度与设备",
+          "role": "算力设备与子公司络书智算的调度软件需分开。公司已披露子公司收入，未据此确定集团全部算力收入。",
           "groups": [
             {
               "family": "披露方向",
@@ -1843,11 +1847,13 @@
                 "算力调度平台",
                 "MaaS 运营平台",
                 "边缘推理服务器",
-                "络书算衡 LuoSS"
+                "络书算衡 LuoSS",
+                "算力盒子",
+                "算力服务器"
               ]
             }
           ],
-          "check": "看是否单独披露客户、交付和收入。不要把算力业务变动等同于显控份额变化。",
+          "check": "核对后续正式报告是否单列主营分项、有无重复订单和外部客户收入，以及合并抵销后的金额。",
           "evidence": [
             {
               "report": "colorH",
@@ -1856,6 +1862,14 @@
             {
               "label": "7 月项目说明",
               "url": "https://www.colorlightinside.com/news/company/15050.html"
+            },
+            {
+              "label": "12 月调研问答 · 第 3 页",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225704458.PDF#page=3"
+            },
+            {
+              "label": "端侧产品 · 调研问答第 2 页",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225704458.PDF#page=2"
             }
           ],
           "segments": [],
@@ -1922,9 +1936,13 @@
             {
               "label": "企业简介",
               "url": "https://www.colorlightinside.com/about/index/"
+            },
+            {
+              "label": "12 月调研问答 · 第 3 页",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225704458.PDF#page=3"
             }
           ],
-          "note": "2026 年中报是进一步披露，不能把它当成布局起点。"
+          "note": "公司在 12 月问答中明确，络书智算成立于 2025 年 10 月。"
         },
         {
           "period": "2026",
@@ -1947,11 +1965,25 @@
           "lines": [
             "more"
           ],
-          "title": "厂商披露络书算衡的项目部署，收入规模待核",
+          "title": "厂商披露络书算衡的部署，未指明这一项目的合同金额",
           "evidence": [
             {
               "label": "7 月项目说明",
               "url": "https://www.colorlightinside.com/news/company/15050.html"
+            }
+          ]
+        },
+        {
+          "period": "2026-10",
+          "lines": [
+            "more"
+          ],
+          "title": "络书智算累计营收达 160.47 万元",
+          "note": "观察截止到 10 月，12 月 2 日披露。该数字属于子公司，不能替代整个集团该业务的营收。",
+          "evidence": [
+            {
+              "label": "12 月调研问答 · 第 3 页",
+              "url": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225704458.PDF#page=3"
             }
           ]
         }
