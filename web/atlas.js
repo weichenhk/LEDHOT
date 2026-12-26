@@ -19,7 +19,13 @@ const atlasName = co=>atlasCo(co)?.name||"";
 const reportOf = key=>atlas().reports.find(r=>r.id===key);
 const atlasMode = ()=>state.mode||(atlasCo(state.company)?"overview":"compare");
 const atlasLink = (mode,label,params={},cls="")=>actionLink({view:"atlas",mode,...params},label,cls);
-const atlasFirm = ()=>atlasCo(state.company)?state.company:"";
+function atlasFirm() {
+  if(state.pick&&state.mode==="timeline"){
+    const selected=atlasEvents().find(c=>c.id===state.pick);
+    if(selected)return selected.company;
+  }
+  return atlasCo(state.company)?state.company:"";
+}
 const atlasTitle = ()=>[state.q?"查找「"+state.q+"」":atlasName(atlasFirm()),atlasModes[atlasMode()],"公司图谱"].filter(Boolean).join(" · ");
 const primaryName = id=>atlas().lanes[id][0];
 const coEntry = (co,line,label,cls="")=>atlasLink("overview",label,{company:co,line},cls);
@@ -44,6 +50,7 @@ function atlasClip(e) {
   const changes=atlas().changes.filter(c=>c.story===e.id);
   return changes.flatMap(c=>[`- 业务位置　${productPosition(c)} · ${c.kind}`,`- 原有产品或业务　${c.prior}`,
     `- 公开变化　${c.delta}`,`- 编辑判断　${c.impact}`,`- 还要核对　${c.check}`,
+    ...(c.facets||[]).map(x=>`- ${x.name}（${x.level}）　${x.fact} 待核　${x.verify}`),
     ...c.evidence.map(proof).map(x=>`- ${x.label}　${x.url}`),""]);
 }
 function atlasContext(e) {
@@ -130,9 +137,10 @@ function comparison() {
   const recent=cols.slice(1).map(co=>{
     const c=newest(co);
     if(!c) return "";
+    const short=c.title.startsWith(atlasName(co))?c.title.slice(atlasName(co).length).trim():c.title.replace(/^诺瓦 /,"");
     return `<div class="at-recent">${coEntry(co,"",esc(atlasName(co))+" "+icon("right",14))}
     <small>${esc(c.day.slice(5).replace("-","/"))} · ${esc(c.kind)}</small>
-    ${changeLink(c,esc(c.title.replace(atlasName(co),"").replace(/^诺瓦\s*/,"").trim()||c.title),"at-story")}</div>`;
+    ${changeLink(c,esc(short||c.title),"at-story")}</div>`;
   });
   return `<section class="panel at-comparison"><div class="at-row">
       <h3>以${esc(atlasName(focus))}为参照</h3>${opts}</div>
@@ -244,6 +252,25 @@ function isLead(c) {
 function writeFrom(id) {
   return `<a href="column/?material=${encodeURIComponent(id)}" ${external}>带到写作台 ${icon("external",13)}</a>`;
 }
+function splitProducts(c) {
+  if(!c.facets?.length)return "";
+  return `<div class="at-parts"><h4>同场发布，逐项看变化</h4>
+    ${c.facets.map(x=>`<div>${coEntry(c.company,x.line,esc(x.name)+" "+icon("right",13))}
+    <span>${esc(x.level)}</span><p>${esc(x.fact)}</p><small>待核　${esc(x.verify)}</small></div>`).join("")}
+  </div>`;
+}
+function uniqueLeads(rows) {
+  // Match the scope first. Two brand mentions in the same story are one source.
+  const seen=new Map(), out=[];
+  for(const c of rows){
+    if(!isLead(c)||!c.story){out.push(c);continue;}
+    if(!seen.has(c.story)){
+      const once={...c,also:[]};
+      seen.set(c.story,once);out.push(once);
+    } else seen.get(c.story).also.push(c);
+  }
+  return out;
+}
 function changeCard(c,expanded=false) {
   const lead=isLead(c), filing=citedReport(c);
   const story=c.story&&stories.get(c.story);
@@ -255,8 +282,9 @@ function changeCard(c,expanded=false) {
       <dt>${c.kind==="定期报告"?"报告要点":"变化"}</dt><dd>${esc(c.delta)}</dd>
       <dt>编辑判断</dt><dd>${esc(c.impact)}</dd>
       ${c.check?`<dt>下一步</dt><dd>${esc(c.check)}</dd>`:""}
-    </dl>${sourcesFor(c.evidence)}`;
+    </dl>${splitProducts(c)}${sourcesFor(c.evidence)}`;
   const evidence=`<div class="at-analysis"><div class="at-position">${coEntry(c.company,"",esc(atlasName(c.company))+"全景")}
+    ${(c.also||[]).map(x=>coEntry(x.company,"",esc(atlasName(x.company))+"全景")).join("")}
     ${path||(!lead?"<span>公司层面</span>":"<span>业务待核</span>")}</div>
     ${review}<div class="at-links">
       ${filing?filingLink(filing,esc(filing.period)+" · 查原表 "+icon("arrow",14)):""}
@@ -264,7 +292,7 @@ function changeCard(c,expanded=false) {
       ${!lead?writeFrom(c.id):""}
       ${!expanded?changeLink(c,"单独查看 "+icon("right",13)):""}
     </div></div>`;
-  const tags=`<span class="at-badge ${lead?"waiting":""}">${esc(c.kind)}</span><strong>${esc(atlasName(c.company))}</strong>
+  const tags=`<span class="at-badge ${lead?"waiting":""}">${esc(c.kind)}</span><strong>${esc([c,...(c.also||[])].map(x=>atlasName(x.company)).join("、"))}</strong>
     <small>${c.lines.length?esc(c.lines.map(primaryName).join(" · ")):lead?"归属待核":"公司层面"}</small>`;
   return `<article class="at-event ${expanded?"at-large":""}" data-identity="${esc(c.id)}">
     <div class="at-date">${c.day?`<time datetime="${esc(c.day)}">${esc(c.day)}</time>`:""}<small>${esc(c.clock)}</small></div>
@@ -285,8 +313,8 @@ function timeline() {
       ${near.length?`<section class="panel at-stream"><h3>同一环节的其他变化</h3>${near.map(c=>changeCard(c)).join("")}</section>`:""}`;
   }
   const lower=state.span?plusDay(today,1-Number(state.span)):null;
-  const filtered=rows.filter(c=>cos.includes(c.company)&&(!state.line||c.lines.includes(state.line))&&
-    (!lower||c.day&&c.day>=lower)&&(!state.kind||c.kind===state.kind||model.kinds[state.kind]?.includes(c.kind)));
+  const filtered=uniqueLeads(rows.filter(c=>cos.includes(c.company)&&(!state.line||c.lines.includes(state.line))&&
+    (!lower||c.day&&c.day>=lower)&&(!state.kind||c.kind===state.kind||model.kinds[state.kind]?.includes(c.kind))));
   const dated=filtered.filter(c=>c.day), refs=filtered.filter(c=>!c.day), leads=dated.filter(isLead);
   const title=co?atlasName(co):cos.length===4?"诺瓦、灰度、卡莱特、凯视达":"八家公司";
   return `<section class="panel at-stream"><div class="at-row"><h3>${esc(title)}</h3>
@@ -391,7 +419,7 @@ function atlasLookup(q) {
         <span>${esc((direct.length?direct:models).slice(0,7).join("、"))} ${icon("right",13)}</span>`));
     }
   }
-  const events=atlasEvents().filter(c=>match([atlasName(c.company),c.title,c.kind,c.delta,c.impact].join(" ")));
+  const events=uniqueLeads(atlasEvents().filter(c=>match([atlasName(c.company),c.title,c.kind,c.delta,c.impact,...(c.facets||[]).map(x=>x.name)].join(" "))));
   return `<section class="panel at-stream"><div class="at-row"><h3>图谱里查找“${esc(q)}”</h3>
     ${actionLink({view:"home",q},"搜索全部新闻 "+icon("right",14),"at-more")}</div>
     <div class="at-results">${rows.join("")}</div>

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime
 from urllib.parse import quote, urlsplit
@@ -11,7 +12,33 @@ from lxml import html
 from .sources import Report, clean_text, report
 
 
+def neeq_entries(payload: bytes) -> list[Report]:
+    data = json.loads(payload)
+    if not isinstance(data, dict) or data.get("re") is not True or not isinstance(data.get("result"), list):
+        raise ValueError("no NEEQ index")
+    rows = []
+    for item in data["result"]:
+        if not isinstance(item, dict) or not isinstance(item.get("codes"), list):
+            continue
+        # Reject a generic news index, or a code belonging to a different company.
+        if not any(isinstance(c, dict) and c.get("stock_code") == "874660"
+                   and c.get("short_name") == "小鸟科技" for c in item["codes"]):
+            continue
+        code = str(item.get("art_code", ""))
+        title = str(item.get("title", ""))
+        if not re.fullmatch(r"AN\d{18}", code) or "小鸟科技" not in title:
+            continue
+        try:
+            rows.append(report("neeq", "/Article/NoticeContent?id=" + code + "&pageIndex=1",
+                               title, str(item.get("notice_date", ""))[:10]))
+        except ValueError:
+            continue
+    return rows
+
+
 def parse_pro(key: str, adapter: str, payload: bytes) -> list[Report]:
+    if adapter == "neeq":
+        return neeq_entries(payload)
     encoding = "utf-8"
     if adapter in {"itav", "disclosures", "ofweek"} and re.search(rb"charset\s*=\s*['\"]?gb", payload[:4096], re.I):
         encoding = "gb18030"

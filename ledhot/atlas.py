@@ -115,6 +115,9 @@ def validate(atlas):
             need(date.fromisoformat(c["day"]) <= as_of, f"Future: {key}")
         else:
             need(c["clock"] == "日期未核实", f"Uncertain date: {key}")
+        for item in c.get("facets", []):
+            need(item["line"] in c["lines"] and all(item[k] for k in ("name", "level", "fact", "verify")),
+                 f"Missing product context: {key}")
         evidence(c["evidence"], c["company"])
         if c["clock"] == "报告披露日":
             need(c["day"] == reports[c["evidence"][0]["report"]]["published"], f"Disclosure date: {key}")
@@ -174,7 +177,9 @@ def attach(edition):
                 report["story"] = event["id"]
                 continue
             leads.append(dict(company=co, story=event["id"], id="story-" + co + "-" + event["id"],
-                              title=event["title"], day=event["day"], kind="报道待核", clock="报道日期",
+                              title=event["title"], day=event["day"], kind="报道待核",
+                              clock={"下载页更新":"下载页日期", "公司公告":"公告标注日",
+                                     "投资者问答":"记录披露日"}.get(event["control"].get("stage"),"报道日期"),
                               lines=locate(companies[co], event["title"]), periodEnd=period,
                               url=event["reports"][0]["url"]))
     for c in edition["control"]["catalogs"]:

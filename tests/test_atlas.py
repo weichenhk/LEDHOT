@@ -1,4 +1,5 @@
 """The atlas should preserve provenance and be conservative about claims."""
+import json
 import unittest
 from xml.etree import ElementTree as ET
 
@@ -110,6 +111,29 @@ class AtlasTest(unittest.TestCase):
     def test_year_precision_and_historic_counterexample(self):
         hx = load_atlas()["companies"]["huidu"]["history"]
         self.assertTrue(any(h["period"]=="2019" and "video" in h["lines"] for h in hx))
+
+    def test_neeq_needs_the_expected_issuer(self):
+        item = dict(codes=[dict(stock_code="874660", short_name="小鸟科技")],
+                    title="小鸟科技:2026年半年度报告", notice_date="2026-08-25 00:00:00",
+                    art_code="AN202608251828403905")
+        def read(values):
+            return parse("neeq", "neeq", json.dumps({"re":True,"result":values}).encode())
+        row, = read([item])
+        self.assertTrue(related(row))
+        self.assertEqual(company_ids(row), ["digibird"])
+        self.assertEqual(row.day, "2026-08-25")
+        self.assertTrue(row.url.endswith("?id=AN202608251828403905&pageIndex=1"))
+        for invalid in [dict(codes=[]),dict(art_code="AN123&amp;"),dict(title="其他公司"),
+                        dict(codes=[{"stock_code":"301589","short_name":"小鸟科技"}])]:
+            with self.assertRaises(ValueError):
+                read([{**item,**invalid}])
+
+    def test_one_event_can_describe_different_kinds_of_product_changes(self):
+        change = next(c for c in load_atlas()["changes"] if c["id"] == "huidu-ai")
+        rows = {f["line"]: f for f in change["facets"]}
+        self.assertEqual(rows["card"]["level"], "型号扩展")
+        self.assertIn("3 月",rows["platform"]["fact"])
+        self.assertEqual(len(rows),4)
 
     def test_rivals_feed_uses_original_links(self):
         data = edition(sample("one", "novastar", "COEX 规格更新"), sample("two", "digibird", "VWC 系列"))

@@ -54,7 +54,7 @@ def relevant(row: Report) -> bool:
     if NOISE.search(t):
         return False
     if row.source in {"itav","inavate","colorcn","colorlight","digibird","tricolor","huidu",
-                      "kystar","kommander","disclosures","novastar","leyard","brompton","mooncell","unilumincn","planar"}:
+                      "kystar","kommander","neeq","disclosures","novastar","leyard","brompton","mooncell","unilumincn","planar"}:
         return related(row)
     if row.source == "nichia" and t.startswith("Newly Listed Products"):
         return True
@@ -73,7 +73,7 @@ def classify(text: str, link: str) -> str:
     if "/research/" in link or re.search(
             r"市场|分析|出货|复盘|一周热点|展望|前瞻|观察|部署量|出口|访谈|对话|渗透率|回顾|趋势|market|forecast|ROI\b", text, re.I):
         return "市场研究"
-    if re.search(r"融资|挂牌|产能|投产|产线|投建|募资|补流|动工|收购|上市公司|开工|合作|定增|合资|拟借款|涨价|投资|财报|专利|签约|标准发布|协议|IPO|扩产|上市申请|招股|"
+    if re.search(r"融资|挂牌|产能|投产|产线|投建|募资|补流|动工|收购|上市公司|开工|合作|定增|合资|拟借款|涨价|投资|财报|专利|签约|标准发布|协议|IPO|扩产|上市申请|上市辅导|招股|"
                  r"partne[r]|license|lawsuit|patent|joint venture|acquir|invest|revenue|ramp|manufactur|production line|tender", text, re.I):
         return "产业动态"
     if re.search(r"开发套件|新品|产品发布|首发|发售|上市|揭幕|预售|推出|全新|导入新|亮相|introduces?|unveils?|debuts?|launch|newly listed|development kit", text, re.I):

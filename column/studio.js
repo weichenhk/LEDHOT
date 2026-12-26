@@ -45,7 +45,8 @@ function connectAtlas(model) {
     insert(c.id,c.story,c.company,c.day||"日期未核实",c.title,c.kind,c.delta,[
       "业务位置　"+[company.name,...lines].join(" / ")+"（"+c.kind+"）",
       "时间依据　"+c.clock+" "+(c.day||""),
-      "此前　"+c.prior, "变动　"+c.delta, "编辑判断　"+c.impact, "待核　"+c.check
+      "此前　"+c.prior, "变动　"+c.delta, "编辑判断　"+c.impact, "待核　"+c.check,
+      ...(c.facets||[]).map(x=>x.name+"（"+x.level+"）　"+x.fact+" 待核　"+x.verify)
     ],c.evidence.map(resolve));
   }
   for(const r of docs.values()){

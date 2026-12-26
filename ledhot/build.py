@@ -149,7 +149,7 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
     if topic == "rivals":
         atlas = data["atlas"]
         index = {r["id"]: r for r in atlas["reports"]}
-        reviewed = set()
+        reviewed, pending = set(), set()
         for c in atlas["changes"] + atlas["leads"]:
             if c["company"] not in atlas["rivals"] or not c["day"]:
                 continue
@@ -162,6 +162,12 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
                     reviewed.add(source["report"])
                 link = source.get("url") or index[source["report"]]["url"] + "#page=" + str(source["page"])
             else:
+                if c["story"] and c["story"] in pending:
+                    continue
+                if c["story"]:
+                    pending.add(c["story"])
+                    companies = events[c["story"]]["control"]["companies"]
+                    name = "、".join(atlas["companies"][co]["name"] for co in companies if co in atlas["rivals"])
                 info.append("自动收录的线索，尚未确认变更内容或首发日期。")
                 link = c["url"]
             entry = base + "?view=atlas&mode=timeline&pick=" + c["id"]

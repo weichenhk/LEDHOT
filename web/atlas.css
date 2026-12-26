@@ -332,3 +332,10 @@
   .at-strip a:first-child{flex-wrap:wrap;gap:1px 5px}
 }
 .at-fin-aside .at-author{margin-top:12px}
+
+.at-parts{margin:12px 0 18px}
+.at-parts>div{padding:12px 0;border-top:1px solid var(--line)}
+.at-parts a{font-size:15px;color:var(--blue);font-weight:600}
+.at-parts span{margin-left:10px;font-size:12px;color:var(--good);font-weight:550}
+.at-parts p{margin:5px 0 1px}
+.at-parts small{display:block}

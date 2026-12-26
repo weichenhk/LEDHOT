@@ -99,6 +99,10 @@ SOURCES = {
                       "海外专业视听设备、AV over IP、媒体服务器及系统集成。", (("inavate", "/products"),)),
     "ofweek": Source("OFweek 显示网", "https://display.ofweek.com", "行业媒体", "zh",
                      "显示产业、芯片与屏厂动态，含转载和企业供稿。", (("ofweek", "/CAT-230001-LEDxianshi.html"),)),
+    "neeq": Source("东方财富 · 新三板公告", "https://xinsanban.eastmoney.com", "公开披露", "zh",
+                   "按证券代码 874660 核对小鸟科技的定期报告、经营公告与挂牌相关进展。以公告原文为准。",
+                   tuple(("neeq", f"/api/gg/list?page_index={page}&type=&begin=&end=&securitycodes=874660&content=&sortRule=1")
+                         for page in (1, 2)), "digibird"),
     "disclosures": Source("新浪财经 · 公司公告", "https://vip.stock.finance.sina.com.cn", "公开披露", "zh",
                           "跟踪诺瓦、卡莱特、淳中、利亚德和洲明的定期报告、调研、合同及投资项目。转载公告以发行人原文为准。",
                           tuple(("disclosures", f"/corp/go.php/vCB_AllBulletin/stockid/{code}.phtml") for code in STOCKS)),
@@ -120,6 +124,10 @@ def source_url(source: str, href: str) -> str:
         raise ValueError("unexpected site")
     if not parts.path.strip("/") or len(parts.path) > 450 or parts.path.startswith("//"):
         raise ValueError("invalid article")
+    if source == "neeq":
+        if parts.path != "/Article/NoticeContent" or not re.fullmatch(r"id=AN\d{18}&pageIndex=1", parts.query):
+            raise ValueError("unrecognized NEEQ disclosure")
+        return origin + parts.path + "?" + parts.query
     if source == "disclosures":
         match = re.fullmatch(r"stockid=(\d{6})&id=(\d{5,12})", parts.query)
         if parts.path != "/corp/view/vCB_AllBulletinDetail.php" or not match or match[1] not in STOCKS:

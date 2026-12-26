@@ -486,7 +486,9 @@
                 "Armor",
                 "MRV",
                 "DH",
-                "NV"
+                "NV",
+                "A10s Pro",
+                "XA50 Pro"
               ]
             },
             {
@@ -515,6 +517,10 @@
             {
               "label": "官网资料4",
               "url": "https://www.novastar-led.cn/index/downloadcenter/index.html"
+            },
+            {
+              "label": "COEX 产品组合 · PDF 第 16 页",
+              "url": "https://oss.novastar.tech/uploads/2026/12/2026%20New%20Solution%20Brochure%EF%BC%88%E7%94%B5%E5%AD%90%E7%89%88%EF%BC%891214.pdf#page=16"
             }
           ],
           "segments": [
@@ -992,6 +998,12 @@
                 "E 系列",
                 "U 系列"
               ]
+            },
+            {
+              "family": "集成方案",
+              "models": [
+                "接收卡、电源与 HUB 板三合一"
+              ]
             }
           ],
           "check": "新接收卡对低灰与校正的改进，依赖哪些驱动、固件和测量流程？",
@@ -1007,6 +1019,10 @@
             {
               "label": "官网资料3",
               "url": "https://www.huidu.cn/CnDownload/index.html"
+            },
+            {
+              "label": "3 月展会",
+              "url": "https://www.huidu.cn/CnNews/59.html"
             }
           ],
           "segments": [],
@@ -1202,6 +1218,14 @@
             {
               "label": "产品与软件生态",
               "url": "https://www.huidu.cn/CnAbout/index.html"
+            },
+            {
+              "label": "3 月展会",
+              "url": "https://www.huidu.cn/CnNews/59.html"
+            },
+            {
+              "label": "4 月发布会",
+              "url": "https://www.huidu.cn/CnNews/61.html"
             }
           ],
           "segments": [],
@@ -1406,6 +1430,51 @@
             }
           ],
           "note": "股份制改造本身不能证明已经上市或挂牌。"
+        },
+        {
+          "period": "2026-03",
+          "lines": [
+            "card",
+            "platform"
+          ],
+          "title": "展会已列出三合一接收控制和小灰云星空",
+          "evidence": [
+            {
+              "label": "3 月展会",
+              "url": "https://www.huidu.cn/CnNews/59.html"
+            }
+          ]
+        },
+        {
+          "period": "2026-04",
+          "lines": [
+            "platform",
+            "display"
+          ],
+          "title": "春季发布会介绍小灰云星空的设备绑定、海报设计和云端投放",
+          "evidence": [
+            {
+              "label": "4 月发布会",
+              "url": "https://www.huidu.cn/CnNews/61.html"
+            }
+          ]
+        },
+        {
+          "period": "2026-10",
+          "lines": [
+            "card",
+            "video",
+            "media",
+            "platform",
+            "image"
+          ],
+          "title": "发布 R8s、VP 和 H 系列，云发布强调可编辑模板与数据联动",
+          "evidence": [
+            {
+              "label": "10 月发布会",
+              "url": "https://www.huidu.cn/CnNews/1060.html"
+            }
+          ]
         }
       ]
     },
@@ -1773,7 +1842,8 @@
               "models": [
                 "算力调度平台",
                 "MaaS 运营平台",
-                "边缘推理服务器"
+                "边缘推理服务器",
+                "络书算衡 LuoSS"
               ]
             }
           ],
@@ -1782,6 +1852,10 @@
             {
               "report": "colorH",
               "page": 12
+            },
+            {
+              "label": "7 月项目说明",
+              "url": "https://www.colorlightinside.com/news/company/15050.html"
             }
           ],
           "segments": [],
@@ -1865,6 +1939,19 @@
             {
               "report": "colorH",
               "page": 11
+            }
+          ]
+        },
+        {
+          "period": "2026-07",
+          "lines": [
+            "more"
+          ],
+          "title": "厂商披露络书算衡的项目部署，收入规模待核",
+          "evidence": [
+            {
+              "label": "7 月项目说明",
+              "url": "https://www.colorlightinside.com/news/company/15050.html"
             }
           ]
         }

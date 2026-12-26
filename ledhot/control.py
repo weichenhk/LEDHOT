@@ -45,7 +45,7 @@ SUPPLY = re.compile(
     re.I)
 IR = re.compile(
     r"投资者关系活动记录|(?:季度|半年度|年度)报告$|投资建设|生产基地|产能|中标|重大合同|销售合同|"
-    r"股权暨|收购|合资|战略合作|业绩预告|业绩快报|签订.*?协议|研发中心|募集资金投资项目")
+    r"上市辅导工作进展|股权暨|收购|合资|战略合作|业绩预告|业绩快报|签订.*?协议|研发中心|募集资金投资项目")
 IGNORED = re.compile(
     r"股票回购|账户注销|股东会|质押|股东大会|业绩说明会的公告|减持|回购|董事会决议|"
     r"算力集群|具身智能|智算|384超节点|参访|授牌|销售培训|邀您|培训报名|荣誉|奖项|"
@@ -75,7 +75,7 @@ def related(row: Report) -> bool:
         return not re.search("推介会|交流会|表彰|盛典暨|巡展|贺岁|中秋", t) and bool(re.search("LED|显控|方案|云控|接收卡|ISLE|ISE |播控|处理器", t, re.I))
     if key == "unilumincn":
         return bool(re.search("机场大屏|显控|显示|光显|球幕|影院|技术|发布|产品|交付|签约|投产",t))
-    if key == "disclosures":
+    if key in ("disclosures", "neeq"):
         return bool(company_ids(row) and IR.search(t))
     if key in ("novastar", "colorcn", "colorlight"):
         return bool(PRO.search(t) or re.search(
@@ -105,7 +105,7 @@ def related(row: Report) -> bool:
 
 def phase(row: Report, category: str) -> tuple[str, str]:
     text = row.title
-    if row.source == "disclosures":
+    if row.source in ("disclosures", "neeq"):
         return ("经营动向", "投资者问答" if "活动记录" in text else "公司公告")
     if row.source == "brompton" and re.search(r"studio|tour|keynote|events|sessions|inventory|live|hybrid", text, re.I):
         return "项目交付", "厂商案例"

@@ -50,6 +50,10 @@
       [
         "XA100 OPT 官方规格",
         "https://coex.novastar.wiki/en/RV-Card/XA100-OPT"
+      ],
+      [
+        "COEX 产品组合 · PDF 第 16 页",
+        "https://oss.novastar.tech/uploads/2026/12/2026%20New%20Solution%20Brochure%EF%BC%88%E7%94%B5%E5%AD%90%E7%89%88%EF%BC%891214.pdf#page=16"
       ]
     ]
   },
@@ -290,7 +294,17 @@
         "field": "更换接收卡后，用同一组低灰与纯色画面复测。还要核对哪些文件随卡恢复，哪些随模组保存。",
         "business": "厂商同时强调云信发与整机伙伴分工。评估渠道机会时，区分一次性硬件收入和持续运营服务。"
       }
-    }
+    },
+    "references": [
+      [
+        "3 月展会",
+        "https://www.huidu.cn/CnNews/59.html"
+      ],
+      [
+        "4 月发布会",
+        "https://www.huidu.cn/CnNews/61.html"
+      ]
+    ]
   },
   {
     "id": "tricolor-cronos",
@@ -857,5 +871,111 @@
         "https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html"
       ]
     ]
+  },
+  {
+    "id": "huidu-isle",
+    "links": [
+      "https://www.huidu.cn/CnNews/59.html"
+    ],
+    "title": "灰度亮出接收卡、电源和 HUB 板三合一方案",
+    "summary": "ISLE 展示的集成方案将三者放到一起，资料还提及程序备份、温度和电压监控。同场展示小灰云星空。",
+    "category": "技术进展",
+    "control": {
+      "signal": "技术方案",
+      "stage": "展会展示",
+      "angles": {
+        "business": "关键在部件之间的边界。对照洲明 GPMI 方案时要先看清发送端是否也集成，不能只比较集成数量。",
+        "product": "先问清故障后换整板还是换单元，备件如何共用，供电异常如何定位。"
+      }
+    },
+    "references": []
+  },
+  {
+    "id": "huidu-anlogic",
+    "links": [
+      "https://www.huidu.cn/CnNews/60.html"
+    ],
+    "title": "灰度与安路科技宣布联合研发 LED 控制方案",
+    "summary": "双方宣布建立战略合作，计划联合研发基于 FPGA 的 LED 显示控制方案，涉及高分辨率与低延迟传输。",
+    "category": "产业动态",
+    "control": {
+      "signal": "经营动向",
+      "stage": "厂商披露",
+      "angles": {
+        "business": "跟进具体器件和板卡的适配名单、客户验证及量产进度。"
+      }
+    },
+    "references": []
+  },
+  {
+    "id": "huidu-spring",
+    "links": [
+      "https://www.huidu.cn/CnNews/61.html"
+    ],
+    "title": "灰度春季发布会介绍小灰云星空的绑定、制稿与投放",
+    "summary": "4 月 10 日上海发布会介绍新信发系统，4 月 14 日刊文。厂商列举设备绑定、海报设计和云端投放。",
+    "category": "新品发布",
+    "control": {
+      "signal": "新品与升级",
+      "stage": "厂商发布",
+      "angles": {
+        "business": "它是已有云发布业务中的具名产品。后续看 10 月的 AI 升级时，这些操作已经有公开记录。",
+        "product": "让两版系统在同一批门店完成一次改价和投放，记录耗时、权限校验和失败后的恢复步骤。"
+      }
+    },
+    "references": [
+      [
+        "3 月展会",
+        "https://www.huidu.cn/CnNews/59.html"
+      ],
+      [
+        "企业历程",
+        "https://www.huidu.cn/CnAbout/index.html#137007002"
+      ],
+      [
+        "10 月发布会",
+        "https://www.huidu.cn/CnNews/1060.html"
+      ]
+    ]
+  },
+  {
+    "id": "color-compute-delivery",
+    "links": [
+      "https://www.colorlightinside.com/news/company/15050.html"
+    ],
+    "title": "卡莱特称已交付基于络书算衡的智算平台软件",
+    "summary": "公司称已为中国电信某学院完成智算平台软件的测试与部署，功能包括调度、训练和推理管理，提及络书算衡（LuoSS）。",
+    "category": "应用案例",
+    "control": {
+      "signal": "项目交付",
+      "stage": "厂商案例",
+      "angles": {
+        "business": "从方向说明走到了厂商自述的项目交付。采购对象是软件，不能把集群的全部硬件金额记作该公司订单。",
+        "product": "核实客户侧验收、合同范围、收入确认期间和能否重复交付。"
+      }
+    },
+    "references": [
+      [
+        "公司简介",
+        "https://www.colorlightinside.com/about/index/"
+      ]
+    ]
+  },
+  {
+    "id": "bird-listing-progress",
+    "links": [
+      "https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202610151830506171&pageIndex=1"
+    ],
+    "title": "小鸟科技披露北交所上市辅导进展第十二期",
+    "summary": "辅导机构出具了第十二期辅导工作进展报告，涉及拟向不特定合格投资者公开发行股票并在北交所上市。",
+    "category": "产业动态",
+    "control": {
+      "signal": "经营动向",
+      "stage": "公司公告",
+      "angles": {
+        "business": "查后续辅导验收、受理状态及申请文件，按各节点分别记录。"
+      }
+    },
+    "references": []
   }
 ]
