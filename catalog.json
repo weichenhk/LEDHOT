@@ -510,7 +510,14 @@
     ]
   },
   "kommander-t": {
-    "changes": [],
+    "changes": [
+      {
+        "day": "2026-12-26",
+        "names": [
+          "Kommander云控_ V2.13.426"
+        ]
+      }
+    ],
     "known": [
       "kapollo智慧管理平台(移动端)v2.10",
       "kommandert0_v7.0.105(国事版)",
@@ -518,17 +525,18 @@
       "kommandert1_v7.0.105(国事版)",
       "kommandert1_v8.2.149",
       "kommandert3_v7.0.105(国事版)",
-      "kommandert3_v8.2.149"
+      "kommandert3_v8.2.149",
+      "kommander云控_v2.13.426"
     ],
     "since": "2026-12-26",
     "values": [
-      "Kommander T0_V7.0.105（国事版）",
-      "Kommander T1_V7.0.105（国事版）",
-      "Kommander T3_V7.0.105（国事版）",
       "Kommander T0_V8.2.149",
+      "Kommander T1_V7.0.105（国事版）",
       "Kommander T1_V8.2.149",
+      "Kommander T3_V7.0.105（国事版）",
       "Kommander T3_V8.2.149",
-      "Kapollo智慧管理平台 (移动端) V2.10"
+      "Kapollo智慧管理平台 (移动端) V2.10",
+      "Kommander云控_ V2.13.426"
     ]
   },
   "kystar-card": {
