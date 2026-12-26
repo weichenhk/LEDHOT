@@ -598,27 +598,73 @@ function financials(co) {
       <details><summary>文档校验信息</summary><p class="at-hash">SHA-256　${esc(r.sha256)}</p></details>
     </aside></div>`;
 }
-function atlasLookup(q) {
-  const words=q.split(/\s+/).map(normalized).filter(Boolean);
-  const match=txt=>words.length&&words.every(w=>normalized(txt).includes(w));
-  const rows=[];
+// Huidu shortens the same list differently in its catalog and event facets.
+// Only link members explicitly present in the video line. Keep the source label as-is.
+function vpAliases(co,labels) {
+  if(co!=="huidu")return [];
+  const vp=s=>/^(?:HD-)?VP\d+(?:\s*\/\s*(?:VP)?\d+)*$/.test(s)?
+    s.match(/\d+/g).map(n=>"VP"+n):[];
+  const branch=branchOf(co,"video");
+  const known=branch?branchModels(branch):[];
+  const members=labels.flatMap(vp).filter(m=>known.includes(m));
+  if(!members.length)return [];
+  const sources=data.control.catalogs.filter(c=>c.company===co)
+    .flatMap(c=>c.values.filter(s=>s.startsWith("HD-VP")&&vp(s).length));
+  const listed=sources.flatMap(vp);
+  const groups=sources.filter(s=>vp(s).every(m=>members.includes(m)));
+  return [...groups,...members.flatMap(m=>listed.includes(m)?[m,"HD-"+m]:[m])];
+}
+const modelFields=(co,label)=>[label,...vpAliases(co,[label])];
+function atlasMatches(match) {
+  const lines=[];
   for(const [co,c] of Object.entries(atlas().companies)) {
-    const name=[c.name,c.legal,c.code,co].join(" ");
     for(const b of c.branches) {
-      const models=branchModels(b);
-      if(!match([name,b.title,primaryName(b.id),b.role,...b.groups.map(g=>g.family),...models].join(" ")))continue;
-      const direct=models.filter(m=>match(name+" "+m));
-      rows.push(coEntry(co,b.id,`<b>${esc(c.name)} · ${esc(b.title)}</b>
-        <span>${esc((direct.length?direct:models).slice(0,7).join("、"))} ${icon("right",13)}</span>`));
+      const shared=[c.name,c.legal,c.code,co,b.title,primaryName(b.id),b.role];
+      const direct=b.groups.flatMap(g=>{
+        const models=g.models.filter(m=>match([...shared,g.family,...modelFields(co,m)]));
+        if(models.length)return models;
+        const group=vpAliases(co,g.models);
+        return group.length&&match([...shared,g.family,...group])?g.models:[];
+      });
+      if(direct.length||match(shared))lines.push({co,id:b.id,title:b.title,models:direct.length?direct:branchModels(b)});
     }
   }
-  const events=uniqueLeads(atlasEvents().filter(c=>match([atlasName(c.company),c.title,c.kind,c.delta,c.impact,...(c.facets||[]).map(x=>x.name)].join(" "))));
+  const events=uniqueLeads(atlasEvents().filter(c=>{
+    const shared=[atlasName(c.company),c.company,c.day,c.title,c.kind,c.delta,c.impact,c.check];
+    return match(shared)||(c.facets||[]).some(f=>match([...shared,...modelFields(c.company,f.name),f.fact,f.verify]));
+  }));
+  // Keep time order within each group, with explicit titles ahead of incidental mentions.
+  const headline=c=>match([c.title]);
+  events.sort((a,b)=>Number(headline(b))-Number(headline(a)));
+  const history=historyData(Object.keys(atlas().companies)).filter(h=>match([atlasName(h.company),h.company,h.period,h.title,h.note]));
+  const relations=atlas().relationships.filter(r=>match([r.entity,r.scope,r.type,...r.companies.map(atlasName),...r.companies,...r.keywords]));
+  return {lines,events,history,relations};
+}
+function atlasShortcuts(chart,hit) {
+  const line=chart.lines[0], change=chart.events[0];
+  if(line||change) {
+    const branch=line?coEntry(line.co,line.id,
+      hit([atlasName(line.co),line.title,line.models.length===1?line.models[0]:""].filter(Boolean).join(" · ")),"search-hit"):"";
+    const event=change?changeLink(change,
+      hit([change.clock,change.day].filter(Boolean).join(" ")+" · "+change.title),"search-hit"):"";
+    return branch+event;
+  }
+  const r=chart.relations[0], h=chart.history[0];
+  if(r)return atlasLink("links",hit(r.entity+" · "+r.type),{entity:r.id},"search-hit");
+  return h?actionLink({view:"atlas",q:state.q},hit(h.period+" · "+atlasName(h.company)+" · "+h.title),"search-hit"):"";
+}
+function atlasLookup(q) {
+  const terms=searchTerms(q), related=searchSections(q,terms);
+  const {lines,events,history,relations}=related.chart;
+  const rows=lines.map(({co,id,title,models})=>coEntry(co,id,`<b>${esc(atlasName(co))} · ${esc(title)}</b>
+    <span>${esc(models.slice(0,7).join("、"))} ${icon("right",13)}</span>`));
   return `<section class="panel at-stream"><div class="at-row"><h3>图谱里查找“${esc(q)}”</h3>
-    ${actionLink({view:"home",q},"搜索全部新闻 "+icon("right",14),"at-more")}</div>
+    ${actionLink({view:"atlas"},"清除搜索","at-more")}</div>
+    <p class="at-tip">${rows.length} 条产品线 · ${events.length} 条变化与线索${history.length?" · "+history.length+" 条沿革":""}${relations.length?" · "+relations.length+" 个关联主体":""}。${terms.length?"收录的是代表型号，未收录不等于没有。":"请输入文字或数字。"}</p>
+    ${searchLinks(related,!related.items)}
     <div class="at-results">${rows.join("")}</div>
-    ${lookupConnections(match)}
-    ${historyResults(match)}
-    <p class="at-tip">${rows.length} 条产品线 · ${events.length} 条变化与线索。收录的是代表型号，未收录不等于没有。</p>
+    ${lookupConnections(relations)}
+    ${historyResults(history,!lines.length&&!events.length&&!relations.length)}
     ${events.slice(0,count).map(c=>changeCard(c)).join("")}
     ${events.length>count?'<button class="soft" data-more>继续查看</button>':""}</section>`;
 }
@@ -647,10 +693,9 @@ function milestone(h) {
         ${sourcesFor(h.evidence)}</div>
     </article>`;
 }
-function historyResults(match) {
-  const hits=historyData(Object.keys(atlas().companies)).filter(h=>match([atlasName(h.company),h.period,h.title,h.note].join(" ")));
+function historyResults(hits,open) {
   if(!hits.length)return "";
-  return `<details class="at-undated"><summary>业务沿革中还有 ${hits.length} 条记录</summary>${hits.map(milestone).join("")}</details>`;
+  return `<details class="at-undated" ${open?"open":""}><summary>业务沿革 · ${hits.length} 条记录</summary>${hits.map(milestone).join("")}</details>`;
 }
 function historyPage() {
   const co=atlasFirm(), model=atlas();
@@ -737,8 +782,7 @@ function relations() {
     <div class="at-rel-list ${list.length===1?"one":""}">${list.map(relationCard).join("")}</div>
     <p class="at-tip">依据各期报告及品牌官网列举业务相关主体。关系随时间变化，非完整股权结构或客户名单。</p>`;
 }
-function lookupConnections(match) {
-  const found=atlas().relationships.filter(r=>match([r.entity,r.scope,r.type,...r.companies.map(atlasName),...r.keywords].join(" ")));
+function lookupConnections(found) {
   return found.length?`<div class="at-connected"><b>关联主体</b>${found.map(r=>relationsLink("",r.id,r.entity)).join("")}</div>`:"";
 }
 function comparisonGuide(chain) {

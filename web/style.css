@@ -157,6 +157,29 @@ aside{display:flex;flex-direction:column;gap:20px;min-width:0}
 .filter-extra .text-button,.applied .text-button{font-size:13px;color:var(--muted);padding:4px 8px}
 .filter-extra select{background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;line-height:23px;padding:6px 29px 6px 10px;max-width:150px;color:var(--text)}
 .filter-extra .icon{position:absolute;right:9px;pointer-events:none}
+.search-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;overflow-wrap:anywhere}
+.search-heading [data-remove]{max-width:100%;background:var(--blue-lite);padding:6px 10px;border-radius:8px;color:var(--blue);font-weight:600;text-align:left}
+.search-heading .text-button,.search-heading .follow{flex:none}
+.search-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px;margin:14px 0 20px}
+.catalog-grid .search-links{grid-template-columns:minmax(0,1fr);align-content:start;margin:0}
+.search-scope{background:var(--pale);border-radius:10px;padding:9px 14px;font-size:14px;overflow-wrap:anywhere}
+.search-total{color:var(--blue);font-weight:600;line-height:1.8;display:flex;align-items:center;gap:4px}
+.search-total .icon{margin-left:auto}
+.catalog .search-scope{background:var(--surface);border:1px solid var(--border)}
+.search-hit{color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:7px;padding:6px 0;line-height:1.55}
+.search-hit .icon{color:var(--muted)}
+.search-hit+.search-hit{border-top:1px solid var(--border)}
+.search-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.search-empty,.empty.search-empty{font-size:14px;line-height:1.75;color:var(--muted);padding:16px 0 20px}
+.search-empty a{color:var(--blue)}
+.search-links+.feed-bar .updated{display:inline;white-space:nowrap}
+@media(max-width:640px){
+  .search-links{gap:6px;margin:12px 0 16px}
+  .search-links:not(.compact){grid-template-columns:minmax(0,1fr)}
+  .search-scope{padding:7px 10px}
+  .search-total,.search-heading .follow{font-size:13px}
+  .search-links.compact .search-scope{padding:6px 8px}
+}
 .day{gap:9px;color:var(--dim);padding:18px 0 0;font-size:13px}
 .day h3{font-weight:600;font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:7px}
 .day span{flex:1;height:1px;margin-left:6px;background:var(--line)}
