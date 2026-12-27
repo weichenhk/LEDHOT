@@ -1,0 +1,39 @@
+{% extends "guides/base.html" %}
+{% from "guides/shared.html" import ask %}
+{% block lead %}{% if en %}A larger version number can belong to another product branch. Start with the hardware label and the version already in service. These four checks compare vendor pages, release dates and actual interface requirements.{% else %}看到版本号变大，先拿出设备铭牌和正在用的版本。下面四项分别核对地区下载页、功能出现时间、配屏软件适配和接收卡接口。{% endif %}{% endblock %}
+{% block body %}
+<div class="jump-list" aria-label="{{ 'Jump to a vendor' if en else '按厂商定位' }}">
+  <a href="#kystar">{{ "KYSTAR builds" if en else "凯视达 · 版本" }}</a>
+  <a href="#novastar">{{ "NovaStar H series" if en else "诺瓦 · H 系列" }}</a>
+  <a href="#colorlight">{{ "Colorlight HCF10" if en else "卡莱特 · HCF10" }}</a>
+  <a href="#huidu">{{ "Huidu R8s" if en else "灰度 · R8s" }}</a>
+</div>
+<h2 id="kystar">{{ "KYSTAR software · Which build does your supplier support?" if en else "凯视达中英文下载页版本不同，该用哪一支？" }}</h2>
+<p>{% if en %}For Gold Card, Black Card and 2-in-1 controllers, the two official listings differ. The Chinese page dates its entry. The English labels also identify different editions. These are observations on the date above, not a live version recommendation.{% else %}同样是金卡、黑卡和二合一控制器，两处官网列出的版本并不相同。中文页有日期，英文页还有版本分支的说明。以下是核对当日的记录，使用前请重看原页。{% endif %}</p>
+<div class="table-wrap">
+  <table><caption>{{ "Two vendor listings as checked on " if en else "官网列表核对日期 " }}{{ page.reviewed }}</caption>
+    <thead><tr><th>{{ "Product" if en else "产品" }}</th><th><a href="https://www.kystar.com.cn/Down/82.html">{{ "Chinese site" if en else "中文页" }}</a></th><th><a href="https://en.kystar.net/download/">{{ "English site" if en else "英文页" }}</a></th></tr></thead>
+    <tbody>
+      <tr><th>{{ "Control System Software" if en else "控制系统软件" }}</th><td>V3.3.1<br>2026-11-26</td><td>V3.2.1 {{ "experience edition" if en else "复杂屏优化体验版" }}<br>V2.2.10 {{ "labelled new" if en else "标注为新版" }}</td></tr>
+      <tr><th>{{ "Kommander Cloud Control Assistant" if en else "Kommander 云控助手" }}</th><td>2.13.426<br>2026-12-15</td><td>2.13.409</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>{{ "The lists do not prove that the packages are interchangeable or that the English build is unsupported. Check region, license, operating system and project format before scheduling a change." if en else "两个列表无法证明安装包通用，也不能说明英文版本已停止支持。先核地区、授权、系统版本和旧工程格式，再决定是否安排升级。" }}</p>
+{% call ask("version-question", en) %}
+  {% if en %}Which exact build do you support for our controller, market, operating system and license? Please link to the official release notes. Can it open a copy of our current project, and what is the supported way back if it fails?{% else %}请按我们的控制器型号、销售地区、操作系统和授权方式确认支持的准确版本，并附原厂说明。新版能否打开现有工程副本？如果验证不通过，原厂支持怎样恢复？{% endif %}
+{% endcall %}
+<h2 id="novastar">{{ "NovaStar H · Did matrix mode arrive in November?" if en else "诺瓦 H 系列的矩阵模式是 11 月才有的吗？" }}</h2>
+<p>{% if en %}The <a href="https://www.itavcn.cn/news/202611/20261125/79957.shtml">November 25 article in Chinese</a> discusses the H series. In the <a href="https://en-website001.oss-us-east-1.aliyuncs.com/Specification/H_V2.3.0.0%20Release%20Note.txt">manufacturer’s release notes</a>, matrix mode and device backup with the Visual Integrated Management Platform already appear under V2.2.0.0 on July 9, 2026. V2.3.0.0 on November 9 lists Q-SYS control protocol support.{% else %}<a href="https://www.itavcn.cn/news/202611/20261125/79957.shtml">11 月 25 日报道</a>介绍了矩阵映射和主备同步。查<a href="https://en-website001.oss-us-east-1.aliyuncs.com/Specification/H_V2.3.0.0%20Release%20Note.txt">原厂发行说明</a>，2026 年 7 月 9 日的 V2.2.0.0 已列矩阵模式、配合可视化平台的设备备份。11 月 9 日的 V2.3.0.0 新增项包括 Q-SYS 控制协议支持。{% endif %}</p>
+<p>{{ "Ask for a test of the actual command on your installed cards and control platform. Configuration sync, a backup device and uninterrupted pictures are three different checks." if en else "请让供货方在实配板卡与控制平台上演示项目要用的指令。配置同步、备机接管、画面不中断要分别验。" }} <a href="https://www.novastar.tech/product/detail.html?catid=3&amp;id=39">{{ "H series downloads" if en else "H 系列下载区" }}</a> · <a href="{{ links.h2 if en else links.h2_cn }}">{{ "Check the H2 port budget" if en else "试算 H2 主用光口" }}</a></p>
+<h2 id="colorlight">{{ "Colorlight · Does LEDSetting V2.6 support the HCF10?" if en else "卡莱特 LEDSetting V2.6 已列 HCF10，还要核什么？" }}</h2>
+<p>{% if en %}Yes. Item 9 in the <a href="https://colorlightinside.com/product/download/381">Chinese notes</a> and <a href="https://en.colorlightinside.com/product/download/381">English notes</a> lists this receiver. That confirms software support. It does not certify your cabinet wiring, driver IC, firmware or operating point.{% else %}<a href="https://colorlightinside.com/product/download/381">中文说明</a>和<a href="https://en.colorlightinside.com/product/download/381">英文说明</a>的 V2.6 第 9 项均列 HCF10。能确认的是调屏软件增加了适配。现有箱体的接线、驱动芯片、固件和目标工况还要分别确认。{% endif %}</p>
+<p>{% if en %}The <a href="https://en.colorlightinside.com/news/technology/15622.html">vendor’s HCF10 graphics</a> show different 12-bit examples, 960 × 540 at 60 Hz and 768 × 432 at 120 Hz. Ask for a single-receiver load table for your specific design before reusing a link budget.{% else %}<a href="https://en.colorlightinside.com/news/technology/15622.html">HCF10 原厂图示</a>的 12 bit 示例分别是 60 Hz 下 960 × 540 和 120 Hz 下 768 × 432。两图工况不同。先拿实际方案的单卡带载表，再对照光口。<a href="{{ cn }}?view=topics&amp;desk=fiber">进入 10G 对照</a>。{% endif %}</p>
+<h2 id="huidu">{{ "Huidu R8s vs R5s Plus · Can you swap a 512 × 512 receiver?" if en else "灰度 R8s 和 R5s Plus 都写 512 × 512，能直接互换吗？" }}</h2>
+<p>{% if en %}The <a href="https://www.huidu.cn/CnProduct/index98.html">Huidu model table in Chinese</a> lists the same control grid and two 120-pin HUB interfaces on both. Check the data output row before approving a replacement.{% else %}<a href="https://www.huidu.cn/CnProduct/index98.html">灰度原厂对照表</a>里，两款都标 512 × 512，HUB 接口都是 2 × 120PIN。是否能替换，还要看数据输出一行。{% endif %}</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>{{ "Model" if en else "型号" }}</th><th>{{ "Parallel groups listed" if en else "列明的并行组数" }}</th><th>{{ "Serial groups listed" if en else "列明的串行组数" }}</th></tr></thead>
+  <tbody><tr><th>HD-R5s Plus</th><td>32</td><td>64</td></tr><tr><th>HD-R8s</th><td>32</td><td>{{ "Not stated" if en else "该行未列" }}</td></tr></tbody>
+</table></div>
+<p>{{ "If the old cabinet uses 64 serial groups, ask the supplier to verify the exact module, pinout, scan pattern and firmware. A blank entry leaves compatibility unresolved. A matching connector alone does not approve the swap." if en else "若旧箱体用 64 组串行，先请厂商按模组、引脚定义、扫描方式和固件确认接法。网页没列，不能判定不支持，也不能只凭接口相同确认直换。" }} <a href="{{ links.handover if en else links.handover_cn }}">{{ "Before a card swap" if en else "换卡前的交接单" }}</a></p>
+{% endblock %}

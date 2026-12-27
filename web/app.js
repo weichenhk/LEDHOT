@@ -12,6 +12,23 @@ const today = data.updated.slice(0, 10);
 const views = { atlas:"公司图谱", control:"专业显控", home:"全行业", topics:"专题", daily:"每日简报", sources:"信源库", saved:"我的", catalog:"产品与版本" };
 const D = $("#dialog");
 const container = $("#main-content");
+// Reuse the static guide links on the home page, vendor pages and in search.
+// Keep their separate shelf out of the news, product and atlas counts.
+const guideShelf = $("#field-guides");
+function fieldLinks(company = "", terms = []) {
+  if (!guideShelf) return "";
+  const shelf = guideShelf.cloneNode(true);
+  for (const a of shelf.querySelectorAll("[data-vendor]")) {
+    const vendors = a.dataset.vendor.split(" ");
+    if ((company && !vendors.includes(company)) ||
+        (terms.length && !hasTerms(searchFields([a.textContent, a.dataset.terms]), terms))) {
+      a.remove();
+    } else if (vendors.length > 1 && company) {
+      a.hash = company;
+    }
+  }
+  return shelf.querySelector("[data-vendor]") ? shelf.outerHTML : "";
+}
 const searchInput = $("#search input");
 const symbols = {
   search:'<circle cx="10.7" cy="10.7" r="7.1"/><path d="m16.1 16.1 4.2 4.2"/>',
@@ -223,10 +240,10 @@ function searchLinks({catalog,chart,items,records,news},compact=false) {
     ${view==="home"?"":block("home",`全部资讯 ${news} 条`)}
   </div>`;
 }
-function searchEmpty(related,valid) {
+function searchEmpty(related,valid,hasGuide) {
   if(!valid)return placeholder("请输入文字或数字","可以搜索公司、型号或版本号。",true);
   if(related.news)return `<div class="empty search-empty">当前筛选下没有匹配的资讯。${actionLink({view:"home",q:state.q},`查全部资讯（${related.news} 条）`)}</div>`;
-  if(related.items||related.records)return '<p class="search-empty">暂无匹配的资讯，可查看上方资料。</p>';
+  if(related.items||related.records||hasGuide)return '<p class="search-empty">暂无匹配的资讯，可查看上方资料。</p>';
   return placeholder("没有找到匹配内容","试试公司名、产品系列或其他关键词。",true);
 }
 function bookmark(e, label=false) {
@@ -386,7 +403,8 @@ function feed() {
   const list=base.filter(e=>matches(e,terms));
   const related=q&&!archive?searchSections(q,terms):null;
   const subset=list.slice(0,count);
-  const empty=()=>related?searchEmpty(related,terms.length):archive&&!constrained?
+  const shelf=related&&terms.length ? fieldLinks("",terms) : "";
+  const empty=()=>related?searchEmpty(related,terms.length,Boolean(shelf)):archive&&!constrained?
     placeholder("还没有收藏","点击资讯右侧的书签图标，下次就能在这里找到它。"):
     placeholder("没有找到符合条件的资讯","试试其他关键词，或放宽时间和来源限制。",true);
   const heading=archive?"我的收藏":q?"资讯":topic?topic:source?sourceName(source):sort?"本周热榜":"最新资讯";
@@ -397,7 +415,8 @@ function feed() {
     ${related?`<div class="search-heading">
       <button data-remove="q" title="移除关键词" aria-label="移除关键词 ${esc(q)}">${esc(q)} ${icon("close",13)}</button>
       ${terms.length?followButton("q",q):""}</div>
-      ${searchLinks(related,list.length>1||!related.items&&!related.records)}`:""}
+      ${searchLinks(related,list.length>1||!related.items&&!related.records)}
+      ${shelf}`:""}
     <div class="section-bar feed-bar">
       <h2>${archive?icon("bookmark",21):q?icon("search",21):icon("radio",21)}${esc(heading)}</h2>
       ${!constrained && !archive ? `<span class="updated" title="每两小时尝试采集">北京时间 ${stamp(data.updated)} 更新</span>` : `<span class="updated">${list.length} 条</span>`}

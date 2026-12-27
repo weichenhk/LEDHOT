@@ -47,11 +47,13 @@ class ReaderContextTests(unittest.TestCase):
         cls.stories = {e["id"]: e for e in cls.data["events"] + cls.data["archive"]}
 
     def test_filter_key_is_not_a_release_claim(self):
-        for key, label in (("nova-h23", "版本待核"), ("brompton-ldi", "展会预告"),
+        for key, label in (("nova-h23", "能力扩展"), ("brompton-ldi", "展会预告"),
                            ("kommander-cloud", "版本待核"), ("color-asia", "公开展示")):
             self.assertEqual(self.stories[key]["category"], "新品发布")
             self.assertEqual(self.stories[key]["badge"], label)
         self.assertIn("媒体报道日", self.stories["nova-h23"]["dateline"])
+        self.assertIn("V2.2.0.0", self.stories["nova-h23"]["summary"])
+        self.assertTrue(any("Release%20Note" in url for _, url in self.stories["nova-h23"]["references"]))
 
     def test_keep_reporting_order_and_original_dates(self):
         for key, when, last in (("huidu-ai", "发布会日期 2026-10-20", "10-21"),
@@ -71,11 +73,12 @@ class ReaderContextTests(unittest.TestCase):
             render(self.data, Path(folder))
             page = html.fromstring((Path(folder) / "index.html").read_text(encoding="utf8"))
             label = page.xpath("string(//article[.//a[contains(@href,'79957')]]/small)")
-            self.assertIn("媒体报道日 2026-11-25 · 版本待核", label)
+            self.assertIn("媒体报道日 2026-11-25 · 能力扩展", label)
         for opts in ({"topic": "新品发布"}, {"company": "novastar"}, {"topic": "control"}, {}):
             channel = ET.fromstring(rss(self.data, **opts)).find("channel")
             h = next(e for e in channel.findall("item") if e.findtext("guid").endswith("story=nova-h23"))
-            self.assertEqual(h.findtext("category"), "版本待核")
+            self.assertEqual(h.findtext("category"), "能力扩展")
+            self.assertIn("Q-SYS", h.findtext("title"))
             self.assertIn("媒体报道日", h.findtext("description"))
         first = ET.fromstring(rss(self.data, daily=True)).findtext("channel/item/description")
         self.assertIn("全球开售日 2026-09-17", first)

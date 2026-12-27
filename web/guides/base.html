@@ -9,13 +9,25 @@
   <title>{{ page.title }} | LEDHOT</title>
   <meta name="description" content="{{ page.summary }}">
   <link rel="canonical" href="{{ canonical }}">
+  {% if mate %}
+  {% for paired in (key, mate) %}
+  <link rel="alternate" hreflang="{{ pages[paired].lang }}" href="{{ site }}{{ pages[paired].path }}">
+  {% endfor %}
+  {% endif %}
+  <meta property="og:image" content="{{ site }}{{ preview }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ page.title }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:locale" content="{{ 'en_US' if page.lang == 'en' else 'zh_CN' }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ 'LEDHOT field guides' if page.lang == 'en' else 'LEDHOT 显控实务' }}" href="{{ root }}{{ guide_feed }}">
   <meta property="og:title" content="{{ page.title }}">
   <meta property="og:description" content="{{ page.summary }}">
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:type" content="{{ 'article' if page.reviewed else 'website' }}">
   <link rel="icon" href="{{ root }}logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{{ root }}guides.css?v={{ hashes['guides.css'] }}">
-  <link rel="alternate" type="application/rss+xml" title="LEDHOT · English" href="{{ root }}en/feed.xml">
+  {% if page.lang == "en" %}<link rel="alternate" type="application/rss+xml" title="LEDHOT · English + news" href="{{ root }}en/feed.xml">{% endif %}
   {% if page.reviewed %}
   <script type="application/ld+json">{{ {
       "@context": "https://schema.org", "@type": "Article", "headline": page.title,
@@ -43,11 +55,11 @@
         <a class="rss" href="{{ root }}en/feed.xml" aria-label="English RSS feed">
           <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="1.7" fill="currentColor"/><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14" stroke="currentColor" stroke-width="2" fill="none"/></svg>RSS
         </a>
-        <a lang="zh-CN" href="{{ cn }}">中文站</a>
+        <a lang="zh-CN" href="{{ links[mate] if mate else cn }}" {% if mate %}data-translation{% endif %}>{{ "中文版" if mate else "中文站" }}</a>
       </div>
       {% else %}
       <nav aria-label="主导航"><a href="{{ cn }}">专业显控</a><a href="{{ cn }}?view=topics">专题</a><a href="{{ cn }}?view=atlas">公司图谱</a></nav>
-      <div class="utilities"><a href="{{ links.home }}" lang="en">English</a></div>
+      <div class="utilities"><a href="{{ links[mate] if mate else links.home }}" {% if mate %}data-translation{% endif %} lang="en">English</a></div>
       {% endif %}
     </div>
   </header>
@@ -63,20 +75,27 @@
           <div class="byline">LEDHOT <span>·</span> {{ 'Sources checked' if en else '资料核对' }} <time datetime="{{ page.reviewed }}">{{ page.reviewed }}</time></div>
         </header>
         {% block body %}{% endblock %}
+        <p class="print-source">LEDHOT · {{ page.reviewed }} · <a href="{{ canonical }}">{{ canonical }}</a></p>
+        <div class="guide-actions" aria-label="{{ 'Share and subscribe' if en else '分享与订阅' }}">
+          <button type="button" data-copy-url="{{ canonical }}" hidden>{{ 'Copy article link' if en else '复制文章链接' }}</button>
+          <a href="{{ root }}{{ guide_feed }}">{{ 'Field guides only · RSS' if en else '只订阅显控实务 · RSS' }}</a>
+          <button type="button" data-copy-feed="{{ site }}{{ guide_feed }}" hidden>{{ 'Copy RSS URL' if en else '复制订阅地址' }}</button>
+          {% if mate %}<a href="{{ links[mate] }}" data-translation lang="{{ pages[mate].lang }}">{{ "阅读中文版" if en else "Read in English" }}</a>{% endif %}
+        </div>
       </article>
-      {% if en %}
         <aside class="next">
-          <h2>Related guides</h2>
+          <h2>{{ 'Related guides' if en else '相关实务' }}</h2>
           <div class="related">
-            {% for slug in ['calculator','quotes','vx','h2'] if slug != key %}
+            {% set related = (['calculator','quotes','vx','h2','versions','handover'] if en else ['h2_cn','versions_cn','handover_cn','maintenance']) %}
+            {% for slug in related if slug != key %}
               {% set separate = key == 'calculator' and slug == 'vx' %}
               <a href="{{ links[slug] }}"{% if separate %} target="_blank" rel="noopener noreferrer"{% endif %}><small>{{ pages[slug].section }}{% if separate %} · new tab ↗{% endif %}</small>{{ pages[slug].title }}</a>
             {% endfor %}
           </div>
         </aside>
-      {% endif %}
     {% endif %}
   </main>
+  <div class="wrap guide-policy">{% include "guides/independence.html" %}</div>
   <footer>
     <div class="wrap foot">
       {% if en %}
@@ -84,7 +103,7 @@
       <div><a href="{{ repo }}">GitHub</a><a href="{{ repo }}/issues/new/choose">Report a correction</a><a href="{{ root }}en/feed.xml">English RSS</a></div>
       {% else %}
       <p><strong>LEDHOT</strong> · 公开资料与教学算例<br>请用项目的真实清单及合同条款复核。</p>
-      <div><a href="{{ repo }}">GitHub</a><a href="{{ repo }}/issues/new/choose">反馈与纠错</a><a href="{{ root }}control.xml">显控 RSS</a></div>
+      <div>{% if survey %}<a href="{{ survey }}">参与读者选题</a>{% endif %}<a href="{{ links.maintenance }}">维保报价试算</a><a href="{{ repo }}">GitHub</a><a href="{{ repo }}/issues/new/choose">反馈与纠错</a><a href="{{ root }}control.xml">显控 RSS</a></div>
       {% endif %}
     </div>
   </footer>

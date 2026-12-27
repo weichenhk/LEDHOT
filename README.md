@@ -2,7 +2,7 @@
 
 **给 LED 系统卡、视频处理与工程交付从业者的开源情报站。** 查厂商最新动作，核对不同规格的适用条件，按岗位和关注方向筛掉无关报道。
 
-**[English LED wall guides](https://weichenhk.github.io/LEDHOT/en/)** · [Compare LED wall quotes](https://weichenhk.github.io/LEDHOT/en/compare-led-wall-quotes/) · [Cabinet and port calculator](https://weichenhk.github.io/LEDHOT/en/led-wall-calculator/) · [NovaStar VX400 vs VX600 vs VX1000](https://weichenhk.github.io/LEDHOT/en/novastar-vx400-vx600-vx1000/) · [Absen and NovaStar H2](https://weichenhk.github.io/LEDHOT/en/absen-novastar-h2/) · [English RSS](https://weichenhk.github.io/LEDHOT/en/feed.xml)
+**[English LED wall guides](https://weichenhk.github.io/LEDHOT/en/)** · [Compare LED wall quotes](https://weichenhk.github.io/LEDHOT/en/compare-led-wall-quotes/) · [Cabinet and port calculator](https://weichenhk.github.io/LEDHOT/en/led-wall-calculator/) · [NovaStar VX400 vs VX600 vs VX1000](https://weichenhk.github.io/LEDHOT/en/novastar-vx400-vx600-vx1000/) · [NovaStar H2 at 10-bit](https://weichenhk.github.io/LEDHOT/en/absen-novastar-h2/) · [English RSS](https://weichenhk.github.io/LEDHOT/en/feed.xml)
 
 Try 11 columns and 7 rows of 128 × 128 pixel cabinets at 650,000 pixels per port. By cabinet count alone, two ports could fit. Keeping complete rows or columns together needs three. Download the [English and Chinese supplier checklist](web/led-wall-rfq.txt) to request the actual port map.
 
@@ -15,6 +15,16 @@ Try 11 columns and 7 rows of 128 × 128 pixel cabinets at 650,000 pixels per por
 [![LEDHOT 首页预览](docs/home.png)](https://weichenhk.github.io/LEDHOT/)
 
 [写作台](https://weichenhk.github.io/LEDHOT/column/) · [选题、核实与读后反馈](docs/column.md) · [目录变化 RSS](https://weichenhk.github.io/LEDHOT/versions.xml)
+
+## 从一张清单开始 · Field guides
+
+| 要核对的问题 | 中文 | English |
+|---|---|---|
+| 7680 × 4320、10 bit、两张增强卡，整箱分配要几个主用光口？ | [H2 试算与分箱图](https://weichenhk.github.io/LEDHOT/guides/novastar-h2/) | [H2 port check](https://weichenhk.github.io/LEDHOT/en/absen-novastar-h2/) |
+| 厂商官网列了新版本，旧工程要不要动？ | [四家更新对照](https://weichenhk.github.io/LEDHOT/guides/led-controller-versions/) | [Controller versions](https://weichenhk.github.io/LEDHOT/en/led-controller-versions/) |
+| 有箱体参数，交接时还要保留哪些资料？ | [接收卡交接单](https://weichenhk.github.io/LEDHOT/guides/led-wall-receiving-card-handover/) | [Receiving card handover](https://weichenhk.github.io/LEDHOT/en/led-wall-receiving-card-handover/) |
+
+只订阅原创内容可用[中文实务 RSS](https://weichenhk.github.io/LEDHOT/guides/feed.xml) 或 [English guides RSS](https://weichenhk.github.io/LEDHOT/en/guides.xml)。复制链接仅带公开页地址和已知章节。试算数字和勾选状态不上传，离开前可打印。更正请附公开出处，勿提交客户文件。
 
 ## 同行新发的产品，放在哪条业务看
 

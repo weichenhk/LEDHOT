@@ -27,3 +27,11 @@ ${{ "{:,.2f}".format(amount).removesuffix(".00") }}
   {{ 'Open text file' if offline else 'Download checklist' }} <span aria-hidden="true">{{ '↗' if offline else '↓' }}</span>
 </a>
 {%- endmacro %}
+
+{% macro ask(id, en) -%}
+<section class="callout request">
+  <h3>{{ "Ask the supplier" if en else "可以直接问供应商" }}</h3>
+  <p id="{{ id }}">{{ caller() }}</p>
+  <button type="button" data-copy-text="{{ id }}" hidden>{{ "Copy question" if en else "复制追问" }}</button>
+</section>
+{%- endmacro %}

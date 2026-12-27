@@ -22,7 +22,7 @@ from .topics import desks
 from .studio import render_studio
 from .catalog import evolve, write_catalog
 from .editor import editorial, load_notes, read_history, select
-from .guides import PAGES, page_links, render_guides
+from .guides import PAGES, SHARE_IMAGES, page_links, render_guides
 from .sources import BJT, RETENTION, SOURCES, Report
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -319,6 +319,9 @@ def render(data: dict, out: Path) -> None:
     files = ["app.js", "style.css", "pro.js", "pro.css", "atlas.js", "atlas.css",
              "logo.svg", "matrix.webp", "matrix-2.webp", "matrix-3.webp", "social.png",
              "guides.css", "guides.js", "led-wall-rfq.txt"]
+    (out / "share").mkdir(exist_ok=True)
+    for image in SHARE_IMAGES.values():
+        shutil.copyfile(ASSETS / image, out / image)
     hashes = {}
     for name in files:
         src = ASSETS / name

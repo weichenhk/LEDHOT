@@ -63,7 +63,7 @@ def exercise(browser, url, width, shots):
     for ident in ("nova-h23", "huidu-ai"):
         visit("?view=home&story=" + ident)
         label = el(".story-label")
-        expect(label).to_contain_text("版本待核" if ident == "nova-h23" else "发布会日期 2026-10-20")
+        expect(label).to_contain_text("能力扩展" if ident == "nova-h23" else "发布会日期 2026-10-20")
         assert "新品发布" not in label.inner_text()
         close = el("dialog [data-action=close]").bounding_box()
         for part in el(".story-label div span").all():
@@ -75,11 +75,11 @@ def exercise(browser, url, width, shots):
         expect(page).to_have_title("全行业 · LEDHOT")
         assert "story=" not in page.url
     visit("?view=saved&tab=clips")
-    expect(el("[data-article=nova-h23] .category")).to_have_text("版本待核")
+    expect(el("[data-article=nova-h23] .category")).to_have_text("能力扩展")
     with page.expect_download() as download:
         el("[data-packet]").click()
     packet = download.value.path().read_text("utf8")
-    for required in ("媒体报道日 2026-11-25 · 版本待核", "发布会日期 2026-10-20", "最近报道日 2026-10-21", "VP12"):
+    for required in ("媒体报道日 2026-11-25 · 能力扩展", "发布会日期 2026-10-20", "最近报道日 2026-10-21", "VP12"):
         assert required in packet, required
     assert "· 新品发布" not in packet
     el("[data-article=nova-h23] .bookmark").click()

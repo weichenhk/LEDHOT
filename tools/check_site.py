@@ -20,7 +20,14 @@ def verify_guides(read, site, public):
     assert site in locations
     paths = ["en/", "en/compare-led-wall-quotes/", "en/led-wall-calculator/",
              "en/novastar-vx400-vx600-vx1000/", "en/absen-novastar-h2/", "guides/led-maintenance-cost/"]
-    titles = set()
+    pairs = [
+        ("en/absen-novastar-h2/", "guides/novastar-h2/"),
+        ("en/led-controller-versions/", "guides/led-controller-versions/"),
+        ("en/led-wall-receiving-card-handover/", "guides/led-wall-receiving-card-handover/"),
+    ]
+    paths = list(dict.fromkeys(paths + [p for pair in pairs for p in pair]))
+    assert set(locations) == {site, *(site + p for p in paths)}, "Unverified sitemap path"
+    titles, images = set(), set()
     for path in paths:
         url = site + path
         assert url in locations, url
@@ -32,6 +39,26 @@ def verify_guides(read, site, public):
         title = guide.findtext("head/title")
         assert title and title not in titles, path
         titles.add(title)
+        image = guide.xpath('string(//meta[@property="og:image"]/@content)')
+        assert image.startswith(site) and image.endswith(".png"), image
+        images.add(image[len(site):])
+        for english, chinese in pairs:
+            if path in (english, chinese):
+                languages = guide.xpath('//link[@rel="alternate" and @hreflang]')
+                assert len(languages) == 2 and {a.get("hreflang"): a.get("href") for a in languages} == {
+                    "en": site + english, "zh-CN": site + chinese}, path
+                assert guide.xpath('//main//button[@data-copy-url]/@data-copy-url') == [url], path
+    assert len(images) == 2 + 2 * len(pairs), "Missing share preview"
+    for image in sorted(images):
+        blob = read(image)
+        assert blob.startswith(b"\x89PNG\r\n\x1a\n"), image
+        assert (int.from_bytes(blob[16:20], "big"), int.from_bytes(blob[20:24], "big")) == (1200, 630), image
+    for lang, file, prefix in (("en", "en/guides.xml", "en/"), ("zh-CN", "guides/feed.xml", "guides/")):
+        field = ET.fromstring(read(file))
+        assert field.findtext("channel/language") == lang
+        articles = [i.findtext("link") for i in field.findall("channel/item")]
+        assert len(articles) == len(set(articles)), file
+        assert set(articles) == {site + path for path in paths if path.startswith(prefix) and path != "en/"}, file
     feed = ET.fromstring(read("en/feed.xml"))
     assert feed.findtext("channel/language") == "en"
     urls = {i.text for i in feed.findall("channel/item/link")}

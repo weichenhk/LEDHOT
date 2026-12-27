@@ -1,0 +1,48 @@
+{% extends "guides/base.html" %}
+{% from "guides/shared.html" import ask %}
+{% block lead %}{% if en %}A spare card and a cabinet file are only part of a recovery plan. Before a change, identify the screen map, calibration records and the person who can verify the result.{% else %}手里有备用卡和箱体参数，换完就能恢复吗？先找到整屏映射和校正资料，再约定由谁确认画面、亮度与位置。{% endif %}{% endblock %}
+{% block body %}
+<h2>{{ "What does the backup cover?" if en else "先弄清每份备份能恢复什么" }}</h2>
+<p>{% if en %}A <a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1rrzmzc/">technician reported a brighter cabinet after a receiver swap</a>. It is a useful question, not a diagnosis. Separate three records before asking someone to change the setup.{% else %}<a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1rrzmzc/">一位同行描述换卡后箱体偏亮</a>。单凭现象不能认定是哪个参数错了。请先把三类资料分开。{% endif %}</p>
+<dl class="roles">
+  <dt>.rcfgx / .rcfg</dt>
+  <dd>{{ "Receiver or cabinet settings. Ask which exact module, receiver revision and cabinet size the file belongs to. A matching filename does not prove a match." if en else "接收卡或箱体参数。要写清对应的模组、接收卡版本和箱体规格。文件名相同也要核对来源。" }}</dd>
+  <dt>.scr</dt>
+  <dd>{{ "Screen connections. Match the cabinet positions and wiring order to the installed primary and backup paths. A cabinet file alone cannot reconstruct this map." if en else "整屏连接。把箱体位置、走线顺序与现场的主备链路对照。只有箱体参数，无法还原整屏走线。" }}</dd>
+  <dt>{{ "Calibration" if en else "校正记录" }}</dt>
+  <dd>{{ "Identify the coefficient source, its date and whether it is indexed by position or by cabinet ID. Separately record brightness settings and calibration state." if en else "核对系数来源、日期，以及按位置还是按箱体编号关联。另记亮度设置和校正开关状态。" }}</dd>
+</dl>
+<p>{{ "These examples follow" if en else "格式示例依据" }} <a href="https://oss.novastar.tech/uploads/2022/03/NovaLCT-LED-Configuration-Tool-for-Synchronous-Control-System-User-Manual-V5.4.4.pdf">NovaLCT V5.4.4</a> {{ "and the" if en else "与" }} <a href="https://support.dvsledsystems.com/hc/en-us/articles/17433482833812-Request-a-Panel-Configuration-File">{{ "DVS support note" if en else "DVS 箱体文件说明" }}</a>{{ ". Confirm the file types and workflow for your own version with the supplier." if en else "。不同系统和软件版本的格式会变，请按当前设备的原厂说明核对。" }}</p>
+{% set items = [
+  ("Identify the exact sending and receiving hardware, firmware, software and spare revision.", "核对发送端、接收卡、固件、软件及备件的准确版本。"),
+  ("Match a known working cabinet file to each distinct panel type and batch.", "每种箱体和批次都能找到对应的已验证参数文件。"),
+  ("Match the screen map and primary and backup wiring to a dated drawing.", "拿到标明日期的整屏映射与主备走线图，并和现场核对。"),
+  ("Locate calibration records, their cabinet references and a baseline image at known brightness.", "确认校正记录和箱体的对应关系，留有已知亮度下的基准画面。"),
+  ("Name the custodian, verify access and agree on the fallback if a test fails.", "确认谁保管、谁能取到资料，以及测试未通过时谁负责恢复。"),
+  ("Have an authorized technician demonstrate recovery on a spare or isolated setup and record the result.", "由获授权的工程师在备件或隔离环境演示恢复，记录结果。"),
+  ("Compare position, brightness, consistency and the agreed behavior after restart before sign-off.", "按约定核对位置、亮度、色彩一致性和重启后的状态，再由负责人签字。")
+] %}
+<section class="check-sheet" id="checklist">
+  <h2>{{ "Receiving card handover" if en else "接收卡交接核对单" }}</h2>
+  <div class="paper-fields">
+    <span>{{ "Wall / revision" if en else "屏体及工程版次" }}</span><span>{{ "Test date" if en else "核对日期" }}</span>
+    <span>{{ "Receiver and spare" if en else "接收卡与备件" }}</span><span>{{ "Software / firmware" if en else "软件与固件" }}</span>
+  </div>
+  <p class="sheet-intro">{{ "Mark only what you have verified. Checks stay on this page. Save a copy before leaving." if en else "只勾选手头有证据的项目。勾选留在当前页面，离开前请打印或保存。" }}</p>
+  {% for english, chinese in items %}<label><input type="checkbox" autocomplete="off"><span>{{ english if en else chinese }}</span></label>{% endfor %}
+  <div class="check-controls" hidden>
+    <output aria-live="polite"></output>
+    <button type="button" data-sheet-print>{{ "Print or save PDF" if en else "打印或保存 PDF" }}</button>
+    <button type="button" data-sheet-reset>{{ "Clear checks" if en else "清空勾选" }}</button>
+  </div>
+  <div class="paper-fields">
+    <span>{{ "Map reference" if en else "逐口图编号" }}</span><span>{{ "Calibration reference" if en else "校正资料编号" }}</span>
+    <span>{{ "Recovery evidence" if en else "恢复验证记录" }}</span><span>{{ "Open items" if en else "未决事项" }}</span>
+  </div>
+  <p class="fine">{{ "LEDHOT · Checked items document your review only. Keep working files private and confirm the process with the manufacturer." if en else "LEDHOT · 勾选仅记录核对进度。工程文件请自行保管，恢复方式须与原厂确认。" }}</p>
+</section>
+{% call ask("handover-question", en) %}
+  {% if en %}Please identify who will keep the cabinet settings, screen map and calibration records. Which versions do they cover? Please show the recovery process on a spare and explain how we can check picture position, brightness and color after restart.{% else %}请分别列出箱体参数、整屏映射和校正资料的保管方与适用版本。能否用备件演示一次恢复，并约定如何在重启后核对画面位置、亮度和颜色？{% endif %}
+{% endcall %}
+<p>{{ "If a screen is live, preserve the current setup. Do not copy another cabinet’s data across the whole wall to test a theory." if en else "正在使用的屏请保留当前状态。不要为验证猜想，把隔壁箱体的参数广播到整屏。" }}</p>
+{% endblock %}

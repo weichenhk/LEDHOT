@@ -1,45 +1,73 @@
 {% extends "guides/base.html" %}
-{% from "guides/shared.html" import number, controls, checklist %}
-{% block lead %}“Absen wall with NovaStar H2” identifies the screen brand and the processor family. To check the actual package, ask which sending cards fill the chassis and who will restore the wall after a repair.{% endblock %}
+{% from "guides/shared.html" import number, controls, checklist, ask %}
+{% set spec = "https://en-website001.oss-us-east-1.aliyuncs.com/Specification/H2%20Video%20Wall%20Splicer%20Specifications-V1.18.0%281%29.pdf" %}
+{% block lead %}{% if en %}Start with the receiving cards. At 10-bit output, even two enhanced H_4xfiber cards fall short of 8K with common receivers. The higher limit needs a specific receiver and a port map.{% else %}先查接收卡。即使插满两张增强光纤发送卡，10 bit 输出配普通接收卡仍带不满 8K。要用更高的单口上限，得先确认接收卡型号，再看逐口分箱。{% endif %}{% endblock %}
 {% block body %}
-<h2>Three names on a Singapore project</h2>
-<p><a href="https://www.inavateapac.com/case-studies/article/pacific-international-lines-singapore">Inavate APAC’s report on Pacific International Lines</a> describes an Absen A27 series LED wall at 1.2 mm pitch with NovaStar H2 processing in the PIL Academy. PAVE System took the buyer to showrooms. The <a href="https://www.pave.com.sg/pacific-international-lines-betterworks">integrator’s page</a> reproduces that report, so the two pages count as one project source.</p>
-<dl class="roles">
-  <dt>Absen <span lang="zh-CN">艾比森</span></dt><dd>Display hardware. Request the full panel model, receiving card revision and available same-batch spares.</dd>
-  <dt>NovaStar <span lang="zh-CN">诺瓦星云</span></dt><dd>Video processing. Ask for a slot-by-slot bill of materials and a drawing of the signal path.</dd>
-  <dt>PAVE System</dt><dd>Local integrator on this project. Establish which company accepts commissioning and repair responsibilities on yours.</dd>
-</dl>
-<h2>One chassis, three published capacities</h2>
-<p>The <a href="https://oss.novastar.tech/uploads/2025/06/H2-Video-Wall-Splicer-Specifications-V1.15.0.pdf#page=24">H2 specification v1.15.0, PDF page 24</a> lists a maximum of four input cards and two output cards. The <a href="https://oss.novastar.tech/uploads/2024/09/H2-Video-Wall-Splicer-Specifications-V1.14.0.pdf#page=23">earlier v1.14.0 table</a> shows the same three loading limits.</p>
+{% set title = "H2 enhanced fiber · Port check" if en else "H2 增强光纤发送卡 · 主用口试算" %}
+<div class="jump-list">
+  <a href="#port-check">{{ "Check my wall" if en else "带入我的屏" }}</a>
+  <a href="#eight-ports">{{ "Why eight ports?" if en else "看 8 口分箱图" }}</a>
+  <a href="#card-limits">{{ "Compare cards" if en else "查不同卡型上限" }}</a>
+</div>
+<section id="port-check" class="tool fiber-budget" data-calc="h2" data-summary hidden aria-labelledby="port-title">
+  <h2 id="port-title">{{ title }}</h2>
+  <p>{{ "Use H_4xfiber sending cards (enhanced) only. Enter the native LED pixel grid. Keep each cabinet on one primary port." if en else "仅限 H_4xfiber sending card (enhanced)。请填屏体实际像素点阵，假设一个箱体不跨主用光口。" }}</p>
+  <div class="fields">
+    {{ number("width", "Wall width (px)" if en else "整屏宽度（像素）", 7680, 100000, 1, 1) }}
+    {{ number("height", "Wall height (px)" if en else "整屏高度（像素）", 4320, 100000, 1, 1) }}
+    {{ number("cabW", "Cabinet width (px)" if en else "单箱宽度（像素）", 480, 16384, 1, 1) }}
+    {{ number("cabH", "Cabinet height (px)" if en else "单箱高度（像素）", 480, 16384, 1, 1) }}
+    <label><span>{{ "Enhanced sending cards" if en else "增强光纤发送卡数量" }}</span>
+      <select name="cards"><option value="1">1</option><option value="2" selected>2</option></select>
+    </label>
+    <label><span>{{ "Output bit depth" if en else "输出位深" }}</span>
+      <select name="bits"><option value="8">8 bit</option><option value="10" selected>10 bit</option></select>
+    </label>
+    <label class="receiver"><span>{{ "Receiver class at 10-bit" if en else "10 bit 接收卡条件" }}</span>
+      <select name="receiver">
+        <option value="unknown" selected>{{ "Not confirmed · compare both" if en else "型号待核 · 对比两种上限" }}</option>
+        <option value="common">{{ "Common · 3.25 M/port" if en else "普通 · 每口 325 万" }}</option>
+        <option value="specified">{{ "Confirmed by vendor · 4.8 M/port" if en else "原厂已确认指定型号 · 每口 480 万" }}</option>
+      </select>
+    </label>
+  </div>
+  <output aria-live="polite" aria-atomic="true"></output>
+  <p class="print-note">{{ "H2 V1.18.0, PDF pp. 10, 36–37. Primary OPT 1–4 on each card. Whole cabinets, identical grid. Arithmetic lower bounds only. Confirm receiving cards, mode, frame rate, conversion and routing on the actual system." if en else "H2 V1.18.0，PDF 第 10、36、37 页。每卡只计主用 OPT 1 至 4。假设同规格整箱、不拆箱，仅计算口数下限。接收卡、工作模式、帧率、转换设备和走线须实机核验。" }}</p>
+  {{ controls(not en) }}
+</section>
+<h2 id="eight-ports">{{ "Seven ports by pixel count, eight by cabinet count" if en else "总像素算出 7 口，为什么还差 4 箱？" }}</h2>
+<p>{% if en %}An 8K wall at 7680 × 4320 has 33,177,600 pixels. Two enhanced cards offer eight primary ports. At 10-bit, the total ceiling is <strong>26 M with common receivers</strong> or <strong>38.4 M with specified receivers</strong>. NovaStar asks you to confirm qualifying models with technical support.{% else %}7680 × 4320 共 33,177,600 像素。两张增强卡合计 8 个主口。10 bit 输出时，配普通接收卡最多 <strong>2,600 万</strong>，配原厂指定接收卡最多 <strong>3,840 万</strong>。哪些型号适用，规格书要求向原厂技术支持确认。{% endif %}</p>
+<figure class="port-diagram">
+  <div class="port-strips" aria-hidden="true">{% for label in ("A1","A2","A3","A4","B1","B2","B3","B4") %}<span>{{ label }}</span>{% endfor %}</div>
+  <figcaption>{{ "16 × 9 cabinets. Each colored strip covers two columns. A and B are sending cards, 1–4 are their primary ports. This is a grouping example." if en else "16 列 × 9 行，每格一个箱体，每组两列。A、B 是两张发送卡，1 至 4 是各卡主口。分组示意，未核实物走线。" }}</figcaption>
+</figure>
+<p>{% if en %}Assume 480 × 480 pixels per cabinet and a verified 4.8 M per port. Seven ports add up to 33.6 M pixels, but each can take only 20 whole cabinets. <strong>Seven take 140 of 144.</strong> Eight groups of 18 cabinets use 4,147,200 pixels each. Check the downstream wiring before approving that layout.{% else %}假设每箱 480 × 480 点，原厂已确认每口 480 万点。7 个主口合计 3,360 万，但一口只能放 20 个整箱，<strong>7 口只能放 140 箱，实际有 144 箱。</strong>若分成 8 组，每组 18 箱占 4,147,200 点，还要核实下游接法。{% endif %}</p>
+{% call ask("h2-request", en) %}
+  {% if en %}For our target frame rate and output bit depth, list all H2 cards by slot, exact receiver models and firmware. Document the load limit per primary OPT port for these receivers. Include the cabinet map, converter models, backup mode, optics, test record and any extra costs.{% else %}请按项目帧率和输出位深，逐槽列出 H2 实配板卡、接收卡完整型号及固件。请附该型号每个主用光口带载上限的原厂依据，并列出分箱图、转换设备、主备模式、光模块、测试记录和另购费用。{% endif %}
+{% endcall %}
+<h2 id="card-limits">{{ "Why two H2 data sheets give different limits" if en else "同样叫 H2，为什么有 4,160 万和 5,200 万？" }}</h2>
 <div class="table-wrap">
   <table>
-    <caption>Maximum for the complete H2 under each listed configuration</caption>
-    <thead><tr><th>Sending card type</th><th>System maximum</th><th>For 24 million pixels</th></tr></thead>
+    <caption>{{ "Chassis ceilings under published configurations. Do not add the rows." if en else "不同配置下的整机上限。每行单独看，不能相加或当作单卡数值。" }}</caption>
+    <thead><tr><th>{{ "Sending card" if en else "发送卡" }}</th><th>{{ "Chassis" if en else "整机上限" }}</th><th>{{ "Spec." if en else "规格版次" }}</th></tr></thead>
     <tbody>
-      <tr><th scope="row">H_16xRJ45<wbr>+2xfiber</th><td>20.8 million</td><td>Short by 3.2 million</td></tr>
-      <tr><th scope="row">H_20xRJ45</th><td>26 million</td><td>2 million headroom</td></tr>
-      <tr><th scope="row">H_4xfiber</th><td>41.6 million</td><td>17.6 million headroom</td></tr>
+    {% set ratings = [("H_16xRJ45+2xfiber",20800000,"1.18"),("H_20xRJ45",26000000,"1.18"),("H_4xfiber",41600000,"1.15"),("H_4xfiber (enhanced)",52000000,"1.18")] %}
+    {% for name, limit, version in ratings %}
+      <tr><th scope="row">{{ name }}</th><td>{{ "{:g} M".format(limit / 1000000) if en else "{:,} 万".format(limit // 10000) }}</td><td>V{{ version }}.0</td></tr>
+    {% endfor %}
     </tbody>
   </table>
 </div>
-<p>The 24-million-pixel wall is a hypothetical check. The Singapore report does not specify its full card list or exact pixel count. Do not add the rows, apply a system limit to each card, or assume a partially filled frame reaches that figure.</p>
-<section class="tool" data-calc="h2" hidden aria-labelledby="h2-check">
-  <h3 id="h2-check">Check your canvas against the three limits</h3>
-  <div class="fields">
-    {{ number('width','Width in pixels',6000,100000,1,1) }}
-    {{ number('height','Height in pixels',4000,100000,1,1) }}
-  </div>
-  <output aria-live="polite"></output>
-  {{ controls() }}
-</section>
-<h2>Get the answer in writing</h2>
-<p>Ask for the installed card count, active and reserved outputs, optical modules, cables and any separate converters. Specify the actual frame rate and input bit depth. A project reference cannot tell you whether your quoted configuration meets those conditions.</p>
-<div class="callout">
-  <h3>Send this to the supplier</h3>
-  <p>Please list all H2 cards by slot and quantity. Provide a port map for this wall at the agreed signal format. Mark the backup outputs and price any additional conversion hardware separately.</p>
-  <p lang="zh-CN">请按槽位列出 H2 实配板卡型号和数量，并按本屏约定的信号格式提供逐口连接图。请标明备份口，另列需要增购的转换设备及价格。</p>
-  {{ checklist(root, offline, rfq_text) }}
-</div>
-<h2>Who handles a failed module?</h2>
-<p>Absen describes a <a href="https://www.absen.com/support/rma/">return process through a designated service point</a>. Confirm the repair destination for your own purchase, who pays freight, and who keeps the configuration and calibration records. Require a named party to demonstrate recovery on the installed system.</p>
+<details class="rfq-preview" data-ceilings hidden>
+  <summary>{{ "Compare the entered wall against these chassis ceilings" if en else "把输入的整屏点数与四组整机上限对照" }}</summary>
+  <p>{{ "Upper bounds only. This ignores bit depth, port allocation and installed cards. Use it to rule out undersized frames, never to approve a quote." if en else "这里只比整机总量，不计位深、端口分配和实装卡数。可排除总量肯定不够的配置，不可用来确认报价可行。" }}</p>
+  <ul>{% for name, limit, version in ratings %}<li>{{ name }} · V{{ version }}.0 <b data-limit="{{ limit }}"></b></li>{% endfor %}</ul>
+</details>
+<p>{% if en %}The <a href="https://oss.novastar.tech/uploads/2025/06/H2-Video-Wall-Splicer-Specifications-V1.15.0.pdf#page=24">V1.15.0 table</a> lists the earlier fiber card. The <a href="{{ spec }}#page=2">revision history</a> adds the enhanced card in V1.16.0 and drops the older description in V1.18.0. That does not establish a discontinuation or a firmware upgrade path.{% else %}<a href="https://oss.novastar.tech/uploads/2025/06/H2-Video-Wall-Splicer-Specifications-V1.15.0.pdf#page=24">V1.15.0 表格</a>列的是普通光纤卡。<a href="{{ spec }}#page=2">修订记录</a>显示，V1.16.0 增加增强卡，V1.18.0 删除普通光纤发送卡的描述。据此不能推断旧卡停产或能靠升级固件变成增强卡。{% endif %}</p>
+<p>{% if en %}<a href="{{ spec }}#page=10">H2 V1.18.0, PDF page 10</a> lists four input cards and two output cards at most. <a href="{{ spec }}#page=36">Pages 36–37</a> specify 6.5 M pixels per primary optical port at 8-bit. OPT 5–8 copy or back up OPT 1–4. Do not mix the enhanced fiber card and the listed RJ45 cards to load the same screen. Check the mode, converters, optics, input format, frame rate, layers and actual routing. <a href="https://www.novastar.tech/product/detail.html?catid=3&amp;id=39">NovaStar H Series downloads</a>.{% else %}<a href="{{ spec }}#page=10">V1.18.0 PDF 第 10 页</a>注明最多 4 张输入卡和 2 张输出卡。<a href="{{ spec }}#page=36">第 36、37 页</a>列增强卡在 8 bit 下每主口 650 万点。OPT 5 至 8 备份或复制 1 至 4，不能重复算。增强卡不能与表中两款 RJ45 发送卡混带同一块屏。还要核对工作模式、转换设备、光模块、输入格式、帧率、图层和实际走线。另见<a href="https://www.novastar.tech/product/detail.html?catid=3&amp;id=39">原厂 H 系列下载区</a>。{% endif %}</p>
+<h2>{{ "What a project reference tells you" if en else "拿到真实项目清单，先追哪一行？" }}</h2>
+<p>{% if en %}<a href="https://shangqiu.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/sanmenxia/rootfiles/2024/08/08/779fa441a1c54e48a82853c78401cda2.pdf#page=38">Item 6 of a public list in Henan, China</a> names an input card but describes outputs. Ask for the part number and signal direction. The chassis row is CNY 5,450, while the next two rows for cards total CNY 39,500. This historical example does not establish current pricing or what was installed.{% else %}<a href="https://shangqiu.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/sanmenxia/rootfiles/2024/08/08/779fa441a1c54e48a82853c78401cda2.pdf#page=38">河南一份公开清单第 38 页</a>里，第 5 项机箱 5,450 元，另两行板卡合计 39,500 元。第 6 项名称写输入卡，参数却描述输出卡。请对方按槽位确认料号和方向。历史价格不代表当前行情，不能由此判断实际安装情况。{% endif %}</p>
+<p>{% if en %}<a href="https://www.inavateapac.com/case-studies/article/pacific-international-lines-singapore">Inavate APAC reports</a> an Absen A27 wall with NovaStar H2 processing at PIL Academy in Singapore. <a href="https://www.pave.com.sg/pacific-international-lines-betterworks">PAVE System</a> helped the buyer choose. Neither page establishes the complete card list. The 8K example above is independent of both projects.{% else %}另一个例子是<a href="https://www.inavateapac.com/case-studies/article/pacific-international-lines-singapore">新加坡 PIL Academy</a>。报道列出艾比森 A27 和诺瓦 H2，<a href="https://www.pave.com.sg/pacific-international-lines-betterworks">PAVE System</a>参与选型。不能据此还原具体板卡。上面的 8K 算例均与这两个真实项目无关。{% endif %}</p>
+<p>{{ "After delivery, ask who keeps the configuration and how a repair is verified." if en else "交付时还要约定配置谁保管、维修后由谁验证恢复。" }} <a href="{{ links.handover if en else links.handover_cn }}">{{ "Receiving card handover" if en else "查看换卡交接单" }}</a> · <a href="https://www.absen.com/support/rma/">{{ "Absen service process" if en else "艾比森返修流程" }}</a></p>
+{{ checklist(root, offline, rfq_text) }}
 {% endblock %}

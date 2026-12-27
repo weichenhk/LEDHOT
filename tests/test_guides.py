@@ -11,7 +11,7 @@ from xml.etree import ElementTree as ET
 from lxml import html
 
 from ledhot.build import model, render
-from ledhot.guides import PAGES, english_news
+from ledhot.guides import PAGES, PAIRS, GUIDE_FEEDS, english_news
 from ledhot.sources import BJT, SOURCES, report
 from tools.check_site import verify_guides
 
@@ -62,6 +62,54 @@ class GuidesTest(unittest.TestCase):
                             local += "index.html"
                         self.assertTrue((self.out / local).is_file(), (name, link))
                         self.assertNotIn("..", local)
+
+    def test_localized_guides_keep_links_and_anchors_without_running_javascript(self):
+        site = "https://example.org/wall/"
+        render(edition(site), self.out)
+        for english, chinese in PAIRS.items():
+            for name, mate in ((english, chinese), (chinese, english)):
+                page = self.page(PAGES[name].path)
+                other = self.page(PAGES[mate].path)
+                self.assertEqual(page.xpath('//a[@data-translation]/@lang'), [PAGES[mate].lang] * 2)
+                for link in page.xpath('//a[@data-translation]/@href'):
+                    self.assertEqual(urljoin(site + PAGES[name].path, link), site + PAGES[mate].path)
+                self.assertEqual(page.xpath('//h2[@id]/@id'), other.xpath('//h2[@id]/@id'))
+                ids = page.xpath('//@id')
+                self.assertEqual(len(ids), len(set(ids)))
+                for link in page.xpath('//a/@href'):
+                    url = urlsplit(urljoin(site + PAGES[name].path, link))
+                    if url.netloc == "example.org" and url.fragment:
+                        dest = self.page(url.path.removeprefix("/wall/"))
+                        self.assertIn(url.fragment, dest.xpath('//@id'), (name, link))
+                self.assertEqual(page.xpath('//button[@data-copy-feed]/@data-copy-feed'),
+                                 [site + GUIDE_FEEDS[PAGES[name].lang]])
+                self.assertFalse(page.xpath("//form | //script[starts-with(@src,'https')]"))
+                self.assertIn("connect-src 'none'", page.xpath('string(//meta[@http-equiv]/@content)'))
+                text = page.text_content()
+                for term in {"h2": ["144", "4,147,200", "V1.15.0", "V1.18.0"],
+                             "versions": ["V3.3.1", "V3.2.1", "V2.2.10", "V2.2.0.0", "Q-SYS", "HCF10", "HD-R8s"],
+                             "handover": [".rcfgx", ".scr", "V5.4.4"]}[english]:
+                    self.assertIn(term, text)
+        self.assertEqual(len(self.page(PAGES["handover"].path).xpath('//input[@type="checkbox"]')), 7)
+        self.assertFalse(self.page(PAGES["vx"].path).xpath('//*[@hreflang]'))
+
+    def test_original_feeds_exclude_news_even_with_an_english_report(self):
+        site = "https://example.org/"
+        data = edition(site)
+        data["events"][0]["control"] = {"signal": "test"}
+        mention = report("global", "/one", "Source title only", "2026-12-25")
+        data["events"][0]["reports"].append(mention.export())
+        render(data, self.out)
+        self.assertIn("Source title only", (self.out / "en/feed.xml").read_text(encoding="utf8"))
+        for lang, path in GUIDE_FEEDS.items():
+            root = ET.parse(self.out / path)
+            links = [i.findtext("link") for i in root.findall("channel/item")]
+            expected = {site + p.path for p in PAGES.values() if p.lang == lang and p.reviewed}
+            self.assertEqual(set(links), expected)
+            self.assertEqual(len(links), len(expected))
+            self.assertNotIn("Source title only", (self.out / path).read_text(encoding="utf8"))
+            self.assertEqual(root.find("channel/{http://www.w3.org/2005/Atom}link").get("href"), site + path)
+            self.assertEqual(root.findtext("channel/language"), lang)
 
     def test_source_date_and_title_come_from_the_same_english_report(self):
         reports = [

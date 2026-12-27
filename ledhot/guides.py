@@ -38,14 +38,36 @@ PAGES = {
     "vx": Page("en/novastar-vx400-vx600-vx1000/", "NovaStar VX400 vs VX600 vs VX1000",
                "Compare the Ethernet outputs and pixel limits of three NovaStar controllers. "
                "Check how a change in cabinet resolution affects the decision.", "Controller comparison"),
-    "h2": Page("en/absen-novastar-h2/", "Absen LED walls and NovaStar H2 output cards",
-               "See why two quotes for a NovaStar H2 can cover different walls. "
-               "Use a Singapore installation to identify the panel, processor and service responsibilities.",
-               "Project notes"),
+    "h2": Page("en/absen-novastar-h2/", "Can one NovaStar H2 drive an 8K wall at 10-bit?",
+               "Check H2 sending cards, receiving cards and whole cabinets per optical port. "
+               "Compare the 41.6 M and 52 M ratings and ask for a port map.", "Quote check", "2026-12-27"),
+    "h2_cn": Page("guides/novastar-h2/", "一台诺瓦 H2 能带 8K、10 bit 的 LED 屏吗？",
+                  "对照两代光纤发送卡，按接收卡和输出位深计算主用光口。用 144 个箱体核对 7 口和 8 口的差别。",
+                  "报价核对", "2026-12-27", "zh-CN"),
+    "versions": Page("en/led-controller-versions/", "Which LED controller version belongs on your project?",
+                     "Compare KYSTAR downloads, NovaStar H release notes, Colorlight LEDSetting support "
+                     "and Huidu R8s wiring before changing a working system.", "Version notes", "2026-12-27"),
+    "versions_cn": Page("guides/led-controller-versions/", "凯视达、诺瓦、卡莱特、灰度的更新，哪些影响旧项目？",
+                        "核对控制软件的中英文版本、H 系列矩阵模式、HCF10 适配和 R8s 接口。附原厂出处与询问清单。",
+                        "版本核对", "2026-12-27", "zh-CN"),
+    "handover": Page("en/led-wall-receiving-card-handover/", "Replacing an LED receiving card? Check the handover files first",
+                     "Separate cabinet settings, screen mapping and calibration records. Print a recovery "
+                     "checklist before replacing a receiver on a NovaStar LED wall.", "Handover", "2026-12-27"),
+    "handover_cn": Page("guides/led-wall-receiving-card-handover/", "换接收卡前，除了箱体参数还要留什么？",
+                        "区分箱体参数、整屏映射和校正数据。用可打印的交接单核对版本、备件、恢复记录和验收条件。",
+                        "维保交接", "2026-12-27", "zh-CN"),
     "maintenance": Page("guides/led-maintenance-cost/", "LED 屏维保报价怎么算备件成本？",
                         "从深圳一份三种模组各备 5 平方米的采购公告出发，试算首批占款、全年补货和期末库存归属对报价的影响。",
                         "工程报价", lang="zh-CN"),
 }
+
+# These are reviewed translations of the same editorial work. Never pair
+# unrelated articles, or pass a Chinese source title off as an English one.
+PAIRS = {"h2": "h2_cn", "versions": "versions_cn", "handover": "handover_cn"}
+MATE = {**PAIRS, **{zh: en for en, zh in PAIRS.items()}}
+GUIDE_FEEDS = {"en": "en/guides.xml", "zh-CN": "guides/feed.xml"}
+SHARE_IMAGES = {name: f"share/{name}.png" for name in ("home", *MATE)}
+
 
 # Use the existing source registry for language and type. Override Chinese
 # display names only. A source's English title and date always travel together.
@@ -70,19 +92,31 @@ def english_news(events: list[dict]) -> list[dict]:
     return sorted(news, key=lambda row: row["day"], reverse=True)[:24]
 
 
-def english_feed(site: str, news: list[dict]) -> bytes:
+def guide_feed(site: str, lang: str, news: list[dict] | None = None) -> bytes:
+    """A separate, low-volume feed for original work in each language."""
+    english = lang == "en"
+    if news is not None:
+        title = "LEDHOT · LED wall guides and industry news"
+        description = "Original LEDHOT guides and links to English sources."
+        path = "en/feed.xml"
+    else:
+        title = "LEDHOT · LED wall field guides" if english else "LEDHOT · 显控实务"
+        description = ("Original LED wall checks and worked examples." if english else
+                       "只收录有出处的显控核对、试算与交接实务。")
+        path = GUIDE_FEEDS[lang]
     root = ET.Element("rss", version="2.0")
     channel = ET.SubElement(root, "channel")
-    ET.SubElement(channel, "title").text = "LEDHOT · LED wall guides and industry news"
-    ET.SubElement(channel, "link").text = site + PAGES["home"].path
-    ET.SubElement(channel, "description").text = "Original LEDHOT guides and links to English sources."
-    ET.SubElement(channel, "language").text = "en"
-    ET.SubElement(channel, "{http://www.w3.org/2005/Atom}link", href=site + "en/feed.xml",
+    ET.SubElement(channel, "title").text = title
+    ET.SubElement(channel, "link").text = site + (PAGES["home"].path if english else "") + "#field-guides"
+    ET.SubElement(channel, "description").text = description
+    ET.SubElement(channel, "language").text = lang
+    ET.SubElement(channel, "{http://www.w3.org/2005/Atom}link", href=site + path,
                   rel="self", type="application/rss+xml")
     items = [(p.reviewed, p.title, site + p.path, "LEDHOT", p.summary)
-             for p in PAGES.values() if p.lang == "en" and p.reviewed]
-    items.extend((n["day"], n["title"], n["url"], n["publisher"], n["kind"] + " · Original source")
-                 for n in news)
+             for p in PAGES.values() if p.lang == lang and p.reviewed]
+    if news:
+        items.extend((n["day"], n["title"], n["url"], n["publisher"], n["kind"] + " · Original source")
+                     for n in news)
     for day, title, link, publisher, summary in sorted(items, key=lambda item: item[0], reverse=True):
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = f"{publisher} · {title}"
@@ -92,6 +126,10 @@ def english_feed(site: str, news: list[dict]) -> bytes:
         stamp = datetime.combine(date.fromisoformat(day), time.min, tzinfo=BJT)
         ET.SubElement(item, "pubDate").text = format_datetime(stamp)
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def english_feed(site: str, news: list[dict]) -> bytes:
+    return guide_feed(site, "en", news)
 
 
 def page_links(offline: bool, root: str = "") -> dict[str, str]:
@@ -107,7 +145,12 @@ def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None
         folder = out / page.path
         folder.mkdir(parents=True, exist_ok=True)
         root = "../" * page.path.count("/")
-        document = env.get_template(f"guides/{key}.html").render(
+        template = MATE[key] if key in PAIRS.values() else key
+        mate = MATE.get(key)
+        document = env.get_template(f"guides/{template}.html").render(
+            mate=mate, site=data["site"], guide_feed=GUIDE_FEEDS[page.lang],
+            preview=SHARE_IMAGES.get(key, SHARE_IMAGES["home"] if page.lang == "en" else "social.png"),
+            pairs=PAIRS, survey=data.get("survey", ""),
             page=page, key=key, pages=PAGES, links=page_links(data["offline"], root),
             root=root, cn=root + ("index.html" if data["offline"] else ""),
             canonical=data["site"] + page.path, repo=data["repo"], hashes=hashes,
@@ -115,3 +158,5 @@ def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None
         )
         (folder / "index.html").write_text(document, encoding="utf-8")
     (out / "en" / "feed.xml").write_bytes(english_feed(data["site"], news))
+    for lang, path in GUIDE_FEEDS.items():
+        (out / path).write_bytes(guide_feed(data["site"], lang))

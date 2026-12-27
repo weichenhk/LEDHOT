@@ -202,7 +202,7 @@ function proHome(){
   const intro=brand ? companyIntro(brand) :
     `<div class="columns top">${hero()}${companyPanel()}</div>
      <div class="mobile-brands">${data.control.primary.map(k=>actionLink(toPro({company:k}),esc(brandName(k)))).join("")}</div>`;
-  return intro+(!brand?atlasEntry():"")+`<div class="columns below">
+  return intro+fieldLinks(brand)+(!brand?atlasEntry():"")+`<div class="columns below">
     <section class="feed panel pro-feed" id="feed">
       <div class="section-bar feed-bar"><h2>${icon("radio",21)}${profile?"同行动态":"显控动态"}</h2>
         <span class="updated">${activeFilter()?rows.length+" 条":"北京时间 "+stamp(data.updated)+" 更新"}</span>
@@ -549,7 +549,7 @@ function portableFeed(f) {
   return "feeds/"+f.id+".xml";
 }
 function feedOptions(){
-  const feeds=[["专业显控","control.xml"],["四家显控公司动态","feeds/rivals.xml"],["产品与软件目录变化","versions.xml"],["产品动态","products.xml"],["技术进展","technology.xml"],
+  const feeds=[["专业显控","control.xml"],["显控实务 · 原创指南","guides/feed.xml"],["四家显控公司动态","feeds/rivals.xml"],["产品与软件目录变化","versions.xml"],["产品动态","products.xml"],["技术进展","technology.xml"],
     ...Object.entries(data.control.roles).map(([k,v])=>[v+" · 专业显控","feeds/roles/"+k+".xml"]),
     ...data.control.primary.map(k=>[brandName(k),"feeds/"+k+".xml"]),
     ...Object.entries(data.desks).map(([k,d])=>[d.name,"feeds/"+k+".xml"])];

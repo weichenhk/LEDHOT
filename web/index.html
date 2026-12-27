@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
   <title>LEDHOT · 专业显控、LED 系统卡与行业资讯</title>
-  <meta name="description" content="追踪 LED 显示、Micro LED、Mini LED、封装、照明和车载技术。按事件汇集厂商及行业媒体报道，提供每日简报与 RSS。">
+  <meta name="description" content="查诺瓦、卡莱特、凯视达、灰度等厂商的型号与版本变化，核对 10G 光口、整屏带载和接收卡交接。提供中英文工程算例、原厂出处与 RSS。">
   <meta property="og:title" content="LEDHOT · LED 行业资讯与每日简报">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ data.site }}">
@@ -19,6 +19,7 @@
   <link rel="alternate" type="application/rss+xml" title="LEDHOT 每日简报" href="daily.xml">
   <link rel="stylesheet" href="style.css?v={{ hashes['style.css'] }}">
   <link rel="stylesheet" href="pro.css?v={{ hashes['pro.css'] }}">
+  <link rel="alternate" type="application/rss+xml" title="显控实务" href="guides/feed.xml">
   <link rel="alternate" type="application/rss+xml" title="专业显控" href="control.xml">
   <link rel="alternate" type="application/rss+xml" title="四家显控公司动态" href="feeds/rivals.xml">
   <link rel="stylesheet" href="atlas.css?v={{ hashes['atlas.css'] }}">
@@ -62,6 +63,12 @@
     <h1 class="sr-only">LEDHOT · LED 行业资讯</h1>
     <div id="notice"></div>
     <div id="main-content">
+      <section class="field-links panel" id="field-guides" aria-label="显控实务">
+        <div class="field-lead"><h2>显控实务</h2><a href="guides/feed.xml">订阅 RSS</a></div>
+        <a data-vendor="novastar" data-terms="诺瓦 NovaStar 发送卡 H2 8K 10bit 10 bit 光口 带载 报价 选型 H_4xfiber" href="{{ guides.h2_cn }}"><small>下单前 · H2</small>8K 屏到底要几个光口？</a>
+        <a data-vendor="novastar kystar colorlight huidu" data-terms="凯视达 KYSTAR Kommander V3.3.1 V3.2.1 V2.2.10 2.13.426 2.13.409 卡莱特 Colorlight HCF10 LEDSetting V2.6 灰度 Huidu HD-R8s R5s Plus 诺瓦 NovaStar Q-SYS V2.3.0.0 版本下载" href="{{ guides.versions_cn }}"><small>升级前 · 四家对照</small>新版本能用在旧项目上吗？</a>
+        <a data-vendor="novastar" data-terms="诺瓦 NovaStar RCFGX SCR 接收卡 换卡 偏亮 校正 配置 备份 交接 验收" href="{{ guides.handover_cn }}"><small>换卡前 · 交接单</small>有了箱体参数，还缺什么？</a>
+      </section>
       <div class="panel no-js">
         <h2>专业显控与 LED 行业资讯</h2>
         <p>采集时间为北京时间 {{ data.updated[:16]|replace('T',' ') }}。<a href="feed.xml">订阅 RSS</a></p>
@@ -75,9 +82,11 @@
       </div>
     </div>
   </main>
+  <div class="shell field-policy">{% with en=false, repo=data.repo %}{% include "guides/independence.html" %}{% endwith %}</div>
   <footer class="shell">
     <span>LEDHOT <b>·</b> 开源 LED 行业资讯</span>
     <div>
+      <a href="{{ guides.h2_cn }}">H2 光口试算</a><a href="{{ guides.versions_cn }}">四家版本核对</a><a href="{{ guides.handover_cn }}">换卡交接单</a>
       <a href="{{ guides.maintenance }}">维保报价试算</a>
       <a href="{{ guides.home }}" lang="en">English guides</a>
       {% if data.survey %}<a href="{{ data.survey }}" target="_blank" rel="noopener noreferrer">读者选题</a>{% endif %}
