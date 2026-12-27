@@ -1,4 +1,4 @@
-"""Check bilingual field notes, arithmetic, sharing and printable sheets in a local build."""
+"""Check bilingual field notes, arithmetic, sharing and printable sheets locally or on Pages."""
 import argparse
 import functools
 import json
@@ -17,7 +17,8 @@ def run(browser, base, site, width, dark, output):
     page = browser.new_page(viewport={"width": width, "height": 900},
                             color_scheme="dark" if dark else "light",
                             permissions=["clipboard-read", "clipboard-write"])
-    page.set_default_timeout(4000)
+    page.set_default_timeout(5000)
+    page.set_default_navigation_timeout(45000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
@@ -157,11 +158,25 @@ def run(browser, base, site, width, dark, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dist", type=Path, default=Path("dist"))
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--dist", type=Path, default=Path("dist"))
+    target.add_argument("--url", help="Published HTTPS directory URL, including any project subpath")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.output:
         args.output.mkdir(parents=True, exist_ok=True)
+    if args.url:
+        base = args.url.rstrip("/") + "/"
+        if not base.startswith("https://") or "?" in base or "#" in base:
+            parser.error("Use an HTTPS directory without query parameters or fragments")
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            try:
+                for width, dark in [(1280, False), (390, True)]:
+                    run(browser, base, base, width, dark, args.output)
+            finally:
+                browser.close()
+        return
     data = json.loads((args.dist / "api/v1.json").read_bytes())
     handler = functools.partial(Quiet, directory=str(args.dist))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:

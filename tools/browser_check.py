@@ -186,6 +186,10 @@ def exercise_guides(page, width, shots):
     el = page.locator
 
     def fit(name):
+        # On a cold public URL, click() can finish as the new document starts
+        # loading. Measure the destination, never the transitional document.
+        page.wait_for_load_state("load")
+        expect(el("main h1")).to_be_visible()
         assert page.evaluate("""() => [document.documentElement, ...document.querySelectorAll('.table-wrap')]
             .every(n=>n.scrollWidth <= n.clientWidth + 1)"""), (name, width)
         if shots:
