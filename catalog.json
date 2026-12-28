@@ -512,6 +512,14 @@
   "kommander-t": {
     "changes": [
       {
+        "day": "2026-12-28",
+        "names": [
+          "Kommander T0_V8.2.151",
+          "Kommander T1_V8.2.151",
+          "Kommander T3_V8.2.151"
+        ]
+      },
+      {
         "day": "2026-12-26",
         "names": [
           "Kommander云控_ V2.13.426"
@@ -522,19 +530,22 @@
       "kapollo智慧管理平台(移动端)v2.10",
       "kommandert0_v7.0.105(国事版)",
       "kommandert0_v8.2.149",
+      "kommandert0_v8.2.151",
       "kommandert1_v7.0.105(国事版)",
       "kommandert1_v8.2.149",
+      "kommandert1_v8.2.151",
       "kommandert3_v7.0.105(国事版)",
       "kommandert3_v8.2.149",
+      "kommandert3_v8.2.151",
       "kommander云控_v2.13.426"
     ],
     "since": "2026-12-26",
     "values": [
-      "Kommander T0_V8.2.149",
+      "Kommander T0_V8.2.151",
       "Kommander T1_V7.0.105（国事版）",
-      "Kommander T1_V8.2.149",
+      "Kommander T1_V8.2.151",
       "Kommander T3_V7.0.105（国事版）",
-      "Kommander T3_V8.2.149",
+      "Kommander T3_V8.2.151",
       "Kapollo智慧管理平台 (移动端) V2.10",
       "Kommander云控_ V2.13.426"
     ]
@@ -1102,7 +1113,14 @@
     ]
   },
   "yukit-model": {
-    "changes": [],
+    "changes": [
+      {
+        "day": "2026-12-28",
+        "names": [
+          "MLED G1型单模组自动校正设备"
+        ]
+      }
+    ],
     "known": [
       "2k发送器lt102/lt104/lt106",
       "4k发送器lt20",
@@ -1112,6 +1130,7 @@
       "h系列接收卡",
       "lc06/08/10/12/16/20/24/32/40",
       "lc11、13、26系列",
+      "mledg1型单模组自动校正设备",
       "m系列接收卡",
       "vl系列视频矩阵",
       "v系列高性能拼接处理器",
@@ -1145,6 +1164,7 @@
       "4K发送器 LT20",
       "LC06/08/10/12/16/20/24/32/40",
       "LC11、13、26系列",
+      "MLED G1型单模组自动校正设备",
       "YK-SC 600型校正相机",
       "V系列 高性能拼接处理器",
       "E系列 高性能拼接处理器",
