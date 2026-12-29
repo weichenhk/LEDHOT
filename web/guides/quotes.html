@@ -39,7 +39,7 @@
   </div>
   <div id="my-quotes">
     <h3 class="print-note">{{ 'My quotes' if en else '我的报价' }}</h3>
-    <p id="quote-help">{% if en %}Use the same scope and currency for both offers. Changing currency only changes the label. Leave unknown costs blank. Enter <strong>0</strong> only for a confirmed zero cost.{% else %}两份报价须采用相同的交付范围和币种。切换币种只改标记，不换算金额。未知费用留空，确认没有额外收费才填 <strong>0</strong>。{% endif %}</p>
+    <p id="quote-help">{% if en %}Use the same scope and currency for both offers. Changing currency only changes the label. Leave unknown costs blank. If only one offer’s extras are missing, see the break-even amount below. Enter <strong>0</strong> only for a confirmed zero cost.{% else %}两份报价须采用相同的交付范围和币种。切换币种只改标记，不换算金额。未知费用留空，确认没有额外收费才填 <strong>0</strong>。{% endif %}</p>
     <div class="fields" role="group" aria-describedby="quote-help" aria-label="{{ 'My offers' if en else '报价金额' }}">
       {{ number('baseA','Offer A price' if en else 'A 整包价','') }}
       {{ number('baseB','Offer B price' if en else 'B 整包价','') }}
@@ -77,6 +77,22 @@
     </table>
   </div>
   <output aria-live="polite" aria-atomic="true"></output>
+  {% if en %}
+  <div class="project-copy" data-break-even hidden>
+    <div aria-live="polite" aria-atomic="true">
+      <strong data-threshold></strong>
+      <p data-context></p>
+    </div>
+    <div class="question">
+      <h3 data-ask></h3>
+      <p id="supplier-question"></p>
+      <div class="commands">
+        <button type="button" data-copy-text="supplier-question" hidden>Copy question only</button>
+        <span class="fine">Prices and notes stay private.</span>
+      </div>
+    </div>
+  </div>
+  {% endif %}
   <div class="commands">
     <button type="button" data-reset>{{ 'Clear amounts and notes' if en else '清空金额和备注' }}</button>
     <button type="button" data-print disabled>{{ 'Print or save PDF' if en else '打印或保存 PDF' }}</button>

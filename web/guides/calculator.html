@@ -37,6 +37,17 @@
     <summary>{{ 'Check your grid against 3,840 × 2,160' if en else '检查能否点对点显示 3,840 × 2,160' }}</summary>
     <p aria-live="polite"></p>
   </details>
+  {% if en %}
+  <details class="project-copy" data-brief>
+    <summary>Preview supplier brief</summary>
+    <p class="fine">Review these numbers before sharing. Copy or download the text to send it yourself.</p>
+    <p id="supplier-brief" dir="ltr"></p>
+    <div class="commands">
+      <button type="button" data-copy-text="supplier-brief" hidden>Copy brief</button>
+      <button type="button" data-download-brief>Download TXT</button>
+    </div>
+  </details>
+  {% endif %}
   {{ controls(not en) }}
   <p class="budget-source" data-budget-note></p>
   <p class="fine">{{ 'Save a PDF before you leave or switch languages.' if en else '离开页面或切换语言前请先保存 PDF。' }}</p>

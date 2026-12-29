@@ -176,12 +176,70 @@
       x + " columns and " + y + " rows, giving " + fmt(x * px) + " × " + fmt(y * py) + " px.");
   }
 
+  // Only explicitly previewed numeric results can be exported. Never read
+  // notes, query strings or page text when preparing the supplier request.
+  function supplierBrief(v, lines) {
+    const rule = v.layout === "grid" ? "Use the cabinet grid below." :
+      (v.layout === "fit" ? "Fit inside " : "Cover at least ") + fmt(v.targetW) + " × " + fmt(v.targetH) + " m.";
+    return [
+      "LED wall quotation request",
+      rule,
+      "Cabinet · " + fmt(v.width) + " × " + fmt(v.height) + " mm · " + fmt(v.px) + " × " + fmt(v.py) + " px",
+      "Assumed budget · " + fmt(v.budget) + " pixels per active port",
+      "",
+      "Proposed layout and theoretical limits",
+      ...lines,
+      "",
+      "Please confirm the active dimensions, full controller and receiver models, frame rate and bit depth.",
+      "Provide a port map with loads and backup routing. Check all limits before confirming feasibility.",
+      "Itemize installation, freight, commissioning and spares. State exclusions and warranty terms."
+    ].join("\n");
+  }
+
+  function quoteGap(box, inputs, missing, currency) {
+    if (missing.some(field => !field.name.startsWith("extra"))) return;
+    const amount = Object.fromEntries(inputs.map(field => [field.name, money(field.valueAsNumber)]));
+    const side = missing[0].name.slice(-1);
+    const other = side === "A" ? "B" : "A";
+    const both = missing.length === 2;
+    let heading = "Both offers have unconfirmed extras";
+    let context = "Ask both suppliers for the same scope before comparing totals.";
+    if (!both) {
+      const gap = amount["base" + other] + amount["extra" + other] - amount["base" + side];
+      const cost = cash(Math.abs(gap), currency === "CNY" ? "¥" : "$");
+      heading = gap < 0 ? "Offer " + side + " is already " + cost + " above " + other :
+        "Offer " + side + " breaks even at " + cost + " in extras";
+      context = gap < 0 ? "Even zero extras would leave this offer above the other total." :
+        gap === 0 ? "Only a confirmed zero charge would tie the offers." :
+        "Below that amount, " + side + " costs less. Above it, " + other + " costs less.";
+      context += " Confirm matching scope and currency first.";
+    }
+    box.querySelector("[data-threshold]").textContent = heading;
+    box.querySelector("[data-context]").textContent = context;
+    box.querySelector("[data-ask]").textContent = both ? "Ask both suppliers" : "Ask supplier " + side;
+    box.querySelector("#supplier-question").textContent =
+      "Please itemize all charges outside your base price, including installation, commissioning, freight and taxes. Which items are included or excluded, and what is the total extra cost?";
+    box.hidden = false;
+  }
+
   const tools = {quotes, maintenance, h2, wall};
   for (const panel of document.querySelectorAll("[data-calc]")) {
     const key = panel.dataset.calc;
     const allInputs = [...panel.querySelectorAll("input")];
     const selects = [...panel.querySelectorAll("select")];
     const output = panel.querySelector("output");
+    const brief = panel.querySelector("[data-brief]");
+    const gap = panel.querySelector("[data-break-even]");
+    const briefText = panel.querySelector("#supplier-brief");
+    if (brief) brief.querySelector("[data-download-brief]").addEventListener("click", () => {
+      if (brief.hidden || !briefText.textContent) return;
+      const file = new Blob(["\uFEFF", briefText.textContent, "\n"], {type:"text/plain;charset=utf-8"});
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(file);
+      link.download = "led-wall-brief.txt";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    });
     const drawing = panel.querySelector("svg");
     const print = panel.querySelector("[data-print]");
     const reset = panel.querySelector("[data-reset]");
@@ -201,6 +259,13 @@
       }));
     }
     function update() {
+      const handoff = brief || gap;
+      if (handoff) {
+        handoff.hidden = true;
+        const feedback = handoff.querySelector(".copy-result");
+        if (feedback) feedback.replaceChildren();
+        if (brief) briefText.textContent = "";
+      }
       if (layout) {
         for (const field of allInputs) {
           const bySize = layout.value !== "grid";
@@ -275,6 +340,7 @@
         return;
       }
       if (missing.length) {
+        if (gap) quoteGap(gap, inputs, missing, currency.value);
         output.textContent = missing.length === inputs.filter(el => el.required).length ?
           say("Enter all four amounts to compare.", "填齐四项金额后即可比较。") :
           say("Comparison incomplete. Enter " + new Intl.ListFormat("en").format(missing.map(labelOf)) + ".",
@@ -305,7 +371,12 @@
         }
       }
       if (uhd) uhd.textContent = uhdCheck(values);
-      show(tools[key](values, drawing));
+      const lines = tools[key](values, drawing);
+      show(lines);
+      if (brief && values.budget >= values.px * values.py) {
+        briefText.textContent = supplierBrief(values, lines);
+        brief.hidden = false;
+      }
     }
     const example = key === "wall" && new URLSearchParams(location.search).get("example");
     const initial = example === "p2" ? {px:250, py:250} : example === "mx40" ?
@@ -318,7 +389,9 @@
       for (const input of allInputs) input.value = values[input.name] ?? input.defaultValue;
       update();
     }
-    panel.addEventListener("input", update);
+    panel.addEventListener("input", event => {
+      if (event.target.matches("input, select, .quote-notes textarea")) update();
+    });
     for (const select of selects) select.addEventListener("change", update);
     reset.addEventListener("click", () => preset(initial));
     print.addEventListener("click", () => window.print());
@@ -347,8 +420,8 @@
     panel.hidden = false;
   }
 
-  // Share a canonical article URL or the published question, never calculator
-  // inputs, project notes, URL parameters or a visitor's local file path.
+  // Article links never include calculator inputs, notes or arbitrary parameters.
+  // The separate brief button copies only the text visible in its preview.
   // Allow only the published section ids on both sides of a translation.
   const fragments = new Set([...document.querySelectorAll(".jump-list a")].map(link => link.hash));
   const section = () => fragments.has(location.hash) ? location.hash : "";
@@ -367,10 +440,14 @@
     button.addEventListener("click", async () => {
       const value = button.dataset.copyUrl ? button.dataset.copyUrl + section() :
         button.dataset.copyFeed || document.getElementById(button.dataset.copyText).textContent.trim();
+      const stillCurrent = () => !button.closest("[hidden]") && (!button.dataset.copyText ||
+        document.getElementById(button.dataset.copyText).textContent.trim() === value);
       try {
         await navigator.clipboard.writeText(value);
+        if (!stillCurrent()) return;
         message.textContent = say("Copied", "已复制");
       } catch {
+        if (!stillCurrent()) return;
         const manual = document.createElement("textarea");
         manual.value = value;
         manual.readOnly = true;
@@ -381,6 +458,10 @@
       }
     });
   }
+
+  document.querySelector('a[href="#editorial"]')?.addEventListener("click", () => {
+    document.getElementById("editorial").open = true;
+  });
 
   const sheet = document.querySelector(".check-sheet");
   if (sheet) {

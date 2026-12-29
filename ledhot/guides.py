@@ -5,10 +5,12 @@ rolling news index. No local drafts, uploads, external APIs or model calls.
 """
 
 import json
+import os
 from dataclasses import dataclass
 from datetime import date, datetime, time
 from email.utils import format_datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from jinja2 import Environment
@@ -38,14 +40,14 @@ PAGES = {
                        "配屏排查", "2026-12-27", "zh-CN"),
     "quotes": Page("en/compare-led-wall-quotes/", "LED video wall price: four quotes for a 5 × 3 m wall",
                    "Compare four reported P3.91 packages from China by cost per square foot and m². "
-                   "Check extras against the $1,301 gap and download a bilingual Excel quote template.",
-                   "Buying guide", "2026-12-27"),
+                   "Find your break-even cost for extras and download a bilingual Excel quote template.",
+                   "Buying guide", "2026-12-29"),
     "quotes_cn": Page("guides/led-display-quote/", "LED 显示屏报价明细表与 5 米 × 3 米算例",
                       "下载中英双语 Excel 报价表格模板。用四份户外 P3.91 历史报价核对每平方米成本，填入两份报价和另计费用，比较同一交付范围的总价。",
                       "采购询价", "2026-12-27", "zh-CN"),
     "calculator": Page("en/led-wall-calculator/", "LED wall calculator for size, resolution and ports",
                        "Start with wall dimensions or a cabinet grid. Calculate native resolution, aspect ratio, "
-                       "area and the ports needed for whole cabinets, rows or columns.", "Calculator", "2026-12-27"),
+                       "area and port counts. Prepare a supplier brief.", "Calculator", "2026-12-29"),
     "calculator_cn": Page("guides/led-display-calculator/", "LED 显示屏分辨率计算器，可按尺寸或箱体数试算",
                           "输入屏幕尺寸或箱体行列数，计算实际长宽、面积、分辨率、画面比例与网口数。用 5 米 × 3 米算例核对公式，检查整行走线和 4K 点对点。",
                           "尺寸试算", "2026-12-27", "zh-CN"),
@@ -159,6 +161,15 @@ def page_links(offline: bool, root: str = "") -> dict[str, str]:
 
 def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None:
     news = english_news(data["events"])
+    # Only enable the separate, same-origin signup page after live acceptance.
+    newsletter = contact = ""
+    if not data["offline"] and os.environ.get("LEDHOT_NEWSLETTER") == "enabled":
+        site = urlsplit(data["site"])
+        if site.scheme != "https" or site.path != "/" or not site.hostname or site.hostname.endswith(
+                (".github.io", ".workers.dev")):
+            raise ValueError("Newsletter needs a verified custom HTTPS root domain")
+        newsletter = data["site"] + "field-notes/"
+        contact = "hello@" + site.hostname
     rfq_text = (out / "led-wall-rfq.txt").read_text(encoding="utf-8-sig")
     for key, page in PAGES.items():
         folder = out / page.path
@@ -173,7 +184,7 @@ def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None
             page=page, key=key, pages=PAGES, links=page_links(data["offline"], root),
             root=root, cn=root + ("index.html" if data["offline"] else ""),
             canonical=data["site"] + page.path, repo=data["repo"], hashes=hashes,
-            news=news, offline=data["offline"], edition=data["updated"][:10], rfq_text=rfq_text,
+            newsletter=newsletter, contact=contact, news=news, offline=data["offline"], edition=data["updated"][:10], rfq_text=rfq_text,
         )
         (folder / "index.html").write_text(document, encoding="utf-8")
     (out / "en" / "feed.xml").write_bytes(english_feed(data["site"], news))

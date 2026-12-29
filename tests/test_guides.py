@@ -64,6 +64,28 @@ class GuidesTest(unittest.TestCase):
                         self.assertTrue((self.out / local).is_file(), (name, link))
                         self.assertNotIn("..", local)
 
+    def test_updates_usable_without_signup_or_scripts(self):
+        site = "https://example.org/"
+        with patch.dict("os.environ", {"LEDHOT_NEWSLETTER": ""}):
+            render(edition(site), self.out)
+        home = self.page("en/")
+        self.assertEqual(home.xpath('//*[@id="updates"]//button/@data-copy-feed'),
+                         [site + "en/guides.xml", site + "en/feed.xml"])
+        self.assertEqual(len(home.xpath('//*[@id="updates"]//details')), 2)
+        self.assertFalse(home.xpath('//form|//a[contains(@href,"/field-notes/")]'))
+        for key, guide in PAGES.items():
+            if guide.lang == "en" and key != "home":
+                self.assertTrue(self.page(guide.path).xpath('//a[contains(@href, "#updates")]'))
+        with patch.dict("os.environ", {"LEDHOT_NEWSLETTER": "enabled"}):
+            render(edition(site), self.out)
+            self.assertEqual(self.page("en/").xpath('//a[contains(@href,"/field-notes/")]/@href'),
+                             [site + "field-notes/"])
+            self.assertTrue(self.page("en/").xpath('//a[@href="mailto:hello@example.org"]'))
+            render(edition(site, True), self.out)
+            self.assertFalse(self.page("en/").xpath('//a[contains(@href,"/field-notes/")]'))
+            with self.assertRaises(ValueError):
+                render(edition("https://example.github.io/project/"), self.out)
+
     def test_localized_guides_keep_links_and_anchors_without_running_javascript(self):
         site = "https://example.org/wall/"
         render(edition(site), self.out)

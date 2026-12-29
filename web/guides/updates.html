@@ -1,0 +1,40 @@
+<section id="updates" aria-labelledby="updates-title">
+  <div class="section-head">
+    <h2 id="updates-title">Get updates</h2>
+    <span class="kicker">LEDHOT Field Notes · 29 Dec 2026</span>
+  </div>
+  <div class="updates-grid">
+    <div>
+      <p>Short checks for your next LED wall project. Read two sample issues here.</p>
+      <details>
+        <summary>01 &nbsp; Will two ports run 77 cabinets?</summary>
+        <p>With 128 × 128 pixels per cabinet and a budget of 650,000 pixels per port, one port fits 39 complete cabinets. Two ports can carry 78 by count.</p>
+        <p>Now keep all 11 cabinets in each row together. Four rows would need 44 cabinets on one port. Each port fits only three rows, so row seven needs a third port.</p>
+        <blockquote>Could you mark each cabinet on the port map and confirm the load at our frame rate and bit depth?</blockquote>
+        <a href="{{ links.calculator }}">Open the calculator and choose “Try 11 × 7” →</a>
+      </details>
+      <details>
+        <summary>02 &nbsp; Would you take the $96,000 quote?</summary>
+        <p>Imagine identical bids except for installation. A quotes $100,000 installed. B quotes $96,000 and leaves installation blank.</p>
+        <p>Keep that blank open. At $3,999 for installation, B saves a dollar. At $4,000 they tie. At $4,001 A saves a dollar. Ask B for a breakdown without revealing the competing offer.</p>
+        <blockquote>Could you itemize installation and confirm whether commissioning and on-site labor are included?</blockquote>
+        <a href="{{ links.quotes }}#compare">Compare your offers →</a>
+      </details>
+    </div>
+    <div>
+      {% if newsletter %}<a class="button" href="{{ newsletter }}">Subscribe by email</a>
+      <p>Up to two Field Notes a month. Confirm by email and unsubscribe anytime.</p>{% endif %}
+      <h3>Follow by RSS</h3>
+      <p>Copy a feed link and paste it into your reader, such as Feedly or Inoreader.</p>
+      {% for path, label in [('en/guides.xml','Original guides only'), ('en/feed.xml','Guides + industry news')] %}
+      <div class="feed-row">
+        <a href="{{ root }}{{ path }}">{{ label }}</a>
+        <button type="button" data-copy-feed="{{ site }}{{ path }}" aria-label="Copy RSS URL for {{ label }}" hidden>Copy URL</button>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="fine">LEDHOT checks the guides against public sources. News links are collected automatically. Calculator entries stay on this page. No account is required.
+    <a href="#editorial">Sources, privacy and corrections</a> · <a href="{{ repo }}/issues/new/choose">Suggest a correction on GitHub</a> (public references only).
+    {% if contact %}For private corrections, email <a href="mailto:{{ contact }}">{{ contact }}</a>. Do not send project files or quotes.{% endif %}</p>
+</section>

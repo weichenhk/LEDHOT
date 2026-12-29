@@ -99,6 +99,42 @@ def run(browser, base, site, width, dark, output):
             pdf("compare-" + str(zh))
         if zh:
             el(".utilities [data-translation]").click()
+    # Leave only the unknown field blank. The threshold must never become
+    # a winning bid, a printable total or part of the supplier question.
+    gap = el("[data-break-even]")
+    el("[name=currency]").select_option("USD")
+    for key, value in (("baseA", "100000"), ("baseB", "96000"), ("extraA", "0"), ("extraB", "")):
+        el(f"[name={key}]").fill(value)
+    expect(gap).to_contain_text("B breaks even at $4,000")
+    expect(el("[data-print]")).to_be_disabled()
+    expect(el("output")).to_contain_text("incomplete")
+    el("[data-copy-text=supplier-question]").click()
+    assert clipboard() == el("#supplier-question").inner_text()
+    assert not any(ch.isdigit() for ch in clipboard()) and "Private" not in clipboard()
+    shot("break-even", "[data-calc=quotes]")
+    for value, text in (("3999.99", "B costs $0.01 less"), ("4000", "Equal totals"),
+                        ("4000.01", "A costs $0.01 less")):
+        el("[name=extraB]").fill(value)
+        expect(el("output")).to_contain_text(text)
+        expect(gap).to_be_hidden()
+    el("[name=extraB]").fill("")
+    el("[name=extraA]").fill("")
+    expect(gap).to_contain_text("Both offers")
+    el("[name=extraB]").fill("0")
+    expect(gap).to_contain_text("A is already $4,000 above B")
+    el("[name=baseA]").fill("96000")
+    expect(gap).to_contain_text("confirmed zero")
+    el("[name=currency]").select_option("CNY")
+    el("[name=baseA]").fill("95999.99")
+    expect(gap).to_contain_text("A breaks even at ¥0.01")
+    el('[aria-controls="worked-example"]').click()
+    expect(gap).to_be_hidden()
+    el('[aria-controls="my-quotes"]').click()
+    expect(gap).to_be_visible()
+    el("[name=baseA]").fill("-1")
+    expect(gap).to_be_hidden()
+    el("[data-reset]").click()
+    expect(gap).to_be_hidden()
     el(".mast nav a[href*='led-wall-calculator']").click()
     for zh in (False, True):
         expect(el("html")).to_have_attribute("lang", "zh-CN" if zh else "en")
@@ -116,10 +152,30 @@ def run(browser, base, site, width, dark, output):
         expect(output_text).to_contain_text("400 mm")
         expect(output_text).to_contain_text("1,408 × 896")
         expect(output_text).to_contain_text("整行走线最少网口 · 3" if zh else "full rows · 3")
+        if not zh:
+            el("[data-brief] summary").click()
+            brief = el("#supplier-brief")
+            for text in ("Cover at least 5.2 × 3.1 m", "11 × 7 = 77", "650,000", "full rows · 3"):
+                expect(brief).to_contain_text(text)
+            el("[data-copy-text=supplier-brief]").click()
+            handoff = brief.text_content()
+            assert clipboard().replace("\r\n", "\n") == handoff
+            with page.expect_download() as saved:
+                el("[data-download-brief]").click()
+            assert saved.value.path().read_text(encoding="utf-8-sig").strip() == handoff
+            el("[name=budget]").fill("100")
+            expect(el("[data-brief]")).to_be_hidden()
+            assert not brief.text_content()
+            el("[name=budget]").fill("650000")
+            expect(brief).to_be_visible()
+            shot("supplier", "[data-brief]")
         shot("size-" + str(zh), "[data-calc=wall]")
         if width > 1000:
             pdf("size-" + str(zh))
         el("[name=layout]").select_option("fit")
+        if not zh:
+            expect(brief).to_contain_text("Fit inside 5.2 × 3.1 m")
+            expect(brief).to_contain_text("10 × 6 = 60")
         for too_small in ("0.01", "", "0", "2.9999"):
             el("[name=targetW]").fill(too_small)
             expect(el(".screen")).to_be_hidden()
@@ -269,6 +325,25 @@ def run(browser, base, site, width, dark, output):
     page.goto(urljoin(base, "?company=kystar"))
     el("#field-guides [data-vendor]").click()
     assert page.url.endswith("#kystar")
+    page.goto(urljoin(base, "en/index.html"))
+    for i, feed in enumerate(("guides.xml", "feed.xml")):
+        el("#updates [data-copy-feed]").nth(i).click()
+        assert clipboard() == site + "en/" + feed
+        el("#updates summary").nth(i).click()
+    shot("field-notes", "#updates")
+    el("#updates a[href='#editorial']").click()
+    expect(el("#editorial")).to_have_attribute("open", "")
+    # Deny clipboard writes as on a restricted browser. The fallback should
+    # disappear when inputs change and must not affect subsequent navigation.
+    page.goto(urljoin(base, "en/led-wall-calculator/index.html?project=private"))
+    page.evaluate("Object.defineProperty(navigator,'clipboard',{value:null, configurable:true})")
+    el("[data-brief] summary").click()
+    el("[data-copy-text=supplier-brief]").click()
+    manual = el("[data-brief] .copy-result textarea")
+    expect(manual).to_have_value(el("#supplier-brief").text_content())
+    assert "private" not in manual.input_value()
+    el("[name=cols]").fill("4")
+    expect(manual).to_have_count(0)
     page.goto(urljoin(base, "en/index.html"))
     el("#field-guides a[href$='#colorlight']").click()
     expect(el("#colorlight")).to_contain_text("HCF10")

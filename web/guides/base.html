@@ -79,11 +79,12 @@
         <header class="article-top">
           <h1>{{ page.title }}</h1>
           <p class="dek">{% block lead %}{% endblock %}</p>
-          <div class="byline">LEDHOT <span>·</span> {{ 'Sources checked' if en else '资料核对' }} <time datetime="{{ page.reviewed }}">{{ page.reviewed }}</time></div>
+          <div class="byline">LEDHOT <span>·</span> {{ 'Tool updated' if key in ('calculator', 'quotes') else 'Sources checked' if en else '资料核对' }} <time datetime="{{ page.reviewed }}">{{ page.reviewed }}</time></div>
         </header>
         {% block body %}{% endblock %}
         <p class="print-source">LEDHOT · {{ page.reviewed }} · <a href="{{ canonical }}">{{ canonical }}</a></p>
         <div class="guide-actions" role="group" aria-label="{{ 'Share and subscribe' if en else '分享与订阅' }}">
+          {% if en %}<a href="{{ links.home }}#updates" target="_blank" rel="noopener noreferrer">Get updates ↗</a>{% endif %}
           <button type="button" data-copy-url="{{ canonical }}" hidden>{{ 'Copy article link' if en else '复制文章链接' }}</button>
           <a href="{{ root }}{{ guide_feed }}">{{ 'Field guides only · RSS' if en else '只订阅显控实务 · RSS' }}</a>
           <button type="button" data-copy-feed="{{ site }}{{ guide_feed }}" hidden>{{ 'Copy RSS URL' if en else '复制订阅地址' }}</button>

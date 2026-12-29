@@ -18,12 +18,12 @@
         <b>{{ price(amount) }}</b></div>
       {% endfor %}
     </div>
-    <span class="feature-link">Compare prices and get the Excel template <span aria-hidden="true">→</span></span>
+    <span class="feature-link">Find the break-even cost and get the Excel template <span aria-hidden="true">→</span></span>
   </a>
   <div class="picks">
     <a href="{{ links.calculator }}">
       <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="2"/><path d="M12 6v20M20 6v20M3 16h26"/></svg></span>
-      <div><span class="kicker">Interactive tool</span><h2>LED wall calculator</h2><p>Enter wall size or cabinet count for resolution, aspect ratio and ports.</p></div>
+      <div><span class="kicker">Interactive tool</span><h2>LED wall calculator</h2><p>Check resolution and ports, then copy a brief for your supplier.</p></div>
     </a>
     <a href="{{ links.vx }}">
       <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="8" rx="2"/><rect x="3" y="18" width="26" height="8" rx="2"/><path d="M8 10h1m4 0h1m5 0h5M8 22h1m4 0h1m5 0h5"/></svg></span>
@@ -45,6 +45,7 @@
   </div>
   <p class="other-notes">More checks <a href="{{ links.calculator }}#mx40">MX40 Pro backup ports</a> · <a href="{{ links.h2 }}">NovaStar H2 at 8K, 10-bit</a> · <a href="{{ links.versions }}#novastar">H series matrix mode</a> · <a href="{{ links.versions }}#colorlight">Colorlight HCF10 and LEDSetting</a></p>
 </section>
+{% include "guides/updates.html" %}
 <div class="watch" id="news">
   <section aria-labelledby="news-heading" class="stories">
     <div class="section-head">
@@ -85,7 +86,7 @@
       <p>LEDHOT is an independent publication about LED display systems. Guides cite documents and separate examples from reported facts.</p>
       <p>News links are selected automatically from English sources. Manufacturer claims and press coverage can share the same origin.</p>
       <p><a href="{{ cn }}?view=atlas" hreflang="zh-CN">Browse companies by product type (in Chinese)</a> to check models and original sources.</p>
-      <a href="{{ root }}en/feed.xml">Subscribe via RSS</a>
+      <a href="#updates">Get updates and read Field Notes</a>
     </section>
   </aside>
 </div>

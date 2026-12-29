@@ -16,6 +16,8 @@ Try 11 columns and 7 rows of 128 × 128 pixel cabinets at 650,000 pixels per por
 
 [写作台](https://weichenhk.github.io/LEDHOT/column/) · [选题、核实与读后反馈](docs/column.md) · [目录变化 RSS](https://weichenhk.github.io/LEDHOT/versions.xml)
 
+[Field Notes · 两期英文样刊与 RSS](https://weichenhk.github.io/LEDHOT/en/#updates) · [独立邮件服务的本地测试和启用条件](newsletter/README.md)
+
 ## 从一张清单开始 · Field guides
 
 **按尺寸排箱、查 NovaLCT、核对采购费用**　[中英文页面入口与验证方法](docs/operations.md#报价配屏与试算入口) · [双语 Excel 报价明细表](web/led-wall-quote.xlsx)

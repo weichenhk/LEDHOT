@@ -9,6 +9,8 @@ node_modules/
 .wrangler/
 .env
 .env.*
+.dev.vars*
+newsletter/wrangler.jsonc
 .DS_Store
 Thumbs.db
 dist/
