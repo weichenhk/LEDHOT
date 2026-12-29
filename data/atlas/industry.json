@@ -740,7 +740,7 @@
         ],
         "role": "ICND2210 面向小间距共阴模组，ICND2153U 是面向商用显示的 PWM 驱动芯片。",
         "check": "核对共阴供电、行选方式和接收卡配置，避免只按引脚数替换。",
-        "url": "https://www.chiponeic.com/lefdhh/165",
+        "locator": "集创北方官网产品中心，查 ICND2210、ICND2153U",
         "keywords": [
           "驱动",
           "ICND",
@@ -749,7 +749,7 @@
         "more": [
           {
             "label": "集创北方 · ISLE 2026 展品",
-            "url": "https://www.chiponeic.com/qydt/698"
+            "locator": "集创北方官网企业动态，查 2026 年 3 月深圳 ISLE 展品（稿号 698）"
           }
         ]
       },
@@ -764,7 +764,7 @@
         ],
         "role": "集创北方展示了通用 HDMI 二合一控制卡和一体机控制方案。",
         "check": "先确认收发集成的位置，再核对 HUB 接口与模组驱动要求。",
-        "url": "https://www.chiponeic.com/qydt/698",
+        "locator": "集创北方官网企业动态，查 2026 年 3 月深圳 ISLE 展品（稿号 698）",
         "keywords": [
           "TX40",
           "二合一",
@@ -783,7 +783,7 @@
         "evidence": [
           {
             "label": "集创北方 · 产品展示",
-            "url": "https://www.chiponeic.com/qydt/698"
+            "locator": "集创北方官网企业动态，查 2026 年 3 月深圳 ISLE 展品（稿号 698）"
           }
         ]
       }
@@ -1135,7 +1135,8 @@
         ],
         "role": "DVX 系列可在体育场馆和商业场所显示视频、动画和计时计分数据。",
         "check": "计分与广告视频分别来自哪里？比赛中断网时谁负责切换到备用画面？",
-        "url": "https://www.daktronics.com/en-us/support/products/dvx-1200-dvx-2200-dvx-2210",
+        "url": "https://www.daktronics.com/",
+        "label": "Daktronics 首页 · 在 Support 中查 DVX-1200 / 2200 / 2210",
         "keywords": [
           "DVX",
           "sports",
@@ -1153,7 +1154,8 @@
         ],
         "role": "DVX 支持页列出了两套配套控制工具，可用于核对既有项目的播放链路。",
         "check": "确认现场安装的软件版本和许可证，核对每块屏的节目来源。",
-        "url": "https://www.daktronics.com/en-us/support/products/dvx-1200-dvx-2200-dvx-2210",
+        "url": "https://www.daktronics.com/",
+        "label": "Daktronics 首页 · 在 Support 中查 DVX-1200 / 2200 / 2210",
         "keywords": [
           "scoreboard",
           "playback"

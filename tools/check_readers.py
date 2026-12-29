@@ -61,10 +61,13 @@ def exercise(browser, url, width, shots):
     card.click()
     el(".at-large [data-story]").click()
     expect(el("dialog [data-clip]")).to_have_attribute("aria-pressed", "false")
-    for ident in ("nova-h23", "huidu-ai"):
+    ids = {e["id"] for key in ("events", "archive") for e in json.loads(el("#edition").text_content())[key]}
+    story, when = (("nova-h23", "媒体报道日 2026-11-25") if "nova-h23" in ids
+                   else ("hynamic-1330", "版本说明日 2026-11-02"))
+    for ident in (story, "huidu-ai"):
         visit("?view=home&story=" + ident)
         label = el(".story-label")
-        expect(label).to_contain_text("能力扩展" if ident == "nova-h23" else "发布会日期 2026-10-20")
+        expect(label).to_contain_text("能力扩展" if ident == story else "发布会日期 2026-10-20")
         assert "新品发布" not in label.inner_text()
         close = el("dialog [data-action=close]").bounding_box()
         for part in el(".story-label div span").all():
@@ -76,18 +79,18 @@ def exercise(browser, url, width, shots):
         expect(page).to_have_title("全行业 · LEDHOT")
         assert "story=" not in page.url
     visit("?view=saved&tab=clips")
-    expect(el("[data-article=nova-h23] .category")).to_have_text("能力扩展")
+    expect(el(f"[data-article={story}] .category")).to_have_text("能力扩展")
     with page.expect_download() as download:
         el("[data-packet]").click()
     packet = download.value.path().read_text("utf8")
-    for required in ("媒体报道日 2026-11-25 · 能力扩展", "发布会日期 2026-10-20", "最近报道日 2026-10-21", "VP12"):
+    for required in (when + " · 能力扩展", "发布会日期 2026-10-20", "最近报道日 2026-10-21", "VP12"):
         assert required in packet, required
     assert "· 新品发布" not in packet
-    el("[data-article=nova-h23] .bookmark").click()
-    el("[data-article=nova-h23] [data-clip]").click()
-    expect(el("[data-article=nova-h23]")).to_have_count(0)
+    el(f"[data-article={story}] .bookmark").click()
+    el(f"[data-article={story}] [data-clip]").click()
+    expect(el(f"[data-article={story}]")).to_have_count(0)
     visit("?view=saved")
-    expect(el("[data-article=nova-h23]")).to_have_count(1)
+    expect(el(f"[data-article={story}]")).to_have_count(1)
 
     visit("?view=atlas&mode=timeline&anchor=digibird&vs=novastar%2Chuidu&line=video&kind=product&span=30")
     el(".at-empty a").filter(has_text="90 天").click()

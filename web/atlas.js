@@ -47,7 +47,8 @@ function proof(e) {
   return {url:r.lookup?r.url:r.url+"#page="+e.page,label:`${r.period} · 第 ${e.page} 页${r.lookup?" · 检索 "+r.code:""}`};
 }
 function sourcesFor(items) {
-  return `<div class="at-proof">${items.map(proof).map(s=>outLink(s.url,s.label)).join("")}</div>`;
+  return `<div class="at-proof">${items.map(proof).map(s=>s.locator?
+    `<span>${esc(s.label)} · ${esc(s.locator)}</span>`:outLink(s.url,s.label)).join("")}</div>`;
 }
 function citedReport(c) {
   return c.clock==="报告披露日" ? reportOf(c.evidence[0].report):null;
@@ -244,7 +245,7 @@ function companyIndex(line="") {
        ${universe.some(e=>storyCompanies(e).includes(co))?companyNews(co,"全部资讯 "+icon("right",12),"at-more"):atlasLink("compare","加入对照",{vs:co,line},"at-more")}</div>
        <h3>${entry}</h3><p>${esc(models.slice(0,5).join(" · "))}${models.length>5?" 等":""}</p>
        ${b?`<p class="at-tip">${esc(b.role)}</p>`:""}
-       <div class="at-links">${b?outLink(proof(b.evidence[0]).url,"查原文"):actionLink({view:"sources",tab:"directory",company:co},"资料渠道")}
+       <div class="at-links">${b&&proof(b.evidence[0]).url?outLink(proof(b.evidence[0]).url,new URL(proof(b.evidence[0]).url).pathname==="/"?"官网首页":"查原文"):actionLink({view:"sources",tab:"directory",company:co},"资料渠道")}
        ${coEntry(co,line,b? "产品与核对项 "+icon("right",13):"业务全景 "+icon("right",13))}</div>
     </article>`;
   }).join("")}</div>`;

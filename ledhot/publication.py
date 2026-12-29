@@ -21,17 +21,17 @@ CLOCK_SKEW = timedelta(minutes=10)
 # when the automated index is paused. Do not open a session for a paused source.
 DIRECTORY_ONLY = frozenset({
     "inside", "global", "hangjia", "professional", "ofweek", "neeq",
-    "unilumin", "unilumincn", "mooncell", "macroblock", "avicena", "planar", "cree", "dicolor",
+    "unilumin", "unilumincn", "mooncell", "macroblock", "avicena", "planar", "cree", "dicolor", "itav",
 })
 # Generate index labels for secondary reports, never syndicate their headlines.
-INDEX_ONLY = frozenset({"micro", "itav", "ssl", "inavate", "brompton", "leyard"})
+INDEX_ONLY = frozenset({"micro", "ssl", "inavate", "brompton", "leyard"})
 PRIMARY = frozenset({
     "kingcn", "kinglight", "nichia", "aoto", "ledman", "dicolorcn",
     "polar", "novastar", "hynamic", "colorlight", "colorcn", "digibird", "yukit",
     "kystar", "kommander", "huidu", "tricolor", "disclosures",
 })
 ACTIVE = PRIMARY | INDEX_ONLY
-NO_LINK = ("eastmoney.com", "dfcfw.com", "unilumin.com")
+NO_LINK = ("eastmoney.com", "dfcfw.com", "unilumin.com", "chiponeic.com")
 NEEQ_LOOKUP = "https://www.neeq.com.cn/disclosure/announcement.html"
 CNINFO_LOOKUP = "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code="
 
@@ -111,8 +111,10 @@ def public_references(edition):
             if url and not allowed_link(url):
                 if "unilumin.com" in url:
                     record.update(url=CNINFO_LOOKUP + "300232", label="洲明科技 · 发行人资料检索（300232）")
-                else:
+                elif urlsplit(url).hostname == "xinsanban.eastmoney.com":
                     record.update(url=NEEQ_LOOKUP, label="全国股转系统 · 按 874660 和披露日期检索")
+                else:
+                    raise ValueError("Unexpected restricted citation")
             for value in record.values():
                 cite(value)
     cite(atlas)

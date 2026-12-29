@@ -10,6 +10,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from ledhot.build import model
+from ledhot.excerpts import reader
 from ledhot.catalog import evolve
 from ledhot.collect import collect_source
 from ledhot.publication import (ACTIVE, DIRECTORY_ONLY, INDEX_ONLY, PRIMARY, NO_LINK,
@@ -24,6 +25,7 @@ class FieldPolicy(TestCase):
         self.assertEqual(ACTIVE | DIRECTORY_ONLY, SOURCES.keys())
         self.assertFalse(ACTIVE & DIRECTORY_ONLY)
         self.assertFalse(PRIMARY & INDEX_ONLY)
+        self.assertIsNone(reader("https://www.itavcn.cn/news/202612/20261229/80006.shtml"))
         with patch("ledhot.collect.requests.Session", side_effect=AssertionError("network")):
             for key in DIRECTORY_ONLY:
                 rows, state, samples = collect_source(key)
@@ -57,6 +59,18 @@ class FieldPolicy(TestCase):
         for item in data["atlas"]["reports"]:
             if item.get("lookup"):
                 self.assertTrue(item["legal"] and item["period"] and item["published"] and item["pages"])
+
+    def test_text_locators_and_homepage_links(self):
+        from ledhot.atlas import load_atlas, validate
+        atlas = load_atlas()
+        chip = atlas["companies"]["chipone"]
+        self.assertTrue(all(b["evidence"][0]["locator"] for b in chip["branches"]))
+        dvx = atlas["companies"]["daktronics"]
+        for b in dvx["branches"]:
+            self.assertEqual(b["evidence"][0]["url"], "https://www.daktronics.com/")
+        chip["branches"][0]["evidence"][0]["locator"] = "https://example.com/"
+        with self.assertRaises(ValueError):
+            validate(atlas)
 
     def test_duplicate_editions_and_clock_skew(self):
         now = datetime(2026,12,29,6,tzinfo=timezone.utc)

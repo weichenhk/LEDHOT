@@ -13,6 +13,7 @@ import requests
 
 from .filings import AGENT, fetch, read_json, write_json
 from .sources import SOURCES, clean_text
+from .publication import ACTIVE
 
 # The article ID selects the URL. No custom redirects, executables, social profiles or login pages.
 READERS = {
@@ -39,7 +40,7 @@ def reader(url):
     if parsed.scheme!="https" or parsed.query or parsed.username or parsed.password:
         return None
     for key,(pattern,_) in READERS.items():
-        if SOURCES[key].origin == "https://"+parsed.netloc and re.fullmatch(pattern,parsed.path):
+        if key in ACTIVE and SOURCES[key].origin == "https://"+parsed.netloc and re.fullmatch(pattern,parsed.path):
             if key=="hynamic" and "/Down/" in parsed.path and not DATE.fullmatch(
                     unquote(parsed.fragment.removeprefix(":~:text="))):
                 return None

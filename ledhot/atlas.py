@@ -83,6 +83,10 @@ def validate(atlas):
             if "report" in item:
                 r = reports[item["report"]]
                 need(r["company"] in owners and 0 < item["page"] <= r["pages"], f"Report evidence: {co}")
+            elif "locator" in item:
+                need(not item.get("url") and item.get("label") and
+                     isinstance(item["locator"], str) and len(item["locator"].strip()) >= 8
+                     and "://" not in item["locator"], f"Source locator: {co}")
             else:
                 valid_link(item["url"])
                 need(item["label"], f"Source name: {co}")
@@ -128,6 +132,7 @@ def validate(atlas):
             need(item["line"] in c["lines"] and all(item[k] for k in ("name", "level", "fact", "verify")),
                  f"Missing product context: {key}")
         evidence(c["evidence"], c["company"])
+        need(all("locator" not in item for item in c["evidence"]), f"Changes need a source link: {key}")
         if c["clock"] == "报告披露日":
             need(c["day"] == reports[c["evidence"][0]["report"]]["published"], f"Disclosure date: {key}")
 

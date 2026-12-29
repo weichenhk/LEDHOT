@@ -17,7 +17,7 @@
 
 | 核对范围 | 用什么发现缺项 | 在图谱里能查到什么 |
 | --- | --- | --- |
-| 控制和接收端 | [Futuresource 对第三方与内置控制的区分](https://www.futuresource-consulting.com/the-source/industry-pulse/the-controller-is-the-next-battleground-in-direct-view-led/)、[ISLE 产业链展品](https://www.isle.org.cn/news/detail/news?id=3776) | 灵星雨、仰邦、熙讯、中航、摩西尔、Brompton、Megapixel 等。集创北方同时有驱动芯片和[控制板卡](https://www.chiponeic.com/qydt/698)。 |
+| 控制和接收端 | [Futuresource 对第三方与内置控制的区分](https://www.futuresource-consulting.com/the-source/industry-pulse/the-controller-is-the-next-battleground-in-direct-view-led/)、[ISLE 产业链展品](https://www.isle.org.cn/news/detail/news?id=3776) | 灵星雨、仰邦、熙讯、中航、摩西尔、Brompton、Megapixel 等。集创北方同时有驱动芯片和控制板卡，原资料可在该公司官网按 2026 年深圳 ISLE 展品（稿号 698）定位。 |
 | 视频处理、分布式与播控 | [ISLE 视听集成展品](https://www.isle.org.cn/news/detail/news?id=3775)、[中国光学光电子行业协会团体标准的起草单位](https://www.coema.org.cn/uploadfiles/attached/file/20250902/20250902085245_35036.pdf#page=3)与厂商目录 | 巴可、科视、迈普视通、视诚、唯奥视讯、魅视、大因、快思聪、Disguise、PIXERA 等。视听端点、媒体服务器与屏端收发卡分别列示。 |
 | 屏体与终端 | [TrendForce 公布的 2023 年小间距厂商样本](https://www.trendforce.com/news/2024/09/30/trendforce-2025-global-led-video-wall-market-outlook-and-price-cost-analysis-to-infinity-and-beyond/)、[ISE 2026 报道](https://www.ledinside.cn/showreport/20260205-61049.html) | 历史样本点名的十家都能查到。沿用利亚德、洲明，补入艾比森、强力巨彩、海康威视、三星、海佳彩亮、高科、LG 和大华。另查影院、体育、透明屏、租赁和会议市场。该样本仅用于查漏。 |
 | 驱动、芯片、封装、电源和检测 | [ISLE 2026 展会现场](https://www.ledinside.cn/showreport/20260309-61221.html)、[InfoComm 2026 展品](https://www.ledinside.cn/showreport/20260622-61918.html)、[上游厂商产品资料](https://www.mblock.com.tw/cn/Driver_ICs/LED_Driver_ICs/detail/92) | 可分别查聚积、明微、三安、国星、晶台、芯映、明纬、创联、ASMPT 和校正测量厂商。可从芯片追到模组，不能仅凭同台展示断定采购关系。 |

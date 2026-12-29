@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ATLAS = Path(__file__).resolve().parent.parent / "data" / "atlas"
 WIDER_LANES = ("lighting", "automotive", "backlight", "near", "optical")
@@ -35,10 +36,14 @@ def product_profile(entry):
     """Keep reported issuer fields separate from product-page information."""
     branches, sources = [], {}
     for b in entry["branches"]:
-        product = {"label": b.get("label", b["title"] + " · 原始资料"), "url": b["url"]}
+        product = {"label": b.get("label", b["title"] + " · 原始资料")}
+        if "locator" in b:
+            product["locator"] = b["locator"]
+        else:
+            product["url"] = b["url"]
         proof = [product, *b.get("more", [])]
         for item in proof:
-            key = item.get("url") or (item["report"], item["page"])
+            key = item.get("url") or item.get("locator") or (item["report"], item["page"])
             sources.setdefault(key, item)
         branches.append(dict(id=b["id"], title=b["title"], role=b["role"], check=b["check"],
                              groups=[dict(family=b["title"], models=b["models"])],
@@ -87,7 +92,8 @@ def connect_directory(control, atlas):
         first = firm["branches"][0]
         source = first["evidence"][0]
         control["directory"][key] = dict(name=firm["name"], focus="、".join(
-            b["title"] for b in firm["branches"]), products=source["url"], label="产品依据")
+            b["title"] for b in firm["branches"]), products=source.get("url", ""),
+            label="官网首页" if urlsplit(source.get("url", "")).path == "/" else "产品依据")
         if firm["code"]:
             control["directory"][key].update(irCode=firm["code"], ir=(
                 "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=" + firm["code"]))
