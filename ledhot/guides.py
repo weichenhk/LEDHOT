@@ -4,6 +4,8 @@ All page templates are explicitly listed. Only the source links come from the
 rolling news index. No local drafts, uploads, external APIs or model calls.
 """
 
+import base64
+import hashlib
 import json
 import os
 from dataclasses import dataclass
@@ -178,6 +180,9 @@ def page_links(offline: bool, root: str = "") -> dict[str, str]:
 
 def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None:
     news = english_news(data["events"])
+    # This is a fixed local asset. It never interpolates source or visitor data.
+    section_script = (Path(__file__).resolve().parents[1] / "web/guides/section.js").read_text(encoding="utf8")
+    section_hash = base64.b64encode(hashlib.sha256(section_script.encode()).digest()).decode("ascii")
     # Only enable the separate, same-origin signup page after live acceptance.
     newsletter = contact = ""
     if not data["offline"] and os.environ.get("LEDHOT_NEWSLETTER") == "enabled":
@@ -195,6 +200,7 @@ def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None
         template = MATE[key] if key in PAIRS.values() else key
         mate = MATE.get(key)
         document = env.get_template(f"guides/{template}.html").render(
+            section_script=section_script, section_hash=section_hash,
             mate=mate, site=data["site"], guide_feed=GUIDE_FEEDS[page.lang],
             preview=SHARE_IMAGES.get(key, SHARE_IMAGES["home"] if page.lang == "en" else "social.png"),
             pairs=PAIRS, survey=data.get("survey", ""),

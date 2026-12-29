@@ -13,6 +13,27 @@ from playwright.sync_api import expect, sync_playwright
 from browser_check import Quiet
 
 
+def check_early_switch(browser, base, offline=False):
+    """Simulate a delayed main bundle and a second click before hashchange."""
+    page = browser.new_page(viewport={"width":390, "height":844}, is_mobile=True, has_touch=True)
+    page.route("**/guides.js*", lambda route: route.fulfill(content_type="application/javascript", body=""))
+    try:
+        for source, target, anchor in [
+            ("guides/novalct-screen-configuration/", "en/novalct-screen-configuration/", "#no-screen"),
+            ("en/led-controller-versions/", "guides/led-controller-versions/", "#huidu"),
+        ]:
+            page.goto(urljoin(base,source) + "?local=private#unrecognized")
+            target_url = urljoin(base,target) + ("index.html" if offline else "")
+            assert page.locator(".utilities [data-translation]").evaluate("el=>el.href") == target_url
+            page.evaluate("""anchor => {
+                document.querySelector('.jump-list a[href="' + anchor + '"]').click();
+                document.querySelector('.utilities [data-translation]').click();
+            }""",anchor)
+            expect(page).to_have_url(target_url + anchor)
+    finally:
+        page.close()
+
+
 def run(browser, base, site, width, dark, output):
     page = browser.new_page(viewport={"width": width, "height": 900},
                             color_scheme="dark" if dark else "light",
@@ -380,6 +401,7 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch()
         try:
+            check_early_switch(browser, f"http://127.0.0.1:{server.server_port}/", data["offline"])
             for width, dark in [(1440, False), (390, True), (320, False)]:
                 run(browser, f"http://127.0.0.1:{server.server_port}/", data["site"], width, dark, args.output)
         finally:

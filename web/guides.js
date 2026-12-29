@@ -425,12 +425,6 @@
   // Allow only the published section ids on both sides of a translation.
   const fragments = new Set([...document.querySelectorAll(".jump-list a")].map(link => link.hash));
   const section = () => fragments.has(location.hash) ? location.hash : "";
-  const translationLinks = document.querySelectorAll("[data-translation]");
-  function syncLinks() {
-    for (const link of translationLinks) link.hash = section();
-  }
-  syncLinks();
-  window.addEventListener("hashchange", syncLinks);
   for (const button of document.querySelectorAll("[data-copy-url], [data-copy-text], [data-copy-feed]")) {
     const message = document.createElement("span");
     message.setAttribute("role", "status");
