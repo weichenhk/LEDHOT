@@ -44,7 +44,7 @@ const outLink = (url,text,cls="")=>`<a href="${safeLink(url)}" ${external} class
 function proof(e) {
   if (!e.report) return e;
   const r=reportOf(e.report);
-  return {url:r.url+"#page="+e.page,label:`${r.period} · 第 ${e.page} 页`};
+  return {url:r.lookup?r.url:r.url+"#page="+e.page,label:`${r.period} · 第 ${e.page} 页${r.lookup?" · 检索 "+r.code:""}`};
 }
 function sourcesFor(items) {
   return `<div class="at-proof">${items.map(proof).map(s=>outLink(s.url,s.label)).join("")}</div>`;
@@ -271,7 +271,7 @@ function lineIndex() {
   }).join("")}</div>`;
 }
 function selectionInfo(){
-  const feeds=new Set(data.sources.filter(s=>s.kind==="厂商官网"&&atlasCo(s.publisher)).map(s=>s.publisher));
+  const feeds=new Set(data.sources.filter(s=>s.kind==="厂商官网"&&s.status!=="paused"&&atlasCo(s.publisher)).map(s=>s.publisher));
   const filers=new Set(atlas().reports.map(r=>r.company));
   const catalogs=new Set(data.control.catalogs.map(c=>c.company));
   return `<details class="at-method"><summary>收录范围与依据</summary>
@@ -323,7 +323,7 @@ function facts(co) {
 }
 const hasCatalog = co=>data.control.catalogs.some(c=>c.company===co);
 function coverageLabel(co) {
-  const direct=data.sources.some(s=>s.publisher===co&&s.kind==="厂商官网");
+  const direct=data.sources.some(s=>s.publisher===co&&s.kind==="厂商官网"&&s.status!=="paused");
   const items=universe.filter(e=>storyCompanies(e).includes(co)).length;
   return [direct?"已接入厂商动态":"据公开报道匹配动态",hasCatalog(co)?"跟踪目录":"",items?items+" 条资讯":"暂无匹配资讯"].filter(Boolean).join(" · ");
 }
@@ -598,7 +598,7 @@ function atShare(r,s) {
   return s.share??(s.amount*({"亿元":1e8,"万元":1e4}[r.segmentUnit]||1)*100/r.total);
 }
 function atPage(r,page,label) {
-  return outLink(r.url+"#page="+page,label||"第 "+page+" 页");
+  return outLink(r.lookup?r.url:r.url+"#page="+page,(label||"第 "+page+" 页")+(r.lookup?" · 检索 "+r.code:""));
 }
 const previousBreakdown = r=>facts(r.company).find(other=>other.periodEnd<r.periodEnd&&other.segments.length);
 function reportGuide(r) {
@@ -667,7 +667,7 @@ function financials(co) {
       <div class="at-note">${icon("info",16)}<p>${esc(r.caveat)}</p></div></section>
     <aside class="panel at-fin-aside">
       <h3>怎样读${esc(r.period)}</h3>${reportGuide(r)}
-      ${outLink(r.url,"打开 "+r.period+" · PDF 共 "+r.pages+" 页","at-pdf")}
+      ${outLink(r.url,r.lookup?"检索 "+r.code+" · "+r.period+"（"+r.published+"）":"打开 "+r.period+" · PDF 共 "+r.pages+" 页","at-pdf")}
       <div class="at-links at-author">${writeFrom("report-"+r.id)}</div>
       ${r.businessPages.length?`<h4>业务与产品原文</h4><div class="at-links">${r.businessPages.map(n=>atPage(r,n)).join("")}</div>`:""}
       <p class="at-tip">采用 PDF 文件页序。若手机没有跳转，请手动定位对应页。</p>
@@ -804,7 +804,7 @@ function healthText(s) {
 }
 function companySources(cos) {
   const hasA=cos.some(k=>/^(深交所|上交所)/.test(atlasCo(k)?.market||""));
-  return data.sources.filter(s=>cos.includes(s.publisher)||s.id==="disclosures"&&hasA);
+  return data.sources.filter(s=>s.status!=="paused"&&(cos.includes(s.publisher)||s.id==="disclosures"&&hasA));
 }
 function healthBox(cos) {
   const entries=companySources(cos);

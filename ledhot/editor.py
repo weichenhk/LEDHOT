@@ -51,6 +51,8 @@ TOPIC_PATTERNS = {k: re.compile(v, re.I) for k, v in TOPICS.items()}
 
 def relevant(row: Report) -> bool:
     t = row.title
+    if t.startswith("资料索引 · "):
+        return True
     if NOISE.search(t):
         return False
     if row.source in ("itav", "inavate"):
@@ -207,6 +209,10 @@ def clusters(rows: list[Report], notes: dict) -> list[tuple[dict, list[Report]]]
             overrides[note["id"]].append(row)
             continue
         day = date.fromisoformat(row.day).toordinal()
+        if row.title.startswith("资料索引 · "):
+            # A topic label can apply to multiple independent stories.
+            groups.append(({}, [row]))
+            continue
         fp = Fingerprint.of(row.title)
         recent = [g for g in recent if day - g[0] <= 7]
         match = next((g for _, anchor, g in reversed(recent) if anchor.matches(fp)), None)

@@ -441,7 +441,7 @@ function feed() {
       ${shelf}`:""}
     <div class="section-bar feed-bar">
       <h2>${archive?icon("bookmark",21):q?icon("search",21):icon("radio",21)}${esc(heading)}</h2>
-      ${!constrained && !archive ? `<span class="updated" title="每两小时尝试采集">北京时间 ${stamp(data.updated)} 更新</span>` : `<span class="updated">${list.length} 条</span>`}
+      ${!constrained && !archive ? `<span class="updated" title="每 8 小时尝试采集">北京时间 ${stamp(data.updated)} 更新</span>` : `<span class="updated">${list.length} 条</span>`}
       ${archive?"":`<div class="sort"><button data-sort="" aria-pressed="${!sort}">最新</button><button data-sort="hot" aria-pressed="${!!sort}">热门</button></div>`}
     </div>
     ${archive?'<p class="hint">收藏保存在当前浏览器，清除站点数据后会丢失。</p>':""}
@@ -506,31 +506,31 @@ function releaseMethod(){
 }
 function directory() {
   if(state.tab==="directory")return '<div class="section-bar"><h2>公司与资料渠道</h2>'+actionLink({view:"sources"},"全部信源","soft")+'</div>'+companyLinks("sources")+channels();
-  const statuses = {ok:"正常",partial:"部分可用",error:"暂不可用",offline:"离线预览"};
+  const statuses = {ok:"正常",partial:"部分可用",error:"暂不可用",offline:"离线预览",paused:"暂停采集"};
   const healthy = data.sources.filter(s=>s.status==="ok").length;
   return `<section class="directory">
     <div class="section-bar">
       <h2>${icon("grid",22)}信源库</h2>
       <div class="quick-links">${actionLink({view:"sources",tab:"directory"},"公司与资料渠道")}<a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>推荐信源 ${icon("external",15)}</a></div>
     </div>
-    <p class="hint">北京时间 ${data.updated.slice(0,16).replace("T"," ")} · ${healthy} / ${data.sources.length} 个来源全部入口可用。采集正常时也可能尚无符合条件的报道。</p>
+    <p class="hint">北京时间 ${data.updated.slice(0,16).replace("T"," ")} · ${healthy} / ${data.sources.filter(s=>s.status!=="paused").length} 个采集来源完整读取。暂停采集的站点仅保留资料索引。采集正常时也可能尚无符合条件的报道。</p>
     ${releaseMethod()}
     ${["行业媒体","厂商官网","公开披露"].map(kind=>`<h3 class="source-heading">${kind}</h3>
       <div class="source-grid">${data.sources.filter(s=>s.kind===kind).map(s=>`<article class="source-card panel">
-        <div class="section-bar"><h3><a href="${safeLink(s.url)}" ${external}>${esc(s.name)} ${icon("external",15)}</a></h3>
+        <div class="section-bar"><h3>${s.url?outLink(s.url,s.name):esc(s.name)}</h3>
           <span class="status ${esc(s.status)}">${statuses[s.status]}</span></div>
         <p>${esc(s.about)}</p>
         ${["error","partial"].includes(s.status)?`<p class="at-source-warning">${esc(healthText(s))}</p>`:""}
         <div class="source-meta">
           <span>${s.language==="zh"?"中文":"英文"} · ${s.count} 篇${s.latest?` · 最新 ${s.latest.slice(5).replace("-","/")}`:""}</span>
           ${s.count ?`<a data-source="${esc(s.id)}" href="${pathFor({source:s.id})}">查看资讯 ${icon("right",14)}</a>`:
-            `<a href="${safeLink(s.feeds[0])}" ${external}>查看入口 ${icon("external",13)}</a>`}
+            s.feeds[0]?outLink(s.feeds[0],"查看入口"):""}
         </div>
       </article>`).join("")}</div>`).join("")}
     <div class="panel rules" id="rules">
       <h2>收录与排序</h2>
       <h3>什么会被收录</h3>
-      <p>LEDHOT 每两小时尝试读取公开的 RSS、新闻列表及产品目录，按标题筛选 LED 相关内容，覆盖显示、封装、照明、汽车与光互连。我们会过滤纯 OLED 新闻、活动招募和常见获奖稿。英文资料保留原题，部分资讯附中文编译和补充出处。显控页面的判断提示是编辑建议，不能代替设备实测。首次发现的目录变化单独标注，并不等同于官方首次发布。</p>
+      <p>LEDHOT 每 8 小时尝试读取公开的 RSS、新闻列表及产品目录，按标题筛选 LED 相关内容，覆盖显示、封装、照明、汽车与光互连。我们会过滤纯 OLED 新闻、活动招募和常见获奖稿。部分来源仅展示编辑整理的事实、主题索引和出处，未获再分发许可的材料不进入自动发布。显控页面的判断提示是编辑建议，不能代替设备实测。首次发现的目录变化单独标注，并不等同于官方首次发布。</p>
       <h3>如何读懂时间与热度</h3>
       <p>首页按最近一篇报道的日期排列，时间统一为北京时间。只有日期的来源不补写时分，报道日期可能晚于产品发布或论文发表时间。全行业收录近 ${data.retention} 天，专业显控回看近 ${data.control.days} 天，最多保留 1,600 篇报道。</p>
       <p>相近标题按规则归组，也可通过开源仓库补充跨语言对应关系。多源热点按近七天事件的出版方数量排序，LED在线和 LEDinside 同属集邦，只计一家。多家报道可能来自同一份新闻稿。</p>
@@ -653,9 +653,15 @@ function render() {
   if (state.story) story(getStory(state.story));
 }
 function freshness() {
-  const stale = Date.now() - Date.parse(data.updated) > 6*3600000;
+  const age = (Date.now() - Date.parse(data.updated)) / 3600000;
+  const {late,missed} = data.cadence || {late:12,missed:18};
+  const invalid = !Number.isFinite(age) || age < -1/6;
+  const stale = invalid || age > late;
+  const warning = invalid ? "更新时间异常，请核对设备时钟。" :
+    (age > missed ? "可能已错过两次计划更新。" : "本轮更新延迟。") +
+    `上次更新于 ${stamp(data.updated)}（北京时间），已超过 ${age > missed ? missed : late} 小时。`;
   $("#notice").innerHTML = data.offline || stale ? `<div class="alert">${icon("info",17)}
-    ${data.offline?"离线预览，未进行本轮采集。":`此版已超过 6 小时未刷新，上次采集于 ${stamp(data.updated)}（北京时间）。`}
+    ${data.offline?"离线预览，未进行本轮采集。":esc(warning)}
     <button class="text-button" data-action="reload">重新加载</button></div>` : "";
 }
 function slide(delta) {

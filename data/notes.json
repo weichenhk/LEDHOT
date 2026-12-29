@@ -665,5 +665,194 @@
     ],
     "title": "首尔半导体展示用于液晶电视的 RGB 背光技术",
     "category": "技术进展"
+  },
+  {
+    "id": "14037e0449ddb3e9",
+    "links": [
+      "https://www.microled-info.com/hymson-launches-non-contact-el-inspection-system-tests-full-4-inch-microled"
+    ],
+    "title": "Micro LED 晶圆检测｜Hymson 的非接触式电致发光方案"
+  },
+  {
+    "id": "0044fdb26b490c26",
+    "links": [
+      "https://www.microled-info.com/why-do-most-microled-smart-glasses-show-only-green-and-what-will-it-take-get"
+    ],
+    "title": "近眼显示｜单绿与全彩 Micro LED 光机的差别"
+  },
+  {
+    "id": "8f316552fba3efcc",
+    "links": [
+      "https://www.china-led.net/news/202612/23/56320.html"
+    ],
+    "title": "深紫外 LED｜氮化铝镓外延层剥离与垂直器件"
+  },
+  {
+    "id": "a2a69b6231d5f1f0",
+    "links": [
+      "https://www.itavcn.cn/news/202612/20261221/79990.shtml"
+    ],
+    "title": "新疆油田项目｜大因视频拼接设备"
+  },
+  {
+    "id": "589a2489014c2bbc",
+    "links": [
+      "https://www.china-led.net/news/202612/21/56309.html"
+    ],
+    "title": "照明出口｜前 11 个月灯具统计"
+  },
+  {
+    "id": "88fd13de0274e6c2",
+    "links": [
+      "https://www.china-led.net/news/202612/18/56292.html"
+    ],
+    "title": "玻璃基 Mini LED 背光｜沃格光电定增议案进展"
+  },
+  {
+    "id": "9293390dbfb34fe5",
+    "links": [
+      "https://www.china-led.net/news/202612/17/56284.html"
+    ],
+    "title": "照明标准｜无荧光粉 LED 吸顶灯"
+  },
+  {
+    "id": "4c121f035762f4a1",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/sony-debuts-115in-bravia-and-98in-mini-led-displays"
+    ],
+    "title": "索尼大屏产品｜115 英寸 BRAVIA 与 98 英寸 Mini LED"
+  },
+  {
+    "id": "57a213d3aa3f1402",
+    "links": [
+      "https://www.china-led.net/news/202612/01/56224.html"
+    ],
+    "title": "光互连｜Micro LED 在算力系统中的应用讨论"
+  },
+  {
+    "id": "3e9415f4bc164803",
+    "links": [
+      "https://www.itavcn.cn/news/202611/20261125/79956.shtml"
+    ],
+    "title": "诺瓦星云｜智能播控应用"
+  },
+  {
+    "id": "cc173e961773f751",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/infobit-launches-4k60-avoverip-encoder-and-decoder"
+    ],
+    "title": "INFOBIT｜4K60 网络音视频编解码器"
+  },
+  {
+    "id": "7a8b47abe9124a27",
+    "links": [
+      "https://www.itavcn.cn/news/202611/20261120/79942.shtml"
+    ],
+    "title": "诺瓦星云｜多会场显示系统应用案例"
+  },
+  {
+    "id": "954b7256e81aa6da",
+    "links": [
+      "https://www.itavcn.cn/news/202609/20260904/79772.shtml"
+    ],
+    "title": "诺瓦星云｜上合峰会显示保障"
+  },
+  {
+    "id": "1cf75b14695488e5",
+    "links": [
+      "https://www.itavcn.cn/news/202608/20260824/79733.shtml"
+    ],
+    "title": "诺瓦星云｜半年度经营数据报道",
+    "control": {
+      "companies": [
+        "novastar"
+      ],
+      "stage": "行业观察",
+      "signal": "经营动向"
+    }
+  },
+  {
+    "id": "03f3125caa606b99",
+    "links": [
+      "https://www.itavcn.cn/news/202608/20260807/79694.shtml"
+    ],
+    "title": "诺瓦星云｜ET 系列媒体服务器应用"
+  },
+  {
+    "id": "af9d19be3dbf124b",
+    "links": [
+      "https://www.itavcn.cn/news/202607/20260720/79655.shtml"
+    ],
+    "title": "诺瓦星云｜世界杯决赛显示应用报道"
+  },
+  {
+    "id": "5076e85a944842af",
+    "links": [
+      "https://www.itavcn.cn/news/202607/20260709/79635.shtml"
+    ],
+    "title": "诺瓦星云｜世界杯场馆显示报道"
+  },
+  {
+    "id": "2b946171a0b59d15",
+    "links": [
+      "https://www.itavcn.cn/news/202601/20260129/79350.shtml"
+    ],
+    "title": "7thSense｜S 系列媒体服务器"
+  },
+  {
+    "id": "8b2e2f89fcfd0b59",
+    "links": [
+      "https://leyardeurope.eu/en/about/news/news/territory-lead-dach-2026"
+    ],
+    "title": "利亚德欧洲｜德语区业务负责人变动",
+    "control": {
+      "companies": [
+        "leyard"
+      ],
+      "stage": "行业观察",
+      "signal": "经营动向"
+    }
+  },
+  {
+    "id": "3ba384d9308505c9",
+    "links": [
+      "https://leyardeurope.eu/en/about/news/news/ibc-2026"
+    ],
+    "title": "利亚德欧洲｜IBC 2026 广播用显示产品",
+    "control": {
+      "companies": [
+        "leyard"
+      ],
+      "stage": "技术资料",
+      "signal": "技术方案"
+    }
+  },
+  {
+    "id": "a3640a54c614a99e",
+    "links": [
+      "https://leyardeurope.eu/en/about/news/news/everpixel-trumicro"
+    ],
+    "title": "Planar｜Micro LED 封装与架构资料",
+    "control": {
+      "companies": [
+        "leyard"
+      ],
+      "stage": "技术资料",
+      "signal": "技术方案"
+    }
+  },
+  {
+    "id": "3558659aa0545096",
+    "links": [
+      "https://leyardeurope.eu/en/about/news/news/new-led-videowall-calculator"
+    ],
+    "title": "Planar｜LED 拼屏计算工具",
+    "control": {
+      "companies": [
+        "leyard"
+      ],
+      "stage": "技术资料",
+      "signal": "技术方案"
+    }
   }
 ]

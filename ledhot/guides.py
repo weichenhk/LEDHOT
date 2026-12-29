@@ -4,6 +4,7 @@ All page templates are explicitly listed. Only the source links come from the
 rolling news index. No local drafts, uploads, external APIs or model calls.
 """
 
+import json
 from dataclasses import dataclass
 from datetime import date, datetime, time
 from email.utils import format_datetime
@@ -84,23 +85,27 @@ SHARE_IMAGES = {name: f"share/{name}.png" for name in ("home", *MATE)}
 
 
 # Use the existing source registry for language and type. Override Chinese
-# display names only. A source's English title and date always travel together.
+# display names only. Topic labels point to the selected English-language report.
+EN_TOPICS = json.loads((Path(__file__).resolve().parents[1] / 'data/english-topics.json').read_bytes())
 EN_NAMES = {"kinglight": "Kinglight", "nichia": "Nichia", "unilumin": "Unilumin",
             "colorlight": "Colorlight", "leyard": "Leyard Europe"}
 
 
 def english_news(events: list[dict]) -> list[dict]:
-    """One original English headline per recent display-control event."""
+    """One English source per event. Do not label a topic as a publisher headline."""
+    from .publication import INDEX_ONLY
     news = []
     for event in events:
         if not event.get("control"):
             continue
-        reports = [r for r in event["reports"] if SOURCES[r["source"]].language == "en"]
+        topic = EN_TOPICS.get(event.get("id"))
+        reports = [r for r in event["reports"] if SOURCES[r["source"]].language == "en"
+                   and (topic or r["source"] not in INDEX_ONLY)]
         if not reports:
             continue
         row = max(reports, key=lambda r: (r["day"], r.get("time") or ""))
         source = SOURCES[row["source"]]
-        news.append(dict(title=row["title"], url=row["url"], day=row["day"],
+        news.append(dict(title=topic or row["title"], url=row["url"], day=row["day"],
                          publisher=EN_NAMES.get(row["source"], source.name),
                          kind="Manufacturer" if source.kind == "厂商官网" else "Trade press"))
     return sorted(news, key=lambda row: row["day"], reverse=True)[:24]

@@ -52,13 +52,16 @@ class ManualPublishTests(TestCase):
             submit.assert_called_once_with()
 
     def test_clock_and_repo_must_match(self):
-        run=dict(event="workflow_dispatch",created_at="2026-12-26T10:52:45Z")
+        run=dict(event="workflow_dispatch",created_at="2026-12-26T10:52:45Z",
+                 html_url="https://github.com/example/LEDHOT/actions/runs/123")
         resp=MagicMock(status_code=200)
-        page=dict(updated="2026-12-26T18:53:19+08:00",events=[{}],sources=[],offline=False,repo="https://github.com/example/LEDHOT")
+        page=dict(updated="2026-12-26T18:53:19+08:00",events=[{}],sources=[],offline=False,
+                  publication={"run":run["html_url"]},repo="https://github.com/example/LEDHOT")
         with patch.object(self.client.http,"get",return_value=resp),patch("tools.publish_once.time.sleep"),patch("builtins.print"):
             resp.json.return_value=page
             self.assertTrue(self.client.confirm(run,"https://example.github.io/LEDHOT/"))
-            for bad in ({"offline":True},{"repo":"https://github.com/someone/other"},
+            for bad in ({"publication":{"run":"https://github.com/example/LEDHOT/actions/runs/456"}},
+                        {"offline":True},{"repo":"https://github.com/someone/other"},
                         {"updated":"2026-12-26T10:51:00Z"}):
                 resp.json.return_value={**page,**bad}
                 with self.assertRaises(RuntimeError):

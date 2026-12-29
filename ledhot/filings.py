@@ -20,6 +20,7 @@ from urllib3.util.retry import Retry
 
 from .atlas import compact, filing_period
 from .sources import SOURCES
+from .publication import allowed_link
 
 AGENT = "LEDHOT/1.0 (+https://github.com/weichenhk/LEDHOT; public company research)"
 A_INDEX = "https://np-anotice-stock.eastmoney.com/api/security/ann"
@@ -144,6 +145,8 @@ def latest_filings(atlas, today, offline=False, cache=DOCUMENTS):
         dest = cache / ("index-" + key + ".json")
         partial = ""
         try:
+            if not allowed_link(url):
+                raise OSError("local cache only")
             if offline:
                 raise OSError("offline")
             host = urlsplit(url).netloc
@@ -156,7 +159,8 @@ def latest_filings(atlas, today, offline=False, cache=DOCUMENTS):
             rows, matching = index_rows(fetch(url), key, atlas)
             write_json(dest, dict(checked=today, rows=rows, matching=matching))
         except (OSError, ValueError, requests.RequestException) as exc:
-            partial = "离线" if offline else "本次未取到公告索引（" + type(exc).__name__ + "）"
+            partial = ("离线" if offline else "仅读本机公告缓存" if not allowed_link(url) else
+                       "本次未取到公告索引（" + type(exc).__name__ + "）")
         data = read_json(dest, {})
         status.append(dict(feed=key, note=partial, checked=data.get("checked", ""),
                            companies=data.get("matching", []), count=len(data.get("rows", []))))
@@ -194,7 +198,7 @@ def document(record, allow_fetch=False, cache=DOCUMENTS):
     if not valid_pdf(record["url"]):
         raise ValueError("unrecognized PDF location")
     pdf = cache / (key + ".pdf")
-    if not pdf.exists() and not allow_fetch:
+    if not pdf.exists() and (not allow_fetch or not allowed_link(record["url"])):
         return None
     raw = pdf.read_bytes() if pdf.exists() else fetch(record["url"], PDF_LIMIT)
     if len(raw) > PDF_LIMIT or not raw.startswith(b"%PDF-"):

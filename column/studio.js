@@ -18,7 +18,7 @@ function connectAtlas(model) {
   const resolve=s=>{
     if(!s.report)return [s.label,s.url];
     const r=docs.get(s.report);
-    return [brands[r.company]+" "+r.period+" 第 "+s.page+" 页",r.url+"#page="+s.page];
+    return [brands[r.company]+" "+r.period+" 第 "+s.page+" 页"+(r.lookup?" · 检索 "+r.code:""),r.lookup?r.url:r.url+"#page="+s.page];
   };
   function insert(id, storyId, co, day, title, stage, summary, notes, refs) {
     let e=byId.get(storyId);

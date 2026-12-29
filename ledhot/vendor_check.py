@@ -11,17 +11,17 @@ from .collect import collect_source
 from .editor import load_notes, select
 from .filings import read_json, write_json
 from .sources import SOURCES, report
+from .publication import ACTIVE, freshness
 
 
 def source_keys(scope):
-    return [key for key, s in SOURCES.items() if s.kind=="厂商官网" and (s.publisher or key) in scope]
+    return [key for key, s in SOURCES.items() if key in ACTIVE and s.kind=="厂商官网" and (s.publisher or key) in scope]
 
 
 def required_keys(data, scope, now: datetime, direct=False):
     if direct or not data.get("updated") or data.get("offline"):
         return source_keys(scope)
-    latest = datetime.fromisoformat(data["updated"])
-    if now-latest>timedelta(hours=3):
+    if freshness(data["updated"], now) != "current":
         return source_keys(scope)
     state = {s["id"]:s["status"] for s in data["sources"]}
     return [k for k in source_keys(scope) if state.get(k)!="ok"]

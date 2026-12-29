@@ -1,5 +1,6 @@
 """Release checks against a built directory or a public, unauthenticated URL."""
 import argparse
+import sys
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -10,6 +11,9 @@ import requests
 from lxml import html
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ledhot.publication import ACTIVE, NO_LINK, freshness
 
 
 def verify_guides(read, site, public):
@@ -87,14 +91,16 @@ def verify(read, public=False):
     assert api["version"] == 1 and api["events"] and api["sources"]
     if public:
         assert not api["offline"]
-        age = datetime.now(timezone.utc) - datetime.fromisoformat(api["updated"])
-        assert -600 < age.total_seconds() < 21600, "Publication is more than 6 h old or in the future"
+        state = freshness(api["updated"], datetime.now(timezone.utc))
+        assert state == "current", f"Publication timestamp: {state}"
     complete = api["events"] + api.get("archive",[])
     ids = {e["id"] for e in complete}
     assert len(ids) == len(complete), "Duplicate story IDs"
     assert set(api["focus"] + api["hot"]) <= ids
     assert all(set(brief) <= ids for brief in api["briefs"].values())
     reports = [r for e in complete for r in e["reports"]]
+    assert all(r["source"] in ACTIVE for r in reports), "Paused source in public output"
+    assert not any(host.encode() in raw for host in NO_LINK), "Unexpected external link"
     assert len(set(r["url"] for r in reports)) == len(reports), "Duplicate URLs"
     assert all(r["url"].startswith("https://") and r["day"] <= api["updated"][:10] for r in reports)
     assert sum(s["count"] for s in api["sources"]) == len(reports)

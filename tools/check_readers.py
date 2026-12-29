@@ -126,18 +126,19 @@ def exercise(browser, url, width, shots):
         expect(panel.locator("h3")).to_contain_text("2026中报")
         expect(el(".at-breakdown")).to_be_visible()
 
-    visit("?view=daily&day=2026-12-25")
-    expect(el(".digest-meta")).to_contain_text("5 篇报道 · 2 家出版方")
+    filtered = page.evaluate('JSON.parse(document.querySelector("#edition").textContent).sources.some(s => s.status==="paused") && !JSON.parse(document.querySelector("#edition").textContent).events.some(e=>e.id==="rgb-mini-forecast")')
+    visit("?view=daily&day=" + ("2026-12-24" if filtered else "2026-12-25"))
+    expect(el(".digest-meta")).to_contain_text("4 篇报道 · 2 家出版方" if filtered else "5 篇报道 · 2 家出版方")
     full = copy("[data-action=copy-day]")
     short = copy("[data-action=copy-day-short]")
-    assert "全球开售日 2026-09-17" in full and "Micro RGB" in full and "microled-info.com" in full
+    assert "全球开售日 2026-09-17" in full and ("HCF10" if filtered else "Micro RGB") in full and "microled-info.com" in full
     assert "全球开售日 2026-09-17" in short and len(short) < len(full)
     snap("daily")
     visit("?view=daily&day=2026-12-22")
-    assert "20261222-63347" in copy("[data-action=copy-day-short]")
+    assert ("digibird.com.cn" if filtered else "20261222-63347") in copy("[data-action=copy-day-short]")
     visit("?view=saved&tab=clips")
     el("[data-article=huidu-ai] [data-clip]").click()
-    for ident in ("shanghai-cob-cinema", "leica-geovid", "xmu-red-ingan"):
+    for ident in ("kinglight-outdoor" if filtered else "shanghai-cob-cinema", "leica-geovid", "xmu-red-ingan"):
         visit("?story=" + ident)
         el("dialog [data-clip]").click()
     page.goto(url + "column/")
@@ -147,7 +148,7 @@ def exercise(browser, url, width, shots):
     el("[data-action=compose]").click()
     draft = el("#markdown").input_value()
     assert draft.startswith("# 选题资料汇编") and "二手" not in draft and "undefined" not in draft
-    assert all(t in draft for t in ("电影屏", "徕卡", "厦大", "全球开售日 2026-09-17", "论文发表日 2026-12-02"))
+    assert all(t in draft for t in ("晶台" if filtered else "电影屏", "徕卡", "厦大", "全球开售日 2026-09-17", "论文发表日 2026-12-02"))
     snap("studio")
     page.locator("nav [data-tab=questions]").click()
     el("[data-q=Q01]").click()

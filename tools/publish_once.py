@@ -133,9 +133,9 @@ class Publisher:
                 stamp=datetime.fromisoformat(page["updated"])
                 if (response.status_code==200 and page.get("offline") is False and
                         page["repo"].casefold()==("https://github.com/"+self.repo).casefold() and page["events"]):
-                    if stamp>=started:
+                    if stamp>=started and page.get("publication",{}).get("run")==run["html_url"]:
                         print("公网版已核对",stamp.astimezone(BJT).strftime("%Y-%m-%d %H:%M 北京时间"),site)
-                        missing=[s["name"] for s in page["sources"] if s["status"]!="ok"]
+                        missing=[s["name"] for s in page["sources"] if s["status"] not in {"ok","paused"}]
                         if missing:
                             print("未完整读取的信源　"+"、".join(missing))
                         return True

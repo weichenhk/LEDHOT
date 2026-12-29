@@ -4,7 +4,7 @@
 
 `main` 存代码、规则和编辑补充，`data` 分支的 `reports.json` 存滚动索引，`catalog.json` 记录版本目录和首次观察日。部署目录是 `dist/`。推送到 `main` 且变更涉及站点、采集代码、专栏、数据或依赖时发布。手动运行始终允许。文档、测试或工作流配置单独改动时不触发站点发布。任务串行执行，避免两个版本同时写入。
 
-GitHub 每小时第 13 和 43 分钟尝试启动时间检查。每个北京时间偶数小时开启一个新的两小时周期。`window` 先读取线上 `api/v1.json`，该周期已成功发布就跳过后续任务。若第一次调度丢失、发布失败或取不到有效时间，下一次检查会尝试采集。正常跳过时日志显示 `publish=false`，不会再次读取全部外部信源。
+GitHub 每天按 UTC 04:37、12:37、20:37（北京时间 04:37、12:37、20:37，顺序跨日）尝试启动三次。`build` 只在定时触发时读取线上 `api/v1.json`。同一周期已有成功版本就跳过采集。时间缺失、离线或异常时允许刷新。推送、手动触发和显式重跑不会被时间窗口拦下。漏发等到下一时点恢复，也可手动补发。
 
 **管理者手动刷新。** 在本机已登录 GitHub CLI 且有此仓库的运行权限时，双击根目录的 [Refresh-Public-Site.cmd](../Refresh-Public-Site.cmd)，或运行 `python tools/publish_once.py --publish`。它只运行当前 GitHub origin 的公开主分支工作流，不打包本机文件。遇到运行中任务，先等待该任务。发送响应丢失时只查结果，不自动重复提交。无参数运行只查询状态，用 `--watch 运行编号` 可复查上一次发布。自定义域名的管理者请在本机设置与站点一致的 `SITE_URL`。
 
@@ -12,12 +12,14 @@ GitHub 展示工作流已启用，只能说明配置当前可用。在[信源库
 
 1. **build** 使用只读仓库权限，执行测试、加载上一版索引、读取信源并检查发布文件。只接受注册域名的文章链接，仅公司公告保留受限编号及页码参数，下载或产品列表可保留原文定位片段。未设永久访问密钥。
 2. **deploy** 通过 GitHub 自带的 Pages 权限发布静态文件，不从网络执行采集到的内容。
-3. **archive** 只在部署成功后，将发生变化的公开元数据提交到 `data`。这个分支不触发主分支的发布工作流。首次运行没有历史也能构建。
+3. **archive** 对照本次构建的运行编号和文件摘要，核对上线的 HTML、JSON、RSS、站点地图、脚本和下载文件，再把发生变化的公开元数据提交到 `data`。主仓库历史缺失、被其他进程推进或与线上不符时停止归档。`data` 不触发发布。
 
 
-本项目面向 GitHub 公开仓库。[Pages 配置](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)和[标准 GitHub 托管 runner](https://docs.github.com/en/billing/concepts/product-billing/github-actions)足以支持初始规模。注意 [Pages 使用限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)和[定时任务说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。高负载时触发可能延迟或被跳过。公开仓库连续 60 天没有活动时，GitHub 可能停用定时任务，可在 Actions 中重新启用。网站超过 6 小时未刷新会显示提示。
+本项目面向 GitHub 公开仓库。[Pages 配置](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)和[标准 GitHub 托管 runner](https://docs.github.com/en/billing/concepts/product-billing/github-actions)足以支持初始规模。注意 [Pages 使用限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)和[定时任务说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。高负载时触发可能延迟或被跳过。公开仓库连续 60 天没有活动时，GitHub 可能停用定时任务，可在 Actions 中重新启用。超过 12 小时未更新会提醒延迟，超过 18 小时提示可能漏发。更新时刻超过本机时钟 10 分钟按异常处理。
 
 ## 数据与选稿
+
+[发布范围](../ledhot/publication.py)与[解析器登记表](../ledhot/sources.py)分离。新增来源默认不发布。暂停的来源不发起请求，也不从旧索引和产品目录回填。部分来源只提供编辑整理的主题、日期和出处，原题不进入发布文件。披露数据以发行人原件为准，部分报告需按代码、日期和页码自行定位。滚动索引、网页、API 与 RSS 只应包含愿意公开的字段。历史提交依然可查。第三方材料的权利不随代码许可证转移。
 
 - 采集器自报身份，先读 robots.txt，同一来源顺序访问，单个入口有大小、超时和重试限制。遇到明确禁止的路径就跳过，遇到 403 或 429 将停止本轮该来源的后续访问。下载只用于解析，正文不持久化。Brompton 列表没有日期，每轮只读取至多四个同站新文章的日期。半导体照明网曾出现 HTTP 200 的错误页，采集时会抽查新链接的标题。已确认不应展示的地址在 [exclusions.json](../data/exclusions.json) 中登记。
 - 全行业收录近 45 个自然日，专业显控保留近 365 个自然日。条目必须有日期且主题与 LED 或专业显控相关，最多 1,600 篇。日期来自 RSS 时间、公开列表日期或站点的日期型路径。首页是最近报道的时间线，原始事件有可能早于该日期，回溯范围内的资料取决于公开列表能读到多少历史。仅有日期时站内保留空的时分，RSS 的 `pubDate` 使用当地日界，便于阅读器排序。
@@ -107,7 +109,7 @@ GitHub 展示工作流已启用，只能说明配置当前可用。在[信源库
 | 可见现象 | 从哪里查 | 下一步 |
 | --- | --- | --- |
 | 没有定时事件 | [只列 schedule](https://github.com/weichenhk/LEDHOT/actions/workflows/publish.yml?query=event%3Aschedule) | 查默认分支、工作流是否启用和 GitHub 服务状态。没有事件就没有执行到 Python 的时段判断。 |
-| 定时检查成功，但其他任务跳过 | 打开 `window` 日志 | 查看上次成功时间是否已经在当前两小时周期内。这种跳过符合设计。 |
+| 定时检查成功，但其他任务跳过 | 打开 `build` 的 Skip duplicate scheduled editions 日志 | 查看上次成功时间是否已经在当前八小时周期内。这种跳过符合设计。 |
 | 出现排队、失败或计费提示 | 打开该次运行的注释和各 job 的日志 | 核对运行器、仓库可见性、账单类型、缓存和产物。 |
 | 新版已经部署，但厂商没有新消息 | 比较 [站点索引](https://weichenhk.github.io/LEDHOT/api/v1.json) 的更新时间和[信源库](https://weichenhk.github.io/LEDHOT/?view=sources) | 先分清来源失败、没有符合条件的消息和已合并的重复报道。 |
 

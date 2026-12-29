@@ -11,8 +11,8 @@ on:
       - "requirements.txt"
   workflow_dispatch:
   schedule:
-    # A lightweight timestamp check every half hour. A successful two-hour window is skipped.
-    - cron: "13,43 * * * *"
+    # UTC. Keep tools/refresh_due.py aligned with the three scheduled slots.
+    - cron: "37 4,12,20 * * *"
 
 concurrency:
   group: pages
@@ -21,32 +21,14 @@ concurrency:
 permissions: {}
 
 jobs:
-  window:
+  build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 12
     permissions:
       contents: read
     outputs:
       publish: ${{ steps.clock.outputs.publish }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: tools
-      - id: clock
-        name: Check the last public edition
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-        run: python3 tools/refresh_due.py
-
-  build:
-    needs: window
-    if: needs.window.outputs.publish == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -56,7 +38,13 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: "python -m pip install --only-binary=:all: -r requirements.txt"
+      - id: clock
+        name: Skip duplicate scheduled editions
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python tools/refresh_due.py
       - name: Check logic and client syntax
+        if: steps.clock.outputs.publish == 'true'
         run: |
           python -m unittest discover -s tests -v
           node --check web/app.js
@@ -65,18 +53,29 @@ jobs:
           node --check web/guides.js
           node --check column/studio.js
       - name: Load the last published index
+        if: steps.clock.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p .cache
           repository="https://github.com/$GITHUB_REPOSITORY.git"
-          previous="$(git ls-remote --heads "$repository" refs/heads/data)"
+          previous="$(git -c credential.helper='!gh auth git-credential' ls-remote --heads "$repository" refs/heads/data)"
+          : > .cache/base
           if [[ -n "$previous" ]]; then
-            git fetch --no-tags --depth=1 "$repository" refs/heads/data
+            git -c credential.helper='!gh auth git-credential' fetch --no-tags --depth=1 "$repository" refs/heads/data
+            git rev-parse FETCH_HEAD > .cache/base
             git show FETCH_HEAD:reports.json > .cache/reports.json
             if git cat-file -e FETCH_HEAD:catalog.json 2>/dev/null; then
               git show FETCH_HEAD:catalog.json > .cache/catalog.json
+            elif [[ "$GITHUB_REPOSITORY" == "weichenhk/LEDHOT" ]]; then
+              echo "::error::Missing catalog; refusing to reset history."; exit 1
             fi
+            python -c 'import json; assert all(json.load(open(".cache/"+n+".json")) for n in ("reports", "catalog"))'
+          elif [[ "$GITHUB_REPOSITORY" == "weichenhk/LEDHOT" ]]; then
+            echo "::error::Missing data branch; refusing to reset history."; exit 1
           fi
       - name: Collect and build
+        if: steps.clock.outputs.publish == 'true'
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           SURVEY_URL: ${{ vars.SURVEY_URL }}
@@ -85,21 +84,26 @@ jobs:
           if [[ -z "$SITE_URL" ]]; then unset SITE_URL; fi
           python -m ledhot.build
           python tools/check_site.py
+          python tools/release.py seal
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.clock.outputs.publish == 'true'
         with:
           path: dist
           retention-days: 1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.clock.outputs.publish == 'true'
         with:
           name: reports
           path: |
             .cache/reports.json
             .cache/catalog.json
+            .cache/release.json
           if-no-files-found: error
           retention-days: 1
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     timeout-minutes: 8
     runs-on: ubuntu-latest
     permissions:
@@ -121,27 +125,82 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Switch to the data branch
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: reports
+          path: ${{ runner.temp }}/public-index
+      - name: Verify the live edition before archiving
+        run: python3 tools/release.py verify --cache "$RUNNER_TEMP/public-index"
+      - name: Advance the existing public index without rewriting history
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          previous="$(git ls-remote --heads origin refs/heads/data)"
-          if [[ -n "$previous" ]]; then
-            git fetch --no-tags --depth=1 origin refs/heads/data
+          archive="$RUNNER_TEMP/public-index"
+          expected="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["base"])' "$archive/release.json")"
+          if [[ -n "$expected" ]]; then
+            git -c credential.helper='!gh auth git-credential' fetch --depth=1 --no-tags origin refs/heads/data
+            if [[ "$(git rev-parse FETCH_HEAD)" != "$expected" ]]; then
+              for file in reports.json catalog.json; do
+                git show "FETCH_HEAD:$file" | cmp - "$archive/$file" || exit 1
+              done
+              echo "This edition was already archived."
+              exit 0
+            fi
             git switch -c data FETCH_HEAD
           else
             git switch --orphan data
           fi
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: reports
-          path: .
-      - name: Keep changed public metadata only
-        run: |
-          test -s reports.json
-          test -s catalog.json
+          cp "$archive"/{reports,catalog}.json .
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- reports.json catalog.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Refresh LED headline index'
-            git push origin HEAD:refs/heads/data
+            git commit -m "Refresh LED index for run $GITHUB_RUN_ID"
+            git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/data
           fi
+
+  mirror:
+    needs: archive
+    if: github.repository == 'weichenhk/LEDHOT' && github.ref == 'refs/heads/main' && vars.LEDHOT_CF_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    env:
+      LEDHOT_CF_URL: ${{ vars.LEDHOT_CF_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: reports
+          path: .cache
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: .cache/pages
+      - name: Check the exact Pages artifact and reject outdated reruns
+        run: |
+          python3 -c 'import os; from tools.release import base_url; base_url(os.environ["LEDHOT_CF_URL"], True)'
+          python3 tools/release.py verify
+          python3 tools/release.py unpack --tar .cache/pages/artifact.tar
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/cf deploy ./dist --dry-run
+          python3 tools/release.py check-output
+      - name: Publish only the static LEDHOT Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.LEDHOT_CF_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.LEDHOT_CF_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-f]{32}$ ]]
+          ./node_modules/.bin/cf deploy --prebuilt
+      - name: Verify mirror content and response headers
+        run: python3 tools/release.py verify-mirror

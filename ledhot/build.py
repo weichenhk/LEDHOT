@@ -25,6 +25,8 @@ from .catalog import evolve, write_catalog
 from .editor import editorial, load_notes, read_history, select
 from .guides import PAGES, SHARE_IMAGES, page_links, render_guides
 from .sources import BJT, RETENTION, SOURCES, Report
+from .publication import (ACTIVE, INTERVAL_HOURS, LATE_HOURS, MISSED_HOURS, allowed_link,
+                          public_references, public_rows)
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REPO = "weichenhk/LEDHOT"
@@ -67,8 +69,9 @@ def snapshot(path: Path, rows: list[Report]) -> None:
 
 
 def guard(fetched: list[Report], states: dict, rows: list[Report], now: datetime, previous: list[Report]):
-    healthy = [key for key, state in states.items() if state["checked"]]
-    if len(healthy) < (len(SOURCES) + 1) // 2 or not any(SOURCES[k].language == "zh" for k in healthy):
+    healthy = [key for key, state in states.items() if key in ACTIVE and state["checked"]]
+    if (len(healthy) < (len(ACTIVE) + 1) // 2
+            or {SOURCES[k].language for k in healthy} != {"zh", "en"}):
         raise RuntimeError("Not enough working sources, keeping the last edition")
     if not rows or not fetched:
         raise RuntimeError("No eligible stories")
@@ -167,6 +170,10 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None, previous=No
         matching = [r for r in rows if r.source == key]
         info = source.info(key)
         info.update(states[key], count=len(matching), latest=max((r.day for r in matching), default=None))
+        if key not in ACTIVE:
+            info.update(status="paused", checked=0, feeds=[])
+            if not allowed_link(info["url"]):
+                info["url"] = ""
         info["lastFull"] = last_read(info.get("status"), key, now, previous)
         sources.append(info)
     survey = os.environ.get("SURVEY_URL", "")
@@ -175,6 +182,7 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None, previous=No
     if survey and (urlsplit(survey).scheme != "https" or not urlsplit(survey).netloc):
         raise ValueError("SURVEY_URL must be HTTPS")
     return dict(version=API_VERSION, site=site, repo=repo, survey=survey, updated=now.isoformat(timespec="seconds"),
+                cadence=dict(hours=INTERVAL_HOURS, late=LATE_HOURS, missed=MISSED_HOURS),
                 offline=offline, publication=publication(repo,offline), retention=RETENTION, sources=sources, **result)
 
 
@@ -262,7 +270,11 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
                 source = c["evidence"][0]
                 if c["clock"] == "报告披露日":
                     reviewed.add(source["report"])
-                link = source.get("url") or index[source["report"]]["url"] + "#page=" + str(source["page"])
+                if source.get("url"):
+                    link = source["url"]
+                else:
+                    report = index[source["report"]]
+                    link = report["url"] + ("" if report.get("lookup") else "#page=" + str(source["page"]))
             else:
                 if c["story"] and c["story"] in pending:
                     continue
@@ -393,21 +405,22 @@ def build(args) -> None:
         states = {key: dict(status="offline", checked=0, total=len(src.pages)) for key, src in SOURCES.items()}
     else:
         fetched, states, samples = collect(previous)
-    rows = select(previous, fetched, now, notes)
+    rows = public_rows(select(previous, fetched, now, notes), notes)
     if not args.offline:
-        guard(fetched, states, rows, now, select(previous, [], now, notes))
+        guard(fetched, states, rows, now, public_rows(select(previous, [], now, notes), notes))
     catalogs, history = evolve(samples, baseline, now.date())
     prior = None
     if not args.offline and any(s["status"]!="ok" for s in states.values()):
         prior = previous_edition(site_config()[0])
     data = model(rows, states, now, notes, offline=args.offline, catalogs=catalogs, previous=prior)
+    public_references(data)
     render(data, args.output)
     if not args.offline:
         snapshot(args.snapshot, rows)
         write_catalog(args.snapshot.with_name("catalog.json"), history)
     print(f"{len(rows)} reports -> {len(data['events'])} recent events, {len(data['control']['ids'])} control stories, {len(data['briefs'])} daily editions.")
     for src in data["sources"]:
-        if src["status"] not in {"ok", "offline"}:
+        if src["status"] not in {"ok", "offline", "paused"}:
             print(f"::warning::{src['name']} ({src['checked']}/{src['total']})")
 
 

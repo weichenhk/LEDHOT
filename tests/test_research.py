@@ -142,7 +142,7 @@ class ResearchTest(unittest.TestCase):
         public=dict(updated=now.isoformat(),offline=False,sources=[dict(id="kystar",status="error"),
                         dict(id="kommander",status="ok")])
         self.assertEqual(vendor_check.required_keys(public,{"kystar"},now),["kystar"])
-        self.assertEqual(set(vendor_check.required_keys(public,{"kystar"},now+timedelta(hours=4))),
+        self.assertEqual(set(vendor_check.required_keys(public,{"kystar"},now+timedelta(hours=13))),
                          {"kystar","kommander"})
         self.assertEqual(vendor_check.required_keys(public,{"huidu"},now,True),["huidu"])
 

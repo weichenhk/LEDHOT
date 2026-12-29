@@ -235,13 +235,13 @@ function channels(){
     <p class="hint">按名称排列。产品资料由编辑核对，资讯从已登记的信源中筛选。只有注明“已接入厂商动态”的公司参与官网动态采集，公众号仅列查找方式。可把公开文章存入<a href="${studioPath}" ${external}>写作台</a>。 ${actionLink({view:"sources"},"查看采集状态")}</p>
     <div class="source-grid">${ids.map(k=>{
       const v=data.control.directory[k],firm=atlasCo(k);
-      const source=data.sources.find(s=>s.publisher===k&&s.kind==="厂商官网");
+      const source=data.sources.find(s=>s.publisher===k&&s.kind==="厂商官网"&&s.status!=="paused");
       const news=v.news||source?.url;
       return `<article class="source-card panel"><div class="section-bar"><h3>${coEntry(k,"",esc(v.name))}</h3>
       ${followButton("company",k,true)}</div>
       <p>${esc(v.focus)}</p>
       <div class="quick-links">${coEntry(k,"","产品与出处")}${companyNews(k)}
-        ${news?outLink(news,v.news?"官方动态":"厂商官网"):""}${outLink(v.products,v.label)}
+        ${news?outLink(news,v.news?"官方动态":"厂商官网"):""}${v.products?outLink(v.products,v.label):""}
         ${v.ir?outLink(v.ir,"披露 "+v.irCode):""}</div>
       ${v.wechat?`<p>${esc(v.wechat)}</p>`:firm.aliases?.length?`<p>${esc(firm.aliases.join(" · "))}</p>`:""}
       <p class="channel-status">${esc(coverageLabel(k))}</p>

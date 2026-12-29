@@ -16,6 +16,7 @@ from .catalog import CHANNELS, read_values
 from .editor import EXCLUDED, relevant
 from .sources import BJT, RETENTION, SOURCES, Report, parse
 from .pro_sources import brompton_reports
+from .publication import ACTIVE
 
 USER_AGENT = "LEDHOT/1.0 (+https://github.com/weichenhk/LEDHOT; news index)"
 MAX_BYTES = 2_000_000
@@ -105,6 +106,8 @@ def collect_source(key: str, *, known=None) -> tuple[list[Report], dict, dict]:
     watches = {k: c for k, c in CHANNELS.items() if c.source == key}
     for channel in watches.values():
         paths.setdefault(channel.path, None)
+    if key not in ACTIVE:
+        return [], dict(status="paused", checked=0, total=len(paths)), {}
     with requests.Session() as session:
         session.trust_env = False
         # The index needs no credentials. Honor standard proxy variables without
@@ -113,7 +116,10 @@ def collect_source(key: str, *, known=None) -> tuple[list[Report], dict, dict]:
         session.headers.update({"User-Agent": USER_AGENT, "Accept": "application/rss+xml,application/xml,text/html,*/*;q=0.4"})
         try:
             rules = RobotFileParser()
-            rules.parse(download(session, source.origin + "/robots.txt", robots=True).decode("utf-8-sig", "replace").splitlines())
+            raw = download(session, source.origin + "/robots.txt", robots=True).decode("utf-8-sig", "replace")
+            if re.search(r"<(?:!doctype\s+html|html\b)", raw[:1024], re.I):
+                raise ValueError("HTML instead of robots.txt")
+            rules.parse(raw.splitlines())
             delay = rules.crawl_delay(USER_AGENT) or 1
             if delay > 30:
                 raise ValueError("crawl delay exceeds budget")

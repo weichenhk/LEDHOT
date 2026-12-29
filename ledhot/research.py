@@ -365,9 +365,13 @@ def process(args):
     if args.report and not any(r["id"] == args.report and r["company"] in scope for r in atlas["reports"]):
         raise ValueError("没有此报告，或它不在所选公司范围内。")
     data, method = read_edition(args, atlas, problems)
-    if data["updated"] and (now-datetime.fromisoformat(data["updated"])).total_seconds() > 21600:
-        problems.append("网站快照已超过六小时，不能把未见新增解读成没有新动态。")
-    failures=[s["name"] for s in data.get("sources",[]) if s.get("status") not in ("ok","offline")]
+    from .publication import LATE_HOURS, freshness
+    age = freshness(data["updated"], now)
+    if age in ("invalid", "future"):
+        problems.append("网站更新时间无效或超前，请核对时钟与来源。")
+    elif age != "current":
+        problems.append(f"网站快照已超过 {LATE_HOURS} 小时，不能把未见新增解读成没有新动态。")
+    failures=[s["name"] for s in data.get("sources",[]) if s.get("status") not in ("ok","offline","paused")]
     if failures:
         problems.append("网站上轮未完全读取的来源　"+"、".join(failures))
     if args.offline:

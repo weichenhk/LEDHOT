@@ -1,14 +1,26 @@
-"""Decide whether this two-hour slot needs an update, using only public state."""
+"""Decide whether this eight-hour slot needs an update, using only public state."""
 from __future__ import annotations
 
 import json
 import os
+import sys
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-SLOT_SECONDS = 2 * 60 * 60
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ledhot.publication import INTERVAL_HOURS
+
+SLOT_SECONDS = INTERVAL_HOURS * 3600
+# Match 04:37, 12:37, 20:37 UTC in publish.yml.
+OFFSET = 4 * 3600 + 37 * 60
+
+
+def slot(stamp):
+    return (int(stamp.timestamp()) - OFFSET) // SLOT_SECONDS
+
 BJT = timezone(timedelta(hours=8))
 
 
@@ -20,7 +32,7 @@ def due(now: datetime, last: dict | None) -> bool:
         stamp = datetime.fromisoformat(last["updated"])
         if stamp.utcoffset() is None or stamp > now:
             return True
-        return int(stamp.timestamp()) // SLOT_SECONDS != int(now.timestamp()) // SLOT_SECONDS
+        return slot(stamp) != slot(now)
     except (KeyError, TypeError, ValueError, OverflowError):
         return True
 
@@ -45,9 +57,9 @@ def main():
     now = datetime.now(BJT)
     event = os.environ.get("GITHUB_EVENT_NAME", "workflow_dispatch")
     last = latest(now) if event == "schedule" else None
-    refresh = event != "schedule" or due(now, last)
+    refresh = event != "schedule" or os.environ.get("GITHUB_RUN_ATTEMPT","1") != "1" or due(now, last)
     result = str(refresh).lower()
-    start = now.replace(hour=now.hour // 2 * 2,minute=0,second=0,microsecond=0)
+    start = datetime.fromtimestamp(slot(now) * SLOT_SECONDS + OFFSET, BJT)
     print(f"{event}: slot {start.isoformat()}, publish={result}")
     if "GITHUB_OUTPUT" in os.environ:
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as stream:

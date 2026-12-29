@@ -16,6 +16,7 @@ from urllib.parse import quote_plus
 from lxml import html
 
 from .sources import SOURCES, clean_text
+from .publication import ACTIVE
 
 
 @dataclass(frozen=True)
@@ -100,6 +101,8 @@ def evolve(samples: dict, previous: dict, today: date):
     day = today.isoformat()
     cutoff = (today - timedelta(days=44)).isoformat()
     for key, channel in CHANNELS.items():
+        if channel.source not in ACTIVE:
+            continue
         old = previous.get(key, {})
         values = samples.get(key, [])
         baseline = old.get("values", [])
