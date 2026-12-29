@@ -13,6 +13,15 @@ GitHub 展示工作流已启用，只能说明配置当前可用。在[信源库
 1. **build** 使用只读仓库权限，执行测试、加载上一版索引、读取信源并检查发布文件。只接受注册域名的文章链接，仅公司公告保留受限编号及页码参数，下载或产品列表可保留原文定位片段。未设永久访问密钥。
 2. **deploy** 通过 GitHub 自带的 Pages 权限发布静态文件，不从网络执行采集到的内容。
 3. **archive** 对照本次构建的运行编号和文件摘要，核对上线的 HTML、JSON、RSS、站点地图、脚本和下载文件，再把发生变化的公开元数据提交到 `data`。主仓库历史缺失、被其他进程推进或与线上不符时停止归档。`data` 不触发发布。
+4. **mirror（可选）** 只在原仓库主分支并且已设置镜像地址时运行。下载本次 Pages 包并逐个比对文件摘要，添加禁止收录的响应头。使用项目锁定的 cf 版本将同一份文件部署到专用的静态 Worker。不再采集、不再渲染、不使用 Workers Builds 或定时 Worker。
+
+### 静态镜像的启用与恢复
+
+先在目标账户确认独立 Worker 的归属、无其他路由、无脚本绑定。仅使用已有的 workers.dev 子域名。按 [Cloudflare 资源权限](https://developers.cloudflare.com/workers/authorization/workers/)给专用 CI 令牌配置单个 `ledhot-static` Worker 的 Editor 权限。仓库密钥 `LEDHOT_CF_TOKEN` 只交给最后部署步骤。仓库变量 `LEDHOT_CF_ACCOUNT_ID` 选择账户，`LEDHOT_CF_URL` 是最后设置的启用开关，必须为该 Worker 的 HTTPS 根网址。请勿给个人 OAuth 凭据、账户全局令牌或其他站点令牌配置此用途。
+
+主站继续提供规范 URL、语言互链、站点地图及订阅。临时镜像以 `X-Robots-Tag: noindex, nofollow` 排除索引，仍然是公开站点。运行 `python tools/check_site.py --url 主站网址` 可复核主站。镜像需另核对响应头和本次运行编号。离线构建只供本机检查，不用于上线。
+
+镜像失败时先核对主站和归档。当天可在原任务重跑失败的镜像步骤，它会拒绝已过时的主站产物。取消镜像地址变量可暂停后续上传，不会关停任一站点。要恢复镜像，请选择该 Worker 已验收的旧版本，并复核静态资源和响应头。主站回退用经过复验的提交重新构建，保留历史与当前来源限制。不要用公开回退发布已经暂停的内容。
 
 
 本项目面向 GitHub 公开仓库。[Pages 配置](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)和[标准 GitHub 托管 runner](https://docs.github.com/en/billing/concepts/product-billing/github-actions)足以支持初始规模。注意 [Pages 使用限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)和[定时任务说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。高负载时触发可能延迟或被跳过。公开仓库连续 60 天没有活动时，GitHub 可能停用定时任务，可在 Actions 中重新启用。超过 12 小时未更新会提醒延迟，超过 18 小时提示可能漏发。更新时刻超过本机时钟 10 分钟按异常处理。

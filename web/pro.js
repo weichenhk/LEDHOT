@@ -192,7 +192,7 @@ function companyIntro(k) {
         coEntry(k,b.id,esc(branchModels(b).slice(0,3).join(" · "))+" "+icon("right",12))).join("")}</div>`:""}
       <div class="quick-links">
        ${companyNews(k)}${coEntry(k,"","业务全景")}${atlasLink("timeline","变化时间线",{company:k})}${facts(k).length?atlasLink("reports","看财报",{company:k}):""}
-       ${hasCatalog(k)?actionLink({view:"catalog",company:k},"产品与软件目录"):outLink(vendor.products,"产品依据")}
+       ${hasCatalog(k)?actionLink({view:"catalog",company:k},"产品与软件目录"):vendor.products?outLink(vendor.products,"产品依据"):""}
        ${vendor.news?outLink(vendor.news,"官方动态"):""}
        ${actionLink({view:"sources",tab:"directory",company:k},"资料渠道")}
        <button class="text-button" data-action="rss">${icon("rss",15)}订阅</button></div>`:""}

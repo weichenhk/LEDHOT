@@ -23,7 +23,7 @@
     "feature": 11,
     "references": [
       [
-        "厦门大学研究解读",
+        "厦门大学（Xiamen University）研究解读",
         "https://cpst.xmu.edu.cn/info/1382/46261.htm"
       ],
       [
@@ -853,6 +853,111 @@
       ],
       "stage": "技术资料",
       "signal": "技术方案"
+    }
+  },
+  {
+    "id": "7e2a3c0d130cc423",
+    "links": [
+      "https://www.itavcn.cn/news/202612/20261229/80006.shtml"
+    ],
+    "title": "优派 LDS136-152｜移动式折叠 LED 一体机",
+    "indexOnly": true,
+    "control": {
+      "signal": "新品与升级",
+      "stage": "产品动态",
+      "companies": [
+        "viewsonic"
+      ]
+    }
+  },
+  {
+    "id": "49bdfd5b87533b85",
+    "links": [
+      "https://www.inavateonthenet.net/products/article/xcellence-display-solutions-to-show-new-transparent-led--ultraslim-signage-range-at-ise-2027"
+    ],
+    "title": "ISE 2027 预告｜Xcellence 的透明 LED 与薄型标牌",
+    "indexOnly": true,
+    "control": {
+      "signal": "新品与升级",
+      "stage": "展会预告",
+      "companies": []
+    }
+  },
+  {
+    "id": "09324e3d2eed2506",
+    "links": [
+      "https://www.itavcn.cn/news/202611/20261123/79946.shtml"
+    ],
+    "title": "深圳湾文化广场｜洲明的 APEC 场馆显示应用",
+    "indexOnly": true,
+    "control": {
+      "signal": "项目交付",
+      "stage": "应用案例",
+      "companies": [
+        "unilumin"
+      ]
+    }
+  },
+  {
+    "id": "e09da195c75372ac",
+    "links": [
+      "https://www.itavcn.cn/news/202607/20260724/79669.shtml"
+    ],
+    "title": "世界人工智能大会｜大因多媒体的分区显示应用",
+    "indexOnly": true,
+    "control": {
+      "signal": "项目交付",
+      "stage": "应用案例",
+      "companies": [
+        "danacoid"
+      ]
+    }
+  },
+  {
+    "id": "e34cca2b88653479",
+    "links": [
+      "https://www.itavcn.cn/news/202607/20260708/79629.shtml"
+    ],
+    "title": "MLED｜诺瓦与京东方的技术协作",
+    "indexOnly": true,
+    "control": {
+      "signal": "技术方案",
+      "stage": "技术交流",
+      "companies": [
+        "novastar",
+        "boe"
+      ]
+    }
+  },
+  {
+    "id": "d18f2cac861da2d7",
+    "links": [
+      "https://www.itavcn.cn/news/202602/20260227/79375.shtml"
+    ],
+    "title": "Sony Crystal LED｜诺瓦的商用显示应用",
+    "indexOnly": true,
+    "control": {
+      "signal": "项目交付",
+      "stage": "应用案例",
+      "companies": [
+        "novastar",
+        "sony"
+      ]
+    }
+  },
+  {
+    "id": "4d4b9b6981dde9ee",
+    "links": [
+      "https://www.ledman.com/news-blog/ledman-to-showcase-advanced-led-display-solutions-and-expand-global-partner-network-at-ise-2027.html"
+    ],
+    "title": "ISE 2027 预告｜雷曼光电的 LED 显示方案",
+    "indexOnly": true,
+    "control": {
+      "signal": "新品与升级",
+      "stage": "展会预告",
+      "companies": [
+        "ledman"
+      ]
     }
   }
 ]

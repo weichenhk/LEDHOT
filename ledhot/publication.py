@@ -21,12 +21,12 @@ CLOCK_SKEW = timedelta(minutes=10)
 # when the automated index is paused. Do not open a session for a paused source.
 DIRECTORY_ONLY = frozenset({
     "inside", "global", "hangjia", "professional", "ofweek", "neeq",
-    "unilumin", "unilumincn", "mooncell", "macroblock", "avicena", "planar", "cree",
+    "unilumin", "unilumincn", "mooncell", "macroblock", "avicena", "planar", "cree", "dicolor",
 })
 # Generate index labels for secondary reports, never syndicate their headlines.
 INDEX_ONLY = frozenset({"micro", "itav", "ssl", "inavate", "brompton", "leyard"})
 PRIMARY = frozenset({
-    "kingcn", "kinglight", "nichia", "aoto", "ledman", "dicolor", "dicolorcn",
+    "kingcn", "kinglight", "nichia", "aoto", "ledman", "dicolorcn",
     "polar", "novastar", "hynamic", "colorlight", "colorcn", "digibird", "yukit",
     "kystar", "kommander", "huidu", "tricolor", "disclosures",
 })
@@ -65,8 +65,9 @@ def public_rows(rows, notes):
     for row in rows:
         if row.source not in ACTIVE or not allowed_link(row.url):
             continue
-        if row.source in INDEX_ONLY:
-            title = notes.get(row.url, {}).get("title", "")
+        note = notes.get(row.url, {})
+        if row.source in INDEX_ONLY or note.get("indexOnly"):
+            title = note.get("title", "")
             if not title:
                 if row.title.startswith("资料索引 · "):
                     result.append(row)

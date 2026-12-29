@@ -1,5 +1,6 @@
 """Exercise reader decisions in Chromium using a dated, network-free sample."""
 import argparse
+import json
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -126,9 +127,19 @@ def exercise(browser, url, width, shots):
         expect(panel.locator("h3")).to_contain_text("2026中报")
         expect(el(".at-breakdown")).to_be_visible()
 
-    filtered = page.evaluate('JSON.parse(document.querySelector("#edition").textContent).sources.some(s => s.status==="paused") && !JSON.parse(document.querySelector("#edition").textContent).events.some(e=>e.id==="rgb-mini-forecast")')
-    visit("?view=daily&day=" + ("2026-12-24" if filtered else "2026-12-25"))
-    expect(el(".digest-meta")).to_contain_text("4 篇报道 · 2 家出版方" if filtered else "5 篇报道 · 2 家出版方")
+    edition = json.loads(el("#edition").text_content())
+    articles = {e["id"]: e for e in edition["events"]}
+    filtered = "rgb-mini-forecast" not in articles
+    day = "2026-12-24" if filtered else "2026-12-25"
+    visit("?view=daily&day=" + day)
+    # New sources can add reporting to an existing day without changing the
+    # editorial examples. Derive both counters independently of the page.
+    selection = edition["briefs"][day]
+    publishers = {s["id"]: s["publisher"] for s in edition["sources"]}
+    reports = [r for key in selection for r in articles[key]["reports"]]
+    unique = {publishers[r["source"]] for r in reports}
+    assert ("hcf10" if filtered else "rgb-mini-forecast") in selection and "leica-geovid" in selection
+    expect(el(".digest-meta")).to_contain_text(f"{len(selection)} 条精选 · {len(reports)} 篇报道 · {len(unique)} 家出版方")
     full = copy("[data-action=copy-day]")
     short = copy("[data-action=copy-day-short]")
     assert "全球开售日 2026-09-17" in full and ("HCF10" if filtered else "Micro RGB") in full and "microled-info.com" in full
