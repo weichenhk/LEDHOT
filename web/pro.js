@@ -13,16 +13,20 @@ function initPro() {
   proList=data.control.ids.map(id=>stories.get(id));
 }
 const brandName = k=>data.control.brands[k] || k;
+const storyCompanies = e=>e.companies||e.control?.companies||[];
+const companyNews = (company,label="全部资讯",cls="")=>actionLink({view:"home",company},label,cls);
 const actionLink = (args,html,cls="")=>`<a class="${cls}" data-go href="${esc(pathFor(args))}">${html}</a>`;
 const toPro = args=>({view:"control",...args});
 const activeFilter=()=>!!(state.company||state.signal||state.desk||state.lens);
 function slideIds() {
   return state.view==="control" && data.control.focus.length ? data.control.focus : data.focus;
 }
+const editionTitle = document.title;
 function titleOfPage() {
   const item = stories.get(state.story);
   if(item) return item.title+" · LEDHOT";
   if(state.view==="atlas") return atlasTitle()+" · LEDHOT";
+  if(state.view==="control" && !activeFilter()) return editionTitle;
   const label=state.desk?data.desks[state.desk].name:state.company?brandName(state.company):views[state.view];
   return label+" · LEDHOT";
 }
@@ -53,27 +57,28 @@ function angleBox(control) {
 }
 function storyContext(e) {
   return atlasContext(e) + angleBox(e.control) + `<div class="rel">
-    ${(e.control?.companies || []).map(k=>actionLink(toPro({company:k}),esc(brandName(k)),"soft")).join("")}
+    ${(e.control?.companies||storyCompanies(e)).filter(k=>!e.control?.lines||!atlasCo(k)).map(k=>
+      atlasCo(k)?companyNews(k,esc(brandName(k)),"soft"):actionLink(toPro({company:k}),esc(brandName(k)),"soft")).join("")}
     ${Object.entries(data.desks).filter(([,d])=>d.ids.includes(e.id)).slice(0,3)
       .map(([k,d])=>actionLink({view:"topics",desk:k},esc(d.name),"soft")).join("")}
   </div>`;
 }
 function scopeId(s) {
-  return [s.company, s.peers && data.control.primary.includes(s.company) ? "1":"", s.lens, s.signal].join("|");
+  return [s.company, s.peers && data.control.specialists.includes(s.company) ? "1":"", s.lens, s.signal].join("|");
 }
 function decodeScope(id) {
   const parts=id.split("|");
   if (parts.length!==4) return null;
   const [company,peers,lens,signal]=parts;
   if(!company&&!lens&&!signal || company&&!Object.hasOwn(data.control.brands,company) ||
-      peers&&(peers!=="1"||!data.control.primary.includes(company)) ||
+      peers&&(peers!=="1"||!data.control.specialists.includes(company)) ||
       lens&&!Object.hasOwn(data.control.roles,lens) || signal&&!data.control.signals.includes(signal)) return null;
   return {company,peers,lens,signal};
 }
 function scopeName(id) {
   const s=decodeScope(id);
   if(!s)return "";
-  const who=s.peers?"从"+brandName(s.company)+"看同行":brandName(s.company);
+  const who=s.peers?brandName(s.company)+"同类业务":brandName(s.company);
   return [who,data.control.roles[s.lens],s.signal].filter(Boolean).join(" · ");
 }
 function scopeMatches(e,s){
@@ -105,20 +110,23 @@ function toggleFollow(type,id) {
 }
 function matchesWatch(e,f) {
   if(f.type==="scope") return scopeMatches(e,decodeScope(f.id));
-  if(f.type==="company") return e.control?.companies.includes(f.id);
+  if(f.type==="company")return storyCompanies(e).includes(f.id)||e.control?.companies.includes(f.id);
   if(f.type==="desk") return data.desks[f.id].ids.includes(e.id);
   return hasTerms(queryIndex.get(e.id)||"",searchTerms(f.id));
 }
 function companyPanel(){
   return `<section class="panel companies"><div class="section-bar">
-    <h2>${icon("grid",19)}重点公司</h2>
-    ${actionLink({view:"sources",tab:"directory"},"官方渠道","muted")}
-    </div><div class="company-grid">${data.control.primary.map(id=>{
-      const items=proList.filter(e=>e.control.companies.includes(id));
-      return actionLink(toPro({company:id}),`<span>${esc(brandName(id))}</span><small>${items.length} 条</small>`);
-    }).join("")}</div>
-    <div class="company-foot"><span>近一年收录</span>${actionLink({view:"atlas"},"公司图谱")}${actionLink({view:"catalog"},"查产品与版本")}</div>
+    <h2>${icon("grid",19)}按环节找公司</h2>
+    ${actionLink({view:"sources",tab:"directory"},"资料渠道","muted")}
+    </div><div class="company-grid">${companyDoors(false)}</div>
+    <div class="company-foot"><span>${data.control.primary.length} 家公司与品牌</span>${atlasLink("compare","全部环节 "+icon("right",13))}</div>
     </section>`;
+}
+function companyDoors(mobile){
+  const labels={card:"收发卡",video:"视频处理",network:"分布式与坐席",media:"播控与云发布",
+    display:"显示屏",driver:"驱动 IC",package:"封装灯珠",parts:"芯片装备"};
+  return Object.entries(labels).map(([line,name])=>atlasLink("compare",
+    mobile?({network:"坐席系统",media:"播控发布"}[line]||name):`<span>${name}</span><small>${inLane(line).length} 家</small>`,{line})).join("");
 }
 function versionPanel() {
   const list=data.control.catalogs.filter(c=>c.values.length && c.kind!=="产品目录" && (!state.company||state.company===c.company));
@@ -159,7 +167,7 @@ function proFilters(){
   return `<div class="filters pro-filters"><div class="chips">
     ${["",...data.control.signals].map(v=>`<button data-signal="${esc(v)}" aria-label="${esc(v||"全部")}" aria-pressed="${v===state.signal}">${esc(v.slice(0,2)||"全部")}<span>${esc(v.slice(2))}</span></button>`).join("")}
     </div><label class="select-label company-select">${esc(brandName(state.company)||"全部公司")} ${icon("down",14)}
-    <select id="company" aria-label="按公司筛选"><option value="">全部公司</option>${Object.entries(data.control.brands)
+    <select id="company" aria-label="按公司筛选"><option value="">全部公司</option>${[...companyIds().filter(k=>data.control.specialists.includes(k)),"driver","av"].map(k=>[k,brandName(k)])
       .map(([k,name])=>`<option value="${k}" ${state.company===k?"selected":""}>${esc(name)}</option>`).join("")}</select></label>
     </div>`;
 }
@@ -179,17 +187,20 @@ function companyIntro(k) {
   return `<section class="panel intro">
       <div class="section-bar"><h2>${esc(brandName(k))}${followButton("company",k)}</h2>
       ${actionLink(toPro({}),"所有公司","muted")}</div>
-      ${vendor?`<p>${esc(vendor.focus)}</p><div class="quick-links">
-       ${data.atlas.companies[k]?atlasLink("overview","业务全景",{company:k})+atlasLink("timeline","变化时间线",{company:k})+atlasLink("reports","看财报",{company:k}):""}
-       ${actionLink({view:"catalog",company:k},"产品与软件目录")}
-       <a href="${safeLink(vendor.news)}" ${external}>官方动态</a>
-       ${actionLink({view:"sources",tab:"directory",company:k},"公众号与渠道")}
+      ${vendor?`<p>${esc(vendor.focus)}</p>
+      ${!proList.some(e=>e.control.companies.includes(k))?`<div class="quick-links">${atlasCo(k).branches.map(b=>
+        coEntry(k,b.id,esc(branchModels(b).slice(0,3).join(" · "))+" "+icon("right",12))).join("")}</div>`:""}
+      <div class="quick-links">
+       ${companyNews(k)}${coEntry(k,"","业务全景")}${atlasLink("timeline","变化时间线",{company:k})}${facts(k).length?atlasLink("reports","看财报",{company:k}):""}
+       ${hasCatalog(k)?actionLink({view:"catalog",company:k},"产品与软件目录"):outLink(vendor.products,"产品依据")}
+       ${vendor.news?outLink(vendor.news,"官方动态"):""}
+       ${actionLink({view:"sources",tab:"directory",company:k},"资料渠道")}
        <button class="text-button" data-action="rss">${icon("rss",15)}订阅</button></div>`:""}
-      ${atlasCo(k)?healthBox([k]):""}
+      ${atlasCo(k)?`<p class="hint">${esc(coverageLabel(k))}</p>`+healthBox([k]):""}
       ${vendor?`<div class="peer-panel"><div class="peer-tabs">
           ${actionLink(toPro({company:k,lens:state.lens}),"本公司动态",!state.peers?"chosen":"")}
-          ${actionLink(toPro({company:k,lens:state.lens,peers:"1"}),"从这家公司看同行",state.peers?"chosen":"")}
-        </div>${state.peers?`<div class="peer-hint"><h3>${esc(brandName(k))}业务相关的外部信号</h3>
+          ${actionLink(toPro({company:k,lens:state.lens,peers:"1"}),"同类业务动态",state.peers?"chosen":"")}
+        </div>${state.peers?`<div class="peer-hint"><h3>${esc(brandName(k))}相关业务的同行动态</h3>
         <p>以下是按公开产品线提出的观察问题，不代表公司内部判断。选中任一岗位，可缩小报道范围。</p>
         ${Object.entries(data.control.roles).filter(([role])=>!state.lens||role===state.lens).map(([role,label])=>`<p><b>${esc(label)}</b>${esc(data.control.perspectives[k][role])}</p>`).join("")}
         </div>`:""}</div>`:""}
@@ -201,7 +212,7 @@ function proHome(){
   const rows=proList.filter(e=>scopeMatches(e,state));
   const intro=brand ? companyIntro(brand) :
     `<div class="columns top">${hero()}${companyPanel()}</div>
-     <div class="mobile-brands">${data.control.primary.map(k=>actionLink(toPro({company:k}),esc(brandName(k)))).join("")}</div>`;
+     <div class="mobile-brands">${companyDoors(true)}</div>`;
   return intro+fieldLinks(brand)+(!brand?atlasEntry():"")+`<div class="columns below">
     <section class="feed panel pro-feed" id="feed">
       <div class="section-bar feed-bar"><h2>${icon("radio",21)}${profile?"同行动态":"显控动态"}</h2>
@@ -218,24 +229,33 @@ function proHome(){
     </div>`;
 }
 function channels(){
-  const ids=state.company && data.control.primary.includes(state.company)?[state.company]:data.control.primary;
+  const ids=atlasCo(state.company)?[state.company]:inLane(state.line);
   return `<section class="channel-box">
-    <h2>厂商渠道与公众号</h2>
-    <p class="hint">自动读取公开网页、产品或版本列表及部分公司披露。微信栏目提供官方查找路径，未自动同步公众号。可在<a href="${studioPath}" ${external}>写作台</a>的“找素材”里将公众号文章存为本机线索，也可<a href="${safeLink(data.repo)}/issues/new?template=tip.yml" ${external}>提交原文线索</a>。</p>
+    <h2>${state.company?esc(atlasName(state.company)):state.line?esc(primaryName(state.line)):"全部公司与品牌"} · ${ids.length} 家</h2>
+    <p class="hint">按名称排列。产品资料由编辑核对，资讯从已登记的信源中筛选。只有注明“已接入厂商动态”的公司参与官网动态采集，公众号仅列查找方式。可把公开文章存入<a href="${studioPath}" ${external}>写作台</a>。 ${actionLink({view:"sources"},"查看采集状态")}</p>
     <div class="source-grid">${ids.map(k=>{
-      const v=data.control.directory[k];
-      return `<article class="source-card panel"><div class="section-bar"><h3>${actionLink(toPro({company:k}),esc(v.name))}</h3>
+      const v=data.control.directory[k],firm=atlasCo(k);
+      const source=data.sources.find(s=>s.publisher===k&&s.kind==="厂商官网");
+      const news=v.news||source?.url;
+      return `<article class="source-card panel"><div class="section-bar"><h3>${coEntry(k,"",esc(v.name))}</h3>
       ${followButton("company",k,true)}</div>
-      <div class="quick-links"><a href="${safeLink(v.news)}" ${external}>官方动态</a><a href="${safeLink(v.products)}" ${external}>${esc(v.label)}</a>
-      ${v.ir?`<a href="${safeLink(v.ir)}" ${external}>披露 ${esc(v.irCode)}</a>`:""}</div>
-      <p>${esc(v.wechat)}</p>
-      <div class="source-meta"><a href="${safeLink(v.qr || v.home)}" ${external}>${v.qr?"查看官网二维码":"访问官网"} ${icon("external",13)}</a>
-      <a href="feeds/${k}.xml" ${external}>RSS</a></div></article>`;
+      <p>${esc(v.focus)}</p>
+      <div class="quick-links">${coEntry(k,"","产品与出处")}${companyNews(k)}
+        ${news?outLink(news,v.news?"官方动态":"厂商官网"):""}${outLink(v.products,v.label)}
+        ${v.ir?outLink(v.ir,"披露 "+v.irCode):""}</div>
+      ${v.wechat?`<p>${esc(v.wechat)}</p>`:firm.aliases?.length?`<p>${esc(firm.aliases.join(" · "))}</p>`:""}
+      <p class="channel-status">${esc(coverageLabel(k))}</p>
+      <div class="source-meta">${v.qr||v.home?outLink(v.qr||v.home,v.qr?"官网二维码":"访问官网"):atlasLink("compare","加入对照",{vs:k})}
+      <a href="feeds/${k}.xml" ${external}>公司 RSS</a></div></article>`;
     }).join("")}</div></section>`;
 }
 function companyLinks(view) {
-  return `<div class="brand-nav">${[["","全部"],...data.control.primary.map(k=>[k,brandName(k)])]
-    .map(([k,v])=>actionLink({view,tab:state.tab,company:k,q:state.q},esc(v),state.company===k?"chosen":"")).join("")}</div>`;
+  if(view==="sources")return `<div class="at-firms directory-select">${companySelect("directory-company",state.company,companyIds(),"按公司查看")}
+    ${state.company?actionLink({view,tab:"directory"},"全部公司","at-more"):sectorNav(view)}</div>`;
+  const ids=companyIds().filter(hasCatalog);
+  return `<div class="brand-nav">${["",...ids].map(k=>actionLink({view,tab:state.tab,company:k,q:state.q},
+    esc(k?brandName(k):"全部目录"),state.company===k?"chosen":"")).join("")}
+    ${atlasLink("compare","更多公司 "+icon("right",13))}</div>`;
 }
 const catalogKinds=["软件版本","固件目录","产品目录"];
 function catalogMatches(match,q) {
@@ -243,7 +263,7 @@ function catalogMatches(match,q) {
   // over its variants and firmware (e.g. BR840 before BR840 Pro) in shortcuts.
   const words=q.normalize("NFKC").split(/\s+/).map(searchText);
   return data.control.catalogs.map(c=>{
-    const shared=[brandName(c.company),c.company,c.kind];
+    const shared=[...companyTerms(c.company),c.kind];
     const key=words.filter(w=>!shared.some(s=>searchText(s).includes(w))).join("");
     const exact=v=>searchText(v)===key;
     const values=c.values.filter(v=>match([...shared,c.name,...modelFields(c.company,v)]));
@@ -272,6 +292,7 @@ function catalogPage() {
     <div class="section-bar"><h2>产品与版本跟踪</h2>${actionLink(toPro({company:state.company}),"显控动态","soft")}</div>
     <p class="hint">只对比厂商公开页面。首次采集建立基线，之后新出现的名称列为目录变化。旧版本重新上架、改名也可能触发，日期不代表首发。</p>
     ${companyLinks("catalog")}
+    ${state.company&&atlasCo(state.company)&&!hasCatalog(state.company)?`<p class="hint">尚未接入这家公司的版本目录。${coEntry(state.company,"","查已核实的代表产品和出处")}</p>`:""}
     ${related?catalogSearch(related,terms,filtered):`<div class="panel catalogue-log"><div class="section-bar"><h3>近 45 天新出现的条目</h3><button class="text-button" data-rss-file="versions.xml">${icon("rss",16)} 复制 RSS</button></div>
       ${changes.length?changes.map(x=>`<p>${esc(x.day)} · ${esc(brandName(x.company))} · ${esc(x.name)} · ${esc(x.names.join("、"))}
         ${versionClues(atlas().leads.find(c=>c.url===x.url&&c.day===x.day&&c.kind==="目录变化"))}</p>`).join(""):
@@ -546,12 +567,13 @@ function portableFeed(f) {
     if(!s||s.company||s.signal||s.peers)return "";
     return "feeds/roles/"+s.lens+".xml";
   }
+  if(f.type==="company"&&!atlasCo(f.id))return "";
   return "feeds/"+f.id+".xml";
 }
 function feedOptions(){
-  const feeds=[["专业显控","control.xml"],["显控实务 · 原创指南","guides/feed.xml"],["四家显控公司动态","feeds/rivals.xml"],["产品与软件目录变化","versions.xml"],["产品动态","products.xml"],["技术进展","technology.xml"],
+  const feeds=[["专业显控","control.xml"],["显控实务 · 原创指南","guides/feed.xml"],["公司图谱 · 全部动态","feeds/atlas.xml"],["产品与软件目录变化","versions.xml"],["产品动态","products.xml"],["技术进展","technology.xml"],
     ...Object.entries(data.control.roles).map(([k,v])=>[v+" · 专业显控","feeds/roles/"+k+".xml"]),
-    ...data.control.primary.map(k=>[brandName(k),"feeds/"+k+".xml"]),
+    ...companyIds().map(k=>[brandName(k),"feeds/"+k+".xml"]),
     ...Object.entries(data.desks).map(([k,d])=>[d.name,"feeds/"+k+".xml"])];
   return `<h3>按专题或公司订阅</h3>
     <div class="copy-row"><select aria-label="选择 RSS" id="rss-select">${feeds.map(([name,f])=>
@@ -603,7 +625,7 @@ function handleSpecial(event,el) {
     if(!text)toast("先选择要验收的动作");
     else if("seatFile" in a)downloadText("LEDHOT-坐席与显控核对单.md","\ufeff"+text,"text/markdown;charset=utf-8");
     else copyText(text,"演示题已复制");
-  } else if ("compareSet" in a||"useWatch" in a) choosePeers("useWatch" in a);
+  } else if ("compareSet" in a||"useWatch" in a||"clearPeers" in a) choosePeers("compareSet" in a?"apply":"useWatch" in a?"watch":"clear");
   else if ("groupOpml" in a) downloadText("LEDHOT-companies.opml",opml(watchGroup().map(id=>({type:"company",id}))),"text/xml;charset=utf-8");
   else if ("watchRivals" in a) watchRivals();
   else if (a.follow) toggleFollow(a.follow,a.key);
@@ -643,13 +665,17 @@ function handleSpecial(event,el) {
   return true;
 }
 function changeSpecial(el) {
-  if(el.id==="at-anchor")updateAnchor();
+  if(el.id==="peer-line"||"rival" in el.dataset)filterPeers();
+  else if(el.id==="sector-select")navigate(state.view==="sources"?{view:"sources",tab:"directory",line:el.value}:
+    {view:"atlas",mode:"compare",line:el.value},{fresh:true,scroll:true});
+  else if(el.id==="atlas-company")navigate({view:"atlas",mode:atlasMode()==="compare"?"overview":atlasMode(),company:el.value},{fresh:true,scroll:true});
+  else if(el.id==="directory-company")navigate({view:"sources",tab:"directory",company:el.value},{fresh:true,scroll:true});
   else if ("seat" in el.dataset) {
     const picked=all("[data-seat]:checked").map(item=>item.value);
     memory.write("seat",picked);
     $(".seat-detail").innerHTML=seatQuestions(picked);
   } else if (el.dataset.atlasFilter) atlasFilter(el);
-  else if(el.id==="company") navigate({company:el.value,peers:data.control.primary.includes(el.value)?state.peers:""},{scroll:true});
+  else if(el.id==="company") navigate({company:el.value,peers:data.control.specialists.includes(el.value)?state.peers:""},{scroll:true});
   else if(el.id==="rss-select") $(".rss-custom").textContent=data.site+el.value;
   else if(fiberFields.includes(el.id)) updateLab(el.id);
   else return false;

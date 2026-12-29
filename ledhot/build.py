@@ -17,6 +17,7 @@ import requests
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from .atlas import attach
+from .industry import connect_directory, subjects
 from .collect import collect
 from .topics import desks
 from .studio import render_studio
@@ -155,9 +156,12 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None, previous=No
     result["control"]["directory"] = json.loads((ROOT / "data" / "channels.json").read_text(encoding="utf-8"))
     result["control"]["perspectives"] = json.loads((ROOT / "data" / "perspectives.json").read_text(encoding="utf-8"))
     result["atlas"] = attach(result)
+    connect_directory(result["control"], result["atlas"])
     label_stories(result, notes)
     result["seat"] = json.loads((ROOT / "data" / "seat.json").read_text(encoding="utf-8"))
     result["desks"] = desks(result["events"] + result["archive"])
+    if set(result["control"]["primary"]) & {"atlas", "rivals", *result["desks"]}:
+        raise ValueError("Company ID collides with an RSS path")
     sources = []
     for key, source in SOURCES.items():
         matching = [r for r in rows if r.source == key]
@@ -189,10 +193,14 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
         page, feed = "?view=topics&desk=" + desk, "feeds/" + desk + ".xml"
     elif company:
         title = data["control"]["brands"][company]
-        page, feed = "?view=control&company=" + company, "feeds/" + company + ".xml"
+        page, feed = "?view=home&company=" + company, "feeds/" + company + ".xml"
     elif topic == "rivals":
         title = "诺瓦、灰度、卡莱特与凯视达动态"
-        page, feed = "?view=atlas&mode=timeline", "feeds/rivals.xml"
+        page = "?view=atlas&mode=timeline&vs=" + ",".join(data["atlas"]["rivals"])
+        feed = "feeds/rivals.xml"
+    elif topic == "atlas":
+        title = "公司图谱 · 全部动态"
+        page, feed = "?view=atlas&mode=timeline", "feeds/atlas.xml"
     elif topic == "versions":
         title, page, feed = "产品与软件目录变化", "?view=catalog", "versions.xml"
     elif topic == "control":
@@ -239,12 +247,13 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
             node = item(label, c["url"], base + "catalog/" + key,
                         f"首次观察到以下名称，尚未确认发布日期。{names}"+observed_before(prior), x["day"], "")
             ET.SubElement(node, "category").text = "目录变化"
-    if topic == "rivals":
+    if topic in ("atlas", "rivals"):
         atlas = data["atlas"]
+        scope = set(atlas["companies"] if topic == "atlas" else atlas["rivals"])
         index = {r["id"]: r for r in atlas["reports"]}
         reviewed, pending = set(), set()
         for c in atlas["changes"] + atlas["leads"]:
-            if c["company"] not in atlas["rivals"] or not c["day"]:
+            if c["company"] not in scope or not c["day"]:
                 continue
             name = atlas["companies"][c["company"]]["name"]
             info = [c["clock"] + " " + c["day"]]
@@ -259,16 +268,17 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
                     continue
                 if c["story"]:
                     pending.add(c["story"])
-                    companies = events[c["story"]]["control"]["companies"]
-                    name = "、".join(atlas["companies"][co]["name"] for co in companies if co in atlas["rivals"])
-                info.append("自动收录的线索，尚未确认变更内容或首发日期。"+observed_before(c))
+                    companies = subjects(events[c["story"]])
+                    labels = [atlas["companies"][co]["name"] for co in companies if co in scope]
+                    name = "、".join(labels) if len(labels) <= 4 else f"涉及 {len(labels)} 家公司与品牌"
+                info.append("收录为线索，尚未确认变更内容或首发日期。"+observed_before(c))
                 link = c["url"]
             entry = base + "?view=atlas&mode=timeline&pick=" + c["id"]
             info.append(entry)
             node = item(f"{name} · {c['kind']}｜{c['title']}", link, entry, "\n".join(info), c["day"], "")
             ET.SubElement(node, "category").text = c["kind"]
         for r in atlas["reports"]:
-            if r["company"] in atlas["rivals"] and r["id"] not in reviewed:
+            if r["company"] in scope and r["id"] not in reviewed:
                 name = atlas["companies"][r["company"]]["name"]
                 entry = base + "?view=atlas&mode=reports&company=" + r["company"] + "&report=" + r["id"]
                 item(f"{name} · {r['period']}", r["url"], entry,
@@ -287,9 +297,10 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
             items = [events[i] for i in data["control"]["ids"] if role in events[i]["control"]["roles"]]
         elif desk:
             items = [events[i] for i in data["desks"][desk]["ids"]]
-        elif company or topic == "control":
-            items = [events[i] for i in data["control"]["ids"]
-                     if not company or company in events[i]["control"]["companies"]]
+        elif company:
+            items = [e for e in events.values() if company in subjects(e)]
+        elif topic == "control":
+            items = [events[i] for i in data["control"]["ids"]]
         elif topic:
             items = [e for e in items if e["category"] == topic]
         for e in items[:60]:
@@ -318,7 +329,7 @@ def render(data: dict, out: Path) -> None:
     # Only copy explicit public assets. Never publish a checkout, logs or raw HTML.
     files = ["app.js", "style.css", "pro.js", "pro.css", "atlas.js", "atlas.css",
              "logo.svg", "matrix.webp", "matrix-2.webp", "matrix-3.webp", "social.png",
-             "guides.css", "guides.js", "led-wall-rfq.txt"]
+             "guides.css", "guides.js", "led-wall-rfq.txt", "led-wall-quote.xlsx"]
     (out / "share").mkdir(exist_ok=True)
     for image in SHARE_IMAGES.values():
         shutil.copyfile(ASSETS / image, out / image)
@@ -331,7 +342,8 @@ def render(data: dict, out: Path) -> None:
                            undefined=StrictUndefined)
     template.policies["json.dumps_kwargs"] = dict(ensure_ascii=False, separators=(",", ":"))
     document = template.get_template("index.html").render(
-        data=data, hashes=hashes, guides=page_links(data["offline"]))
+        google_verification="" if data["offline"] else os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip(),
+        data=data, hashes=hashes, guides=page_links(data["offline"]), pages=PAGES)
     (out / "index.html").write_text(document, encoding="utf-8")
     render_guides(template, data, out, hashes)
     (out / "feed.xml").write_bytes(rss(data, daily=False))
@@ -343,6 +355,7 @@ def render(data: dict, out: Path) -> None:
     (out / "feeds").mkdir(exist_ok=True)
     (out / "feeds" / "roles").mkdir(exist_ok=True)
     (out / "feeds" / "rivals.xml").write_bytes(rss(data, topic="rivals"))
+    (out / "feeds" / "atlas.xml").write_bytes(rss(data, topic="atlas"))
     for role in data["control"]["roles"]:
         (out / "feeds" / "roles" / (role + ".xml")).write_bytes(rss(data, role=role))
     for key in data["control"]["primary"]:

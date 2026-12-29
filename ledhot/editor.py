@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from .control import control_data, describe, related
+from .control import PRIMARY, company_ids, control_data, describe, named_companies, related
 from .sources import CONTROL_DAYS, MAX_REPORTS, RETENTION, SOURCES, Report, report
 
 NOTES_PATH = Path(__file__).resolve().parent.parent / "data" / "notes.json"
@@ -53,13 +53,16 @@ def relevant(row: Report) -> bool:
     t = row.title
     if NOISE.search(t):
         return False
-    if row.source in {"itav","inavate","colorcn","colorlight","digibird","tricolor","huidu",
-                      "kystar","kommander","hynamic","yukit","neeq","disclosures","novastar","leyard","brompton","mooncell","unilumincn","planar"}:
+    if row.source in ("itav", "inavate"):
+        return related(row) or bool(LED.search(t))
+    if row.source in {"colorcn","colorlight","digibird","tricolor","huidu",
+                      "kystar","kommander","hynamic","yukit","neeq","disclosures","novastar","leyard","brompton","mooncell","unilumincn","planar",
+                      "aoto","ledman","dicolor","dicolorcn"}:
         return related(row)
     if row.source == "nichia" and t.startswith("Newly Listed Products"):
         return True
-    if row.source == "hangjia" and re.search("艾比森|利亚德|洲明|中麒|卡莱特|诺瓦星云", t):
-        return bool(re.search("项目|模组|发布|展品|ISE|方案|产品", t, re.I))
+    if row.source == "hangjia" and any(k in PRIMARY for k in company_ids(row)) and related(row):
+        return True
     if row.source == "global" and re.search(r"absen.*display", t, re.I):
         return True
     if row.source == "unilumin" and re.search(r"APEC|visual experience|screen|[Ff]açade|[Dd]isplay", t):
@@ -234,8 +237,11 @@ def event(note: dict, reports: list[Report]) -> dict:
     weight = (min(len(publishers) - 1, 3) * 3 + int(any(SOURCES[r.source].kind == "厂商官网" for r in ordered)) * 2
               + int(bool(re.search(r"\d+(?:\.\d+)?\s*(?:英寸|米|%|μm|µm|万|亿|K\b|nit|尼特|inch|Gbps|Hz)", text, re.I)))
               + int(category in ("新品发布", "技术进展")) * 2 + int(bool(note.get("summary"))))
+    control = describe(ordered, note, category)
+    tags_by_firm = control["companies"] if control else dict.fromkeys(
+        [k for r in ordered for k in company_ids(r)] + (named_companies(title) if note.get("title") else []))
     return dict(id=note.get("id") or hashlib.sha256(first.url.encode()).hexdigest()[:16],
-                control=describe(ordered, note, category),
+                control=control, companies=[k for k in tags_by_firm if k in PRIMARY],
                 title=title, category=category, tags=tags, day=latest.day, time=latest.time,
                 firstDay=first.day, summary=note.get("summary", ""), reports=[r.export() for r in ordered],
                 references=note.get("references", []), publishers=len(publishers),

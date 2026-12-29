@@ -18,6 +18,20 @@ const guideShelf = $("#field-guides");
 function fieldLinks(company = "", terms = []) {
   if (!guideShelf) return "";
   const shelf = guideShelf.cloneNode(true);
+  const extra = $("#other-guides");
+  if (terms.length && extra) shelf.append(extra.content.cloneNode(true));
+  if (company || terms.length) {
+    const tools = shelf.querySelector(".field-tools");
+    for (const link of tools.querySelectorAll("a")) {
+      const entry = [...shelf.querySelectorAll("[data-vendor]")].find(a => a.href === link.href);
+      if (entry) entry.dataset.terms += " " + link.dataset.terms;
+      else {
+        link.dataset.vendor = link.dataset.company || "";
+        shelf.append(link);
+      }
+    }
+    tools.remove();
+  }
   for (const a of shelf.querySelectorAll("[data-vendor]")) {
     const vendors = a.dataset.vendor.split(" ");
     if ((company && !vendors.includes(company)) ||
@@ -120,10 +134,13 @@ function setTheme(theme) {
 function route() {
   const q = new URLSearchParams(location.search);
   const filter = (key,options) => options.includes(q.get(key)) ? q.get(key) : "";
+  const company=filter("company",Object.keys(data.control.brands));
+  const wider=company&&atlasCo(company)&&!data.control.specialists.includes(company);
+  const view=filter("view",Object.keys(views))||(["category","topic","source","q","sort"].some(k=>q.has(k))?"home":"control");
   return {
-    view:filter("view",Object.keys(views)) || (["category","topic","source","q","sort"].some(k=>q.has(k))?"home":"control"),
+    view:view==="control"&&wider?"home":view,
     ...atlasRoute(q,filter),
-    peers:filter("peers",["1"]), company:filter("company",Object.keys(data.control.brands)), desk:filter("desk",Object.keys(data.desks)),
+    peers:filter("peers",["1"]), company, desk:filter("desk",Object.keys(data.desks)),
     lens:filter("lens",Object.keys(data.control.roles)), signal:filter("signal",data.control.signals),
     tab:filter("tab",["follow","clips","directory","updates","hardware","firmware"]),
     category:filter("category",data.categories), topic:filter("topic",data.topics),
@@ -202,12 +219,13 @@ const hasTerms = (text,terms) => terms.length>0 && terms.every(t=>t.test(text));
 const searchable = e => searchFields([
   e.title,e.summary,e.category==="新品发布"?"产品动态":e.category,e.badge,...e.tags,
   ...(e.references||[]).map(([label])=>label),
-  ...(e.control?.companies||[]).flatMap(co=>[data.control.brands[co],atlasCo(co)?co:""]),
+  ...storyCompanies(e).flatMap(companyTerms),
   ...e.reports.flatMap(r=>[r.title,sourceName(r.source)])
 ]);
 const queryIndex = new Map(universe.map(e=>[e.id,searchable(e)]));
 function matches(e,terms) {
-  const { q,category,source,topic,range,language } = state;
+  const { q,category,source,topic,range,language,company } = state;
+  if (company&&!storyCompanies(e).includes(company)) return false;
   if (category && category !== e.category) return false;
   if (topic && !e.tags.includes(topic)) return false;
   if (range && e.day < plusDay(today,1-Number(range))) return false;
@@ -345,6 +363,9 @@ function article(e,{compact=false,daily=false,pro=false}={}) {
   const more=e.reports.length>1;
   const others=daily&&more?[...new Set(e.reports.slice(1).map(r=>sourceName(r.source)))]
     .filter(name=>name!==sourceName(report.source)):[];
+  const byCompany=storyCompanies(e);
+  const companyTags=byCompany.length>2?linkToStory(e,"涉及 "+byCompany.length+" 家","tag"):
+    byCompany.map(k=>actionLink(e.control?toPro({company:k}):{view:"home",company:k},esc(brandName(k)),"tag")).join("");
   const coverage=(others.length?"另见 "+others.slice(0,2).join("、")+" · 共 ":"")+e.reports.length+" 篇报道";
   return `<article class="event ${compact?"compact":""}" data-article="${esc(e.id)}">
     <div class="event-inner">
@@ -358,7 +379,7 @@ function article(e,{compact=false,daily=false,pro=false}={}) {
         <a class="original" href="${safeLink(report.url)}" title="在新窗口打开原文" ${external}>${esc(sourceName(report.source))} ${icon("external",12)}</a>
         ${more ? linkToStory(e,esc(coverage),"more-sources") : ""}
         ${state.view==="saved" && state.tab==="clips"?`<button class="text-button" data-clip="${esc(e.id)}" aria-label="移出选题夹　${esc(e.title)}">移出选题夹</button>`:""}
-        <span class="row-tags">${pro && e.control?.companies?.length ? e.control.companies.slice(0,2).map(k=>actionLink(toPro({company:k}),esc(brandName(k)),"tag")).join("") : tags(e)}</span>
+        <span class="row-tags">${pro && byCompany.length ? companyTags : tags(e)}</span>
       </div>
     </div>
     <div class="row-actions">${bookmark(e)}</div>
@@ -372,11 +393,11 @@ function placeholder(title,detail,reset=false) {
   </section>`;
 }
 function filterRow() {
-  const {category,topic,range,language,source} = state;
+  const {category,topic,range,language,source,company} = state;
   const opts = (items,active) => items.map(([value,label])=>`<option value="${esc(value)}" ${value===active?"selected":""}>${esc(label)}</option>`).join("");
   const select = (key,label,items,active) => `<label><span class="sr-only">${label}</span>
     <select data-filter="${key}" aria-label="${label}">${opts(items,active)}</select>${icon("down",14)}</label>`;
-  const filters = [topic,source,language,range].filter(Boolean).length;
+  const filters = [topic,source,language,range,company].filter(Boolean).length;
   return `<div class="filters">
     <div class="chips" role="group" aria-label="资讯分类">
       ${["",...data.categories].map(c=>{
@@ -387,6 +408,7 @@ function filterRow() {
     <button class="filter-toggle" data-action="filter" aria-label="筛选" aria-expanded="${filtersOpen}">${icon("filter",16)}<span>筛选</span>${filters?` (${filters})`:""}</button>
   </div>
   ${filtersOpen?`<div class="filter-extra">
+    ${select("company","公司与品牌",[["","全部公司"],...companyIds().map(k=>[k,atlasName(k)])],company)}
     ${select("topic","话题",[["","全部话题"],...data.topics.map(t=>[t,t])],topic)}
     ${select("source","信源",[["","全部信源"],...data.sources.map(s=>[s.id,s.name])],source)}
     ${select("language","来源类型",[["","全部原文"],["zh","含中文原文"],["en","含英文原文"],["official","含厂商官网"]],language)}
@@ -395,10 +417,10 @@ function filterRow() {
   </div>`:""}`;
 }
 function feed() {
-  const {q,topic,source,sort,view,category,range,language} = state;
+  const {q,topic,source,sort,view,category,range,language,company} = state;
   const archive = view==="saved";
-  const constrained = !!(q || topic || source || range || language || category);
-  const base = archive ? saved.map(e=>stories.get(e.id)||e) : sort ? data.hot.map(id=>stories.get(id)) : q || source ? universe : data.events;
+  const constrained = !!(q || topic || source || range || language || category || company);
+  const base = archive ? saved.map(e=>stories.get(e.id)||e) : sort ? data.hot.map(id=>stories.get(id)) : q || source || company ? universe : data.events;
   const terms=searchTerms(q);
   const list=base.filter(e=>matches(e,terms));
   const related=q&&!archive?searchSections(q,terms):null;
@@ -407,7 +429,7 @@ function feed() {
   const empty=()=>related?searchEmpty(related,terms.length,Boolean(shelf)):archive&&!constrained?
     placeholder("还没有收藏","点击资讯右侧的书签图标，下次就能在这里找到它。"):
     placeholder("没有找到符合条件的资讯","试试其他关键词，或放宽时间和来源限制。",true);
-  const heading=archive?"我的收藏":q?"资讯":topic?topic:source?sourceName(source):sort?"本周热榜":"最新资讯";
+  const heading=archive?"我的收藏":q?"资讯":company?brandName(company):topic?topic:source?sourceName(source):sort?"本周热榜":"最新资讯";
   const groups = sort || archive ? "" : [...groupBy(subset,"day")].map(([day,items])=>
     `<section class="group"><div class="day"><h3>${icon("calendar",15)}${md(day)}</h3>${dayTag(day)}<span></span></div>
      ${items.map(e=>article(e)).join("")}</section>`).join("");
@@ -423,8 +445,12 @@ function feed() {
       ${archive?"":`<div class="sort"><button data-sort="" aria-pressed="${!sort}">最新</button><button data-sort="hot" aria-pressed="${!!sort}">热门</button></div>`}
     </div>
     ${archive?'<p class="hint">收藏保存在当前浏览器，清除站点数据后会丢失。</p>':""}
-    ${(archive&&q||topic||source||range||language)?`<div class="applied">${[
-      ["q",archive?q:""],["topic",topic],["source",source?sourceName(source):""],["range",range?`近 ${range} 天`:""],
+    ${company&&!archive&&atlasCo(company)?`<div class="quick-links all-company">
+      ${coEntry(company,"","业务全景")}${atlasLink("timeline","变化时间线",{company})}
+      ${data.control.specialists.includes(company)?actionLink(toPro({company}),"仅看显控"):""}
+      ${followButton("company",company,true)}</div>`:""}
+    ${(archive&&q||topic||source||range||language||company)?`<div class="applied">${[
+      ["q",archive?q:""],["company",brandName(company)],["topic",topic],["source",source?sourceName(source):""],["range",range?`近 ${range} 天`:""],
       ["language",({zh:"中文原文",en:"英文原文",official:"厂商官网"})[language]]
     ].filter(([,v])=>v).map(([k,v])=>`<button data-remove="${k}" title="移除条件">${esc(v)} ${icon("close",13)}</button>`).join("")}
     <button class="text-button" data-action="clear">清空</button></div>`:""}
@@ -435,9 +461,9 @@ function feed() {
   </section>`;
 }
 function home() {
-  const full = state.view === "home" && !state.q && !state.topic && !state.source;
+  const full = state.view === "home" && !state.q && !state.topic && !state.source && !state.company;
   return `${full?`<div class="columns top">${hero()}${trends()}</div>`:""}
-    <div class="columns below">${feed()}<aside>${full?hotList():trends()}${subscribe()}</aside></div>`;
+    ${full?atlasEntry():""}<div class="columns below">${feed()}<aside>${full?hotList():trends()}${subscribe()}</aside></div>`;
 }
 
 function daily() {
@@ -479,13 +505,13 @@ function releaseMethod(){
   </div>`;
 }
 function directory() {
-  if(state.tab==="directory")return '<div class="section-bar"><h2>官方渠道</h2>'+actionLink({view:"sources"},"全部信源","soft")+'</div>'+companyLinks("sources")+channels();
+  if(state.tab==="directory")return '<div class="section-bar"><h2>公司与资料渠道</h2>'+actionLink({view:"sources"},"全部信源","soft")+'</div>'+companyLinks("sources")+channels();
   const statuses = {ok:"正常",partial:"部分可用",error:"暂不可用",offline:"离线预览"};
   const healthy = data.sources.filter(s=>s.status==="ok").length;
   return `<section class="directory">
     <div class="section-bar">
       <h2>${icon("grid",22)}信源库</h2>
-      <div class="quick-links">${actionLink({view:"sources",tab:"directory"},"厂商和公众号")}<a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>推荐信源 ${icon("external",15)}</a></div>
+      <div class="quick-links">${actionLink({view:"sources",tab:"directory"},"公司与资料渠道")}<a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>推荐信源 ${icon("external",15)}</a></div>
     </div>
     <p class="hint">北京时间 ${data.updated.slice(0,16).replace("T"," ")} · ${healthy} / ${data.sources.length} 个来源全部入口可用。采集正常时也可能尚无符合条件的报道。</p>
     ${releaseMethod()}
@@ -501,18 +527,18 @@ function directory() {
             `<a href="${safeLink(s.feeds[0])}" ${external}>查看入口 ${icon("external",13)}</a>`}
         </div>
       </article>`).join("")}</div>`).join("")}
-    ${channels()}<div class="panel rules" id="rules">
+    <div class="panel rules" id="rules">
       <h2>收录与排序</h2>
       <h3>什么会被收录</h3>
       <p>LEDHOT 每两小时尝试读取公开的 RSS、新闻列表及产品目录，按标题筛选 LED 相关内容，覆盖显示、封装、照明、汽车与光互连。我们会过滤纯 OLED 新闻、活动招募和常见获奖稿。英文资料保留原题，部分资讯附中文编译和补充出处。显控页面的判断提示是编辑建议，不能代替设备实测。首次发现的目录变化单独标注，并不等同于官方首次发布。</p>
       <h3>如何读懂时间与热度</h3>
       <p>首页按最近一篇报道的日期排列，时间统一为北京时间。只有日期的来源不补写时分，报道日期可能晚于产品发布或论文发表时间。全行业收录近 ${data.retention} 天，专业显控回看近 ${data.control.days} 天，最多保留 1,600 篇报道。</p>
       <p>相近标题按规则归组，也可通过开源仓库补充跨语言对应关系。多源热点按近七天事件的出版方数量排序，LED在线和 LEDinside 同属集邦，只计一家。多家报道可能来自同一份新闻稿。</p>
-      <p>话题图按日统计去重后的事件数，一件事可以属于多个话题。热门排序兼顾时效、出版方、厂商来源、具体参数和技术或新品属性。焦点和简报还会平衡类别，编辑可在短期内优先推荐。本站没有用点击量计算热度。</p>
+      <p>话题图按日统计去重后的事件数，一件事可以属于多个话题。热门排序兼顾时效、出版方、厂商来源、具体参数和技术或新品属性。显控焦点结合时效、动态类别、摘要与编辑判断，优先覆盖不同公司，不给固定厂商加分。收录数量受来源覆盖影响，不能据此判断市场份额。</p>
       <h3>如何纠错与使用数据</h3>
       <p>本页显示本次读取状态。个别入口不可用时保留过往记录，大范围失败时继续提供上一版。归组、分类与翻译可能有误，厂商参数请以原始资料和实测为准。原文归各发布方所有。</p>
       <p>站内搜索在本机执行。收藏、关注、选题夹和外观设置存于浏览器。页面托管方和点开的外部网站可能依据各自政策记录访问请求。</p>
-      <div class="line-buttons"><div class="quick-links">${actionLink({view:"sources",tab:"directory"},"厂商和公众号")}<a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>提交纠错 ${icon("external",14)}</a>
+      <div class="line-buttons"><div class="quick-links">${actionLink({view:"sources",tab:"directory"},"公司与资料渠道")}<a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>提交纠错 ${icon("external",14)}</a>
       <a class="soft" href="${safeLink(data.repo)}/blob/main/ledhot/editor.py" ${external}>阅读筛选规则 ${icon("external",14)}</a></div>
     </div>
   </section>`;

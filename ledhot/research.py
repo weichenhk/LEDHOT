@@ -399,7 +399,7 @@ def process(args):
     editorial = [] if args.text or args.story or args.report or args.pdf else list(reviewed_cases(data, scope))
     state = new_state([*queue,*editorial],read_json(state_file,{}),stamp)
     queue.sort(key=lambda row: (row["diff"] in ("本次新增","资料变化"),row["filing"],
-                                row["company"] in atlas["rivals"],row["day"]), reverse=True)
+                                row["day"]), reverse=True)
     add_excerpts(queue,atlas,max(args.excerpts,min(len(args.story or []),6)),args.offline)
     for row in queue:
         row["signal"]=filings.signal(row["text"]) if not row.get("manual") and row["text"] else "无法判断"
@@ -460,7 +460,7 @@ def parser():
     p.add_argument("--excerpts",type=int,choices=range(0,7),default=0,help="maximum uncached public article snippets")
     p.add_argument("--direct",action="store_true",help="also check selected vendor sources from this computer")
     p.add_argument("--fetch-reports",action="store_true",help="download missing public report PDFs from the allowlist")
-    p.add_argument("--company", action="append", help="repeat to combine: digibird novastar colorlight huidu kystar tricolor leyard unilumin")
+    p.add_argument("--company", action="append", help="repeat to combine company IDs from api/atlas.json")
     p.add_argument("--report",help="focus inference on one reviewed report, e.g. colorH")
     p.add_argument("--page",type=int,action="append",help="focus --report on a PDF page number, repeatable")
     p.add_argument("--pdf",action="append",type=Path,help="additional local report, never sent to any service")

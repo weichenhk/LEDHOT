@@ -1,12 +1,61 @@
 {
   "asOf": "2026-12-27",
+  "selection": [
+    {
+      "label": "TrendForce · 2023 年小间距厂商样本",
+      "url": "https://www.trendforce.com/news/2024/09/30/trendforce-2025-global-led-video-wall-market-outlook-and-price-cost-analysis-to-infinity-and-beyond/"
+    },
+    {
+      "label": "Futuresource · LED 控制器市场",
+      "url": "https://www.futuresource-consulting.com/the-source/industry-pulse/the-controller-is-the-next-battleground-in-direct-view-led/"
+    },
+    {
+      "label": "LEDinside · ISE 2026",
+      "url": "https://www.ledinside.cn/showreport/20260205-61049.html"
+    },
+    {
+      "label": "LEDinside · ISLE 2026",
+      "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+    },
+    {
+      "label": "LEDinside · InfoComm 2026",
+      "url": "https://www.ledinside.cn/showreport/20260622-61918.html"
+    },
+    {
+      "label": "ISLE · 产业链展品",
+      "url": "https://www.isle.org.cn/news/detail/news?id=3776"
+    },
+    {
+      "label": "ISLE · 视听系统集成",
+      "url": "https://www.isle.org.cn/news/detail/news?id=3775"
+    },
+    {
+      "label": "中国光学光电子行业协会 · 标准起草单位",
+      "url": "https://www.coema.org.cn/uploadfiles/attached/file/20250902/20250902085245_35036.pdf#page=3"
+    },
+    {
+      "label": "LEDinside · 法兰克福照明展",
+      "url": "https://www.ledinside.cn/showreport/20260313-61253.html"
+    },
+    {
+      "label": "LEDinside · ALE 车灯展",
+      "url": "https://www.ledinside.cn/showreport/20260327-61415.html"
+    },
+    {
+      "label": "光博会 · AR 产业链企业",
+      "url": "https://m.ledinside.cn/showreport/20260914-62549.html"
+    },
+    {
+      "label": "LEDinside · Micro LED 光互连",
+      "url": "https://www.ledinside.cn/news/20260915-62563.html"
+    }
+  ],
   "rivals": [
     "novastar",
     "huidu",
     "colorlight",
     "kystar"
   ],
-  "reference": "digibird",
   "lanes": {
     "card": [
       "控制与收发卡",
@@ -24,21 +73,53 @@
       "播控与云发布",
       "从素材、节目编排到现场播放或远程下发。媒体服务器与门店播放盒的客户不同。"
     ],
-    "platform": [
-      "协作与管控",
-      "把会议、控制、监测和多设备联动放回一个工作流程。"
+    "display": [
+      "屏体与应用",
+      "整机、箱体、特殊屏形与场景交付。公开案例不等于能够独立采购的系统卡。"
+    ],
+    "driver": [
+      "显示驱动 IC",
+      "列驱动控制电流与灰阶，行驱动控制选通。结合扫描方式、接收卡和供电核对。"
+    ],
+    "package": [
+      "封装与灯珠",
+      "从芯片到显示器件。对照封装形式、光学特性、分档与模组返修条件。"
+    ],
+    "parts": [
+      "芯片与装备",
+      "从晶圆、芯片到转移与键合设备，区分样品、量产、内部配套和对外销售。"
     ],
     "image": [
       "画质与检测",
       "区分现场校正、产线检测、测试工具与画面处理算法。"
     ],
-    "parts": [
-      "芯片与装备",
-      "看发光器件、驱动芯片与制造装备。自研、配套或对外销售需分别核实。"
+    "power": [
+      "显示电源",
+      "从交流输入到箱体直流供电。先核对电压，再看散热、降额与冗余。"
     ],
-    "display": [
-      "屏体与应用",
-      "整机、箱体、特殊屏形与场景交付。公开案例不等于能够独立采购的系统卡。"
+    "platform": [
+      "协作与管控",
+      "把会议、控制、监测和多设备联动放回一个工作流程。"
+    ],
+    "lighting": [
+      "照明与光学",
+      "从发光器件、透镜和驱动电源到成品灯具与联网控制，按项目交付范围区分。"
+    ],
+    "automotive": [
+      "车灯与车载显示",
+      "分开查像素光源、控制模组、整灯与车载显示。展示功能和车型实际配置可能不同。"
+    ],
+    "backlight": [
+      "背光与面板",
+      "液晶面板后方的光源、分区调光和成品显示器。背光分区数与面板像素数分开看。"
+    ],
+    "near": [
+      "微显示与近眼显示",
+      "从微显示面板、投影光引擎和光波导到眼镜整机。面板亮度与实际入眼亮度不同。"
+    ],
+    "optical": [
+      "光通信与互连",
+      "用发光器件传输数据。对照光源、探测器、封装和完整链路的速率与能耗。"
     ],
     "more": [
       "其他业务与探索",
@@ -47,6 +128,11 @@
   },
   "companies": {
     "digibird": {
+      "aliases": [
+        "DigiBird",
+        "羽控",
+        "YuKit"
+      ],
       "name": "小鸟科技",
       "legal": "北京小鸟科技股份有限公司",
       "market": "全国股转系统（新三板）",
@@ -657,6 +743,13 @@
       ]
     },
     "novastar": {
+      "aliases": [
+        "NovaStar",
+        "诺瓦",
+        "北京嗨动",
+        "Hynamic",
+        "PIXELHUE"
+      ],
       "name": "诺瓦星云",
       "legal": "西安诺瓦星云科技股份有限公司",
       "market": "深交所创业板",
@@ -827,6 +920,13 @@
                 "HMX",
                 "泰山集成拼接"
               ]
+            },
+            {
+              "family": "PIXELHUE · 现场切换",
+              "models": [
+                "P20",
+                "P20-DS"
+              ]
             }
           ],
           "check": "外置拼接、发送一体化与板卡式方案，谁能在相同窗口负载下减少设备和切换延迟？",
@@ -854,6 +954,10 @@
             {
               "label": "嗨动产品目录",
               "url": "https://www.hynamic.cn/index.php/Product/detail/catid/4/cid/10/id/19.html"
+            },
+            {
+              "label": "PIXELHUE · 现场切换",
+              "url": "https://pixelhue.com/index.php/Content/products_detail/catid/64/id/20.html"
             }
           ],
           "segments": [
@@ -869,7 +973,9 @@
             "阿尔法",
             "EMX",
             "NMX",
-            "HMX"
+            "HMX",
+            "PIXELHUE",
+            "P20-DS"
           ]
         },
         {
@@ -1369,6 +1475,10 @@
       ]
     },
     "huidu": {
+      "aliases": [
+        "Huidu",
+        "小灰云"
+      ],
       "name": "灰度科技",
       "legal": "深圳市灰度科技股份有限公司",
       "market": null,
@@ -1905,6 +2015,10 @@
       ]
     },
     "colorlight": {
+      "aliases": [
+        "Colorlight",
+        "络书智算"
+      ],
       "name": "卡莱特",
       "legal": "卡莱特云科技股份有限公司",
       "market": "深交所创业板",
@@ -2448,6 +2562,11 @@
       ]
     },
     "kystar": {
+      "aliases": [
+        "Kystar",
+        "Kommander",
+        "湖南泊湾"
+      ],
       "name": "凯视达",
       "legal": "北京凯视达科技股份有限公司",
       "market": null,
@@ -2841,6 +2960,11 @@
       ]
     },
     "tricolor": {
+      "aliases": [
+        "Tricolor",
+        "淳中",
+        "安徽淳芯"
+      ],
       "name": "淳中科技",
       "legal": "北京淳中科技股份有限公司",
       "market": "上交所主板",
@@ -3127,6 +3251,11 @@
       ]
     },
     "leyard": {
+      "aliases": [
+        "Leyard",
+        "Planar",
+        "平达"
+      ],
       "name": "利亚德",
       "legal": "利亚德光电股份有限公司",
       "market": "深交所创业板",
@@ -3338,6 +3467,12 @@
       ]
     },
     "unilumin": {
+      "aliases": [
+        "Unilumin",
+        "洲明",
+        "雷迪奥",
+        "ROE Visual"
+      ],
       "name": "洲明科技",
       "legal": "深圳市洲明科技股份有限公司",
       "market": "深交所创业板",
@@ -3396,6 +3531,12 @@
                 "LED 透声球幕",
                 "机场大屏"
               ]
+            },
+            {
+              "family": "雷迪奥 · 虚拟拍摄",
+              "models": [
+                "Black Pearl 2V2"
+              ]
             }
           ],
           "check": "关注接口集成、现场拼装、前后维护及控制系统选型权由谁掌握。",
@@ -3415,6 +3556,10 @@
             {
               "label": "官网资料4",
               "url": "https://www.unilumin.com/products/"
+            },
+            {
+              "label": "雷迪奥 · 虚拟拍摄",
+              "url": "https://www.roevisual.com/products/black-pearl-2v2"
             }
           ],
           "segments": [
@@ -3429,7 +3574,10 @@
             "LED",
             "Umini",
             "UTV",
-            "Unilumin"
+            "Unilumin",
+            "Black Pearl",
+            "ROE Visual",
+            "雷迪奥"
           ]
         },
         {

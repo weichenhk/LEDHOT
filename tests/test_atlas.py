@@ -38,8 +38,9 @@ class AtlasTest(unittest.TestCase):
 
     def test_real_financial_baseline(self):
         a = load_atlas()
-        self.assertEqual(len(a["companies"]), 8)
-        self.assertEqual(a["reference"], "digibird")
+        self.assertNotIn("reference", a)
+        self.assertTrue({"novastar", "huidu", "colorlight", "kystar", "digibird",
+                         "tricolor", "leyard", "unilumin"} <= a["companies"].keys())
         self.assertEqual(set(a["rivals"]), {"novastar", "colorlight", "huidu", "kystar"})
         self.assertGreaterEqual(len(a["reports"]), 17)
         self.assertEqual({r["company"] for r in a["reports"] if r["market"].startswith("全国股转")}, {"digibird"})
@@ -68,12 +69,20 @@ class AtlasTest(unittest.TestCase):
         bad(lambda a: a["changes"][0].update(evidence=[dict(url="javascript:void(0)", label="X")]))
         bad(lambda a: a["changes"][0].update(lines=["unknown"]))
         bad(lambda a: a["changes"][0].update(day="2099-01-01"))
+        bad(lambda a: a.update(reference="novastar"))
+        bad(lambda a: a["companies"]["absen"].update(aliases=["卡莱特"]))
+        bad(lambda a: a["companies"]["brompton"]["branches"][0].update(evidence=[]))
 
     def test_hardware_software_and_fixes_are_separate(self):
         cases = {c["id"]: c for c in load_atlas()["changes"]}
         self.assertEqual(cases["kystar-331"]["kind"], "版本待核")
         self.assertEqual(cases["novalct-594-fix"]["kind"], "明确修复")
         self.assertIsNone(cases["novalct-594-fix"]["day"])
+        fix = cases["novalct-594-fix"]
+        for version in ("V5.9.3", "V5.9.4"):
+            self.assertIn(version, fix["title"])
+            self.assertTrue(any(version in ref["url"] and ref["url"].endswith("#page=27")
+                                for ref in fix["evidence"]))
         self.assertEqual(cases["huidu-ai"]["day"], "2026-10-20")
         self.assertTrue(set(cases["huidu-ai"]["lines"]) >= {"card", "video", "media"})
         self.assertNotEqual(cases["coex-10g"]["clock"], "首发日")
@@ -250,6 +259,19 @@ class AtlasTest(unittest.TestCase):
         self.assertFalse(any("VWC 系列" in t or "DP3269S" in t for t in titles))
         self.assertEqual(len(nodes), len({el.findtext("guid") for el in nodes}))
         self.assertTrue(all(el.findtext("link").startswith("https://") for el in nodes))
+
+    def test_atlas_feed_includes_all_companies_and_counts_shared_coverage_once(self):
+        one = sample("new", "digibird", "多家公司展示新一代设备", day="2026-12-27")
+        one["control"]["companies"].extend(["megapixel", "absen", "av"])
+        data = edition(one)
+        data["atlas"] = attach(data)
+        feed = ET.fromstring(rss(data, topic="atlas"))
+        self.assertEqual(feed.findtext("channel/link"), data["site"] + "?view=atlas&mode=timeline")
+        headlines = [n.text for n in feed.findall("channel/item/title") if one["title"] in n.text]
+        self.assertEqual(len(headlines), 1)
+        for name in ("小鸟科技", "Megapixel", "艾比森"):
+            self.assertIn(name, headlines[0])
+        self.assertNotIn("其他专业视听", headlines[0])
 
 
 if __name__ == "__main__":

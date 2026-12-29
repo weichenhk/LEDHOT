@@ -105,13 +105,15 @@ def index_rows(raw, feed, atlas):
         raise ValueError("no announcement data")
     issuers = {v["code"]: k for k, v in atlas["companies"].items() if v["code"] and
                (feed == "A") == (not v["market"].startswith("全国股转"))}
+    names = {firm["code"]: compact(firm.get("stockName", firm["name"]))
+             for firm in atlas["companies"].values() if firm["code"] in issuers}
     matching, out = set(), []
     for item in items:
         if not isinstance(item, dict) or not isinstance(item.get("codes"), list):
             continue
         ids = {issuers[c["stock_code"]] for c in item["codes"] if isinstance(c, dict)
-               and c.get("stock_code") in issuers and c.get("short_name") ==
-               atlas["companies"][issuers[c["stock_code"]]]["name"]}
+               and c.get("stock_code") in issuers and isinstance(c.get("short_name"), str)
+               and compact(c["short_name"]) == names[c["stock_code"]]}
         if len(ids) != 1:
             continue
         co = ids.pop()
@@ -119,7 +121,7 @@ def index_rows(raw, feed, atlas):
         title, code = str(item.get("title", "")), str(item.get("art_code", ""))
         period = filing_period(REVISION.sub("", title))
         company = atlas["companies"][co]
-        if not period or not DOC_ID.fullmatch(code) or company["name"] not in title:
+        if not period or not DOC_ID.fullmatch(code) or names[company["code"]] not in compact(title):
             continue
         try:
             published = date.fromisoformat(item["notice_date"][:10]).isoformat()
@@ -239,6 +241,9 @@ def pages(pdf, cache=DOCUMENTS):
 
 
 def matches_issuer(texts, company):
+    # A product brand or a translated name is not evidence of an issuer.
+    if not company.get("legal"):
+        return False
     preface = compact("".join(texts[:8]))
     return compact(company["legal"]) in preface or (
         company["code"] and company["code"] in preface and compact(company["name"]) in preface)

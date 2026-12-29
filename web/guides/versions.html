@@ -2,7 +2,7 @@
 {% from "guides/shared.html" import ask %}
 {% block lead %}{% if en %}A larger version number can belong to another product branch. Start with the hardware label and the version already in service. These four checks compare vendor pages, release dates and actual interface requirements.{% else %}看到版本号变大，先拿出设备铭牌和正在用的版本。下面四项分别核对地区下载页、功能出现时间、配屏软件适配和接收卡接口。{% endif %}{% endblock %}
 {% block body %}
-<div class="jump-list" aria-label="{{ 'Jump to a vendor' if en else '按厂商定位' }}">
+<div class="jump-list" role="navigation" aria-label="{{ 'Jump to a vendor' if en else '按厂商定位' }}">
   <a href="#kystar">{{ "KYSTAR builds" if en else "凯视达 · 版本" }}</a>
   <a href="#novastar">{{ "NovaStar H series" if en else "诺瓦 · H 系列" }}</a>
   <a href="#colorlight">{{ "Colorlight HCF10" if en else "卡莱特 · HCF10" }}</a>

@@ -1,61 +1,88 @@
 {% extends "guides/base.html" %}
 {% from "guides/shared.html" import number, controls %}
-{% block lead %}Enter a rectangular grid of identical cabinets. Get physical dimensions, active area, native resolution and the minimum data ports for three ways of grouping cabinets.{% endblock %}
+{% block lead %}{% if en %}A 5 × 3 m wall of 500 mm square cabinets needs 10 columns and 6 rows. At 128 × 128 pixels per cabinet, the native resolution is 1,280 × 768. Change the wall size or cabinet grid to check your own screen.{% else %}5 米 × 3 米的屏，用 500 毫米见方的箱体拼成 10 列 6 行。每箱 128 × 128 像素，整屏分辨率就是 1,280 × 768。换成你的屏幕尺寸或箱体数，查看实际面积、画面比例和最少网口数。{% endif %}{% endblock %}
 {% block body %}
 <section class="tool" data-calc="wall" data-summary hidden aria-labelledby="wall-title">
-  <h2 id="wall-title">Cabinet grid and port estimates</h2>
-  <p>Use one cabinet’s active dimensions and pixel counts. The starting budget is a VX400 quick-configuration example. Replace it with the value verified for your signal and hardware.</p>
+  <h2 id="wall-title">{{ 'Calculate your LED video wall' if en else 'LED 屏尺寸和分辨率试算' }}</h2>
+  <p>{{ 'Use identical cabinets and their active dimensions. Verify the pixel budget for your own bit depth and frame rate.' if en else '按同规格矩形箱体计算，宽高填有效显示尺寸。每口像素预算请按设备、位深和帧率核实。' }}</p>
   <div class="fields">
-    {{ number('cols','Columns',10,500,1,1) }}
-    {{ number('rows','Rows',6,500,1,1) }}
-    {{ number('px','Pixels across each cabinet',128,8192,1,1) }}
-    {{ number('py','Pixels down each cabinet',128,8192,1,1) }}
-    {{ number('width','Cabinet width (mm)',500,10000,1) }}
-    {{ number('height','Cabinet height (mm)',500,10000,1) }}
-    {{ number('budget','Pixels per port',650000,100000000,1,1) }}
-    <button type="button" data-example="wall">Try 11 × 7 <small>Replaces all inputs</small></button>
+    <label class="grid-mode">{{ 'Start with' if en else '已知条件' }}
+      <select name="layout">
+        <option value="grid" selected>{{ 'Cabinet columns and rows' if en else '已知箱体列数和行数' }}</option>
+        <option value="fit">{{ 'Wall size · fit inside' if en else '按尺寸排箱 · 不超出范围' }}</option>
+        <option value="cover">{{ 'Wall size · cover at least' if en else '按尺寸排箱 · 至少覆盖' }}</option>
+      </select>
+    </label>
+    {{ number('cols','Columns' if en else '箱体列数',10,500,1,1) }}
+    {{ number('rows','Rows' if en else '箱体行数',6,500,1,1) }}
+    {{ number('targetW','Target width (m)' if en else '目标宽度（米）',5,5000,0.001,0.001) }}
+    {{ number('targetH','Target height (m)' if en else '目标高度（米）',3,5000,0.001,0.001) }}
+    {{ number('width','Cabinet width (mm)' if en else '单箱宽度（毫米）',500,10000,1) }}
+    {{ number('height','Cabinet height (mm)' if en else '单箱高度（毫米）',500,10000,1) }}
+    {{ number('px','Pixels across each cabinet' if en else '单箱横向像素',128,8192,1,1) }}
+    {{ number('py','Pixels down each cabinet' if en else '单箱纵向像素',128,8192,1,1) }}
+    {{ number('budget','Pixels per port' if en else '每网口像素预算',650000,100000000,1,1) }}
+    <button type="button" data-example="wall">{{ 'Try 11 × 7' if en else '试算 11 × 7' }} <small>{{ 'Replaces all inputs' if en else '将替换所有输入' }}</small></button>
   </div>
   <div class="grid-result">
-    <svg class="screen" role="img" aria-label="Cabinet layout" viewBox="0 0 300 180" preserveAspectRatio="xMidYMid meet">
+    <svg class="screen" role="img" aria-label="{{ 'Cabinet layout' if en else '箱体排布' }}" viewBox="0 0 300 180" preserveAspectRatio="xMidYMid meet">
       <defs>
         <pattern id="tiles" patternUnits="userSpaceOnUse"><rect class="tile"/></pattern>
       </defs>
       <rect class="layout" fill="url(#tiles)"/>
     </svg>
-    <output aria-live="polite"></output>
+    <output aria-live="polite" aria-atomic="true"></output>
   </div>
   <details class="uhd-fit">
-    <summary>Check your grid against 3,840 × 2,160</summary>
+    <summary>{{ 'Check your grid against 3,840 × 2,160' if en else '检查能否点对点显示 3,840 × 2,160' }}</summary>
     <p aria-live="polite"></p>
   </details>
-  {{ controls() }}
-  <p class="fine">Save a PDF before leaving or reloading. Controller comparisons open in a separate tab so your grid stays here.</p>
-  <p class="print-note">LEDHOT · Port counts are minimums for active outputs. Check controller limits, signal settings, cable routes and backup ports separately.</p>
+  {{ controls(not en) }}
+  <p class="budget-source" data-budget-note></p>
+  <p class="fine">{{ 'Save a PDF before you leave or switch languages.' if en else '离开页面或切换语言前请先保存 PDF。' }}</p>
+  <div class="jump-list" role="navigation" aria-label="{{ 'Worked example' if en else '算例' }}"><a href="#mx40">{{ 'Will 20 ports cover 180 cabinets with backups?' if en else '180 箱加逐口备份，20 个网口够吗？' }}</a></div>
+  <p class="print-note">{{ 'LEDHOT · Minimum active ports, plus a separate 1∶1 backup estimate by count. Verify signal settings, routing and controller limits.' if en else 'LEDHOT · 主用口下限和按整箱加一对一备份分别估算。请另核信号条件、走线和控制器限制。' }}</p>
 </section>
-<noscript><p class="callout">Enable JavaScript to edit the grid, or use the worked examples below.</p></noscript>
-<h2>Worked example with 250 × 250 pixel cabinets</h2>
-<p>An exact native match requires whole cabinets on both axes. With 250 × 250 pixels per cabinet, 3,840 ÷ 250 = 15.36 columns and 2,160 ÷ 250 = 8.64 rows. Round up to <strong>16 × 9 cabinets</strong> to cover the image. The resulting 4,000 × 2,250 canvas has 160 extra pixels across and 90 extra pixels down.</p>
-<h2>Why 650,000 pixels per port can still leave a row out</h2>
-<p>In the <a href="https://oss.novastar.tech/uploads/2025/06/VX400-All-in-One-Controller-User-Manual-V1.3.0.pdf#page=16">NovaStar VX400 manual v1.3.0, Quick Configuration</a>, the first port may handle up to 650,000 pixels. That workflow also specifies matching cabinets, a connection order and counts in multiples of a whole row or column. Use the actual limits for your controller, bit depth and frame rate.</p>
-<p>For a 500 × 500 mm cabinet with 128 × 128 pixels, one cabinet uses 16,384 pixels. Divide 650,000 by 16,384 and round down. At most 39 whole cabinets fit within this pixel budget.</p>
+<noscript><p class="callout">{{ 'Enable JavaScript to edit the grid, or use the worked examples below.' if en else '启用 JavaScript 可试算自己的屏幕，也可以直接按下列公式核对。' }}</p></noscript>
+<h2>{{ 'How to calculate LED screen resolution' if en else 'LED 显示屏分辨率怎么算？' }}</h2>
+{% if en %}
+<p><strong>Width in pixels = columns × pixels across one cabinet.</strong> Height in pixels = rows × pixels down one cabinet. For the 10 × 6 example, 10 × 128 gives 1,280 pixels and 6 × 128 gives 768. That is 983,040 pixels on a 5∶3 canvas. Give that canvas size to the content designer.</p>
+<p>Dividing 500 mm by 128 gives 3.90625 mm. A rounded P3.91 label is useful for identifying the product, but the cabinet drawing gives the pixel count. For a 5.2 × 3.1 m opening, ten by six cabinets fit inside at 5 × 3 m. Covering the full target would take eleven by seven at 5.5 × 3.5 m, which extends beyond that opening.</p>
+{% else %}
+<p><strong>整屏横向像素 = 箱体列数 × 单箱横向像素。整屏纵向像素 = 箱体行数 × 单箱纵向像素。</strong>上例横向 10 × 128 = 1,280，纵向 6 × 128 = 768，合计 983,040 像素。给内容制作方的画布尺寸是 1,280 × 768，宽高比 5∶3。</p>
+<p>500 毫米除以 128 得 3.90625 毫米。P3.91 是取整后的标称间距，原生分辨率应按图纸上的实际点阵算。假设洞口宽 5.2 米、高 3.1 米，不超出洞口可排 10 列 6 行，实际 5 米 × 3 米。若要求至少覆盖目标，就得排 11 列 7 行，实际 5.5 米 × 3.5 米，已经超出洞口。</p>
+{% endif %}
+<h2>{{ 'Will whole cabinets match 4K UHD?' if en else '箱体能不能刚好拼成 4K？' }}</h2>
+<p>{% if en %}With 250 × 250 pixels per cabinet, 3,840 ÷ 250 = 15.36 columns and 2,160 ÷ 250 = 8.64 rows. Round up to <strong>16 × 9 cabinets</strong> to cover the image. The 4,000 × 2,250 canvas has 160 extra pixels across and 90 extra pixels down. Agree on cropping, margins or scaling before delivery.{% else %}单箱为 250 × 250 像素时，3,840 ÷ 250 = 15.36 列，2,160 ÷ 250 = 8.64 行。至少要 <strong>16 列 9 行</strong>才能容纳整幅画面。排出来是 4,000 × 2,250，宽多了 160 像素，高多了 90 像素。需事先约定留边、裁切或缩放方式。{% endif %}</p>
+<h2>{{ 'Why two ports by count can mean three in the field' if en else '按箱数只要 2 口，为什么整行走线要 3 口？' }}</h2>
+<p>{% if en %}The <a href="https://oss.novastar.tech/uploads/2025/06/VX400-All-in-One-Controller-User-Manual-V1.3.0.pdf#page=16">NovaStar VX400 manual v1.3.0, Quick Configuration</a> gives port 1 a limit of 650,000 pixels. It also specifies matching cabinets, a connection order and counts in multiples of a whole row or column. For this example assume the same budget on each active port.{% else %}<a href="https://oss.novastar.tech/uploads/2025/06/VX400-All-in-One-Controller-User-Manual-V1.3.0.pdf#page=16">诺瓦 VX400 手册 V1.3.0 的快速配屏章节</a>写明，网口 1 最多带 650,000 像素，还对箱体一致性、连接顺序和整行整列倍数有要求。下例假设每个主用口预算相同。{% endif %}</p>
+<p>{{ 'One cabinet uses 128 × 128 = 16,384 pixels. Divide 650,000 by 16,384 and round down to 39 whole cabinets per port.' if en else '每箱 128 × 128 = 16,384 像素。650,000 除以 16,384 后向下取整，每口最多 39 个整箱。' }}</p>
 <div class="table-wrap">
 <table>
-  <caption>Same cabinet and port budget, different wall</caption>
-  <thead><tr><th>Cabinet grid</th><th>10 × 6</th><th>11 × 7</th></tr></thead>
+  <caption>{{ 'Same cabinet and port budget, different wall' if en else '单箱点阵与每口预算相同，只改行列数' }}</caption>
+  <thead><tr><th>{{ 'Cabinet grid' if en else '列数 × 行数' }}</th><th>10 × 6</th><th>11 × 7</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Resolution</th><td>1,280 × 768</td><td>1,408 × 896</td></tr>
-    <tr><th scope="row">Whole cabinets</th><td>2 ports</td><td>2 ports</td></tr>
-    <tr><th scope="row">Full rows</th><td>2 ports</td><td>3 ports</td></tr>
-    <tr><th scope="row">Full columns</th><td>2 ports</td><td>3 ports</td></tr>
+    <tr><th scope="row">{{ 'Resolution' if en else '分辨率' }}</th><td>1,280 × 768</td><td>1,408 × 896</td></tr>
+    {% for label, n in [('Whole cabinets' if en else '按整箱',2),('Full rows' if en else '整行',3),('Full columns' if en else '整列',3)] %}
+    <tr><th scope="row">{{ label }}</th><td>2 {{ 'ports' if en else '口' }}</td><td>{{ n }} {{ 'ports' if en else '口' }}</td></tr>
+    {% endfor %}
   </tbody>
 </table>
 </div>
-<p>For 11 × 7, two groups of up to 39 could cover 77 cabinets by count. But only three full rows of 11 fit per port. The seventh row needs a third port. Running columns instead fits five per port and leaves the eleventh column for a third port too.</p>
-<h2>Use these numbers as a first check</h2>
-<ul>
-  <li>Multiply the grid counts by the cabinet’s actual pixel dimensions. Rounded pitch labels can give the wrong native canvas.</li>
-  <li>Each grouping is a separate lower bound for active outputs under one uniform budget. If a row cannot fit, try columns or request a different map.</li>
-  <li>Do not count reserved backup ports as active outputs. Check controller totals, receiver limits, input timing, cable order and failover separately. This tool does not approve a wiring plan.</li>
-</ul>
-<a class="text-link" href="{{ links.vx }}" target="_blank" rel="noopener noreferrer">Compare the three VX controllers (new tab) <span aria-hidden="true">↗</span></a>
+<p>{% if en %}Two sets of 39 can cover 77 cabinets by count. But only three rows of 11 or five columns of 7 fit per port. Either way the last row or column needs a third port.{% else %}11 × 7 共 77 箱，按每口 39 箱，两口的数量够。若按整行，每口只能带 3 行，两口还剩第 7 行。按整列，每口最多 5 列，两口还剩第 11 列。两种走法都至少要 3 口。{% endif %}</p>
+<p>{{ 'These are separate lower bounds for active outputs. Check the controller total, receiving cards, input timing, cable order and backup ports before approving a plan.' if en else '三种口数分别表示不同排布下的主用口下限。确定方案前，另核整机带载、接收卡、输入时序、接线顺序和备份口。' }}</p>
+{% set mx = "https://oss.novastar.tech/uploads/2025/09/MX40-Pro-LED-Display-Controller-Specifications-V1.5.0.pdf" %}
+<h2 id="mx40">{{ 'NovaStar MX40 Pro: can 20 Ethernet ports cover 180 cabinets with backups?' if en else '诺瓦 MX40 Pro 带 180 箱，20 个网口够做逐口备份吗？' }}</h2>
+{% if en %}
+<p><strong>With 11 active ports and one dedicated spare per port, you need at least 22.</strong> An <a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1oe92pf/">operator with a 9 × 5 m wall</a> reported using 11 primary ports for 180 panels. That left nine for backup. The following assumptions illustrate the shortfall. They are not a record of the installed equipment.</p>
+<p>Assume 18 × 10 cabinets, each 500 mm square and 192 × 192 pixels, with A10s Pro receivers at 8-bit, 60 Hz. The <a href="{{ mx }}#page=10">MX40 Pro V1.5.0 specification, PDF pp. 10–11</a> lists 20 physical Ethernet outputs and a 9 million pixel device limit. At a load width of at least 128 pixels, the <a href="{{ mx }}#page=16">8-bit port table</a> gives 659,722 pixels per port.</p>
+<p>One cabinet uses 36,864 pixels. Seventeen fit on a port. Eighteen need 663,552 pixels, so an entire row cannot fit. The 6,635,520-pixel total clears the device limit, yet ten active ports only fit 170 whole cabinets. A strict full-column layout would need 18 active ports. Count optical modes separately and request a failover map. Backing up cables on one controller still leaves that controller as a single point of failure.</p>
+{% else %}
+<p><strong>若主用 11 口，每口都要一个独立备份口，至少需要 22 口。</strong><a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1oe92pf/">一位工程师的现场求助</a>提到，9 米 × 5 米的屏共 180 块，主用占了 11 口，只剩 9 口可备。下面另设一组条件演算，实际设备和走线仍须现场核对。</p>
+<p>假设 18 列 10 行，每箱 500 毫米见方、192 × 192 像素，配 A10s Pro 接收卡，8 bit、60 Hz。<a href="{{ mx }}#page=10">MX40 Pro 规格书 V1.5.0 第 10–11 页</a>列出 20 个物理网口和 900 万像素整机上限。单口带载宽度至少 128 像素时，<a href="{{ mx }}#page=16">第 16 页的 8 bit 栏</a>给出单口上限 659,722 像素。</p>
+<p>每箱 36,864 像素，单口装得下 17 箱。18 箱需要 663,552 像素，整行放不下。总计 6,635,520 像素没有超出整机上限，但 10 个主用口最多带 170 箱。若要求每列完整，主用就得 18 口。光口模式要另算，请供应商出具主备走线图。同一台控制器上的链路备份无法覆盖整机故障。</p>
+{% endif %}
+<p><a class="text-link" href="{{ links.calculator if en else links.calculator_cn }}?example=mx40#wall-title" target="_blank" rel="noopener noreferrer">{{ 'Load the 180-cabinet example (new tab)' if en else '代入 180 箱算例（新窗口）' }} <span aria-hidden="true">↗</span></a></p>
+<p><a class="text-link" href="{{ links.vx }}" target="_blank" rel="noopener noreferrer">{{ 'Compare the three VX controllers (new tab)' if en else '查看三款 VX 控制器对照（英文，新窗口）' }} <span aria-hidden="true">↗</span></a></p>
+<p><a href="{{ links.quotes if en else links.quotes_cn }}#template" target="_blank" rel="noopener noreferrer">{{ 'Download the itemised LED wall quote template (new tab)' if en else '按实际面积填写报价明细表（新窗口）' }}</a></p>
 {% endblock %}

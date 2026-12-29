@@ -7,12 +7,24 @@
   });
   const money = value => Math.round(value * 100);
 
-  function quotes({baseA, extraA, baseB, extraB}) {
+  function quotes({baseA, extraA, baseB, extraB, area, currency}) {
     const a = money(baseA) + money(extraA);
     const b = money(baseB) + money(extraB);
-    const difference = a === b ? "Equal totals" :
-      "Offer " + (a < b ? "A" : "B") + " costs " + cash(Math.abs(a-b)) + " less";
-    return [difference, "A total " + cash(a), "B total " + cash(b)];
+    const price = cents => cash(cents, currency === "CNY" ? "¥" : "$");
+    const lower = a < b ? "A" : "B", gap = price(Math.abs(a-b));
+    const difference = a === b ? say("Equal totals", "两家合计相同") :
+      say("Offer " + lower + " costs " + gap + " less", lower + " 便宜 " + gap);
+    const lines = [difference, say("A total ", "A 合计 ") + price(a), say("B total ", "B 合计 ") + price(b)];
+    if (area) {
+      // area is supplied in m², with up to three decimals. Round each rate independently.
+      const milliArea = Math.round(area*1000);
+      const rate = (amount, unit) => (amount*1000*unit/milliArea/100).toLocaleString("en-US",
+        {minimumFractionDigits:2, maximumFractionDigits:2});
+      for (const [unit, factor] of [["m²", 1], ["ft²", 0.3048 ** 2]]) {
+        lines.push(currency + "/" + unit + " · A " + rate(a,factor) + " · B " + rate(b,factor));
+      }
+    }
+    return lines;
   }
 
   function maintenance({initial, restock, recovery, service}) {
@@ -90,37 +102,73 @@
     set("#tiles", {width:w, height:h});
     const gap = Math.min(2, w/5, h/5);
     set(".tile", {width:w-gap, height:h-gap, x:gap/2, y:gap/2, rx:gap/2});
-    svg.setAttribute("aria-label", cols + " columns and " + rows + " rows of cabinets");
+    svg.setAttribute("aria-label", say(cols + " columns and " + rows + " rows of cabinets",
+      "箱体排布 " + cols + " 列 " + rows + " 行"));
   }
 
-  function wall({cols, rows, px, py, width, height, budget}, svg) {
+  function gridForSize(values) {
+    if (values.layout === "grid") return "";
+    // Work in hundredths of a millimetre so exact boundaries stay exact.
+    const round = values.layout === "fit" ? Math.floor : Math.ceil;
+    const count = (metres, mm) => round(Math.round(metres*100000) / Math.round(mm*100));
+    values.cols = count(values.targetW, values.width);
+    values.rows = count(values.targetH, values.height);
+    if (!values.cols || !values.rows) return say(
+      "One cabinet will not fit inside this space. Check its width and height.",
+      "目标范围放不下一个完整箱体，请核对宽高。");
+    if (values.cols > 500 || values.rows > 500) return say(
+      "This grid exceeds the calculator limit of 500 columns or rows.",
+      "排布超过试算范围，行数和列数各自最多 500。");
+    return "";
+  }
+
+  function wall({cols, rows, px, py, width, height, budget, layout, targetW, targetH}, svg) {
     const cabinets = cols * rows, perCabinet = px * py;
     const perPort = Math.floor(budget / perCabinet);
     drawGrid(svg, cols, rows, width, height);
     const metresWide = cols * width / 1000, metresHigh = rows * height / 1000;
+    const gcd = (a,b) => b ? gcd(b,a%b) : a;
+    const common = gcd(cols*px, rows*py);
     const lines = [
       fmt(cols*px) + " × " + fmt(rows*py) + " px",
+      say("Canvas ratio ", "画布宽高比 ") + (cols*px/common) + "∶" + (rows*py/common),
       fmt(metresWide) + " × " + fmt(metresHigh) + " m · " + fmt(metresWide * metresHigh) + " m²",
-      fmt(cabinets) + " cabinets · " + fmt(cabinets*perCabinet) + " pixels"
+      cols + " × " + rows + " = " + fmt(cabinets) + say(" cabinets · ", " 箱 · ") +
+        fmt(cabinets*perCabinet) + say(" pixels", " 像素")
     ];
-    if (perPort === 0) return lines.concat("One cabinet exceeds this port budget.");
+    if (layout !== "grid") {
+      const gap = (target, actual) => Math.abs(Math.round(100000*(target-actual)))/100;
+      const dx = gap(targetW,metresWide), dy = gap(targetH,metresHigh);
+      const label = layout === "fit" ? say("Unused", "剩余") : say("Over target", "超出");
+      lines.push(dx || dy ? label + say(" width ", " 宽 ") + fmt(dx) + " mm" +
+        say(" · height ", " · 高 ") + fmt(dy) + " mm" : say("Exact size match", "尺寸恰好吻合"));
+    }
+    if (!cn) lines.push([metresWide,metresHigh].map(m => (m / 0.3048).toFixed(2)).join(" × ") + " ft");
+    if (perPort === 0) return lines.concat(say("One cabinet exceeds this port budget.", "单个箱体已超过网口预算。"));
     function ports(total, groupSize) {
       const groups = Math.floor(perPort / groupSize);
-      return groups ? fmt(Math.ceil(total / groups)) : "Cannot fit";
+      return groups ? fmt(Math.ceil(total / groups)) : say("Cannot fit", "单口放不下");
     }
+    const minimum = Math.ceil(cabinets / perPort);
     return lines.concat([
-      "Max. whole cabinets per port · " + fmt(perPort),
-      "Min. ports by cabinet count · " + fmt(Math.ceil(cabinets / perPort)),
-      "Min. ports for full rows · " + ports(rows,cols),
-      "Min. ports for full columns · " + ports(cols,rows)
+      say("Max. whole cabinets per port · ", "每口最多整箱数 · ") + fmt(perPort),
+      say("Min. ports by cabinet count · ", "按整箱最少网口 · ") + fmt(minimum),
+      say("By count with 1∶1 backup · ≥ ", "按整箱加一对一备份 · 至少 ") + fmt(2*minimum) + say(" ports", " 口"),
+      say("Min. ports for full rows · ", "整行走线最少网口 · ") + ports(rows,cols),
+      say("Min. ports for full columns · ", "整列走线最少网口 · ") + ports(cols,rows)
     ]);
   }
 
   function uhdCheck({cols, rows, px, py}) {
     const wide = cols * px, high = rows * py;
-    if (wide === 3840 && high === 2160) return "This grid matches UHD exactly at native resolution.";
+    if (wide === 3840 && high === 2160) return say("This grid matches UHD exactly at native resolution.",
+      "当前点阵刚好为 3,840 × 2,160，可按原生分辨率匹配 UHD。");
     const x = Math.ceil(3840 / px), y = Math.ceil(2160 / py);
     const match = x * px === 3840 && y * py === 2160;
+    if (cn) return "当前为 " + fmt(wide) + " × " + fmt(high) + " 像素。" + (match ?
+      "用这种箱体排 " + x + " 列 " + y + " 行就能恰好匹配 UHD。" :
+      "整箱拼接无法恰好匹配 UHD。至少排 " + x + " 列 " + y + " 行才能容纳画面，得到 " +
+      fmt(x*px) + " × " + fmt(y*py) + " 像素。");
     const actual = "Your grid is " + fmt(wide) + " × " + fmt(high) + " px. ";
     return actual + (match ?
       "For an exact native match, use " + x + " columns and " + y + " rows of these cabinets." :
@@ -131,7 +179,7 @@
   const tools = {quotes, maintenance, h2, wall};
   for (const panel of document.querySelectorAll("[data-calc]")) {
     const key = panel.dataset.calc;
-    const inputs = [...panel.querySelectorAll("input")];
+    const allInputs = [...panel.querySelectorAll("input")];
     const selects = [...panel.querySelectorAll("select")];
     const output = panel.querySelector("output");
     const drawing = panel.querySelector("svg");
@@ -141,6 +189,9 @@
     const notes = [...panel.querySelectorAll(".quote-notes textarea")];
     const uhd = panel.querySelector(".uhd-fit p");
     const ceilings = key === "h2" && document.querySelector("[data-ceilings]");
+    const layout = panel.querySelector('[name="layout"]');
+    const budgetNote = panel.querySelector("[data-budget-note]");
+    const currency = panel.querySelector('[name="currency"]');
     const labelOf = input => input.labels[0].textContent.trim();
     function show(lines) {
       output.replaceChildren(...lines.map((line, i) => {
@@ -150,13 +201,31 @@
       }));
     }
     function update() {
+      if (layout) {
+        for (const field of allInputs) {
+          const bySize = layout.value !== "grid";
+          const inactive = (bySize ? ["cols","rows"] : ["targetW","targetH"]).includes(field.name);
+          field.disabled = inactive;
+          field.labels[0].hidden = inactive;
+        }
+      }
+      const inputs = allInputs.filter(el => !el.disabled);
+      if (budgetNote) {
+        const budget = panel.querySelector('[name="budget"]').valueAsNumber;
+        budgetNote.textContent = budget === 659722 ?
+          say("659,722 px · MX40 Pro V1.5.0 example, A10s Pro, 8-bit at 60 Hz, port width ≥ 128 px.",
+            "659,722 像素 · MX40 Pro V1.5.0 算例，A10s Pro、8 bit、60 Hz，单口带载宽度至少 128 像素。") :
+          budget === 650000 ? say("650,000 px · VX400 Quick Configuration example, port 1.",
+            "650,000 像素 · VX400 快速配屏算例中的网口 1。") : "";
+        budgetNote.hidden = !budgetNote.textContent;
+      }
       if (key === "h2") {
         const receiver = panel.querySelector('[name="receiver"]');
         receiver.disabled = panel.querySelector('[name="bits"]').value === "8";
         receiver.closest("label").hidden = receiver.disabled;
-        for (const select of selects) {
-          select.labels[0].dataset.printValue = select.selectedOptions[0].textContent;
-        }
+      }
+      for (const select of selects) {
+        select.labels[0].dataset.printValue = select.selectedOptions[0].textContent;
       }
       if (notes.length) {
         const printed = notes.filter(n => n.value.trim()).map(n => {
@@ -168,7 +237,8 @@
       }
       if (sample && !sample.hidden) {
         const amounts = [...sample.querySelectorAll("data")];
-        show(quotes(Object.fromEntries(amounts.map(el => [el.dataset.field, Number(el.value)]))));
+        const sampleAmounts = Object.fromEntries(amounts.map(el => [el.dataset.field, Number(el.value)]));
+        show(quotes({...sampleAmounts, area:15, currency:"USD"}));
         print.disabled = false;
         return;
       }
@@ -176,40 +246,54 @@
       // can also have an empty value, so check badInput before treating it as blank.
       const missing = key === "quotes" ?
         inputs.filter(el => el.validity.valueMissing && !el.validity.badInput) : [];
-      const invalid = inputs.filter(el => !missing.includes(el) &&
+      const blank = el => !el.required && !el.value && !el.validity.badInput;
+      const invalid = inputs.filter(el => !missing.includes(el) && !blank(el) &&
         (!el.validity.valid || !Number.isFinite(el.valueAsNumber)));
       for (const input of inputs) {
         input.setAttribute("aria-invalid", String(invalid.includes(input)));
         if (panel.hasAttribute("data-summary")) {
           const number = input.valueAsNumber;
-          input.labels[0].dataset.printValue = invalid.includes(input) ? "Invalid" :
-            missing.includes(input) ? "Pending" : key === "quotes" ? cash(money(number)) : fmt(number);
+          input.labels[0].dataset.printValue = invalid.includes(input) ? say("Invalid", "输入有误") :
+            missing.includes(input) ? say("Pending", "待填") : blank(input) ? "—" :
+            key === "quotes" && input.name !== "area" ? cash(money(number), currency.value === "CNY" ? "¥" : "$") : fmt(number);
         }
       }
       print.disabled = Boolean(invalid.length || missing.length);
       if (drawing) drawing.toggleAttribute("hidden", Boolean(invalid.length));
       if (ceilings) ceilings.hidden = Boolean(invalid.length);
       if (invalid.length) {
-        if (uhd) uhd.textContent = "Check the highlighted values before comparing the grid.";
+        if (uhd) uhd.textContent = say("Check the highlighted values before comparing the grid.", "请先检查标出的输入项。");
         const field = invalid[0];
         const label = labelOf(field);
         const range = field.min + "–" + fmt(+field.max);
-        output.textContent = key === "h2" && cn ? label + "请填写 " + range + " 之间的整数。" :
-          key === "maintenance" ?
-          label + "请填写 " + range + " 范围内的数字，最多两位小数。" :
-          key === "quotes" ? "For " + label + ", enter " + range + " USD with up to two decimal places." :
-          label + " requires " + (field.step === "1" ? "a whole number" : "a number with up to two decimals") +
-          " in the range " + range + ".";
+        const integer = field.step === "1", precision = field.step === "0.001" ? 3 : 2;
+        const unit = currency && field.name !== "area" ? " " + currency.value : "";
+        output.textContent = cn ? label + "请填写 " + range + unit +
+          (integer ? " 范围内的整数。" : " 范围内的数字，最多" + (precision === 3 ? "三" : "两") + "位小数。") :
+          label + " requires " + (integer ? "a whole number" : "a number with up to " + precision + " decimals") +
+          " in the range " + range + unit + ".";
         return;
       }
       if (missing.length) {
-        output.textContent = missing.length === inputs.length ? "Enter all four amounts to compare." :
-          "Comparison incomplete. Enter " + new Intl.ListFormat("en").format(missing.map(labelOf)) + ".";
+        output.textContent = missing.length === inputs.filter(el => el.required).length ?
+          say("Enter all four amounts to compare.", "填齐四项金额后即可比较。") :
+          say("Comparison incomplete. Enter " + new Intl.ListFormat("en").format(missing.map(labelOf)) + ".",
+            "还需填写" + missing.map(labelOf).join("、") + "。");
         return;
       }
       const values = Object.fromEntries(inputs.map(el => [el.name, el.valueAsNumber]));
       for (const select of selects) {
-        values[select.name] = select.name === "receiver" ? select.value : Number(select.value);
+        values[select.name] = ["bits","cards"].includes(select.name) ? Number(select.value) : select.value;
+      }
+      if (layout) {
+        const error = gridForSize(values);
+        if (error) {
+          drawing.setAttribute("hidden", "");
+          print.disabled = true;
+          output.textContent = error;
+          uhd.textContent = say("Check the wall size first.", "请先核对屏幕尺寸。");
+          return;
+        }
       }
       if (ceilings) {
         const wall = values.width * values.height;
@@ -223,14 +307,15 @@
       if (uhd) uhd.textContent = uhdCheck(values);
       show(tools[key](values, drawing));
     }
-    const p2 = key === "wall" && new URLSearchParams(location.search).get("example") === "p2";
-    const initial = p2 ? {px:250, py:250} : {};
+    const example = key === "wall" && new URLSearchParams(location.search).get("example");
+    const initial = example === "p2" ? {px:250, py:250} : example === "mx40" ?
+      {cols:18, rows:10, px:192, py:192, budget:659722} : {};
     function preset(values) {
       for (const field of notes) field.value = "";
       for (const select of selects) {
         select.selectedIndex = Math.max(0, [...select.options].findIndex(opt => opt.defaultSelected));
       }
-      for (const input of inputs) input.value = values[input.name] ?? input.defaultValue;
+      for (const input of allInputs) input.value = values[input.name] ?? input.defaultValue;
       update();
     }
     panel.addEventListener("input", update);
@@ -251,11 +336,13 @@
       }
     }
     if (key === "wall") {
-      reset.textContent = p2 ? "Reset to 10 × 6 P2 example" : "Reset to 10 × 6 example";
+      reset.textContent = example === "mx40" ? say("Reset to 180 cabinets","恢复 180 箱算例") :
+        example === "p2" ? say("Reset to 10 × 6 P2 example","恢复 10 × 6 P2 算例") :
+        say("Reset to 10 × 6 example","恢复 10 × 6 算例");
       panel.querySelector("[data-example]").addEventListener("click", () => preset({cols:11, rows:7}));
     }
     if (panel.hasAttribute("data-summary")) window.addEventListener("beforeprint", update);
-    if (p2) preset(initial);
+    if (example === "p2" || example === "mx40") preset(initial);
     else update();
     panel.hidden = false;
   }

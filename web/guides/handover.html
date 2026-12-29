@@ -2,6 +2,7 @@
 {% from "guides/shared.html" import ask %}
 {% block lead %}{% if en %}A spare card and a cabinet file are only part of a recovery plan. Before a change, identify the screen map, calibration records and the person who can verify the result.{% else %}手里有备用卡和箱体参数，换完就能恢复吗？先找到整屏映射和校正资料，再约定由谁确认画面、亮度与位置。{% endif %}{% endblock %}
 {% block body %}
+<p>{% if en %}If NovaLCT shows <a href="{{ links.novalct }}#no-screen">No Screen or No Hardware</a>, check the connection and read the existing map before trying a replacement file.{% else %}如果 NovaLCT 提示<a href="{{ links.novalct_cn }}#no-screen">未检测到硬件或无显示屏</a>，先核对控制连接和已有连屏图，再决定是否需要换文件。{% endif %}</p>
 <h2>{{ "What does the backup cover?" if en else "先弄清每份备份能恢复什么" }}</h2>
 <p>{% if en %}A <a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1rrzmzc/">technician reported a brighter cabinet after a receiver swap</a>. It is a useful question, not a diagnosis. Separate three records before asking someone to change the setup.{% else %}<a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1rrzmzc/">一位同行描述换卡后箱体偏亮</a>。单凭现象不能认定是哪个参数错了。请先把三类资料分开。{% endif %}</p>
 <dl class="roles">

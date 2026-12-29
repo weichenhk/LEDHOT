@@ -383,5 +383,332 @@
       "租赁显示"
     ],
     "changes": []
+  },
+  {
+    "id": "pixelhue",
+    "companies": [
+      "novastar"
+    ],
+    "entity": "PIXELHUE",
+    "type": "品牌与披露主体",
+    "scope": "诺瓦星云年报列明 PIXELHUE PTE. LTD. 于 2025 年 4 月纳入合并范围。经销商将 PIXELHUE 介绍为诺瓦旗下的视频处理品牌，产品站列有 P20 系列。",
+    "boundary": "合并范围的日期只能说明主体变化。各地区的销售方、保修方和品牌出现时间需分别核对。",
+    "lines": {
+      "novastar": [
+        "video"
+      ]
+    },
+    "keywords": [
+      "PIXELHUE",
+      "P20-DS"
+    ],
+    "evidence": [
+      {
+        "report": "novaA",
+        "page": 191
+      },
+      {
+        "label": "经销商 AC-ET · 品牌介绍",
+        "url": "https://www.ac-et.com/blog/ac-et-video-division-expands-product-portfolio/"
+      },
+      {
+        "label": "PIXELHUE · P 系列",
+        "url": "https://pixelhue.com/index.php/Content/products_detail/catid/64/id/20.html"
+      }
+    ],
+    "changes": []
+  },
+  {
+    "id": "cvte-brands",
+    "companies": [
+      "cvte"
+    ],
+    "entity": "MAXHUB 与 QSTECH 青松光电",
+    "type": "集团与品牌",
+    "scope": "视源旗下 MAXHUB 提供会议显示产品。视源 2025 年报将西安青松列为控股子公司，可另查青松的场馆屏与 PCON 控制器。",
+    "boundary": "共用集团入口不能证明两套产品的固件、服务商和备件通用。",
+    "lines": {
+      "cvte": [
+        "display",
+        "card",
+        "video"
+      ]
+    },
+    "keywords": [
+      "MAXHUB",
+      "青松",
+      "QSTECH",
+      "视源",
+      "PCON"
+    ],
+    "evidence": [
+      {
+        "report": "cvteA",
+        "page": 5
+      },
+      {
+        "label": "视源股份 · 旗下品牌",
+        "url": "https://www.cvte.com/news/detail/54c7be80-85a5-11f0-a369-87692e0f0af8"
+      },
+      {
+        "label": "青松光电 · PCON 600",
+        "url": "https://qs-tech.cn/PCON600.html"
+      },
+      {
+        "label": "MAXHUB · LED 一体机",
+        "url": "https://mindlinker.maxhub.com/productinfo100.html"
+      }
+    ],
+    "changes": []
+  },
+  {
+    "id": "amip",
+    "companies": [
+      "sanan"
+    ],
+    "entity": "湖北艾迈谱光电科技有限公司",
+    "type": "子公司",
+    "scope": "三安光电在 2025 年报中列出湖北艾迈谱。ISLE 展商资料说明艾迈谱同时涉及 Micro-MiP 器件和显示面板。",
+    "boundary": "一份资料确认主体关系，另一份介绍产品。不能用集团芯片收入代替面板收入。",
+    "lines": {
+      "sanan": [
+        "package"
+      ]
+    },
+    "keywords": [
+      "艾迈谱",
+      "AMiP",
+      "Micro-MiP"
+    ],
+    "evidence": [
+      {
+        "report": "sananA",
+        "page": 187
+      },
+      {
+        "label": "ISLE · 艾迈谱",
+        "url": "https://m.isle.org.cn/exhibitor/directory-detail?id=7671"
+      }
+    ],
+    "changes": []
+  },
+  {
+    "id": "shanghai-boe",
+    "companies": [
+      "boe",
+      "shanghai"
+    ],
+    "entity": "上影东方、上海电影与京东方晶芯",
+    "type": "合资公司",
+    "scope": "上海电影披露与京东方晶芯合资设立上影东方。电影屏报道分别标出发布方和参与提供显示技术的公司。",
+    "boundary": "上影东方作为合资主体单列。不能因京东方提供技术就把整屏项目收入全部归给京东方。",
+    "lines": {
+      "boe": [
+        "display"
+      ],
+      "shanghai": [
+        "display"
+      ]
+    },
+    "keywords": [
+      "上影东方",
+      "上海电影",
+      "京东方晶芯",
+      "电影屏"
+    ],
+    "evidence": [
+      {
+        "label": "上海电影 2025 年报 · 第 20 页",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225153256.PDF#page=20"
+      },
+      {
+        "label": "LEDinside · 电影屏报道",
+        "url": "https://www.ledinside.cn/news/20261225-63382.html"
+      }
+    ],
+    "changes": []
+  },
+  {
+    "id": "boe-hc",
+    "companies": [
+      "boe",
+      "hcsemitek"
+    ],
+    "entity": "京东方与华灿光电",
+    "type": "控股股东与上市公司",
+    "scope": "华灿光电 2025 年报将京东方科技集团股份有限公司列为控股股东。两家公司分别披露财报，图谱保留各自入口。",
+    "boundary": "集团合并收入与子公司营业收入存在重叠，不能直接相加。",
+    "lines": {
+      "boe": [
+        "display"
+      ],
+      "hcsemitek": [
+        "parts"
+      ]
+    },
+    "evidence": [
+      {
+        "report": "hcsemitekA",
+        "page": 34
+      },
+      {
+        "label": "华灿光电 · 发展历程",
+        "url": "https://www.hcsemitek.com/About.html"
+      }
+    ],
+    "keywords": [
+      "京东方华灿",
+      "华灿光电",
+      "BOE",
+      "HC SemiTek"
+    ],
+    "changes": []
+  },
+  {
+    "id": "ksz",
+    "companies": [
+      "ledman"
+    ],
+    "entity": "康硕展与雷曼光电",
+    "type": "控股子公司",
+    "scope": "雷曼在年报中说明康硕展的创意显示业务。美国 InfoComm 展会资料还列出了 KC 系列球幕。",
+    "boundary": "各展位的样品与项目需要逐项核实，不能把整家公司的显示屏收入视为球幕收入。",
+    "lines": {
+      "ledman": [
+        "display"
+      ]
+    },
+    "evidence": [
+      {
+        "report": "ledmanA",
+        "page": 19
+      },
+      {
+        "label": "康硕展 · InfoComm 2026",
+        "url": "https://www.kszled.cn/company-news/infocomm-usa-2026kangshuozhanjileimanguangdian.html"
+      }
+    ],
+    "keywords": [
+      "康硕展",
+      "雷曼",
+      "球幕",
+      "KSZ"
+    ],
+    "changes": []
+  },
+  {
+    "id": "optical-demo",
+    "companies": [
+      "ennostar",
+      "tyntek",
+      "auo"
+    ],
+    "entity": "富采、鼎元和友达的光通信演示",
+    "type": "共同展示",
+    "scope": "富采发布的展示资料区分了三方分工。富采提供 Micro LED 光源，鼎元提供微型光探测器，友达参与共封装光学模块集成。",
+    "boundary": "公开演示只能说明参与者与演示方案，不能外推为排他采购或规模出货。",
+    "lines": {
+      "ennostar": [
+        "optical"
+      ],
+      "tyntek": [
+        "optical"
+      ],
+      "auo": [
+        "optical"
+      ]
+    },
+    "evidence": [
+      {
+        "label": "富采 · 光通信方案",
+        "url": "https://www.ennostar.com/en/news/news/69ccc6d4ae09d"
+      },
+      {
+        "label": "友达 · SEMICON Taiwan",
+        "url": "https://solar.auo.com/en-global/New_Archive/detail/News_Archive_Product_20260831"
+      }
+    ],
+    "keywords": [
+      "CPO",
+      "光互连",
+      "AUO",
+      "Micro PD",
+      "Tyntek"
+    ],
+    "changes": []
+  },
+  {
+    "id": "lightbundle",
+    "companies": [
+      "ennostar",
+      "avicena"
+    ],
+    "entity": "富采与 Avicena",
+    "type": "制造合作",
+    "scope": "双方披露围绕 LightBundle 的 Micro LED 器件制造与工艺开发合作。",
+    "boundary": "协议涉及制造合作，不能据此确定产量、交付时点或收入。",
+    "lines": {
+      "ennostar": [
+        "optical"
+      ],
+      "avicena": [
+        "optical"
+      ]
+    },
+    "evidence": [
+      {
+        "label": "LEDinside · 合作报道",
+        "url": "https://m.ledinside.cn/news/20261203-63186.html"
+      },
+      {
+        "label": "Avicena · 架构介绍",
+        "url": "https://avicena.tech/technology/"
+      }
+    ],
+    "keywords": [
+      "光互连",
+      "LightBundle",
+      "富采",
+      "Avicena"
+    ],
+    "changes": []
+  },
+  {
+    "id": "car-light",
+    "companies": [
+      "infineon",
+      "nichia",
+      "koito"
+    ],
+    "entity": "µPLS 像素光源与小糸车灯",
+    "type": "联合开发与配套",
+    "scope": "英飞凌与日亚化学共同开发像素光源，小糸将它用于雷克萨斯 ES 的自适应前照灯。",
+    "boundary": "公告能确认该项目的配套关系。车灯厂、元器件厂和整车厂不能作为同一供应商统计。",
+    "lines": {
+      "infineon": [
+        "automotive"
+      ],
+      "nichia": [
+        "automotive"
+      ],
+      "koito": [
+        "automotive"
+      ]
+    },
+    "keywords": [
+      "µPLS",
+      "小糸",
+      "英飞凌",
+      "日亚",
+      "车灯",
+      "ADB"
+    ],
+    "evidence": [
+      {
+        "label": "日亚与英飞凌 · 2026 年 12 月 22 日",
+        "url": "https://www.nichia.co.jp/en/newsroom/2026/2026_122201.html"
+      }
+    ],
+    "changes": []
   }
 ]

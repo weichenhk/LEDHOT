@@ -26,15 +26,28 @@ class Page:
 
 
 PAGES = {
-    "home": Page("en/", "LED wall buying guides, calculators and industry news",
-                 "Compare LED wall quotes from China, size a cabinet grid and check NovaStar controllers. "
-                 "Read original buying guides and follow English-language sources.", "Guides", ""),
-    "quotes": Page("en/compare-led-wall-quotes/", "How to compare LED wall quotes from China",
-                   "Compare four outdoor P3.91 quotes, test the $1,301 cost gap and download "
-                   "an English and Chinese checklist for your suppliers.", "Buying guide"),
-    "calculator": Page("en/led-wall-calculator/", "LED wall calculator for cabinets, resolution and ports",
-                       "Calculate native pixels, screen size and cabinet count. Compare the minimum port count "
-                       "with a layout that keeps complete rows or columns together.", "Calculator"),
+    "home": Page("en/", "LED video wall prices, calculator and NovaStar guides",
+                 "Compare four LED wall quotes, calculate native resolution and port counts, "
+                 "and troubleshoot NovaLCT screen configuration. Includes industry news.", "Guides", ""),
+    "novalct": Page("en/novalct-screen-configuration/", "NovaLCT screen configuration: No Hardware or No Screen?",
+                    "Find NovaStar’s official download, check the USB or Ethernet control connection "
+                    "and read an existing screen map before sending any settings.", "Troubleshooting", "2026-12-27"),
+    "novalct_cn": Page("guides/novalct-screen-configuration/", "NovaLCT 未检测到发送卡，还是读不到屏？",
+                       "诺瓦配屏软件官方下载入口。按设备列表、USB 或网口控制连接和显示屏配置，区分 No Hardware 与 No Screen，核对已有连屏图。",
+                       "配屏排查", "2026-12-27", "zh-CN"),
+    "quotes": Page("en/compare-led-wall-quotes/", "LED video wall price: four quotes for a 5 × 3 m wall",
+                   "Compare four reported P3.91 packages from China by cost per square foot and m². "
+                   "Check extras against the $1,301 gap and download a bilingual Excel quote template.",
+                   "Buying guide", "2026-12-27"),
+    "quotes_cn": Page("guides/led-display-quote/", "LED 显示屏报价明细表与 5 米 × 3 米算例",
+                      "下载中英双语 Excel 报价表格模板。用四份户外 P3.91 历史报价核对每平方米成本，填入两份报价和另计费用，比较同一交付范围的总价。",
+                      "采购询价", "2026-12-27", "zh-CN"),
+    "calculator": Page("en/led-wall-calculator/", "LED wall calculator for size, resolution and ports",
+                       "Start with wall dimensions or a cabinet grid. Calculate native resolution, aspect ratio, "
+                       "area and the ports needed for whole cabinets, rows or columns.", "Calculator", "2026-12-27"),
+    "calculator_cn": Page("guides/led-display-calculator/", "LED 显示屏分辨率计算器，可按尺寸或箱体数试算",
+                          "输入屏幕尺寸或箱体行列数，计算实际长宽、面积、分辨率、画面比例与网口数。用 5 米 × 3 米算例核对公式，检查整行走线和 4K 点对点。",
+                          "尺寸试算", "2026-12-27", "zh-CN"),
     "vx": Page("en/novastar-vx400-vx600-vx1000/", "NovaStar VX400 vs VX600 vs VX1000",
                "Compare the Ethernet outputs and pixel limits of three NovaStar controllers. "
                "Check how a change in cabinet resolution affects the decision.", "Controller comparison"),
@@ -63,7 +76,8 @@ PAGES = {
 
 # These are reviewed translations of the same editorial work. Never pair
 # unrelated articles, or pass a Chinese source title off as an English one.
-PAIRS = {"h2": "h2_cn", "versions": "versions_cn", "handover": "handover_cn"}
+PAIRS = {"novalct": "novalct_cn", "calculator": "calculator_cn", "quotes": "quotes_cn",
+         "h2": "h2_cn", "versions": "versions_cn", "handover": "handover_cn"}
 MATE = {**PAIRS, **{zh: en for en, zh in PAIRS.items()}}
 GUIDE_FEEDS = {"en": "en/guides.xml", "zh-CN": "guides/feed.xml"}
 SHARE_IMAGES = {name: f"share/{name}.png" for name in ("home", *MATE)}

@@ -1581,5 +1581,927 @@
       "yoy": -2.41
     },
     "segments": []
+  },
+  {
+    "id": "absenA",
+    "company": "absen",
+    "legal": "深圳市艾比森光电股份有限公司",
+    "code": "300389",
+    "market": "深交所创业板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-03-31",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056396.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 237,
+    "sha256": "4c64aff9c1134dd4fc9a805feb31701fcccc5ce83ffeb7a98998797fca8a1638",
+    "total": 4158185946.1,
+    "yoy": 13.53,
+    "totalPage": 25,
+    "segmentPages": [
+      25
+    ],
+    "businessPages": [],
+    "reading": "分产品表将 LED 显示屏与酒店会务服务分列，显示屏收入占当期营收的 94.71%。",
+    "caveat": "酒店会务服务和储能设备有独立收入行，不能并入显示屏销售额。",
+    "segments": [
+      {
+        "name": "LED 显示屏",
+        "amount": 3938423905.41,
+        "yoy": 11.61,
+        "share": 94.71
+      },
+      {
+        "name": "LED 显示屏酒店会务服务",
+        "amount": 65026881.07,
+        "yoy": 1.48,
+        "share": 1.56
+      },
+      {
+        "name": "储能设备",
+        "amount": 63200455.76,
+        "yoy": 572.96,
+        "share": 1.52
+      },
+      {
+        "name": "其他",
+        "amount": 91534703.86,
+        "yoy": 51.87,
+        "share": 2.2
+      }
+    ]
+  },
+  {
+    "id": "aotoA",
+    "company": "aoto",
+    "legal": "深圳市奥拓电子股份有限公司",
+    "code": "002587",
+    "market": "深交所主板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-27",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225195025.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 255,
+    "sha256": "052236089f2ebcea9d56b6ebda07e03c62eecdcbacacca28ab6133dede65e23f",
+    "total": 755394920.51,
+    "yoy": 4.58,
+    "totalPage": 23,
+    "segmentPages": [
+      23
+    ],
+    "businessPages": [],
+    "reading": "LED 视频显示系统收入增长 28.92%，公司整体收入增长 4.58%。智能景观亮化工程同期下降。",
+    "caveat": "显示系统是一个产品大类，不能从这行单独计算摄影棚屏体或指定系列收入。",
+    "segments": [
+      {
+        "name": "LED 视频显示系统",
+        "amount": 440698682.61,
+        "yoy": 28.92,
+        "share": 58.34
+      },
+      {
+        "name": "网点智能化集成与设备",
+        "amount": 188899432.01,
+        "yoy": -0.21,
+        "share": 25.01
+      },
+      {
+        "name": "智能景观亮化工程",
+        "amount": 40334440.94,
+        "yoy": -67.03,
+        "share": 5.34
+      },
+      {
+        "name": "软件及内容",
+        "amount": 27671201.66,
+        "yoy": -4.61,
+        "share": 3.66
+      },
+      {
+        "name": "服务及其它",
+        "amount": 57791163.29,
+        "yoy": 44.89,
+        "share": 7.65
+      }
+    ]
+  },
+  {
+    "id": "avcitA",
+    "company": "avcit",
+    "legal": "广东魅视科技股份有限公司",
+    "code": "001229",
+    "market": "深交所主板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-27",
+    "url": "https://pdf.dfcfw.com/pdf/H2_AN202604261821590883_1.pdf",
+    "provider": "东方财富公告 PDF 镜像",
+    "pages": 253,
+    "sha256": "3bd0865e2aca4fa4f8458e883ec1e9432d3566d313e8f797988d6767a4ec1043",
+    "total": 229416842.47,
+    "yoy": 16.58,
+    "totalPage": 31,
+    "segmentPages": [
+      31
+    ],
+    "businessPages": [],
+    "reading": "专用视听产品与 AI 系列产品分别列示。专用视听产品占 84.06%，可作为了解公司业务结构的起点。",
+    "caveat": "专用视听产品不能拆出 KVM 单品收入。该行占比原表列 84.06%，按金额计算约为 84.07%。其他行上期为零，同比按原表列示。",
+    "segments": [
+      {
+        "name": "专用视听产品",
+        "amount": 192864316.11,
+        "yoy": 2.22,
+        "share": 84.06
+      },
+      {
+        "name": "AI 系列产品",
+        "amount": 25342247.36,
+        "yoy": 212.59,
+        "share": 11.05
+      },
+      {
+        "name": "其他",
+        "amount": 11210279,
+        "yoy": 100,
+        "share": 4.89
+      }
+    ]
+  },
+  {
+    "id": "boeA",
+    "company": "boe",
+    "legal": "京东方科技集团股份有限公司",
+    "code": "000725",
+    "market": "深交所主板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-01",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225068510.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 227,
+    "sha256": "34ba47131763d6992d0997e714fa2e741e38abbfbcb7b6f537cfe2fdb97b1a80",
+    "total": 204590222888,
+    "yoy": 3.13,
+    "totalPage": 19,
+    "segmentPages": [
+      19
+    ],
+    "businessPages": [
+      19
+    ],
+    "reading": "年报将 MLED 业务与显示器件业务分列。其他及抵销为负数，保留原表符号才能与合并收入对上。",
+    "caveat": "MLED 一行有多种业务，不能当作 LED 电影屏销售额。分析集团时应避免重复加上控股公司的收入。",
+    "segments": [
+      {
+        "name": "显示器件业务",
+        "amount": 166417015418,
+        "yoy": 0.86,
+        "share": 81.34
+      },
+      {
+        "name": "物联网创新业务",
+        "amount": 38949236781,
+        "yoy": 15.14,
+        "share": 19.04
+      },
+      {
+        "name": "传感业务",
+        "amount": 587444558,
+        "yoy": 52,
+        "share": 0.29
+      },
+      {
+        "name": "MLED 业务",
+        "amount": 9316052632,
+        "yoy": 9.81,
+        "share": 4.55
+      },
+      {
+        "name": "智慧医工业务",
+        "amount": 1902021967,
+        "yoy": 3.4,
+        "share": 0.93
+      },
+      {
+        "name": "其他及抵销",
+        "amount": -12581548468,
+        "yoy": 12.73,
+        "share": -6.15
+      }
+    ]
+  },
+  {
+    "id": "cvteA",
+    "company": "cvte",
+    "legal": "广州视源电子科技股份有限公司",
+    "code": "002841",
+    "market": "深交所主板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-03-25",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-03-25/1225029186.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 226,
+    "sha256": "7ad6e879fedc16d77caa85fd468d1e6bcfc0348fb2dd63392eb418f0bbbd75e8",
+    "total": 24353884352.94,
+    "yoy": 8.72,
+    "totalPage": 30,
+    "segmentPages": [
+      30
+    ],
+    "businessPages": [
+      30
+    ],
+    "reading": "采用三项一级产品分类。原表在智能终端及应用下另列商用显示设备及系统，核对品牌时可展开原表。",
+    "caveat": "商用显示设备及系统为子项，不能再与上级相加，也不能直接当作 LED 一体机销售额。",
+    "segments": [
+      {
+        "name": "智能控制部件",
+        "amount": 12208100389.46,
+        "yoy": 18.83,
+        "share": 50.13
+      },
+      {
+        "name": "智能终端及应用",
+        "amount": 11585456540.69,
+        "yoy": -0.36,
+        "share": 47.57
+      },
+      {
+        "name": "其他产品及服务",
+        "amount": 560327422.79,
+        "yoy": 11.91,
+        "share": 2.3
+      }
+    ]
+  },
+  {
+    "id": "dahuaA",
+    "company": "dahua",
+    "legal": "浙江大华技术股份有限公司",
+    "code": "002236",
+    "market": "深交所主板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-18",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225122378.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 265,
+    "sha256": "5542bde681d9562640d00def533b101bd0aefd19b81a63fa973c30f2ed98398c",
+    "total": 32743783343.8,
+    "yoy": 1.75,
+    "totalPage": 84,
+    "segmentPages": [
+      84
+    ],
+    "businessPages": [],
+    "reading": "智慧物联产品及方案包含软件子项。这里只取顶层三项，避免把软件业务再加一次。",
+    "caveat": "报告注明合并范围变动会影响同比，收入表没有单列 LED 小间距屏。",
+    "segments": [
+      {
+        "name": "智慧物联产品及方案",
+        "amount": 26408997437.86,
+        "yoy": 2.46,
+        "share": 80.65
+      },
+      {
+        "name": "创新业务",
+        "amount": 5670492055.81,
+        "yoy": 1.87,
+        "share": 17.32
+      },
+      {
+        "name": "其他",
+        "amount": 664293850.13,
+        "yoy": -20.84,
+        "share": 2.03
+      }
+    ]
+  },
+  {
+    "id": "fumanA",
+    "company": "fuman",
+    "legal": "富满微电子集团股份有限公司",
+    "code": "300671",
+    "market": "深交所创业板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-18",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225121900.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 197,
+    "sha256": "e87e5bfda8bc7fdda4fc814ae5a253473afc6061381df60514db43b93141fa9d",
+    "total": 852416170.39,
+    "yoy": 25.05,
+    "totalPage": 16,
+    "segmentPages": [
+      16
+    ],
+    "businessPages": [],
+    "reading": "公司合列 LED 灯、LED 控制及驱动类芯片，本期该行占总营收 33.64%。",
+    "caveat": "合并项目无法拆出显示驱动 IC 的单独收入。服务费收入本期原表金额留白，保留其他有金额的行。",
+    "segments": [
+      {
+        "name": "LED 灯、LED 控制及驱动类芯片",
+        "amount": 286748631.92,
+        "yoy": 66.64,
+        "share": 33.64
+      },
+      {
+        "name": "电源管理类芯片",
+        "amount": 309559740.14,
+        "yoy": -8.05,
+        "share": 36.32
+      },
+      {
+        "name": "MOSFET 类芯片",
+        "amount": 120365316.13,
+        "yoy": 72.47,
+        "share": 14.12
+      },
+      {
+        "name": "其他类芯片",
+        "amount": 134396499.86,
+        "yoy": 34.29,
+        "share": 15.77
+      },
+      {
+        "name": "租赁收入",
+        "amount": 96513.81,
+        "yoy": -95.9,
+        "share": 0.01
+      },
+      {
+        "name": "设计收入",
+        "amount": 369527.55,
+        "yoy": -26.61,
+        "share": 0.04
+      },
+      {
+        "name": "其他收入",
+        "amount": 879940.98,
+        "yoy": 2557.24,
+        "share": 0.1
+      }
+    ]
+  },
+  {
+    "id": "hcsemitekA",
+    "company": "hcsemitek",
+    "legal": "京东方华灿光电股份有限公司",
+    "code": "300323",
+    "market": "深交所创业板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-03-23",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-03-23/1225023375.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 211,
+    "sha256": "25d1e04b6ba65ff4f9f7912c612dd9c0e7b012bcaf3062d19dc5ee7ea047af14",
+    "total": 5408015472.36,
+    "yoy": 31.07,
+    "totalPage": 16,
+    "segmentPages": [
+      16,
+      17
+    ],
+    "businessPages": [
+      16
+    ],
+    "reading": "产品表分开列出 LED 芯片和 LED 衬底片，芯片行占总营收 41.54%。",
+    "caveat": "这是华灿光电的报告。LED 芯片覆盖多类应用，不能把该行全部归入直显，更不能与京东方集团数据简单相加。",
+    "segments": [
+      {
+        "name": "LED 芯片",
+        "amount": 2246344096.37,
+        "yoy": 11.43,
+        "share": 41.54,
+        "page": 16
+      },
+      {
+        "name": "LED 衬底片",
+        "amount": 317364538.33,
+        "yoy": 21.88,
+        "share": 5.87,
+        "page": 17
+      },
+      {
+        "name": "其他",
+        "amount": 2844306837.66,
+        "yoy": 53.78,
+        "share": 52.59,
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "hikvisionA",
+    "company": "hikvision",
+    "legal": "杭州海康威视数字技术股份有限公司",
+    "code": "002415",
+    "market": "深交所主板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-18",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225123062.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 263,
+    "sha256": "a805779efb81bea8158e119ad7c733c4669b8d492dc03c7613199970bfa4b8b2",
+    "total": 92507796069.94,
+    "yoy": 0.01,
+    "totalPage": 88,
+    "segmentPages": [
+      88
+    ],
+    "businessPages": [],
+    "reading": "产品表把主业产品及服务、建造工程和创新业务分开列示。这里按明细行录入，不重复计入小计。",
+    "caveat": "原表没有单列 LED 显示屏、拼控器或发送板，不能把集团营收用作这三类产品的规模。",
+    "segments": [
+      {
+        "name": "主业·产品及服务",
+        "amount": 65012347191.96,
+        "yoy": -4.34,
+        "share": 70.28
+      },
+      {
+        "name": "主业建造工程",
+        "amount": 2049207766.03,
+        "yoy": 0.05,
+        "share": 2.22
+      },
+      {
+        "name": "机器人业务",
+        "amount": 6451513663.26,
+        "yoy": 8.82,
+        "share": 6.97
+      },
+      {
+        "name": "智能家居业务",
+        "amount": 5683867278.78,
+        "yoy": 9.51,
+        "share": 6.14
+      },
+      {
+        "name": "汽车电子业务",
+        "amount": 5289209200.8,
+        "yoy": 34.95,
+        "share": 5.72
+      },
+      {
+        "name": "热成像业务",
+        "amount": 4442928348.49,
+        "yoy": 6.01,
+        "share": 4.8
+      },
+      {
+        "name": "存储业务",
+        "amount": 2380400859.63,
+        "yoy": 2.85,
+        "share": 2.57
+      },
+      {
+        "name": "其他创新业务",
+        "amount": 1198321760.99,
+        "yoy": 27.47,
+        "share": 1.3
+      }
+    ]
+  },
+  {
+    "id": "hongliA",
+    "company": "hongli",
+    "legal": "鸿利智汇集团股份有限公司",
+    "code": "300219",
+    "market": "深交所创业板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225237119.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 203,
+    "sha256": "46c0d4c5b547828f00ca7ea27b2498d6d34f0fccd2dc6331b920791eaa6425b6",
+    "total": 4352556618.2,
+    "yoy": 3.02,
+    "totalPage": 16,
+    "segmentPages": [
+      16
+    ],
+    "businessPages": [
+      16
+    ],
+    "reading": "年报在业务说明中列举了 Mini LED 直显，在收入表中把 LED 封装产品按大类列示。",
+    "caveat": "同页的技术说明与收入表范围不同，没有据此提取某款面板或一体机的销售额。",
+    "segments": [
+      {
+        "name": "LED 封装产品",
+        "amount": 3121371594.8,
+        "yoy": -3.9,
+        "share": 71.71
+      },
+      {
+        "name": "汽车照明产品",
+        "amount": 1067872356.32,
+        "yoy": 31.97,
+        "share": 24.53
+      },
+      {
+        "name": "其他业务收入",
+        "amount": 163312667.08,
+        "yoy": -2.71,
+        "share": 3.75
+      }
+    ]
+  },
+  {
+    "id": "hosonA",
+    "company": "hoson",
+    "legal": "深圳新益昌科技股份有限公司",
+    "code": "688383",
+    "market": "上交所科创板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-28",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225210169.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 258,
+    "sha256": "7b9644cb0fda13d56fae86793c4566f7ef362f23d7bad5cabe3ceee84fb3295d",
+    "total": 726849869.12,
+    "yoy": -22.17,
+    "totalPage": 8,
+    "segmentPages": [
+      212,
+      213
+    ],
+    "businessPages": [],
+    "reading": "附注将固晶机、其他设备和配件及维修费等分开列示，商品类型跨两页。",
+    "caveat": "固晶机包括不同应用的设备。没有依据把全部固晶机收入算作 Micro LED 产线收入。",
+    "segments": [
+      {
+        "name": "固晶机",
+        "amount": 534721024.12,
+        "page": 212
+      },
+      {
+        "name": "电容器老化测试设备",
+        "amount": 105612540.2,
+        "page": 212
+      },
+      {
+        "name": "锂电池设备",
+        "amount": 5436283.19,
+        "page": 212
+      },
+      {
+        "name": "其他设备",
+        "amount": 47780129.48,
+        "page": 213
+      },
+      {
+        "name": "配件及维修费",
+        "amount": 33299892.13,
+        "page": 213
+      }
+    ]
+  },
+  {
+    "id": "ledmanA",
+    "company": "ledman",
+    "legal": "深圳雷曼光电科技股份有限公司",
+    "code": "300162",
+    "market": "深交所创业板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225238266.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 211,
+    "sha256": "284b98bc8db75dae584a55777c61312970a3003235a97f5ad0b161d96e0744be",
+    "total": 1063660629.74,
+    "yoy": -15.08,
+    "totalPage": 25,
+    "segmentPages": [
+      25,
+      26
+    ],
+    "businessPages": [
+      25
+    ],
+    "reading": "LED 显示屏收入占比 64.35%。分产品表跨两页，前一页还有 LED 照明。",
+    "caveat": "显示屏一行包含多种产品，无法据此估算 COB、MiP 或单一产品销量。",
+    "segments": [
+      {
+        "name": "LED 照明",
+        "amount": 377225746.09,
+        "yoy": -6.84,
+        "share": 35.47,
+        "page": 25
+      },
+      {
+        "name": "LED 显示屏",
+        "amount": 684502904.07,
+        "yoy": -19.02,
+        "share": 64.35,
+        "page": 26
+      },
+      {
+        "name": "其他业务",
+        "amount": 1931979.58,
+        "yoy": -18.23,
+        "share": 0.18,
+        "page": 26
+      }
+    ]
+  },
+  {
+    "id": "liantronicsA",
+    "company": "liantronics",
+    "legal": "深圳市联建光电股份有限公司",
+    "code": "300269",
+    "market": "深交所创业板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-23",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225155623.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 197,
+    "sha256": "6bdb9d44cdf600d1cf05f7bdfc3bcec3969cd1e76fc9b05ad189ad8c00779933",
+    "total": 511818446.82,
+    "yoy": -23.09,
+    "totalPage": 21,
+    "segmentPages": [
+      22
+    ],
+    "businessPages": [],
+    "reading": "产品表列为“数字设备”，同页 LED 显示屏按地区披露的销售收入合计与该行一致。",
+    "caveat": "表中公司整体销售模式与显示屏销售模式分别列示，两个直销占比的分母不同。",
+    "segments": [
+      {
+        "name": "数字设备",
+        "amount": 504930926.66,
+        "yoy": -23.16,
+        "share": 98.65,
+        "page": 22
+      },
+      {
+        "name": "房屋出租",
+        "amount": 5471782.11,
+        "yoy": -34.57,
+        "share": 1.07,
+        "page": 22
+      },
+      {
+        "name": "其他",
+        "amount": 1415738.05,
+        "share": 0.28,
+        "page": 22
+      }
+    ]
+  },
+  {
+    "id": "mlsA",
+    "company": "mls",
+    "legal": "木林森股份有限公司",
+    "code": "002745",
+    "market": "深交所主板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-28",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225219826.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 278,
+    "sha256": "99a0fb5dc0864f6dce26a0d82abccfa5de3ce56a970ad71eb7e9bac0e1e77dda",
+    "total": 17438776632.34,
+    "yoy": 3.13,
+    "totalPage": 7,
+    "segmentPages": [
+      19,
+      263
+    ],
+    "businessPages": [
+      16
+    ],
+    "reading": "年报的产品表按朗德万斯、木林森和其他业务列示。另在第 16 页说明室内外显示灯珠及模组。",
+    "caveat": "产品表采用品牌分类，没有把显示器件与照明收入按用途拆开。原表金额有换行，复核时需连读小数。",
+    "segments": [
+      {
+        "name": "朗德万斯",
+        "amount": 9250176249.76,
+        "yoy": -4.12,
+        "share": 53.04
+      },
+      {
+        "name": "木林森",
+        "amount": 7630805069.68,
+        "yoy": 12.75,
+        "share": 43.76
+      },
+      {
+        "name": "其他业务",
+        "amount": 557795312.9,
+        "yoy": 12.67,
+        "share": 3.2
+      }
+    ]
+  },
+  {
+    "id": "mtcA",
+    "company": "mtc",
+    "legal": "深圳市兆驰股份有限公司",
+    "code": "002429",
+    "market": "深交所主板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-24",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225172227.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 218,
+    "sha256": "ac58c2d8b1ce0a4f52176d24edafea8412e45227d999aa463965fd5830a3ff23",
+    "total": 17807142308.74,
+    "yoy": -12.39,
+    "totalPage": 17,
+    "segmentPages": [
+      17
+    ],
+    "businessPages": [
+      16
+    ],
+    "reading": "LED 产业链一行同比增长 7.41%，多媒体视听产品及运营服务同比下降 19.43%。",
+    "caveat": "芯片、封装和显示业务都可能进入产业链口径。不可把整行数值当作兆驰晶显的模组销售额。",
+    "segments": [
+      {
+        "name": "多媒体视听产品及运营服务",
+        "amount": 12081908020.05,
+        "yoy": -19.43,
+        "share": 67.85
+      },
+      {
+        "name": "LED 产业链",
+        "amount": 5725234288.69,
+        "yoy": 7.41,
+        "share": 32.15
+      }
+    ]
+  },
+  {
+    "id": "nationstarA",
+    "company": "nationstar",
+    "legal": "佛山市国星光电股份有限公司",
+    "code": "002449",
+    "market": "深交所主板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-11",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-11/1225095783.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 199,
+    "sha256": "35e3f3952aa970f2383c954da6e26ae068f94023e32edd08f6795275103c287e",
+    "total": 3281481214.08,
+    "yoy": -5.51,
+    "totalPage": 19,
+    "segmentPages": [
+      20
+    ],
+    "businessPages": [
+      19
+    ],
+    "reading": "收入表把外延及芯片、LED 封装及组件、集成电路封装测试分开。LED 封装及组件占营收 70.60%。",
+    "caveat": "LED 封装及组件包括不同场景的器件，不能作为单一显示封装路线的销售额。",
+    "segments": [
+      {
+        "name": "外延及芯片产品",
+        "amount": 119453957.03,
+        "yoy": -6.34,
+        "share": 3.64,
+        "page": 20
+      },
+      {
+        "name": "LED 封装及组件产品",
+        "amount": 2316786687.85,
+        "yoy": -7.63,
+        "share": 70.6,
+        "page": 20
+      },
+      {
+        "name": "贸易及应用类产品",
+        "amount": 541443423.87,
+        "yoy": -8.99,
+        "share": 16.5,
+        "page": 20
+      },
+      {
+        "name": "集成电路封装测试",
+        "amount": 124229393.25,
+        "yoy": 8.84,
+        "share": 3.79,
+        "page": 20
+      },
+      {
+        "name": "其他业务",
+        "amount": 179567752.08,
+        "yoy": 40.23,
+        "share": 5.47,
+        "page": 20
+      }
+    ]
+  },
+  {
+    "id": "sananA",
+    "company": "sanan",
+    "legal": "三安光电股份有限公司",
+    "code": "600703",
+    "market": "上交所主板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-25",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225193540.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 259,
+    "sha256": "54d4635b2bb7da62fe178d2847a4cff65712cee2cb6b0e46db9db73637a0e070",
+    "total": 17949195361.73,
+    "yoy": 11.45,
+    "totalPage": 8,
+    "segmentPages": [
+      202
+    ],
+    "businessPages": [
+      29,
+      187
+    ],
+    "reading": "用附注中按商品类型拆分的营业收入，保留材料和废料销售等项目。主营业务收入不能代替全部营业收入。",
+    "caveat": "LED 外延芯片和 LED 应用产品分列，不能从两行直接拆出 Micro LED 芯片或某家子公司的收入。",
+    "segments": [
+      {
+        "name": "LED 外延芯片",
+        "amount": 5861732125.85,
+        "page": 202
+      },
+      {
+        "name": "集成电路产品",
+        "amount": 2916132073.18,
+        "page": 202
+      },
+      {
+        "name": "LED 应用产品",
+        "amount": 3229837503.47,
+        "page": 202
+      },
+      {
+        "name": "材料、废料销售",
+        "amount": 5826147483.32,
+        "page": 202
+      },
+      {
+        "name": "租金、物业、服务",
+        "amount": 115346175.91,
+        "page": 202
+      }
+    ]
+  },
+  {
+    "id": "sunmoonA",
+    "company": "sunmoon",
+    "legal": "深圳市明微电子股份有限公司",
+    "code": "688699",
+    "market": "上交所科创板",
+    "period": "2025年报",
+    "periodEnd": "2025-12-31",
+    "published": "2026-04-25",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225196432.PDF",
+    "provider": "巨潮资讯网",
+    "pages": 209,
+    "sha256": "8e560b025b64428d5fa1e917040f057f976c20dce19fc666ad966a3794921f7f",
+    "total": 664975362.33,
+    "yoy": 9.48,
+    "totalPage": 8,
+    "segmentPages": [
+      170
+    ],
+    "businessPages": [],
+    "reading": "财报附注按商品类型列示显示驱动、线性电源和电源管理等收入。下表沿用这一分类。",
+    "caveat": "同一附注还按地区和销售渠道拆分收入。这里不把不同维度的金额相加，也不拆到单一芯片。",
+    "segments": [
+      {
+        "name": "显示驱动",
+        "amount": 447949921.55,
+        "page": 170
+      },
+      {
+        "name": "线性电源",
+        "amount": 149932968.46,
+        "page": 170
+      },
+      {
+        "name": "电源管理",
+        "amount": 13399973.45,
+        "page": 170
+      },
+      {
+        "name": "其他",
+        "amount": 53692498.87,
+        "page": 170
+      }
+    ]
   }
 ]

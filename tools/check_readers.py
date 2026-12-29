@@ -97,7 +97,7 @@ def exercise(browser, url, width, shots):
     assert parse_qs(urlsplit(link).query) == parse_qs(urlsplit(page.url).query)
     el("[data-peer-brief]").click()
     brief = el("#at-brief-text").input_value()
-    assert "参照公司　小鸟科技" in brief and "## 小鸟科技" not in brief
+    assert "参照" not in brief and "## 小鸟科技" not in brief
     assert "## 诺瓦星云" in brief and "## 灰度科技" in brief and brief.endswith(link)
     page.keyboard.press("Escape")
     visit("?view=atlas&mode=timeline&group=all")

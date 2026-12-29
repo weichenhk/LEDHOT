@@ -80,6 +80,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           SURVEY_URL: ${{ vars.SURVEY_URL }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: |
           if [[ -z "$SITE_URL" ]]; then unset SITE_URL; fi
           python -m ledhot.build

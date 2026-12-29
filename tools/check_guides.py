@@ -50,11 +50,120 @@ def run(browser, base, site, width, dark, output):
         return page.evaluate("navigator.clipboard.readText()")
 
     page.goto(base)
+    expect(page).to_have_title(el('meta[property="og:title"]').get_attribute("content"))
+    shot("entry", "#field-guides")
+    el(".field-tools a[href*='novalct']").click()
+    expect(el("h1")).to_contain_text("发送卡")
+    el(".jump-list a[href='#no-screen']").click()
+    el(".utilities [data-translation]").click()
+    expect(el("html")).to_have_attribute("lang", "en")
+    assert page.url.endswith("#no-screen")
+    el("[data-copy-url]").click()
+    assert clipboard() == site + "en/novalct-screen-configuration/#no-screen"
+    shot("connection")
+    for query, slug in [("NovaLCT 未检测到发送卡", "novalct-screen-configuration"),
+                        ("LED显示屏分辨率怎么算", "led-display-calculator"),
+                        ("LED显示屏报价明细", "led-display-quote")]:
+        page.goto(urljoin(base, "?view=home&q=" + query))
+        expect(el(f"#field-guides a[href*='{slug}']")).to_have_count(1)
+    el("#field-guides a[href*='led-display-quote']").click()
+    for zh in (True, False):
+        expect(el("html")).to_have_attribute("lang", "zh-CN" if zh else "en")
+        shot("unit-prices-" + str(zh), ".price-grid")
+        with page.expect_download() as dl:
+            el('a[download][href$=".xlsx"]').click()
+        assert dl.value.path().read_bytes().startswith(b"PK\x03\x04")
+        for name, amount in (("baseA", "10555"), ("baseB", "11856"), ("extraA", "2100"), ("extraB", "400")):
+            el(f"[name={name}]").fill(amount)
+        expect(el("output")).to_contain_text("¥399" if zh else "$399")
+        el("[name=area]").fill("15")
+        expect(el("output")).to_contain_text("843.67")
+        expect(el("output")).to_contain_text("817.07")
+        el("[name=currency]").select_option("USD" if zh else "CNY")
+        expect(el("output")).to_contain_text("$399" if zh else "¥399")
+        el("[name=area]").fill("0")
+        expect(el("[data-print]")).to_be_disabled()
+        expect(el("output")).not_to_contain_text("399")
+        el('[aria-controls="worked-example"]').click()
+        expect(el("output")).to_contain_text("$399")
+        expect(el("[data-print]")).to_be_enabled()
+        el('[aria-controls="my-quotes"]').click()
+        expect(el("[data-print]")).to_be_disabled()
+        el("[name=area]").fill("15")
+        el(".quote-notes summary").click()
+        el(".quote-notes textarea").first.fill("Private sample 45")
+        el("[data-copy-url]").click()
+        assert clipboard() == site + ("guides/led-display-quote/" if zh else "en/compare-led-wall-quotes/")
+        shot("compare-" + str(zh), "[data-calc=quotes]")
+        if width > 1000:
+            pdf("compare-" + str(zh))
+        if zh:
+            el(".utilities [data-translation]").click()
+    el(".mast nav a[href*='led-wall-calculator']").click()
+    for zh in (False, True):
+        expect(el("html")).to_have_attribute("lang", "zh-CN" if zh else "en")
+        output_text = el("output")
+        expect(output_text).to_contain_text("5∶3")
+        el("[name=layout]").select_option("fit")
+        for key, value in (("targetW", "5.2"), ("targetH", "3.1")):
+            el(f"[name={key}]").fill(value)
+        expect(output_text).to_contain_text("10 × 6 = 60")
+        expect(output_text).to_contain_text("200 mm")
+        expect(output_text).to_contain_text("100 mm")
+        el("[name=layout]").select_option("cover")
+        expect(output_text).to_contain_text("11 × 7 = 77")
+        expect(output_text).to_contain_text("300 mm")
+        expect(output_text).to_contain_text("400 mm")
+        expect(output_text).to_contain_text("1,408 × 896")
+        expect(output_text).to_contain_text("整行走线最少网口 · 3" if zh else "full rows · 3")
+        shot("size-" + str(zh), "[data-calc=wall]")
+        if width > 1000:
+            pdf("size-" + str(zh))
+        el("[name=layout]").select_option("fit")
+        for too_small in ("0.01", "", "0", "2.9999"):
+            el("[name=targetW]").fill(too_small)
+            expect(el(".screen")).to_be_hidden()
+            expect(el("[data-print]")).to_be_disabled()
+        el("[name=targetW]").fill("5000")
+        expect(el("[data-print]")).to_be_disabled()
+        el("[name=targetW]").fill("5.005")
+        el("[name=width]").fill("500.5")
+        el("[name=targetH]").fill("3")
+        for mode in ("fit", "cover"):
+            el("[name=layout]").select_option(mode)
+            expect(output_text).to_contain_text("10 × 6 = 60")
+            expect(output_text).to_contain_text("尺寸恰好吻合" if zh else "Exact size match")
+        el("[data-reset]").click()
+        expect(el("[name=layout]")).to_have_value("grid")
+        expect(output_text).to_contain_text("983,040")
+        with page.expect_popup() as opened:
+            el("a[href*='?example=mx40']").click()
+        preset = opened.value
+        mx_result = preset.locator("output")
+        expect(mx_result).to_contain_text("6,635,520")
+        expect(mx_result).to_contain_text("至少 22 口" if zh else "≥ 22 ports")
+        expect(mx_result).to_contain_text("整行走线最少网口 · 单口放不下" if zh else "full rows · Cannot fit")
+        expect(mx_result).to_contain_text("整列走线最少网口 · 18" if zh else "full columns · 18")
+        expect(preset.locator("[data-budget-note]")).to_contain_text("A10s Pro")
+        preset.locator("[name=budget]").fill("663552")
+        expect(preset.locator("[data-budget-note]")).to_be_hidden()
+        expect(mx_result).to_contain_text("至少 20 口" if zh else "≥ 20 ports")
+        preset.locator("[data-reset]").click()
+        expect(preset.locator("[name=budget]")).to_have_value("659722")
+        preset.close()
+        if not zh:
+            el(".utilities [data-translation]").click()
+    assert page.evaluate("localStorage.length") == 0
+
+    page.goto(base)
     expect(el("#field-guides [data-vendor]")).to_have_count(3)
     el("#field-guides a[href*='novastar-h2']").click()
     for lang in ("zh-CN", "en"):
         expect(el("html")).to_have_attribute("lang", lang)
         zh = lang == "zh-CN"
+        expect(page.get_by_role("group", name="分享与订阅" if zh else "Share and subscribe",
+                                exact=True)).to_be_visible()
+        assert el(".crumb a").evaluate("a => getComputedStyle(a).textDecorationLine.includes('underline')")
         expect(el("output")).to_contain_text("7,177,600")
         expect(el("output")).to_contain_text("4,800,000")
         shot("port-" + lang, ".fiber-budget")
@@ -113,11 +222,13 @@ def run(browser, base, site, width, dark, output):
         if zh:
             el(".utilities [data-translation]").click()
     el(".related a[href*='controller-versions']").click()
+    expect(page.get_by_role("navigation", name="Jump to a vendor")).to_be_visible()
     el(".jump-list a[href='#huidu']").click()
     el("[data-copy-url]").click()
     assert clipboard() == site + "en/led-controller-versions/#huidu", clipboard()
     el(".utilities [data-translation]").click()
     assert page.url.endswith("#huidu")
+    expect(page.get_by_role("navigation", name="按厂商定位")).to_be_visible()
     expect(el("#huidu")).to_contain_text("灰度")
     shot("versions")
     el("[data-copy-feed]").click()
@@ -144,6 +255,17 @@ def run(browser, base, site, width, dark, output):
     expect(el("#field-guides [data-vendor]")).to_have_count(1)
     expect(el(".search-empty")).to_contain_text("上方资料")
     shot("search")
+    for query, slug in (("换接收卡", "led-wall-receiving-card-handover"),
+                        ("整屏映射", "led-wall-receiving-card-handover"),
+                        ("矩阵模式", "led-controller-versions"), ("维保报价", "led-maintenance-cost"),
+                        ("备件成本", "led-maintenance-cost")):
+        page.goto(urljoin(base, "?view=home&q=" + query))
+        expect(el("#field-guides [data-vendor]")).to_have_count(1)
+        expect(el(f"#field-guides a[href*='{slug}']")).to_be_visible()
+    el("#field-guides [data-vendor]").click()
+    expect(el("h1")).to_contain_text("备件成本")
+    page.goto(urljoin(base, "?view=home&q=H2%20备件成本"))
+    expect(el("#field-guides")).to_have_count(0)
     page.goto(urljoin(base, "?company=kystar"))
     el("#field-guides [data-vendor]").click()
     assert page.url.endswith("#kystar")

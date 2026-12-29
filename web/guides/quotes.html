@@ -1,49 +1,70 @@
 {% extends "guides/base.html" %}
 {% from "guides/shared.html" import number, checklist, offers, price %}
-{% block lead %}Two offers for the same size wall include five years of cover. The cheaper one saves $1,301 upfront. Find out who pays for replacements and return freight before counting that saving.{% endblock %}
+{% set bid = 'https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2760/site/attach/-1/2211101711236539712.pdf#page=69' %}
+{% block lead %}{% if en %}One buyer reported $10,555 to $24,070 for a 15 m² outdoor P3.91 wall. That works out to $65.37–$149.08 per square foot for those packages. A quote for panels alone covers less. Compare the same equipment and services before choosing.{% else %}5 米 × 3 米是 15 平方米。一位买家拿到的四份户外 P3.91 整包报价，折合每平方米 703.67 至 1,604.67 美元。这是海外历史个案。拿国内报价来比，先把屏体、处理器、安装和售后分开列。{% endif %}{% endblock %}
 {% block body %}
-<h2>What the buyer had to compare</h2>
-<p>A <a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1n6syr3/led_wall_brands/">buyer shared four offers</a> for a 5 × 3 m outdoor P3.91 LED wall. All four reportedly included a video processor, hanging bars and shipping. We have the buyer’s summary only. These historical figures are examples, in US dollars, with suppliers anonymised.</p>
+<div class="jump-list" role="navigation" aria-label="{{ 'Quote tools' if en else '报价工具' }}">
+  <a href="#template">{{ 'Excel template' if en else '下载报价模板' }}</a>
+  <a href="#prices">{{ 'Price per m² and ft²' if en else '每平方米多少钱' }}</a>
+  <a href="#compare">{{ 'Compare two quotes' if en else '比较两份报价' }}</a>
+  <a href="#scope">{{ 'What to include' if en else '核对漏项' }}</a>
+</div>
+<section class="callout" id="template">
+  <h2>{{ 'Itemised LED wall quote template' if en else 'LED 显示屏报价表格模板' }}</h2>
+  <p>{% if en %}Give each supplier a fresh copy. Use one currency per sheet. Mark each of the 13 lines as priced, bundled, not applicable or pending. For bundled items, name the priced line that covers them. The total stays pending while items are unresolved.{% else %}每家供应商填一份，整张表用同一种币种。13 项费用逐行选“计价、已含、不适用、待核”。选“已含”要写清计入哪一行。存在待核项时，表格会暂缓合计。{% endif %}</p>
+  <a class="button" href="{{ root }}led-wall-quote.xlsx" download>{{ 'Download bilingual quote template' if en else '下载中英双语报价明细表' }} (Excel)</a>
+  <p class="fine">{% if en %}Check for double counting. A <a href="{{ bid }}">Taizhou procurement form, appendix 16</a> lists 20.275 m² of panels and the same area of weatherproof cabinets separately. If your first price already includes cabinets, counting both charges would overstate the cost.{% else %}<a href="{{ bid }}">台州第一技师学院采购文件附件 16（PDF 第 69 页）</a>把户外屏体和防水箱体都列为 20.275 平方米。两行列的是同一块屏的不同部件。若厂商的屏体单价已经含箱体，第二行应注明“已含”，避免算两次。{% endif %}</p>
+</section>
+<h2 id="prices">{{ 'How much did the 5 × 3 m wall cost per square foot?' if en else '5 米 × 3 米的 LED 屏，每平方米多少钱？' }}</h2>
+<p>{% if en %}The <a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1n6syr3/led_wall_brands/">buyer’s four historical quotes</a> reportedly included a processor, hanging bars and shipping. We have only the buyer’s summary. Divide the package by 15 m² or about 161.46 ft². These are purchase offers, with no confirmed installation cost or current market rate.{% else %}<a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1n6syr3/led_wall_brands/">买家公开的四份报价摘要</a>称均含视频处理器、吊梁和运费。整包价除以 15 平方米，得到下表的折合单价。原帖没有完整合同，不能据此判断当地安装费、租赁日价或当前市场行情。{% endif %}</p>
 <div class="table-wrap">
-<table>
-  <caption>Reported packages, sorted by price</caption>
-  <thead><tr><th>Offer</th><th>Model</th><th>Warranty</th><th>Package</th></tr></thead>
+<table class="price-grid">
+  <caption>{{ 'Reported packages in USD. Each unit rate includes the package contents.' if en else '四份报价均为美元。折算单价含整包所列项目。' }}</caption>
+  <thead><tr><th>{{ 'Offer' if en else '报价' }}</th><th>{{ 'Package' if en else '整包' }}</th><th>USD/m²</th><th>USD/ft²</th></tr></thead>
   <tbody>
     {% for code, model, years, amount in offers %}
-    <tr><th scope="row">{{ code }}</th><td>{{ model }}</td><td>{{ years }} years</td><td>{{ price(amount) }}</td></tr>
+    <tr><th scope="row">{{ code }} · {{ model }}<small>{{ years }} {{ 'yr warranty' if en else '年保修' }}</small></th><td>{{ price(amount) }}</td><td>{{ "{:,.2f}".format(amount / 15) }}</td><td>{{ "{:,.2f}".format(amount * 0.3048 ** 2 / 15) }}</td></tr>
     {% endfor %}
   </tbody>
 </table>
 </div>
-<p>The biggest spread is $13,515. A more useful comparison starts with A and B. For the same job, location and support period, A loses its price advantage if the necessary extras on A exceed the extras on B by more than <strong>$1,301</strong>.</p>
+<p>{% if en %}A and B both promise five years of cover. A saves <strong>$1,301</strong> upfront. If A’s extras exceed B’s by exactly that amount, they tie. One more dollar makes B cheaper. Ask who pays to ship failed parts and which spares are included.{% else %}A、B 都写了 5 年保修，A 的整包价低 <strong>1,301 美元</strong>。若 A 的另计费用比 B 多出 1,301 美元，两家就打平。再多 1 美元，B 反而更省。备件随不随货、返修运费谁出，都会影响结论。{% endif %}</p>
+<h2 id="compare">{{ 'Compare two quotes for the same wall' if en else '同一块屏的两份报价，补齐费用后差多少？' }}</h2>
+<p>{% if en %}For example, add $2,100 to A and $400 to B for hypothetical delivery and spares. A totals $12,655 and B totals $12,256. B costs <strong>$399 less</strong>. Add only charges missing from the packages.{% else %}假设 A 还要补 2,100 美元，B 要补 400 美元，用于原报价未含的交付和备件项目。A 合计 12,655 美元，B 合计 12,256 美元，B 便宜 <strong>399 美元</strong>。表内已含的项目不要再加一次。{% endif %}</p>
 <section class="tool" data-calc="quotes" data-summary hidden aria-labelledby="comparison">
-  <h2 id="comparison">Compare two offers in USD</h2>
-  <div class="quote-views" role="group" aria-label="Amounts to compare">
-    <button type="button" aria-pressed="true" aria-controls="my-quotes">My quotes</button>
-    <button type="button" aria-pressed="false" aria-controls="worked-example">Worked example</button>
+  <h3 id="comparison">{{ 'Price and extras' if en else '整包价和另计费用' }}</h3>
+  <div class="quote-views" role="group" aria-label="{{ 'Amounts to compare' if en else '选择报价' }}">
+    <button type="button" aria-pressed="true" aria-controls="my-quotes">{{ 'My quotes' if en else '我的报价' }}</button>
+    <button type="button" aria-pressed="false" aria-controls="worked-example">{{ 'Worked example' if en else '美元算例' }}</button>
   </div>
   <div id="my-quotes">
-    <h3 class="print-note">My quotes</h3>
-    <p id="quote-help">Use the same scope for both offers. Leave unknown costs blank. Enter <strong>0</strong> only for a confirmed zero cost.</p>
-    <div class="fields" role="group" aria-describedby="quote-help" aria-label="My offers in USD">
-      {{ number('baseA','Offer A price','') }}
-      {{ number('baseB','Offer B price','') }}
-      {{ number('extraA','Offer A extras','') }}
-      {{ number('extraB','Offer B extras','') }}
+    <h3 class="print-note">{{ 'My quotes' if en else '我的报价' }}</h3>
+    <p id="quote-help">{% if en %}Use the same scope and currency for both offers. Changing currency only changes the label. Leave unknown costs blank. Enter <strong>0</strong> only for a confirmed zero cost.{% else %}两份报价须采用相同的交付范围和币种。切换币种只改标记，不换算金额。未知费用留空，确认没有额外收费才填 <strong>0</strong>。{% endif %}</p>
+    <div class="fields" role="group" aria-describedby="quote-help" aria-label="{{ 'My offers' if en else '报价金额' }}">
+      {{ number('baseA','Offer A price' if en else 'A 整包价','') }}
+      {{ number('baseB','Offer B price' if en else 'B 整包价','') }}
+      {{ number('extraA','Offer A extras' if en else 'A 另计费用','') }}
+      {{ number('extraB','Offer B extras' if en else 'B 另计费用','') }}
+      <label>{{ 'Currency' if en else '计价币种' }}
+        <select name="currency"><option value="USD"{% if en %} selected{% endif %}>USD ($)</option><option value="CNY"{% if not en %} selected{% endif %}>CNY (¥)</option></select>
+      </label>
+      <label>{{ 'Active area (m², optional)' if en else '有效显示面积（㎡，选填）' }}
+        <input name="area" type="number" inputmode="decimal" min="0.001" step="0.001" max="1000000" autocomplete="off">
+      </label>
     </div>
     <details class="quote-notes">
-      <summary>Label this comparison for your PDF (optional)</summary>
-      <label>Project reference and date<textarea rows="1" maxlength="72" autocomplete="off"></textarea></label>
-      <label>Offer A · supplier, revision and extras<textarea rows="2" maxlength="120" autocomplete="off"></textarea></label>
-      <label>Offer B · supplier, revision and extras<textarea rows="2" maxlength="120" autocomplete="off"></textarea></label>
+      <summary>{{ 'Label this comparison for your PDF (optional)' if en else '给打印件补充项目和版本（选填）' }}</summary>
+      <label>{{ 'Project reference and date' if en else '项目代号和日期' }}<textarea rows="1" maxlength="72" autocomplete="off"></textarea></label>
+      <label>{{ 'Offer A · supplier, revision and extras' if en else 'A 供应商、报价版本和另计项目' }}<textarea rows="2" maxlength="120" autocomplete="off"></textarea></label>
+      <label>{{ 'Offer B · supplier, revision and extras' if en else 'B 供应商、报价版本和另计项目' }}<textarea rows="2" maxlength="120" autocomplete="off"></textarea></label>
     </details>
     <div class="print-note" data-notes-print></div>
-    <p class="fine">Your entries stay on this page. Save a PDF before leaving or reloading. Only include details intended for the recipient.</p>
+    <p class="fine">{{ 'Entries stay on this page. Save your PDF before leaving or switching languages.' if en else '输入内容仅在本页试算。离开或切换语言前，请先保存 PDF。' }}</p>
   </div>
   <div id="worked-example" hidden>
-    <p><strong>Worked example.</strong> These are the buyer’s prices with hypothetical charges for spares and delivery.</p>
+    <p><strong>{{ 'Worked example · 15 m², USD' if en else '算例 · 15 平方米，美元' }}</strong> {{ 'The extras are hypothetical.' if en else '另计费用为教学假设。' }}</p>
     <table>
-      <thead><tr><th>Offer</th><th>Price</th><th>Extras</th></tr></thead>
+      <thead><tr><th>{{ 'Offer' if en else '报价' }}</th><th>{{ 'Price' if en else '整包价' }}</th><th>{{ 'Extras' if en else '另计费用' }}</th></tr></thead>
       <tbody>
         {% for code, model, years, amount in offers[:2] %}
         {% set extras = 2100 if code == 'A' else 400 %}
@@ -57,23 +78,21 @@
   </div>
   <output aria-live="polite" aria-atomic="true"></output>
   <div class="commands">
-    <button type="button" data-reset>Clear amounts and notes</button>
-    <button type="button" data-print disabled>Print or save PDF</button>
+    <button type="button" data-reset>{{ 'Clear amounts and notes' if en else '清空金额和备注' }}</button>
+    <button type="button" data-print disabled>{{ 'Print or save PDF' if en else '打印或保存 PDF' }}</button>
   </div>
-  <p class="print-note">LEDHOT · Each total covers the price and extras entered for that offer. Check that both offers cover the same work, delivery and support period.</p>
+  <p class="print-note">{{ 'LEDHOT · Each total covers the price and extras entered. Check that both offers cover the same scope, area and support period.' if en else 'LEDHOT · 合计仅含已填的整包价和另计费用。请确认交付范围、面积与保修期一致。' }}</p>
 </section>
-<noscript><p><strong>Worked example.</strong> Suppose spares and delivery add $2,100 to A and $400 to B. A would total $12,655 and B would total $12,256. In this example, B costs $399 less.</p></noscript>
-<h2>Find the missing line items</h2>
+<h2 id="scope">{{ 'What should an LED wall quote include?' if en else '一份 LED 显示屏报价明细要核对哪些项目？' }}</h2>
 <ol class="steps">
-  <li><strong>Fix the actual screen size.</strong> Ask for dimensions, the cabinet grid and native resolution. A 500 mm square cabinet with 128 × 128 pixels gives a 10 × 6 grid and 983,040 pixels in this example. Check <a href="{{ links.calculator }}">your own cabinet layout</a> instead of calculating from a rounded pitch label.</li>
-  <li><strong>Request actual model numbers.</strong> Get the receiver revision, processing unit, sending cards, planned frame rate and bit depth in writing. The three <a href="{{ links.vx }}">standard VX controllers</a> clear the example’s raw pixel count. That alone cannot explain the price difference.</li>
-  <li><strong>Check how the crew operates it.</strong> If B is a NovaStar CMS260 controlled by a Mac, <a href="https://oss.novastar.tech/uploads/2024/12/V-Can-Video-Control-Software-User-Manual-V3.8.0.pdf#page=5">V-Can 3.8.0, section 2.2</a> flags direct Ethernet control on macOS as unsupported. Ask for a demonstration with the shipping software. This limitation concerns control, not the video input.</li>
-  <li><strong>Trace one failure.</strong> If a module fails on Friday, where does it go on Monday? Who pays freight and labour? A warehouse address does not establish a local repair service. Ask for a return procedure, turnaround time and the quantity of same-batch spares.</li>
+  <li>{% if en %}<strong>Active screen size.</strong> A 5 × 3 m display with 500 mm square cabinets takes 10 columns and 6 rows. If each cabinet is 128 × 128 pixels, that gives 1,280 × 768. <a href="{{ links.calculator }}" target="_blank" rel="noopener noreferrer">Check your grid in the LED wall calculator (new tab)</a>.{% else %}<strong>有效显示尺寸。</strong>5 米 × 3 米的屏，若用 500 毫米见方的箱体，需要 10 列 6 行。每箱 128 × 128 像素时，整屏为 1,280 × 768。用<a href="{{ links.calculator_cn }}" target="_blank" rel="noopener noreferrer">分辨率计算器核对箱体数（新窗口）</a>。{% endif %}</li>
+  <li>{% if en %}<strong>Control equipment.</strong> Ask for the full receiver and processor model, port map, frame rate and bit depth. All three <a href="{{ links.vx }}">standard VX controllers</a> clear this example’s total pixel count. Routing and inputs may still differ.{% else %}<strong>控制系统。</strong>要求列出接收卡和处理器完整型号、逐口走线图、帧率和位深。三款<a href="{{ links.vx }}">标准 VX 控制器（英文对照）</a>都能通过上述像素总量检查，还要分别核对走线和输入。{% endif %}</li>
+  <li>{% if en %}<strong>Operating setup.</strong> For a CMS260 controlled by a Mac, <a href="https://oss.novastar.tech/uploads/2024/12/V-Can-Video-Control-Software-User-Manual-V3.8.0.pdf#page=5">V-Can 3.8.0, section 2.2</a> flags direct Ethernet control on macOS as unsupported. Request a demonstration with the actual software.{% else %}<strong>操控方式。</strong>若用 Mac 操控 CMS260，<a href="https://oss.novastar.tech/uploads/2024/12/V-Can-Video-Control-Software-User-Manual-V3.8.0.pdf#page=5">V-Can 3.8.0 手册第 2.2 节</a>注明 macOS 不支持以太网直连控制。请对方用交付版本演示。该限制针对操控链路。{% endif %}</li>
+  <li>{% if en %}<strong>Delivery and support.</strong> Separate freight, site work, spares, duties and service. If a module fails, where does it go and who pays for shipping and labour? Arrange qualified review of the structure and electrical design separately.{% else %}<strong>交付与售后。</strong>分开列出运输、现场施工、<a href="{{ links.maintenance }}">备件和维保</a>、税费。模组故障后寄到哪里？运费和人工谁付？结构和配电方案另请专业人员复核。{% endif %}</li>
 </ol>
 <div class="callout">
-  <h2>Request comparable offers</h2>
-  <p>Send the same requirements to both suppliers. Ask each to mark items as included, priced separately, excluded or awaiting evidence.</p>
-  {{ checklist(root, offline, rfq_text) }}
+  <h2>{{ 'Request comparable offers' if en else '给两家供应商发同一份要求' }}</h2>
+  <p>{{ 'Ask each supplier to mark items as included, priced separately, excluded or awaiting evidence.' if en else '请逐项注明已含、另计、不含或待补资料，保留原始报价和修订日期。' }}</p>
+  {{ checklist(root, offline, rfq_text, en) }}
 </div>
-<p>Keep unpriced items open. Reject a package that fails a mandatory requirement before comparing cost. For a live installation, arrange a separate qualified review of the structure, electrical design and site conditions.</p>
 {% endblock %}

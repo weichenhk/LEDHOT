@@ -266,15 +266,19 @@
     "kind": "明确修复",
     "day": null,
     "clock": "日期未核实",
-    "title": "NovaLCT V5.9.4 修复 DP3269S 配置文件回读失败",
-    "prior": "在 DP3269S 的配置文件回读场景中，软件曾出现回读失败。",
-    "delta": "NovaLCT V5.9.4 的修复列表明确列出这一项。同一份说明还有其他变更。",
-    "impact": "“修复”只适用于这条变更。它不足以证明整个版本仅为补丁，更不能泛化到所有芯片。",
-    "check": "用同一发送端、接收卡固件和 DP3269S 配置，对照升级前后的读回值与重新加载结果。",
+    "title": "NovaLCT V5.9.3 和 V5.9.4 均列出 DP3269S 配置回读修复",
+    "prior": "V5.9.3 的修复清单已列出 DP3269S 配置文件回读失败。",
+    "delta": "V5.9.4 再次列出这一项。两版发行说明第 5 节的 18 条修复描述相同。",
+    "impact": "已用 V5.9.3 的项目，仅凭这条记录无法判断换到 V5.9.4 有无额外收益。两版说明也不能证明每种硬件组合的实际表现。",
+    "check": "固定发送端、接收卡固件和 DP3269S 配置，在备机对照两版的回读值和重新加载结果。如需重发配置，核对原来开启低延迟的箱体是否仍保持该设置。",
     "evidence": [
       {
-        "label": "官方版本说明 · PDF 第 27 页",
-        "url": "https://mirror.novastar.wiki/NovaLCT%20V5.9.4%20Release%20Notes.pdf#page=27"
+        "label": "NovaLCT V5.9.4 · 修复与注意事项 · PDF 第 27–28 页",
+        "url": "https://en-website001.oss-us-east-1.aliyuncs.com/Specification/NovaLCT%20V5.9.4%20Release%20Notes.pdf#page=27"
+      },
+      {
+        "label": "NovaLCT V5.9.3 · 修复与注意事项 · PDF 第 27 页",
+        "url": "https://en-website001.oss-us-east-1.aliyuncs.com/Specification/NovaLCT%20V5.9.3%20Release%20Notes.pdf#page=27"
       }
     ]
   },

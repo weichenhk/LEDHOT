@@ -54,7 +54,7 @@ class StudioTest(unittest.TestCase):
         for q in read_questions():
             self.assertNotEqual(q["evidence"],q["limit"])
             self.assertIn(q["kind"],{"工程复盘","同行自述","厂商文档","厂商问答","采购需求"})
-        self.assertEqual(set(self.data["control"]["primary"]), set(self.data["control"]["perspectives"]))
+        self.assertEqual(set(self.data["control"]["specialists"]), set(self.data["control"]["perspectives"]))
         for profile in self.data["control"]["perspectives"].values():
             self.assertTrue(set(profile["desks"])<=set(self.data["desks"]))
             self.assertTrue(all(profile[role] for role in self.data["control"]["roles"]))

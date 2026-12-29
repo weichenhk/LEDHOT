@@ -188,7 +188,7 @@ function evidence(e){
 }
 function matches(){
   const list=group==="picked"?selectedArticles():group==="atlas"?articles.filter(e=>e.context):group===currentQ.desk?related(currentQ):group?articles.filter(e=>topics[group]?.ids.includes(e.id)):articles;
-  return list.filter(e=>!finder||flat([e.title,e.summary,...e.tags,...(e.context||[]),...(e.control?.companies||[]).map(s=>brands[s]),...e.reports.map(r=>r.title)].join(" ")).includes(flat(finder)));
+  return list.filter(e=>!finder||flat([e.title,e.summary,...e.tags,...(e.context||[]),...(e.companies||e.control?.companies||[]).map(s=>brands[s]),...e.reports.map(r=>r.title)].join(" ")).includes(flat(finder)));
 }
 function results(){
   const rows=matches();

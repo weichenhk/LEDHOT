@@ -374,7 +374,10 @@
       }
     },
     "references": [
-      ["诺瓦 H 系列原厂发行说明 · V2.2.0.0 与 V2.3.0.0", "https://en-website001.oss-us-east-1.aliyuncs.com/Specification/H_V2.3.0.0%20Release%20Note.txt"]
+      [
+        "诺瓦 H 系列原厂发行说明 · V2.2.0.0 与 V2.3.0.0",
+        "https://en-website001.oss-us-east-1.aliyuncs.com/Specification/H_V2.3.0.0%20Release%20Note.txt"
+      ]
     ]
   },
   {
@@ -1233,6 +1236,254 @@
       "angles": {
         "field": "在多源上墙与预监同时工作时，分别验证网络负荷、场景切换与控制权限。",
         "business": "这里的三合一讨论的是系统功能。不能与接收卡、电源和 HUB 板的物理集成混作一类。"
+      }
+    }
+  },
+  {
+    "id": "6940f7e6d29a6bb1",
+    "links": [
+      "https://www.ledinside.cn/showreport/20260309-61221.html"
+    ],
+    "title": "ISLE 2026 现场观察，从显示模组到控制卡与驱动芯片",
+    "category": "技术进展",
+    "summary": "深圳展会报道涵盖室内外屏体、封装、驱动和控制方案。按报道中可辨认的产品与企业建立索引。展会展示不等于首次发布或已经量产。",
+    "control": {
+      "stage": "展会展示",
+      "signal": "技术方案",
+      "lines": {
+        "absen": [
+          "display"
+        ],
+        "aet": [
+          "display"
+        ],
+        "aoto": [
+          "display"
+        ],
+        "boe": [
+          "display"
+        ],
+        "cailiang": [
+          "display"
+        ],
+        "cedar": [
+          "display"
+        ],
+        "clt": [
+          "display"
+        ],
+        "cvte": [
+          "display"
+        ],
+        "dahua": [
+          "display"
+        ],
+        "fabulux": [
+          "display"
+        ],
+        "hikvision": [
+          "display"
+        ],
+        "hongli": [
+          "display"
+        ],
+        "infiled": [
+          "display"
+        ],
+        "inspur": [
+          "display"
+        ],
+        "ledman": [
+          "display"
+        ],
+        "leyard": [
+          "display"
+        ],
+        "liantronics": [
+          "display"
+        ],
+        "meiyadi": [
+          "display"
+        ],
+        "mtc": [
+          "display"
+        ],
+        "salestars": [
+          "display"
+        ],
+        "unilumin": [
+          "display"
+        ],
+        "uniview": [
+          "display"
+        ],
+        "vistar": [
+          "display"
+        ],
+        "xinshitong": [
+          "display"
+        ],
+        "yestech": [
+          "display"
+        ],
+        "kinglight": [
+          "package"
+        ],
+        "nationstar": [
+          "package"
+        ],
+        "latticepower": [
+          "parts"
+        ],
+        "decosemi": [
+          "parts"
+        ],
+        "chipone": [
+          "driver",
+          "card"
+        ],
+        "colorlight": [],
+        "kystar": [
+          "media"
+        ],
+        "mls": [],
+        "novastar": [
+          "card",
+          "image",
+          "media"
+        ],
+        "qiangli": [
+          "card",
+          "display"
+        ]
+      }
+    }
+  },
+  {
+    "id": "909f949795dde1a0",
+    "links": [
+      "https://www.ledinside.cn/showreport/20260622-61918.html"
+    ],
+    "title": "InfoComm 2026 展出球幕、场馆显示和视频控制方案",
+    "category": "技术进展",
+    "summary": "拉斯维加斯展会报道提到康硕展的球幕、锐拓的体育场馆屏和诺瓦的控制方案。同一集团的品牌归入对应公司，只出现在参展名单里的企业保留公司关联。",
+    "control": {
+      "stage": "展会展示",
+      "signal": "技术方案",
+      "lines": {
+        "aet": [
+          "display"
+        ],
+        "boe": [
+          "display"
+        ],
+        "cedar": [
+          "display"
+        ],
+        "clt": [
+          "display"
+        ],
+        "hisense": [
+          "display"
+        ],
+        "infiled": [
+          "display"
+        ],
+        "ledman": [
+          "display"
+        ],
+        "leyard": [
+          "display"
+        ],
+        "qiangli": [
+          "display"
+        ],
+        "retop": [
+          "display"
+        ],
+        "unilumin": [
+          "display"
+        ],
+        "viewsonic": [
+          "display"
+        ],
+        "kinglight": [
+          "package"
+        ],
+        "nationstar": [
+          "package"
+        ],
+        "sanan": [
+          "package"
+        ],
+        "absen": [],
+        "chipone": [],
+        "liantronics": [],
+        "sinyopto": [],
+        "novastar": [
+          "card",
+          "image",
+          "media",
+          "platform"
+        ]
+      }
+    }
+  },
+  {
+    "id": "d04adfb55b27e18d",
+    "links": [
+      "https://dicolorled.cn/%e6%b7%b1%e5%be%b7%e5%bd%a9led%e6%98%be%e7%a4%ba%e8%a7%a3%e5%86%b3%e6%96%b9%e6%a1%88%e7%9a%84%e5%8f%af%e6%8c%81%e7%bb%ad%e5%8f%91%e5%b1%95%e4%b9%8b%e9%81%93/",
+      "https://www.dicolorled.com/dicolors-approach-to-sustainable-led-display-solutions/"
+    ],
+    "title": "深德彩介绍 LED 显示方案的可持续设计",
+    "category": "技术进展",
+    "control": {
+      "stage": "厂商介绍",
+      "signal": "技术方案",
+      "companies": [
+        "dicolor"
+      ]
+    }
+  },
+  {
+    "id": "ce97b522b618234f",
+    "links": [
+      "https://www.ledinside.cn/showreport/20260205-61049.html"
+    ],
+    "title": "ISE 2026 展会报道，屏体、显控与上游器件同场展示",
+    "category": "技术进展",
+    "summary": "按报道点名的公司和品牌建立公司关联。TCL 与 TCL 华星共用入口，青松光电可从视源股份查找。仅列出参展名称的资料不推定具体型号和供货关系。",
+    "control": {
+      "stage": "展会展示",
+      "signal": "技术方案",
+      "lines": {
+        "tcl": [],
+        "leyard": [],
+        "unilumin": [],
+        "ledman": [],
+        "absen": [],
+        "boe": [],
+        "aet": [],
+        "qiangli": [],
+        "cvte": [],
+        "cedar": [],
+        "hisense": [],
+        "viewsonic": [],
+        "mtc": [],
+        "nationstar": [],
+        "kinglight": [],
+        "novastar": [],
+        "colorlight": [],
+        "kystar": [],
+        "samsung": [],
+        "lg": [],
+        "sony": [],
+        "christie": [],
+        "panasonic": [],
+        "sharp": [],
+        "daktronics": [],
+        "cseed": [],
+        "barco": []
       }
     }
   }

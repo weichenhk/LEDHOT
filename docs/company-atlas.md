@@ -1,57 +1,70 @@
-# 怎样判断同行的一条新消息
+# 公司图谱怎么用，收录范围怎么算
 
-[同行对照](https://weichenhk.github.io/LEDHOT/?view=atlas) · [只看四家新品和改动](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline&kind=product) · [公司沿革](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=history) · [原始数据](https://weichenhk.github.io/LEDHOT/api/atlas.json) · [四家 RSS](https://weichenhk.github.io/LEDHOT/feeds/rivals.xml)
+[按业务环节找公司](https://weichenhk.github.io/LEDHOT/?view=atlas) · [全部公司动态](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline) · [公司沿革](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=history) · [原始数据](https://weichenhk.github.io/LEDHOT/api/atlas.json) · [图谱 RSS](https://weichenhk.github.io/LEDHOT/feeds/atlas.xml)
 
-拿到一条“10G 接收卡”的消息，先问它改变了哪段连接、解决了谁的问题、哪些设备需要一起换。产品经理据此查兼容，工程师复算带载，经营者再看整机交付和供应关系。新闻条数很难回答这些问题。
+**按项目要解决的问题选公司。** 例如改造一块 LED 墙，先查屏厂的箱体和模组，再查接收卡、视频处理与驱动，最后核对备件、供电和兼容条件。默认页不预选厂商，也不按报道数量、收入或市场份额排行。
 
-## 站在小鸟科技的视角试一次
+1. 点[控制与收发卡](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=compare&line=card)查型号和来源。点公司进入该环节的产品说明，点“业务全景”查其他业务。集成在屏内或机框里的发送功能会标为“集成”。
+2. 展开“自选公司对照”，搜品牌或型号，勾选两家以上。试试[五套显控产品](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=compare&vs=brompton,colorlight,megapixel,mooncell,novastar)或[三家屏企](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=compare&vs=absen,leyard,unilumin)。每列使用相同格式，“未核实”只说明资料不足。
+3. 切到“变化时间线”或“业务沿革”，自选范围随网址保留。按“新品与改动”查收发卡变化，展开 HCF10 看此前的 HC6、光纤接入位置和待核条件。按“明确修复”只看有资料支持的修复项。
+4. 生成简报时保留筛选、时间和出处，已核解读与待核线索分开。选择超过 10 家时简报略去没有解读的空段落。组内同一报道只计一次，也能从相关公司的单独入口查到。
+5. 关注一组公司不会清除旧关注。个人关注保存在本机，分享网址不会分享个人记录。OPML 导出所选公司各自的 RSS，图谱 RSS 汇总有日期的解读和线索。原四家公司合订的 [rivals.xml](https://weichenhk.github.io/LEDHOT/feeds/rivals.xml) 保留原订阅范围。
+6. 将有用材料“带到写作台”，按读者问题核对变动、影响和待确认项。资料、草稿和关注只保存在本机，换设备前请导出。
 
-1. 从[四家合看](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline)开始。点“关注四家”把诺瓦星云、灰度科技、卡莱特、凯视达加入本机已有关注，不会删除原来的订阅。如果只想看到这四家，把当前地址加入书签，或订阅合并 RSS。RSS 按来源时间排序，日期不明的说明留在站内。
-2. 在[收发卡的新品与改动](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline&line=card&kind=product)展开 HCF10。看此前的 HC6、光纤接入位置和待核条件。点“LED 显示控制系统”，查看同公司的接收卡、发送器和工具，再从右侧打开诺瓦或灰度对应产品线。图谱页顶部也可以搜索型号、产品族、证券代码及关键词。
-3. 回到[小鸟的显控业务](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=overview&company=digibird&line=card)。把拼接机框内的发送板与外置控制器放进同一项目清单，先对齐槽位、总线带宽、备份、端口与箱体条件。只有在需求、带载和备份要求一致时，报价才可比。
-4. 在[业务沿革](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=history&company=huidu&year=2019)看到灰度在 2019 年已推出多合一视频处理器。再看[2026 年的发布会](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline&pick=huidu-ai)，就知道应分别核对接收卡、处理器和播放器的变化。[历史依据](https://www.huidu.cn/CnAbout/index.html#137007002)与[发布会报道](https://www.huidu.cn/CnNews/1060.html)来自厂商。
-5. 选中值得写的变化，点“带到写作台”。同一份材料可带入变更前后、编辑判断、待核条件和可点开的原件。先选择读者的具体问题，核实后再成稿。材料、草稿与关注留在当前浏览器。若换设备请事先导出。
+## 收录依据与缺口
 
-这个视角来自公开产品信息。我们没有代任一家企业表态。它也不构成已完成的职工调研。
+截至 2026 年 12 月 27 日，共 **145 条公司与品牌记录、17 个业务环节、221 条产品线**。同一公司可以跨多个环节。每条产品线都列出代表产品或系列、用途、工程核对问题和公开出处。厂商给出的参数或案例未经过本站独立实测。
 
-## 换成自己的观察名单
+| 核对范围 | 用什么发现缺项 | 在图谱里能查到什么 |
+| --- | --- | --- |
+| 控制和接收端 | [Futuresource 对第三方与内置控制的区分](https://www.futuresource-consulting.com/the-source/industry-pulse/the-controller-is-the-next-battleground-in-direct-view-led/)、[ISLE 产业链展品](https://www.isle.org.cn/news/detail/news?id=3776) | 灵星雨、仰邦、熙讯、中航、摩西尔、Brompton、Megapixel 等。集创北方同时有驱动芯片和[控制板卡](https://www.chiponeic.com/qydt/698)。 |
+| 视频处理、分布式与播控 | [ISLE 视听集成展品](https://www.isle.org.cn/news/detail/news?id=3775)、[中国光学光电子行业协会团体标准的起草单位](https://www.coema.org.cn/uploadfiles/attached/file/20250902/20250902085245_35036.pdf#page=3)与厂商目录 | 巴可、科视、迈普视通、视诚、唯奥视讯、魅视、大因、快思聪、Disguise、PIXERA 等。视听端点、媒体服务器与屏端收发卡分别列示。 |
+| 屏体与终端 | [TrendForce 公布的 2023 年小间距厂商样本](https://www.trendforce.com/news/2024/09/30/trendforce-2025-global-led-video-wall-market-outlook-and-price-cost-analysis-to-infinity-and-beyond/)、[ISE 2026 报道](https://www.ledinside.cn/showreport/20260205-61049.html) | 历史样本点名的十家都能查到。沿用利亚德、洲明，补入艾比森、强力巨彩、海康威视、三星、海佳彩亮、高科、LG 和大华。另查影院、体育、透明屏、租赁和会议市场。该样本仅用于查漏。 |
+| 驱动、芯片、封装、电源和检测 | [ISLE 2026 展会现场](https://www.ledinside.cn/showreport/20260309-61221.html)、[InfoComm 2026 展品](https://www.ledinside.cn/showreport/20260622-61918.html)、[上游厂商产品资料](https://www.mblock.com.tw/cn/Driver_ICs/LED_Driver_ICs/detail/92) | 可分别查聚积、明微、三安、国星、晶台、芯映、明纬、创联、ASMPT 和校正测量厂商。可从芯片追到模组，不能仅凭同台展示断定采购关系。 |
+| 照明、车载、背光 | [照明展报道](https://www.ledinside.cn/showreport/20260313-61253.html)、[ALE 车灯展](https://www.ledinside.cn/showreport/20260327-61415.html)、[京东方背光产品](https://www.boe.com/businessGroup/MLED_TV) | 照明可查昕诺飞、欧普、雷士、佛山照明与 LEDiL。车灯可查小糸、海拉、法雷奥、星宇和晶科。电视背光与 LED 直显分开。 |
+| 微显示与光通信 | [光博会 AR 产业链样本](https://m.ledinside.cn/showreport/20260914-62549.html)、[光互连报道](https://www.ledinside.cn/news/20260915-62563.html)、[厂商联合演示](https://www.ennostar.com/en/news/news/69ccc6d4ae09d) | 分开查 JBD 光引擎、雷鸟眼镜、思坦微显示、Avicena 光互连，以及富采、友达、鼎元在演示中的不同角色。 |
 
-在同行对照里展开“自选参照公司与同行”。例如[以诺瓦为参照，观察小鸟和淳中](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=compare&anchor=novastar&vs=digibird,tricolor)。应用后切到“变化时间线”或“业务沿革”，范围仍是选中的同行。参照公司单独显示，顶部按钮只关注选中的同行。
+**每家都可以查产品和出处。** 其中 19 家接入了厂商动态，10 家有产品或版本目录跟踪，24 家已有财报原表。其余记录可匹配行业媒体的标题和人工核过的报道。资料覆盖可以重叠，最近没有新闻的公司也可以查代表产品。集团与品牌的归属可从 [18 条关联记录](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links)核对。
 
-- 自选名单和筛选条件可随网址收藏或分享。从“变化时间线”点“生成简报”，可把每家公司最近的一条解读和另一组待核线索复制或下载。简报保留来源和所选时间范围。已关注名单本身保留在浏览器。自选组可导出 OPML 订阅文件，包含所选的公司 RSS。默认四家另有一个去重的合并 RSS。
-- “新品与改动”同时显示自动收录的相关报道和目录变化。未核实的条目保留“待核”或“目录变化”，不会自动成为新品判断。若只看已经确认的修复项，请按“明确修复”筛选。
+- 先从行业研究、展会或既有报道找候选，再回原厂产品页、公告、标准或能定位到型号的展商资料核对。三篇综合展会报道增加逐公司归属，名单只点到公司时保留公司层面。展会与媒体的名单都有选择偏差。
+- 检查反例。一个名字含“显控卡”的报道可能谈的是液晶面板。比如[宇隆科技招股意向书第 41 页](https://static.cninfo.com.cn/finalpage/2026-12-15/1225726462.PDF#page=41)说明其主要产品用于 LCD、OLED 等面板，未将该报道作为 LED 收发卡证据。普通灰度、相机像素数和星级评价也不应被当成品牌。
+- 全行业和专业显控共用公司图谱。选[全行业的海信](https://weichenhk.github.io/LEDHOT/?view=home&company=hisense)可查电视背光，选专业显控时保留商用显示相关报道。各地集成商、更多元器件及区域品牌仍有缺口，欢迎[提交带公开产品出处的线索](https://github.com/weichenhk/LEDHOT/issues/new/choose)。
 
 ## 公司、品牌和合作关系分开查
 
-[品牌关系](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links)列出有原始资料支撑的主体。查诺瓦要同时看[北京嗨动](https://www.hynamic.cn/Page/page/catid/1/cid/2.html)，查小鸟要看[羽控](https://www.yukit.com.cn/products)，查凯视达还可看[湖南泊湾](https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html)。官网条目仍保留实际发布方，关注上层公司即可一起收到。合作公告单独标记，避免把伙伴当成子公司。
+- [视源与青松](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links&entity=cvte-brands)、[雷曼与康硕展](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links&entity=ksz)在集团档案里保留品牌和产品。华灿光电独立披露业绩，和[京东方的控股关系](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links&entity=boe-hc)单列。
+- [小糸、日亚和英飞凌](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links&entity=car-light)分别涉及灯具、像素光源和驱动集成。联合开发、展会展示和量产采购需要不同证据。
+
+[品牌关系](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links)列出有原始资料支撑的主体。查诺瓦也可看[北京嗨动](https://www.hynamic.cn/Page/page/catid/1/cid/2.html)，查小鸟要看[羽控](https://www.yukit.com.cn/products)，查凯视达还可看[湖南泊湾](https://www.kommander.com.cn/content/cshow/pid/6/cid/17.html)。官网条目仍保留实际发布方，关注上层公司即可一起收到。合作公告单独标记，避免把伙伴当成子公司。
 
 - [诺瓦 2026 中报第 11 页](https://static.cninfo.com.cn/finalpage/2026-08-22/1225490168.PDF#page=11)介绍北京嗨动的泰山光纤坐席系统。[案例页](https://www.hynamic.cn/index.php/Cases/caseDetail/catid/8/id/19.html)进一步说明 KVM、解码、拼接和 LED 发送的组合。与[小鸟光纤坐席](https://www.digibird.com.cn/products/69)及[羽控 V 系列](https://www.yukit.com.cn/products/59)对照时，先把上墙、键鼠接管、备份和接收端兼容写成同一套项目任务。不能仅凭控制器的 IPMX 认证判断整套坐席能力。
 - [小鸟、利亚德与武汉利亚德羽控](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links&company=digibird&entity=joint)的路径由双方关联交易附注交叉核实。销售方、采购方和金额各自标注，不能叠加为一个项目的订单金额，也不能从“采购商品”推断具体型号。
-- 公司页面标注本轮登记来源是否读全。若遇连接问题，历史材料与上次完整读取时间分开显示。读取成功也不说明已覆盖公众号和所有新品。官方更新说明有时在下载页里，点链接查说明，系统只取公开文本，不下载软件。
+- 已接入采集的公司会标注本轮登记来源是否读全。若遇连接问题，历史材料与上次完整读取时间分开显示。读取成功也不说明已覆盖公众号和所有新品。官方更新说明有时在下载页里，点链接查说明，系统只取公开文本，不下载软件。
 
 ## 两种时间，一条证据链
 
 - **变化时间线**按原始材料能确认的日期排序。厂商发布会、媒体报道、下载表更新、报告披露、首次观察分别标明。单篇材料可关联多条产品线。多项解读也可引用一份报告。
 - **业务沿革**按资料提到的事件年月，或报告所属年度回看。例子是诺瓦的 MX2000 Pro 在 2 月获得 IPMX 认证，半年报于 8 月披露。年份筛选展示已摘录的历史节点，不能还原当日全量目录。出处如果只有年份，就保留年份。
-- **业务全景**是最近一次人工核实的代表产品图。厂商分类保留在分支里，跨企业对照使用九个功能维度。一个型号可以在多个维度发挥作用。整机上的集成能力应另标，不能假定可单独采购。
+- **业务全景**是最近一次人工核实的代表产品图。厂商分类保留在分支里，跨企业对照使用十七个业务环节。一个型号可以在多个维度发挥作用。整机上的集成能力应另标，不能假定可单独采购。
 - **自动线索**来自新闻和目录快照。首次建立目录不推送“新产品”，名称改动也不证明首发或停售。标题里有公司名不等于确认合作。只有来源中有明确行为，才给出相应判断。站内同时显示资料核对日期和采集日期。
 
 | 问题 | 可以确认 | 还缺什么 |
 | --- | --- | --- |
 | [HCF10](https://en.colorlightinside.com/news/technology/15622.html) 算全新业务吗 | [卡莱特中报第 11 页](https://static.cninfo.com.cn/finalpage/2026-08-15/1225475535.PDF#page=11)已列出 HC6。这次看到光纤进箱体的新型号。 | 同位深、帧率、驱动芯片下的能力和供货清单。没有替代旧款的结论。 |
 | [凯视达 V3.3.1](https://www.kystar.com.cn/Down/82.html) 修了什么 | 下载中心列出版本及适用系列。 | 发行说明、兼容范围与已解决问题。末位版本号不能证明只做修补。 |
-| 什么可标“明确修复” | [NovaLCT V5.9.4 修复列表第 27 页](https://mirror.novastar.wiki/NovaLCT%20V5.9.4%20Release%20Notes.pdf#page=27)点名 DP3269S 回读失败。 | 能复现的老版本、固件和工程配置。只给这一项定性。 |
+| 什么可标“明确修复” | [NovaLCT V5.9.3](https://en-website001.oss-us-east-1.aliyuncs.com/Specification/NovaLCT%20V5.9.3%20Release%20Notes.pdf#page=27) 和 [V5.9.4](https://en-website001.oss-us-east-1.aliyuncs.com/Specification/NovaLCT%20V5.9.4%20Release%20Notes.pdf#page=27) 的 PDF 第 27 页均列出 DP3269S 配置文件回读修复。 | 不能据此判定修复始于 V5.9.4。固定同一套设备和配置，在备机对照两版的回读结果。 |
 | 同一公司是否跨出原有业务 | [卡莱特公司简介](https://www.colorlightinside.com/about/index/)将算力与芯片生态追溯到 2025 年，[中报第 12 页](https://static.cninfo.com.cn/finalpage/2026-08-15/1225475535.PDF#page=12)进一步介绍络书智算。 | [12 月调研记录第 3 页](https://static.cninfo.com.cn/finalpage/2026-12-02/1225704458.PDF#page=3)披露，截至 10 月络书智算累计营收 160.47 万元。仍需核对持续订单与集团合并口径。 |
 | 屏厂是否改变供应边界 | [洲明的中报解读](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline&pick=uni-gpmi)指出 GPMI 方案集成了发送、接收和转接部件。 | 适用整机、外购情况、服务替换边界。不能推断第三方系统卡已全部退出。 |
 
-## 不用收入表给竞品硬排座次
+## 比较收入前先核对原表范围
 
 [卡莱特](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=reports&company=colorlight&report=colorH)对接收卡、发送器单列，[诺瓦](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=reports&company=novastar&report=novaH)按显示控制系统列示，[小鸟](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=reports&company=digibird&report=birdH)则把 LED 控制与多种集中式设备合列。几个分母不同。一份表的同一行也可能对应图谱中的多条分支。页面保留原名称、金额、比例、页序和链接，不跨行估算具体型号的成绩。
 
-- 已纳入 2024 和 2025 年报，2025 和 2026 中报，以及五家 A 股公司 2025 和 2026 三季报。只把同公司、上年同期可配对的行放在同一表。三季报明确区分单季与年初至报告期末累计，不能与中报再相加。公司按亿元列示的四舍五入误差保留原样。
+- **24 家发行主体，52 份报告。** 原有的 6 家保留跨期数据，新增 18 家采用各自 2025 年报，方便在同一期间核对。年度、半年度、第三季度单季及前三季度累计分别展示。单季数据不能与所属累计期间再相加。
+- **几条容易读错的表。** [雷曼第 25 页](https://static.cninfo.com.cn/finalpage/2026-04-29/1225238266.PDF#page=25)和下一页才构成完整的分产品表。[京东方第 19 页](https://static.cninfo.com.cn/finalpage/2026-04-01/1225068510.PDF#page=19)保留负的其他及抵销。[视源第 30 页](https://static.cninfo.com.cn/finalpage/2026-03-25/1225029186.PDF#page=30)只加一级分类。魅视原表专用视听产品占比与按金额复算差 0.01 个百分点，页面保留原表并注明。
 - 收入按报告原币种人民币记录。分项默认单位为元，另有 `segmentUnit` 时据此计算。占比默认用披露金额除以总营收，披露了四舍五入占比的直接引用。未摘录的同比留空。
-- 五家 A 股公司的报告主要使用巨潮资讯网原件。利亚德 2025 中报与小鸟科技的报告使用东方财富公告 PDF 镜像。小鸟科技为全国股转系统挂牌公司，页面单独标注。灰度、凯视达当前缺少已核定期报告，保留官网资料。不能从缺报推断上市状态、收入或是否存在某项业务。
-- 本期已逐份核对报告，后续新公告先进入待核队列。A 股公告走新浪财经列表，小鸟的公开材料走[东方财富新三板公告](https://xinsanban.eastmoney.com/Article/NoticeList)的前两页，按名称和代码双重核对。分产品表格会拆列、跨页、变更单位。对不上原表、上期口径或合计数的，宁可暂缺。
+- 已核报告保留披露日期、PDF 文件页序、哈希和来源。A 股以巨潮资讯网为主，部分报告使用东方财富公告镜像。股转系统的报告单独注明市场。缺少原表时不能推断上市状态、收入或业务有无。
+- 运行时按 23 家 A 股发行人的代码及证券简称匹配新浪财经公告列表，股转材料通过[东方财富新三板公告](https://xinsanban.eastmoney.com/Article/NoticeList)核对。新公告进入候选，没有核原表前不会变成收入数据。
 
 ### 三个能防止误读的复算
 
@@ -75,6 +88,6 @@
 
 ## 怎样贡献
 
-在 [profiles.json](../data/atlas/profiles.json) 中维护公司、代表产品、历史节点和关键词，在 [reports.json](../data/atlas/reports.json) 维护发行主体、期间、页码、原件哈希和收入原表，在 [relationships.json](../data/atlas/relationships.json) 核对品牌、子公司和合作主体，在 [changes.json](../data/atlas/changes.json) 写出原状、变化、影响、尚待核实的问题和来源。优先提供厂商、交易所或原始报告的公开 HTTPS 地址。不要提交客户工程、公众号登录参数、订阅读者数据、完整报告或私有稿件。
+在 [industry.json](../data/atlas/industry.json) 按公司补充名称、别名、产品与证据。需要多组产品、服务对象和交付说明时可使用 [profiles.json](../data/atlas/profiles.json) 中的详细结构。两个文件使用同一套公司 ID，每家公司只在一处登记。在 [reports.json](../data/atlas/reports.json) 维护发行主体、期间、页码、原件哈希和收入原表，在 [relationships.json](../data/atlas/relationships.json) 核对品牌、子公司和合作主体，在 [changes.json](../data/atlas/changes.json) 写出原状、变化、影响、尚待核实的问题和来源。优先提供厂商、交易所或原始报告的公开 HTTPS 地址。不要提交客户工程、公众号登录参数、订阅读者数据、完整报告或私有稿件。
 
 `python -m unittest discover -s tests -v` 检查业务线、跨表映射、页码、期间、合计与证据归属。`python tools/browser_check.py --widths 1440 390` 实测筛选、订阅、跳转、来源和文章材料。贡献前按[项目说明](../README.md)先执行一次构建。

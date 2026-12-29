@@ -53,6 +53,17 @@ class ResearchTest(unittest.TestCase):
             filings.document(record,False,self.dest)
         self.assertEqual(fake.read_bytes(),b"%PDF-1.5 replaced")
 
+    def test_boe_ticker_and_hc_semitek_do_not_cross_issuer_boundaries(self):
+        items=[dict(art_code="AN202610281831127898",codes=[dict(short_name="京东方Ａ",stock_code="000725")],
+                    notice_date="2026-10-29 00:00:00",title="京东方A:2026年三季度报告")]
+        raw=json.dumps(dict(success=1,data={"list":items}))
+        rows, issuers=filings.index_rows(raw, "A", self.atlas)
+        self.assertEqual(issuers,["boe"])
+        self.assertEqual(rows[0]["company"],"boe")
+        items[0]["codes"][0]["stock_code"]="300323"
+        with self.assertRaises(ValueError):
+            filings.index_rows(json.dumps(dict(success=1,data={"list":items})), "A", self.atlas)
+
     def test_split_decimals_are_not_fabricated(self):
         rec = dict(sha256="a"*64, pages=1, total=3550794370.70,totalPage=1, segmentPages=[1],
                    segments=[dict(name="智慧显示",amount=3305791862.39)])

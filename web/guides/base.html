@@ -32,7 +32,8 @@
   <script type="application/ld+json">{{ {
       "@context": "https://schema.org", "@type": "Article", "headline": page.title,
       "mainEntityOfPage": canonical, "description": page.summary, "inLanguage": page.lang,
-      "author": {"@type": "Organization", "name": "LEDHOT"}, "dateModified": page.reviewed
+      "author": {"@type": "Organization", "name": "LEDHOT", "url": site},
+      "dateModified": page.reviewed
   }|tojson }}</script>
   {% endif %}
   <script defer src="{{ root }}guides.js?v={{ hashes['guides.js'] }}"></script>
@@ -58,7 +59,13 @@
         <a lang="zh-CN" href="{{ links[mate] if mate else cn }}" {% if mate %}data-translation{% endif %}>{{ "中文版" if mate else "中文站" }}</a>
       </div>
       {% else %}
-      <nav aria-label="主导航"><a href="{{ cn }}">专业显控</a><a href="{{ cn }}?view=topics">专题</a><a href="{{ cn }}?view=atlas">公司图谱</a></nav>
+      <nav aria-label="主导航">
+        <a href="{{ cn }}">专业显控</a>
+        <a href="{{ links.calculator_cn }}"{% if key=='calculator_cn' %} aria-current="page"{% endif %}>计算器</a>
+        <a href="{{ links.quotes_cn }}"{% if key=='quotes_cn' %} aria-current="page"{% endif %}>报价表</a>
+        <a href="{{ cn }}?view=topics">专题</a>
+        <a href="{{ cn }}?view=atlas">公司图谱</a>
+      </nav>
       <div class="utilities"><a href="{{ links[mate] if mate else links.home }}" {% if mate %}data-translation{% endif %} lang="en">English</a></div>
       {% endif %}
     </div>
@@ -76,7 +83,7 @@
         </header>
         {% block body %}{% endblock %}
         <p class="print-source">LEDHOT · {{ page.reviewed }} · <a href="{{ canonical }}">{{ canonical }}</a></p>
-        <div class="guide-actions" aria-label="{{ 'Share and subscribe' if en else '分享与订阅' }}">
+        <div class="guide-actions" role="group" aria-label="{{ 'Share and subscribe' if en else '分享与订阅' }}">
           <button type="button" data-copy-url="{{ canonical }}" hidden>{{ 'Copy article link' if en else '复制文章链接' }}</button>
           <a href="{{ root }}{{ guide_feed }}">{{ 'Field guides only · RSS' if en else '只订阅显控实务 · RSS' }}</a>
           <button type="button" data-copy-feed="{{ site }}{{ guide_feed }}" hidden>{{ 'Copy RSS URL' if en else '复制订阅地址' }}</button>
@@ -86,7 +93,7 @@
         <aside class="next">
           <h2>{{ 'Related guides' if en else '相关实务' }}</h2>
           <div class="related">
-            {% set related = (['calculator','quotes','vx','h2','versions','handover'] if en else ['h2_cn','versions_cn','handover_cn','maintenance']) %}
+            {% set related = (['novalct','calculator','quotes','vx','h2','versions','handover'] if en else ['novalct_cn','calculator_cn','quotes_cn','h2_cn','versions_cn','handover_cn','maintenance']) %}
             {% for slug in related if slug != key %}
               {% set separate = key == 'calculator' and slug == 'vx' %}
               <a href="{{ links[slug] }}"{% if separate %} target="_blank" rel="noopener noreferrer"{% endif %}><small>{{ pages[slug].section }}{% if separate %} · new tab ↗{% endif %}</small>{{ pages[slug].title }}</a>

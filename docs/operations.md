@@ -30,6 +30,10 @@ GitHub 展示工作流已启用，只能说明配置当前可用。在[信源库
 
 主站默认打开显控页。关注公司、关键词和专题的操作只记录在浏览器，不同关注项取并集，保存的单项组合内取交集。岗位和动态类型可以叠加筛选。员工关心的兼容边界、现场调试条件与经营者对交付和成本的判断，用独立的编辑补充表达，不代表任何企业的内部口径。
 
+公司图谱按业务环节展示，默认不选定公司。显控焦点优先考虑时效、更新类型、摘要和编辑判断，同一家公司重复出现时优先留出其他公司位置，厂商品牌没有固定加分。自选公司保存在网址的 `vs` 参数，查询和关注不依赖账户。旧比较链接中的 `anchor` 只用来恢复原有的一列，旧时间线保留明确选定的公司。
+
+[图谱收录与核对规则](company-atlas.md)说明两种公司资料结构、来源和统计边界。新增品牌记录会进入搜索、公司筛选和 RSS。官网采集需另在 [sources.py](../ledhot/sources.py) 注册，提供可离线运行的测试。公司订阅汇总全行业和显控报道，没有符合条件的报道或目录变化时可以为空。`events[].companies` 标识报道关联的企业，`control` 仅为专业显控报道提供岗位和业务信号。厂商转载其他厂商的消息时，出版方与报道主体分开。A 股公告入口由有证券代码且明确登记交易所的记录生成，按代码和公告抬头核对归属。
+
 [产品跟踪](../ledhot/catalog.py)提取公开型号和软件版本，不下载或执行程序。成功读取建立基线，之后遇到未见过的名称记为目录新增。页面结构损坏或读取失败时沿用历史，条目消失不表示停产。对照采用首次成功读取到的公开网页名称，未查到发布日期的内容与正式发布区分展示。首次记录的名称可能来自改名、页面调整或历史版本上架。除首轮建档外，检测到的新名称会写入版本、显控及对应公司的 RSS。若尚未观察到变化，版本订阅可以为空。
 
 公开调查单独托管，见[计票与隐私说明](../survey/README.md)。只有读者主动打开问卷才会访问问卷服务。主站不把关注、收藏、搜索和选题夹发送给它。
@@ -50,6 +54,25 @@ GitHub 展示工作流已启用，只能说明配置当前可用。在[信源库
 
 按 README 构建后运行 `python tools/check_site.py`。另装有 Playwright 和 Chromium 的环境可运行 `python tools/browser_check.py --guides-only --widths 320 390 768 1440`。离线构建会用显式文件名，既检查本地 HTTP 访问，也检查直接打开文件时的中英文跳转。完整浏览器检查省略 `--guides-only`。
 
+### 报价、配屏与试算入口
+
+| 现场问题 | 中文路径 | 英文路径 |
+| --- | --- | --- |
+| 调试电脑找不到发送卡，或显示 No Screen | `guides/novalct-screen-configuration/` | `en/novalct-screen-configuration/` |
+| 询价漏了哪些项目，折合每平方米多少 | `guides/led-display-quote/` | `en/compare-led-wall-quotes/` |
+| 屏幕尺寸、原生分辨率和网口数怎么算 | `guides/led-display-calculator/` | `en/led-wall-calculator/` |
+
+- [双语报价明细表](../web/led-wall-quote.xlsx)只部署空白模板。每家一份，按同币种、同交付范围比较。非计价项留空数量与单价，已含项另填所归属的行。未知必需费用留待核。公开报价的美元样例、模拟另计费用和读者自填项目相互分离。
+- 计算器按箱体点阵计算像素。按尺寸排箱时，限制在范围内向下取整，要求至少覆盖则向上取整。`?example=p2` 与 `?example=mx40` 只代入固定公开算例，保留无参数的规范网址。1∶1 结果按整箱数给出理论下限。现场主备拓扑、端口组配、机身和信号约束需另核。
+- NovaLCT 页面链接原厂软件目录。步骤注明手册版本及 PDF 页序，更新版本时要重新核对菜单、设备范围和读写动作。请勿上传安装包或客户配置。
+
+### 上线后如何确认搜索需求
+
+1. 站主在 [Search Console](https://search.google.com/search-console/) 添加实际的[网址前缀](https://support.google.com/webmasters/answer/34592)。本仓库默认地址为 `https://weichenhk.github.io/LEDHOT/`，保留路径大小写和末尾斜杠。已有正确资源可直接查看。
+2. 若选 [HTML 标记验证](https://support.google.com/webmasters/answer/9008080)，可在仓库的 Actions 变量 `GOOGLE_SITE_VERIFICATION` 中填本站验证码的 `content` 值。仅填该公开标记的值。构建只在在线版首页写入标签，缺省关闭。发布后核对首页源代码，再由站主确认验证并保留标记。更换站点或账号时重新核对归属。
+3. 提交实际站点根地址加 `sitemap.xml`。用网址检查核对 Google 选择的规范网址和收录状态。按[单个页面筛选查询词](https://support.google.com/webmasters/answer/17011259)，记录相同地区、设备及完整窗口的展示、点击、点击率和平均排名。匿名查询可能缺行，不能把查询表与网页表逐行匹配。
+4. 首次收录后可先按相邻 28 天比较。未收录先查抓取。已有展示、点击少时，查看相近排名下的真实问法是否与标题和答案匹配。出现持续的具体问题且有一手依据再扩写。搜索数据只说明发现与点击，实际使用效果需要读者另行反馈。
+
 ## 写作流程和数据隔离
 
 [写作台](column.md)内置公开问题库和当次索引。部署构建不会读本地作者稿件。新增功能时，保留 `tests/test_studio.py` 中的私稿隔离测试。写作台只负责资料编排、编辑、预览和复制，读者回访和公众号发布由作者控制。
@@ -62,7 +85,8 @@ GitHub 展示工作流已启用，只能说明配置当前可用。在[信源库
 | --- | --- |
 | [api/v1.json](https://weichenhk.github.io/LEDHOT/api/v1.json) | 整个滚动索引及来源状态，无需令牌 |
 | [api/atlas.json](https://weichenhk.github.io/LEDHOT/api/atlas.json) | 公司、产品线、沿革、定期报告、解读、待核线索，详见[图谱维护](company-atlas.md) |
-| [feeds/rivals.xml](https://weichenhk.github.io/LEDHOT/feeds/rivals.xml) | 诺瓦、灰度、卡莱特和凯视达的解读及待核线索，保留实际日期类型与原文 |
+| [feeds/atlas.xml](https://weichenhk.github.io/LEDHOT/feeds/atlas.xml) | 图谱中各家有日期的解读、公告与线索。同一篇跨公司报道只发一次 |
+| [feeds/rivals.xml](https://weichenhk.github.io/LEDHOT/feeds/rivals.xml) | 兼容已有订阅，保留诺瓦、灰度、卡莱特和凯视达的解读及待核线索，保留实际日期类型与原文 |
 | [control.xml](https://weichenhk.github.io/LEDHOT/control.xml) | 最近 60 条专业显控消息 |
 | [products.xml](https://weichenhk.github.io/LEDHOT/products.xml)、[technology.xml](https://weichenhk.github.io/LEDHOT/technology.xml) | 产品动态、技术进展。产品动态包括展会展示和下载页更新 |
 | `feeds/novastar.xml`、`feeds/fiber.xml`、`versions.xml` | 各公司和各专题单独订阅，页面可复制链接 |

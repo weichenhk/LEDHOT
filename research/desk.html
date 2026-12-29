@@ -27,7 +27,7 @@
 {% for s in d.statuses %}{% if s.note and s.note!="离线" %}<p class="warning">{{ s.feed }} · {{ s.note }}{% if s.checked %}，已显示 {{s.checked}} 的本机记录。{% else %}，本机无可用记录。{% endif %}</p>{% endif %}{% endfor %}
 <nav aria-label="本机工作区"><button data-tab="queue">查动向</button><button data-tab="reports">核财报</button><button data-tab="picked">已选题</button><button data-tab="help">运行记录</button></nav>
 <div class="tools" id="toolbar"><div class="flex"><select aria-label="公司" id="firm">
-<option value="">全部公司</option><option value="rivals">四家同行</option>{% for key,name in d.firms.items() %}<option value="{{key}}">{{name}}</option>{% endfor %}</select>
+<option value="">全部公司</option><option value="rivals">诺瓦、灰度、卡莱特、凯视达</option>{% for key,name in d.firms.items() %}<option value="{{key}}">{{name}}</option>{% endfor %}</select>
 <select aria-label="处理状态" id="status"></select><input type="search" id="filter" aria-label="搜索线索" placeholder="公司、型号、关键词"></div><div id="count" class="small"></div></div>
 <div id="panels" class="panels"><div id="list" class="pane list"></div><div id="detail" class="pane detail"></div></div>
 <div id="help" hidden>

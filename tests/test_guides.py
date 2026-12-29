@@ -1,6 +1,7 @@
 """The English publication shares the public edition, never the local research desk."""
 from datetime import datetime
 import json
+from zipfile import ZipFile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -86,12 +87,76 @@ class GuidesTest(unittest.TestCase):
                 self.assertFalse(page.xpath("//form | //script[starts-with(@src,'https')]"))
                 self.assertIn("connect-src 'none'", page.xpath('string(//meta[@http-equiv]/@content)'))
                 text = page.text_content()
-                for term in {"h2": ["144", "4,147,200", "V1.15.0", "V1.18.0"],
+                for term in {"novalct": ["V5.8.0", "No Hardware", "No Screen", "Read from HW", ".scfg"],
+                             "quotes": ["20.275", "703.67", "1,604.67", "149.08", "1,301"],
+                             "calculator": ["1,280", "768", "3.90625", "983,040", "16,384", "650,000",
+                                            "MX40 Pro", "659,722", "6,635,520", "663,552"],
+                             "h2": ["144", "4,147,200", "V1.15.0", "V1.18.0"],
                              "versions": ["V3.3.1", "V3.2.1", "V2.2.10", "V2.2.0.0", "Q-SYS", "HCF10", "HD-R8s"],
                              "handover": [".rcfgx", ".scr", "V5.4.4"]}[english]:
                     self.assertIn(term, text)
         self.assertEqual(len(self.page(PAGES["handover"].path).xpath('//input[@type="checkbox"]')), 7)
         self.assertFalse(self.page(PAGES["vx"].path).xpath('//*[@hreflang]'))
+
+    def test_search_includes_each_chinese_guide_title_once_even_outside_home_selection(self):
+        for offline in (True, False):
+            render(edition("https://example.org/wall/", offline), self.out)
+            main = self.page("")
+            featured = main.xpath('//*[@id="field-guides"]//a[@data-vendor]')
+            self.assertEqual(len(featured), 3)
+            links = featured + main.xpath('//template[@id="other-guides"]//a')
+            by_path = {a.get("href"): a.text_content() + " " + a.get("data-terms", "") for a in links}
+            self.assertEqual(len(links), len(by_path))
+            expected = {p.path + ("index.html" if offline else ""): p.title
+                        for p in PAGES.values() if p.lang == "zh-CN"}
+            self.assertEqual(set(by_path), set(expected))
+            for path, title in expected.items():
+                self.assertIn(title, by_path[path])
+
+    def test_site_verification_is_opt_in_and_only_on_the_online_homepage(self):
+        site = "https://example.org/LEDHOT/"
+        selector = '//head/meta[@name="google-site-verification"]/@content'
+        for token, offline in (("", False), ("sample-Gsc_1", False), ("sample-Gsc_1", True)):
+            with patch.dict("os.environ", {"GOOGLE_SITE_VERIFICATION": token}):
+                render(edition(site, offline), self.out)
+            self.assertEqual(self.page("").xpath(selector), [token] if token and not offline else [])
+            self.assertFalse(self.page("en/").xpath(selector))
+            self.assertNotIn("sample-Gsc_1", (self.out / "api/v1.json").read_text(encoding="utf8"))
+
+    def test_discovery_without_javascript_and_template_download(self):
+        site = "https://example.org/LEDHOT/"
+        render(edition(site), self.out)
+        root = self.page("")
+        self.assertEqual(root.findtext("head/title"), root.xpath('string(//meta[@property="og:title"]/@content)'))
+        self.assertIn("分辨率", root.xpath('string(//meta[@name="description"]/@content)'))
+        seen = set()
+        for name in ("", *PAGES):
+            path = PAGES[name].path if name else ""
+            page = self.page(path)
+            self.assertEqual(page.xpath('//link[@rel="canonical"]/@href'), [site + path])
+            self.assertEqual(len(page.xpath('//main//h1')), 1)
+            self.assertNotIn(page.findtext("head/title"), seen)
+            seen.add(page.findtext("head/title"))
+            if name in ("", "home"):
+                links = {urljoin(site + path, a).split("#")[0]
+                         for a in page.xpath('//main//a[not(ancestor::template)]/@href')}
+                for key in ("novalct", "calculator", "quotes"):
+                    self.assertIn(site + PAGES[key if name else PAIRS[key]].path, links)
+            if name in ("quotes", "quotes_cn"):
+                link, = page.xpath('//a[@download and contains(@href, ".xlsx")]/@href')
+                self.assertEqual(urljoin(site + path, link), site + "led-wall-quote.xlsx")
+                self.assertIn("1,301", page.xpath('string(//main/article)'))
+            if name in ("novalct", "novalct_cn"):
+                self.assertTrue(page.xpath('//main//a[contains(@href, "V5.8.0.pdf#page=144")]'))
+                self.assertFalse(page.xpath('//main//a[contains(@href, ".exe") or contains(@href, ".zip")]'))
+        with ZipFile(self.out / "led-wall-quote.xlsx") as book:
+            self.assertIsNone(book.testzip())
+            self.assertNotIn("xl/vbaProject.bin", book.namelist())
+            self.assertFalse(any(n.startswith("xl/externalLinks/") for n in book.namelist()))
+            sheet = ET.fromstring(book.read("xl/worksheets/sheet1.xml"))
+            self.assertEqual(sheet.find(".//{*}dataValidation").get("sqref"), "B9:B21")
+            self.assertIn("SUM(F9:F21)", sheet.findtext('.//{*}c[@r="B7"]/{*}f'))
+            self.assertEqual(sheet.findtext('.//{*}c[@r="D6"]/{*}v'), "13")
 
     def test_original_feeds_exclude_news_even_with_an_english_report(self):
         site = "https://example.org/"

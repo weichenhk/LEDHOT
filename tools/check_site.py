@@ -18,16 +18,18 @@ def verify_guides(read, site, public):
     locations = [node.text for node in sitemap.findall(".//{*}loc")]
     assert len(locations) == len(set(locations)), "Duplicate sitemap URL"
     assert site in locations
-    paths = ["en/", "en/compare-led-wall-quotes/", "en/led-wall-calculator/",
-             "en/novastar-vx400-vx600-vx1000/", "en/absen-novastar-h2/", "guides/led-maintenance-cost/"]
+    paths = ["en/", "en/novastar-vx400-vx600-vx1000/", "guides/led-maintenance-cost/"]
     pairs = [
+        ("en/novalct-screen-configuration/", "guides/novalct-screen-configuration/"),
+        ("en/led-wall-calculator/", "guides/led-display-calculator/"),
+        ("en/compare-led-wall-quotes/", "guides/led-display-quote/"),
         ("en/absen-novastar-h2/", "guides/novastar-h2/"),
         ("en/led-controller-versions/", "guides/led-controller-versions/"),
         ("en/led-wall-receiving-card-handover/", "guides/led-wall-receiving-card-handover/"),
     ]
-    paths = list(dict.fromkeys(paths + [p for pair in pairs for p in pair]))
+    paths += [p for pair in pairs for p in pair]
     assert set(locations) == {site, *(site + p for p in paths)}, "Unverified sitemap path"
-    titles, images = set(), set()
+    titles, images, descriptions = set(), set(), set()
     for path in paths:
         url = site + path
         assert url in locations, url
@@ -39,6 +41,12 @@ def verify_guides(read, site, public):
         title = guide.findtext("head/title")
         assert title and title not in titles, path
         titles.add(title)
+        description, = guide.xpath('//meta[@name="description"]/@content')
+        assert description.strip() and description not in descriptions, path
+        descriptions.add(description)
+        if path in ("en/compare-led-wall-quotes/", "guides/led-display-quote/"):
+            href, = guide.xpath('//main//a[@download and contains(@href,".xlsx")]/@href')
+            assert urljoin(url, href) == site + "led-wall-quote.xlsx", path
         image = guide.xpath('string(//meta[@property="og:image"]/@content)')
         assert image.startswith(site) and image.endswith(".png"), image
         images.add(image[len(site):])
@@ -63,6 +71,7 @@ def verify_guides(read, site, public):
     assert feed.findtext("channel/language") == "en"
     urls = {i.text for i in feed.findall("channel/item/link")}
     assert all(site + path in urls for path in paths if path.startswith("en/") and path != "en/")
+    assert read("led-wall-quote.xlsx").startswith(b"PK\x03\x04"), "Missing quote workbook"
     for name in ("guides.js", "guides.css", "led-wall-rfq.txt"):
         content = read(name)
         assert len(content) > 300 and b"<!doctype" not in content[:50].lower(), name
@@ -100,6 +109,11 @@ def verify(read, public=False):
     atlas = json.loads(read("api/atlas.json"))
     assert atlas == api["atlas"]
     assert set(atlas["companies"]) == set(api["control"]["primary"])
+    assert "reference" not in atlas
+    assert set(atlas["companies"]) == set(api["control"]["directory"])
+    assert set(api["control"]["specialists"]) == set(api["control"]["perspectives"]) <= atlas["companies"].keys()
+    assert all(set(e["companies"]) <= atlas["companies"].keys() for e in complete)
+    assert doc.xpath('//link[@rel="alternate" and @href="feeds/atlas.xml"]')
     assert all(l["story"] is None or l["story"] in ids for l in atlas["leads"])
     assert all(t.get("story") in ids for t in atlas["reports"] if t.get("story"))
     assert doc.xpath("//nav/a[@data-view='atlas']")
@@ -107,7 +121,7 @@ def verify(read, public=False):
     assert set(api["control"]["focus"]) <= set(api["control"]["ids"])
     assert all(set(d["ids"]) <= ids for d in api["desks"].values())
     checks = [*api["control"]["primary"],*api["desks"]] if not public else ["colorlight","novastar","fiber"]
-    for name in [*checks, "rivals"]:
+    for name in [*checks, "atlas", "rivals"]:
         doc = ET.fromstring(read(f"feeds/{name}.xml"))
         assert doc.findtext("./channel/title"),name
     assert ET.fromstring(read("versions.xml")).find("./channel/title") is not None

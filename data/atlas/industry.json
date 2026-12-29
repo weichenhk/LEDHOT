@@ -1,0 +1,4626 @@
+{
+  "absen": {
+    "name": "艾比森",
+    "aliases": [
+      "Absen",
+      "AbsenLive"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "固装与租赁显示屏",
+        "models": [
+          "KLCOB",
+          "PL V2"
+        ],
+        "role": "KLCOB 采用 16:9 箱体，PL V2 面向租赁项目。两类产品的固定和维护方式需要分别确认。",
+        "check": "根据室内观看距离和分辨率确定点间距，核对安装厚度和模组更换方式。",
+        "url": "https://www.absen.com/product/klcob-series",
+        "keywords": [
+          "COB",
+          "租赁",
+          "固装",
+          "显示屏",
+          "LED display",
+          "video wall",
+          "PL V2"
+        ],
+        "more": [
+          {
+            "label": "PL V2 租赁系列",
+            "url": "https://www.absen.com/product/pl-v2-series"
+          }
+        ],
+        "segments": [
+          "LED 显示屏"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 展出弧形舞台屏与控制室显示方案",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ],
+    "legal": "深圳市艾比森光电股份有限公司",
+    "code": "300389",
+    "market": "深交所创业板",
+    "disclosure": "酒店会务服务和储能设备有独立收入行，不能并入显示屏销售额。"
+  },
+  "acuity": {
+    "name": "Acuity Brands",
+    "aliases": [
+      "Lithonia Lighting",
+      "Acuity Inc."
+    ],
+    "branches": [
+      {
+        "id": "lighting",
+        "title": "商用平板照明",
+        "models": [
+          "Lithonia CPX"
+        ],
+        "role": "面向室内照明的 LED 平板灯，使用面罩形成均匀的出光面。",
+        "check": "核对具体订货代码的尺寸、色温、调光协议与驱动电源。",
+        "url": "https://lithonia.acuitybrands.com/products/detail/1065807/lithonia-lighting/cpx/led-flat-panel",
+        "keywords": [
+          "LED panel",
+          "照明"
+        ]
+      }
+    ]
+  },
+  "aet": {
+    "name": "阿尔泰",
+    "aliases": [
+      "AET",
+      "AET LED",
+      "AETLED"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "COB 显示系统",
+        "models": [
+          "NX COB Pro"
+        ],
+        "role": "厂商的产品说明把表面光学结构、亮度和功耗放在一起讨论。",
+        "check": "以约定亮度和同一段素材测试平均功耗，再按峰值核对配电。",
+        "url": "https://www.aetled.cn/news_Detail/123.html",
+        "keywords": [
+          "NX COB",
+          "电影屏",
+          "显示屏"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 同时展出 MiP 和 COB 显示方案",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ]
+  },
+  "amsosram": {
+    "name": "艾迈斯欧司朗",
+    "aliases": [
+      "ams OSRAM",
+      "欧司朗",
+      "OSRAM",
+      "艾迈斯欧司朗"
+    ],
+    "branches": [
+      {
+        "id": "package",
+        "title": "DISPLIX 多色显示器件",
+        "models": [
+          "DISPLIX Black",
+          "DISPLIX Blackprint"
+        ],
+        "role": "两类 RGB 器件采用不同的封装和表面处理，面向显示应用。",
+        "check": "在同一环境光和测量角度下比较亮度、反射与黑位。",
+        "url": "https://ams-osram.com/products/product-families/displix",
+        "keywords": [
+          "RGB",
+          "封装",
+          "显示器件",
+          "DISPLIX"
+        ]
+      },
+      {
+        "id": "automotive",
+        "title": "像素式车灯光源",
+        "models": [
+          "EVIYOS"
+        ],
+        "role": "在前照灯中控制多个发光像素，参与自适应配光。",
+        "check": "控制像素数、道路投影效果与整灯版本如何对应？",
+        "url": "https://ams-osram.com/products/product-families/eviyos",
+        "keywords": [
+          "车灯",
+          "大灯",
+          "远光",
+          "ADB",
+          "headlamp",
+          "EVIYOS"
+        ]
+      }
+    ]
+  },
+  "analogway": {
+    "name": "Analog Way",
+    "aliases": [
+      "AnalogWay"
+    ],
+    "branches": [
+      {
+        "id": "video",
+        "title": "LivePremier 多屏演示系统",
+        "models": [
+          "Aquilon RS4"
+        ],
+        "role": "处理多路源并为现场的大画布配置图层、屏幕和切换。",
+        "check": "按实际画布尺寸验算缩放图层和辅助输出，核对现场预设能否导入备机。",
+        "url": "https://www.analogway.com/products/aquilon-rs4",
+        "keywords": [
+          "Aquilon",
+          "LivePremier"
+        ]
+      }
+    ]
+  },
+  "aoto": {
+    "name": "奥拓电子",
+    "aliases": [
+      "AOTO"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "虚拟制作与 XR 显示",
+        "models": [
+          "RM 系列"
+        ],
+        "role": "面向摄影棚的 LED 屏体，产品资料分别说明扫描、反射和拍摄表现。",
+        "check": "指定点间距和实际交付版本采用哪种扫描配置？用拍摄快门实测。",
+        "url": "https://en.aoto.com/product/rm-series-2/",
+        "keywords": [
+          "virtual production",
+          "XR",
+          "studio",
+          "LED display",
+          "LED screen",
+          "虚拟制作",
+          "影棚"
+        ],
+        "segments": [
+          "LED 视频显示系统"
+        ]
+      }
+    ],
+    "legal": "深圳市奥拓电子股份有限公司",
+    "code": "002587",
+    "market": "深交所主板",
+    "disclosure": "显示系统是一个产品大类，不能从这行单独计算摄影棚屏体或指定系列收入。"
+  },
+  "apt": {
+    "name": "晶科电子",
+    "aliases": [
+      "广东晶科",
+      "APT Electronics",
+      "联晶智能"
+    ],
+    "branches": [
+      {
+        "id": "automotive",
+        "title": "矩阵光源与车灯模组",
+        "models": [
+          "32 像素车灯模组",
+          "100 像素车灯模组"
+        ],
+        "role": "企业披露过不同像素数的集成驱动车灯模组，需区分当时的展示和量产状态。",
+        "check": "像素数对应光源、模组还是整灯？指定年份实际量产的是哪一代？",
+        "url": "https://cn.apt-hk.com/news/com/569.html",
+        "keywords": [
+          "车灯",
+          "像素",
+          "汽车"
+        ]
+      },
+      {
+        "id": "backlight",
+        "title": "多基色模组联合研发",
+        "models": [
+          "RGB Mini LED 多基色模组方案"
+        ],
+        "role": "晶科电子披露联晶智能与海信的联合研发合作，涉及三色光源、控制算法和驱动。",
+        "check": "合作计划、工程样机与电视量产订单分处哪个阶段？",
+        "url": "https://cn.apt-hk.com/news/com/636.html",
+        "keywords": [
+          "Mini LED",
+          "背光",
+          "多基色"
+        ]
+      }
+    ]
+  },
+  "asmpt": {
+    "name": "ASMPT",
+    "aliases": [
+      "ASM Pacific Technology"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "Micro LED 转移与键合设备",
+        "models": [
+          "AD300Pro",
+          "LT300Pro"
+        ],
+        "role": "厂商分别介绍了印章转移与键合、激光转移两条设备路线。",
+        "check": "比较产能时，芯片尺寸、有效转移面积和良率是否相同？",
+        "url": "https://semi.asmpt.com/en/news-center/market-insights/touch-taiwan-2024-show-report/",
+        "keywords": [
+          "巨量转移",
+          "键合",
+          "transfer",
+          "bonding"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2024",
+        "title": "在 Touch Taiwan 回顾印章与激光转移设备",
+        "lines": [
+          "parts"
+        ],
+        "evidence": [
+          {
+            "label": "ASMPT · Touch Taiwan 2024",
+            "url": "https://semi.asmpt.com/en/news-center/market-insights/touch-taiwan-2024-show-report/"
+          }
+        ]
+      }
+    ]
+  },
+  "aten": {
+    "name": "宏正自动科技",
+    "aliases": [
+      "ATEN",
+      "宏正科技"
+    ],
+    "branches": [
+      {
+        "id": "network",
+        "title": "KE 系列 KVM 矩阵",
+        "models": [
+          "KE6900ST",
+          "KE8900ST"
+        ],
+        "role": "通过联网的发送端和接收端，让多个坐席访问不同主机。",
+        "check": "键鼠、存储和双屏输出支持情况是否与指定的收发端组合一致？",
+        "url": "https://www.aten.com/global/en/product-landing-page/control-room/kvm-over-ip-matrix-system/",
+        "keywords": [
+          "KVM",
+          "KE 系列"
+        ]
+      }
+    ]
+  },
+  "auo": {
+    "name": "友达光电",
+    "aliases": [
+      "AUO",
+      "友達光電"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "拼接与 Micro LED 显示",
+        "models": [
+          "ALED 无缝拼接 LED"
+        ],
+        "role": "大尺寸显示可以组合多个 LED 显示单元，另有在 LTPS 背板上制造的微型显示模组。",
+        "check": "交付的是单个面板还是拼接整屏？核实单元尺寸、背板和维护方法。",
+        "url": "https://www.auo.com/zh-CN/technologies/index/Display/Seamless_Tiled_LED_ALED",
+        "keywords": [
+          "ALED",
+          "拼接",
+          "显示模组"
+        ]
+      },
+      {
+        "id": "optical",
+        "title": "光通信集成演示",
+        "models": [
+          "CPO 光模块"
+        ],
+        "role": "在与富采和鼎元的展示中，封装模块集成 Micro LED 光源和光探测器。",
+        "check": "实际演示覆盖几个通道和多长距离？记录涉及的光源、探测器与封装版本。",
+        "url": "https://www.ennostar.com/en/news/news/69ccc6d4ae09d",
+        "keywords": [
+          "光通信",
+          "光互连",
+          "CPO",
+          "optical communication"
+        ]
+      }
+    ]
+  },
+  "avcit": {
+    "name": "魅视科技",
+    "aliases": [
+      "AVCiT"
+    ],
+    "branches": [
+      {
+        "id": "network",
+        "title": "光纤 KVM 坐席接收端",
+        "models": [
+          "4K60 KVM Receiver (HDMI)"
+        ],
+        "role": "在坐席端接收画面和声音，配合 USB 键鼠与串口等控制信号。",
+        "check": "切到另一台主机后，键鼠控制权、音频和串口控制分别跟随哪一路？",
+        "url": "https://www.avcit.com/products/4k60-kvm-receiver-hdmi/",
+        "keywords": [
+          "KVM",
+          "坐席",
+          "光纤"
+        ],
+        "segments": [
+          "专用视听产品"
+        ]
+      }
+    ],
+    "legal": "广东魅视科技股份有限公司",
+    "code": "001229",
+    "market": "深交所主板",
+    "disclosure": "专用视听产品包含多种设备，无法据此拆分独立 KVM 收入。"
+  },
+  "avicena": {
+    "name": "Avicena",
+    "aliases": [],
+    "branches": [
+      {
+        "id": "optical",
+        "title": "短距芯片光互连",
+        "models": [
+          "LightBundle"
+        ],
+        "role": "利用 Micro LED 阵列组成并行光通道，用于芯片之间的数据传输。",
+        "check": "比较带宽和能耗时，是否包括驱动、探测、接收与封装损耗？",
+        "url": "https://avicena.tech/technology/",
+        "keywords": [
+          "LightBundle",
+          "光互连",
+          "interconnect"
+        ]
+      }
+    ]
+  },
+  "avstumpfl": {
+    "name": "AV Stumpfl",
+    "aliases": [
+      "PIXERA"
+    ],
+    "branches": [
+      {
+        "id": "media",
+        "title": "PIXERA 媒体服务器",
+        "models": [
+          "PIXERA one",
+          "PIXERA two",
+          "PIXERA four"
+        ],
+        "role": "在多个显示面上播放素材，组合实时输入和预设。",
+        "check": "要同步播放几路序列？素材吞吐、输出卡和同步配置分别能否满足？",
+        "url": "https://pixera.one/en/hardware/overview/media-servers/",
+        "keywords": [
+          "PIXERA",
+          "media server"
+        ]
+      }
+    ]
+  },
+  "barco": {
+    "name": "巴可",
+    "aliases": [
+      "Barco"
+    ],
+    "branches": [
+      {
+        "id": "video",
+        "title": "多屏演示切换",
+        "models": [
+          "E2 Gen 2"
+        ],
+        "role": "在现场制作中切换多路信号，向舞台主屏和辅屏分配不同画面。",
+        "check": "主画面、预监和备机分别占用哪些输入输出板？",
+        "url": "https://www.barco.com/en/product/e2-gen-2",
+        "keywords": [
+          "Event Master",
+          "presentation switcher",
+          "切换器"
+        ]
+      },
+      {
+        "id": "display",
+        "title": "TruePix LED 拼接墙",
+        "models": [
+          "TruePix TP1.2-I"
+        ],
+        "role": "用 LED 单元拼成固定安装的显示墙。",
+        "check": "现场墙体的平整度、箱体调整空间和前维护通道能否满足安装要求？",
+        "url": "https://www.barco.com/en/product/tp12-i",
+        "keywords": [
+          "TruePix",
+          "LED wall"
+        ]
+      }
+    ]
+  },
+  "boe": {
+    "name": "京东方",
+    "aliases": [
+      "BOE",
+      "京东方科技",
+      "京东方晶芯"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "MLED 直显模组",
+        "models": [
+          "MLED COB"
+        ],
+        "role": "面向拼接显示的 COB 产品使用 RGB 芯片，官网也列出弧形拼接及双链路方案。",
+        "check": "区分直显和液晶背光。需要冗余时，哪些型号、连接和供电属于双链路？",
+        "url": "https://www.boe.com/businessGroup/MLED_COB",
+        "keywords": [
+          "直显",
+          "COB",
+          "MLED",
+          "拼接屏"
+        ],
+        "segments": [
+          "MLED 业务"
+        ]
+      },
+      {
+        "id": "backlight",
+        "title": "Mini LED 背光模组",
+        "models": [
+          "TV Mini LED 背光",
+          "MNT MLED BLU"
+        ],
+        "role": "产品页将电视、显示器和笔记本的背光产品分列，涉及不同基板和封装路线。",
+        "check": "按实际终端查调光分区、驱动方式及背板材质。",
+        "url": "https://www.boe.com/businessGroup/MLED_TV",
+        "keywords": [
+          "背光",
+          "BLU",
+          "显示器"
+        ],
+        "segments": [
+          "MLED 业务"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 展出 205 英寸 COG 家庭影院方案",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ],
+    "legal": "京东方科技集团股份有限公司",
+    "code": "000725",
+    "market": "深交所主板",
+    "disclosure": "MLED 一行有多种业务，不能当作 LED 电影屏销售额。分析集团时应避免重复加上控股公司的收入。",
+    "stockName": "京东方A"
+  },
+  "brightsign": {
+    "name": "BrightSign",
+    "aliases": [],
+    "branches": [
+      {
+        "id": "media",
+        "title": "数字标牌播放器",
+        "models": [
+          "XC2055",
+          "XC4055"
+        ],
+        "role": "XC5 系列设备解码视频、图像和音频，用于数字标牌与自助终端。",
+        "check": "各输出分别跑视频和网页时，帧率、音画同步和断网缓存是否达标？",
+        "url": "https://docs.brightsign.biz/hardware/xc5-xc2055-xc4055",
+        "keywords": [
+          "XC5",
+          "digital signage",
+          "player"
+        ]
+      }
+    ]
+  },
+  "brompton": {
+    "name": "Brompton",
+    "aliases": [
+      "Brompton Technology",
+      "布朗普顿"
+    ],
+    "branches": [
+      {
+        "id": "card",
+        "title": "Tessera 接收卡",
+        "models": [
+          "Tessera G1",
+          "Tessera R2+",
+          "Tessera R2"
+        ],
+        "role": "安装在屏体内，接收处理器传来的画面数据。不同代际的接线和带宽要求有差别。",
+        "check": "按具体卡型核对处理器、分配器、光纤与固件版本。",
+        "url": "https://www.bromptontech.com/product/receiver-cards/",
+        "keywords": [
+          "receiver card",
+          "接收卡",
+          "R2+"
+        ]
+      },
+      {
+        "id": "video",
+        "title": "Tessera LED 处理器",
+        "models": [
+          "Tessera SX40",
+          "Tessera SQ200"
+        ],
+        "role": "为演出和摄影棚处理输入画面，并按屏体布置输出。",
+        "check": "在实际快门、帧率和同步方式下试拍，核对相机条纹与延时。",
+        "url": "https://www.bromptontech.com/product/sx40/",
+        "keywords": [
+          "Tessera",
+          "SX40",
+          "processor",
+          "SQ200"
+        ],
+        "more": [
+          {
+            "label": "SQ200 · LDI 2026 预告",
+            "url": "https://www.bromptontech.com/news/brompton-technology-sq200-showcased-at-ldi-2026/"
+          }
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-12",
+        "lines": [
+          "video"
+        ],
+        "title": "公布 SQ200 在 LDI 的展示计划",
+        "evidence": [
+          {
+            "label": "Brompton · 展前公告",
+            "url": "https://www.bromptontech.com/news/brompton-technology-sq200-showcased-at-ldi-2026/"
+          }
+        ]
+      }
+    ]
+  },
+  "cailiang": {
+    "name": "海佳彩亮",
+    "aliases": [
+      "海佳集团",
+      "Cai Liang",
+      "Cailiang"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "D 系列室内全彩模组",
+        "models": [
+          "D2.0",
+          "D2.5",
+          "D3",
+          "D4"
+        ],
+        "role": "同一尺寸的模组有多种点间距、分辨率和扫描方式。",
+        "check": "D2.5 有不同扫描配置，备件袋上的料号和配屏文件是否对应？",
+        "url": "https://www.clled.com/product/dxl/dsnqc/index.html",
+        "keywords": [
+          "模组",
+          "显示屏",
+          "单元板"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 展出 Mini COB L 系列和魅影 Z 系列租赁屏",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ]
+  },
+  "cedar": {
+    "name": "希达电子",
+    "aliases": [
+      "长春希达",
+      "Cedar Electronics"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "倒装 COB 微间距显示",
+        "models": [
+          "倒装 COB 显示屏",
+          "电动折叠 COB 一体机"
+        ],
+        "role": "产品沿革列出倒装封装显示墙与电动折叠一体机，安装场景不同。",
+        "check": "固定墙面和可移动设备各用什么校正方法？重复展开后怎样复测接缝？",
+        "url": "https://cedarled.com/about.html",
+        "keywords": [
+          "COB",
+          "倒装",
+          "一体机"
+        ]
+      }
+    ]
+  },
+  "changelight": {
+    "name": "乾照光电",
+    "aliases": [
+      "厦门乾照",
+      "Changelight"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "显示用 LED 芯片",
+        "models": [
+          "CL-CALR108U"
+        ],
+        "role": "红光芯片选型表列出波长、亮度、工作电压和显示应用。",
+        "check": "对比光强与波长时，需使用哪一档测试电流和温度条件？",
+        "url": "https://www.changelight.com.cn/ledxp/info_23.aspx?xilie=10",
+        "keywords": [
+          "红光",
+          "外延",
+          "芯片"
+        ]
+      }
+    ]
+  },
+  "chipone": {
+    "name": "集创北方",
+    "aliases": [
+      "Chipone",
+      "北京集创"
+    ],
+    "branches": [
+      {
+        "id": "driver",
+        "title": "共阴驱动与 PWM 驱动",
+        "models": [
+          "ICND2210",
+          "ICND2153U"
+        ],
+        "role": "ICND2210 面向小间距共阴模组，ICND2153U 是面向商用显示的 PWM 驱动芯片。",
+        "check": "核对共阴供电、行选方式和接收卡配置，避免只按引脚数替换。",
+        "url": "https://www.chiponeic.com/lefdhh/165",
+        "keywords": [
+          "驱动",
+          "ICND",
+          "LED driver"
+        ],
+        "more": [
+          {
+            "label": "集创北方 · ISLE 2026 展品",
+            "url": "https://www.chiponeic.com/qydt/698"
+          }
+        ]
+      },
+      {
+        "id": "card",
+        "title": "HDMI 二合一控制卡",
+        "models": [
+          "TX40 Pro",
+          "V7508",
+          "V3208",
+          "V7520"
+        ],
+        "role": "集创北方展示了通用 HDMI 二合一控制卡和一体机控制方案。",
+        "check": "先确认收发集成的位置，再核对 HUB 接口与模组驱动要求。",
+        "url": "https://www.chiponeic.com/qydt/698",
+        "keywords": [
+          "TX40",
+          "二合一",
+          "显示控制卡"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "深圳 ISLE 同台展示显示控制卡与驱动芯片",
+        "lines": [
+          "card",
+          "driver"
+        ],
+        "evidence": [
+          {
+            "label": "集创北方 · 产品展示",
+            "url": "https://www.chiponeic.com/qydt/698"
+          }
+        ]
+      }
+    ]
+  },
+  "christie": {
+    "name": "科视",
+    "aliases": [
+      "Christie"
+    ],
+    "branches": [
+      {
+        "id": "video",
+        "title": "图像处理与矩阵切换",
+        "models": [
+          "Spyder X80"
+        ],
+        "role": "把输入路由与多画面处理放在同一系统中，服务多屏显示。",
+        "check": "按项目窗口布局核算输入输出资源，切换时能否保留其他屏幕的画面？",
+        "url": "https://www.christiedigital.com/products/image-processors/christie-spyder-x80/",
+        "keywords": [
+          "Spyder",
+          "image processor"
+        ]
+      }
+    ]
+  },
+  "chroma": {
+    "name": "致茂电子",
+    "aliases": [
+      "Chroma ATE",
+      "致茂"
+    ],
+    "branches": [
+      {
+        "id": "image",
+        "title": "显示色彩分析仪",
+        "models": [
+          "Chroma 7123"
+        ],
+        "role": "测量显示器的亮度、色度等参数，产品资料列有多种读数方式。",
+        "check": "测量前选择的校准数据、白点目标和采样时间，是否适用于被测屏？",
+        "url": "https://www.chromaus.com/video-color/7123",
+        "keywords": [
+          "色度",
+          "亮度计",
+          "色彩分析"
+        ]
+      }
+    ]
+  },
+  "chuanlian": {
+    "name": "创联电源",
+    "aliases": [
+      "常州创联"
+    ],
+    "branches": [
+      {
+        "id": "power",
+        "title": "无风扇显示电源",
+        "models": [
+          "A-200AF-5"
+        ],
+        "role": "A-200AF 系列有多种输出电压，适用于 LED 屏等负载。",
+        "check": "同功率型号的输出电压是否匹配模组？核对满载温升和线缆压降。",
+        "url": "https://www.cl-power.com/pro-detail3/9.html",
+        "keywords": [
+          "显示电源",
+          "LED 电源",
+          "A-200"
+        ]
+      }
+    ]
+  },
+  "clt": {
+    "name": "科伦特",
+    "aliases": [
+      "COLED",
+      "CLT LED"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "商用海报屏与一体机",
+        "models": [
+          "X-Poster Pro",
+          "S-Board",
+          "F-Board"
+        ],
+        "role": "科伦特旗下 COLED 展示了海报屏、薄型一体机和折叠升降机型。",
+        "check": "折叠后的运输尺寸能否进电梯？展开后拼缝、锁定与调平如何检查？",
+        "url": "https://www.coled.com/cn/",
+        "keywords": [
+          "一体机",
+          "海报屏"
+        ]
+      }
+    ]
+  },
+  "credo": {
+    "name": "Credo",
+    "aliases": [
+      "Credo Semiconductor",
+      "Credo Technology"
+    ],
+    "branches": [
+      {
+        "id": "optical",
+        "title": "Micro LED 光互连方案",
+        "models": [
+          "ZeroFlap MicroLED"
+        ],
+        "role": "技术页介绍了用并行光通道配合链路监控的方案，部分能力仍按规划描述。",
+        "check": "哪些指标已经在样片上测得，哪些还属于产品目标？",
+        "url": "https://credosemi.com/products/microled/",
+        "keywords": [
+          "ZeroFlap",
+          "光互连",
+          "interconnect"
+        ]
+      }
+    ]
+  },
+  "cree": {
+    "name": "Cree LED",
+    "aliases": [
+      "科锐 LED",
+      "科锐光电"
+    ],
+    "branches": [
+      {
+        "id": "package",
+        "title": "视频显示用 RGB 器件",
+        "models": [
+          "CV94A-FGC"
+        ],
+        "role": "三合一 RGB 表贴器件用于大尺寸视频显示和标牌。",
+        "check": "器件本身的防护条件适用于哪一段？装成模组后如何复验防水和亮度？",
+        "url": "https://www.cree-led.com/products/applications/video-screens/",
+        "keywords": [
+          "SMD",
+          "video screen",
+          "RGB"
+        ]
+      },
+      {
+        "id": "lighting",
+        "title": "高功率白光器件",
+        "models": [
+          "XLamp XHP70.3"
+        ],
+        "role": "XLamp 系列光源用于灯具配光与散热设计。",
+        "check": "同一系列的色温、显色指数和驱动条件分别是哪一档？",
+        "url": "https://assets.cree-led.com/a/ds/x/XLamp-XHP70.3.pdf#page=1",
+        "keywords": [
+          "白光",
+          "照明",
+          "XLamp",
+          "lighting"
+        ]
+      }
+    ]
+  },
+  "crestron": {
+    "name": "快思聪",
+    "aliases": [
+      "Crestron"
+    ],
+    "branches": [
+      {
+        "id": "network",
+        "title": "DM NVX 网络音视频",
+        "models": [
+          "DM-NVX-363"
+        ],
+        "role": "同一款端点可以配置成发送或接收设备，接入网络音视频系统。",
+        "check": "编码和解码两种模式能否同时用？信号源与屏幕各需要几台端点？",
+        "url": "https://docs.crestron.com/en-us/9496/Content/Topics/Overview/Features-363.htm",
+        "keywords": [
+          "DM NVX",
+          "AV over IP"
+        ]
+      }
+    ]
+  },
+  "cseed": {
+    "name": "C SEED",
+    "aliases": [
+      "CSEED"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "折叠式室内 Micro LED",
+        "models": [
+          "N1 Indoor TV"
+        ],
+        "role": "N1 展开多个显示面，并通过校准处理拼接处的对齐问题。",
+        "check": "多次折叠后如何校正接缝？底座、运动空间和安装服务是否包含在内？",
+        "url": "https://www.cseed.com/en/indoor-tv/c-seed-n1-tv.html",
+        "keywords": [
+          "Micro LED",
+          "folding"
+        ]
+      }
+    ]
+  },
+  "cvte": {
+    "name": "视源股份",
+    "aliases": [
+      "MAXHUB",
+      "CVTE",
+      "视源电子",
+      "青松光电",
+      "西安青松",
+      "QSTECH",
+      "QS-TECH"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "会议一体机与场馆屏",
+        "models": [
+          "MAXHUB LED 一体机 COB 款",
+          "QSTECH SP72",
+          "QSTECH SP47"
+        ],
+        "role": "MAXHUB 提供会议 LED 一体机，青松光电的产品还包括场馆围栏屏与看台屏。",
+        "check": "按场景核对传屏、支架或围栏安装件，确认各品牌分别由谁交付和维保。",
+        "url": "https://mindlinker.maxhub.com/productinfo100.html",
+        "keywords": [
+          "一体机",
+          "COB",
+          "All-in-One LED",
+          "SP72",
+          "SP47",
+          "围栏屏",
+          "看台屏"
+        ],
+        "more": [
+          {
+            "label": "青松场馆屏",
+            "url": "https://qs-tech.cn/"
+          }
+        ],
+        "segments": [
+          "智能终端及应用"
+        ]
+      },
+      {
+        "id": "card",
+        "title": "青松 LED 控制器",
+        "models": [
+          "CRN PCON 600"
+        ],
+        "role": "从 HDMI 或 DP 等输入接收信号，通过多个网口向 LED 屏分配像素。",
+        "check": "最大宽度和最大高度能否同时取到？复核单台总像素和每口箱体分配。",
+        "url": "https://qs-tech.cn/PCON600.html",
+        "keywords": [
+          "PCON",
+          "MaxConfig",
+          "控制器"
+        ]
+      },
+      {
+        "id": "video",
+        "title": "青松控制器内的多窗口处理",
+        "models": [
+          "CRN PCON 600"
+        ],
+        "role": "机内视频处理支持多个窗口的信号选择与布局。",
+        "check": "按现场分辨率核对并发窗口、缩放能力和拼接方式。",
+        "url": "https://qs-tech.cn/PCON600.html",
+        "integrated": true,
+        "keywords": [
+          "多窗口",
+          "拼接"
+        ]
+      }
+    ],
+    "more": [
+      {
+        "label": "视源与 MAXHUB",
+        "url": "https://www.cvte.com/news/detail/54c7be80-85a5-11f0-a369-87692e0f0af8"
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 青松光电展出 LED 会议一体机",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ],
+    "legal": "广州视源电子科技股份有限公司",
+    "code": "002841",
+    "market": "深交所主板",
+    "disclosure": "商用显示设备及系统为子项，不能再与上级相加，也不能直接当作 LED 一体机销售额。"
+  },
+  "dahua": {
+    "name": "大华股份",
+    "aliases": [
+      "Dahua Technology",
+      "Dahua"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "室内小间距箱体",
+        "models": [
+          "DH-PHSIA1.5-VF"
+        ],
+        "role": "室内小间距 LED 屏按具体型号列示，厂商提示同型号可能有不同版本。",
+        "check": "同一项目分批到货，箱体版本、色彩校正和备件能不能跨批使用？",
+        "url": "https://www.dahuatech.com/product/info/14138.html",
+        "keywords": [
+          "小间距",
+          "LED 显示",
+          "DHI-PH",
+          "LED display"
+        ]
+      }
+    ],
+    "legal": "浙江大华技术股份有限公司",
+    "code": "002236",
+    "market": "深交所主板",
+    "disclosure": "报告注明合并范围变动会影响同比，收入表没有单列 LED 小间距屏。"
+  },
+  "daktronics": {
+    "name": "达科电子",
+    "aliases": [
+      "Daktronics"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "场馆与户外视频显示",
+        "models": [
+          "DVX-1200",
+          "DVX-2200",
+          "DVX-2210"
+        ],
+        "role": "DVX 系列可在体育场馆和商业场所显示视频、动画和计时计分数据。",
+        "check": "计分与广告视频分别来自哪里？比赛中断网时谁负责切换到备用画面？",
+        "url": "https://www.daktronics.com/en-us/support/products/dvx-1200-dvx-2200-dvx-2210",
+        "keywords": [
+          "DVX",
+          "sports",
+          "stadium",
+          "outdoor",
+          "video display"
+        ]
+      },
+      {
+        "id": "media",
+        "title": "场馆播放控制",
+        "models": [
+          "Show Control",
+          "Venus Control Suite"
+        ],
+        "role": "DVX 支持页列出了两套配套控制工具，可用于核对既有项目的播放链路。",
+        "check": "确认现场安装的软件版本和许可证，核对每块屏的节目来源。",
+        "url": "https://www.daktronics.com/en-us/support/products/dvx-1200-dvx-2200-dvx-2210",
+        "keywords": [
+          "scoreboard",
+          "playback"
+        ]
+      }
+    ]
+  },
+  "danacoid": {
+    "name": "大因多媒体",
+    "aliases": [
+      "DANACOID",
+      "上海大因",
+      "大因"
+    ],
+    "branches": [
+      {
+        "id": "video",
+        "title": "LED 视频拼接",
+        "models": [
+          "LED 拼接处理器 1080P",
+          "LED 拼接处理器 4K"
+        ],
+        "role": "产品目录按输入处理档次区分拼接设备，用于多路信号上墙。",
+        "check": "把来源分辨率、窗口数量与上墙输出逐项对应，确认是否还需要独立发送设备。",
+        "url": "https://www.danacoid.com.cn/sitemap.html",
+        "keywords": [
+          "视频拼接",
+          "拼接处理器"
+        ]
+      },
+      {
+        "id": "network",
+        "title": "分布式音视频传输",
+        "models": [
+          "DyneCloud H.265",
+          "DyneNet"
+        ],
+        "role": "目录列出多套分布式传输系统，适用于不同的信号接入路径。",
+        "check": "设备之间能否互相解码？现场切换和回显各经过几次编码？",
+        "url": "https://www.danacoid.com.cn/sitemap.html",
+        "keywords": [
+          "分布式",
+          "KVM"
+        ]
+      },
+      {
+        "id": "platform",
+        "title": "会议集中管理",
+        "models": [
+          "EP-SR",
+          "EP-server"
+        ],
+        "role": "配套会议可视化软件和运维服务器管理现场设备。",
+        "check": "控制终端离线以后，哪些场景和设备可以由现场人员直接恢复？",
+        "url": "https://www.danacoid.com.cn/sitemap.html",
+        "keywords": [
+          "会议",
+          "云平台",
+          "可视化"
+        ]
+      }
+    ]
+  },
+  "datapath": {
+    "name": "Datapath",
+    "aliases": [],
+    "branches": [
+      {
+        "id": "network",
+        "title": "控制室坐席与大屏协作",
+        "models": [
+          "Aetria"
+        ],
+        "role": "调度场景的工作站和大屏可以查看不同信号源，并对指定主机进行 KVM 操作。",
+        "check": "坐席预监、上墙和远程接管分别需要哪些权限及许可证？",
+        "url": "https://www.datapath.co.uk/energy-trading-and-dispatch-with-aetria/",
+        "keywords": [
+          "KVM",
+          "坐席",
+          "video wall"
+        ]
+      }
+    ]
+  },
+  "decosemi": {
+    "name": "德氪微",
+    "aliases": [
+      "Decosemi",
+      "德氪微电子"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "箱体间无线连接芯片",
+        "models": [
+          "DK1668"
+        ],
+        "role": "用短距离毫米波连接屏体模块，承担无接触数据传输。",
+        "check": "实物对准误差和相邻模组干扰怎样测试？数据无线化后电源如何接入？",
+        "url": "https://decosemi.com/",
+        "keywords": [
+          "毫米波",
+          "无线连接"
+        ]
+      }
+    ]
+  },
+  "delphi": {
+    "name": "德龙激光",
+    "aliases": [
+      "Delphi Laser"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "Micro LED 制造装备研发",
+        "models": [
+          "Micro LED 巨量转移及修补设备"
+        ],
+        "role": "年报列举了面向芯片转移与修补的设备研发项目。",
+        "check": "项目结题、设备验收和形成批量销售各有哪些独立证据？",
+        "url": "https://en.delphilaser.com/upload/case/1752739134961417.pdf#page=23",
+        "keywords": [
+          "修补",
+          "激光",
+          "巨量转移",
+          "Micro LED"
+        ],
+        "label": "德龙激光 2024 年报 · 第 23 页"
+      }
+    ]
+  },
+  "dicolor": {
+    "name": "深德彩",
+    "aliases": [
+      "Dicolor",
+      "深德彩科技"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "海报屏与会议一体机",
+        "models": [
+          "Poster Series",
+          "LinkHUB Series"
+        ],
+        "role": "产品目录列出可移动海报屏和会议用一体式 LED 显示产品。",
+        "check": "移动底座、展开后的安全固定和运输箱分别包含哪些配件？",
+        "url": "https://www.dicolorled.com/products/",
+        "keywords": [
+          "LED 屏",
+          "LED display",
+          "海报屏"
+        ]
+      }
+    ],
+    "more": [
+      {
+        "label": "深德彩 · 公司简介",
+        "url": "https://dicolorled.cn/about-us/"
+      }
+    ]
+  },
+  "disguise": {
+    "name": "Disguise",
+    "aliases": [
+      "disguise.one"
+    ],
+    "branches": [
+      {
+        "id": "media",
+        "title": "现场制作与媒体合成",
+        "models": [
+          "VX 4+",
+          "VX 3"
+        ],
+        "role": "媒体服务器负责播放与合成，多个节点可以联网用于虚拟制作。",
+        "check": "按素材编码、实时输入和输出画布试播，切备后时间码能否对齐？",
+        "url": "https://www.disguise.one/en/products/vx-range",
+        "keywords": [
+          "media server",
+          "虚拟制作",
+          "playback"
+        ]
+      }
+    ]
+  },
+  "ennostar": {
+    "name": "富采光电",
+    "aliases": [
+      "Ennostar",
+      "晶元光电",
+      "EPISTAR",
+      "富采控股",
+      "富采",
+      "隆达电子"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "Micro LED 晶粒与制程",
+        "models": [
+          "Epi",
+          "CoW",
+          "CoC"
+        ],
+        "role": "为显示等应用提供外延与晶粒相关制程，晶粒尺寸和间距需匹配转移方式。",
+        "check": "比较制程报价时，核对交付的是整片晶圆还是经过处理的晶粒。",
+        "url": "https://www.ennostar.com/zh-CN/domain/advanced-display/categories/micro-led",
+        "keywords": [
+          "晶圆",
+          "Micro LED",
+          "晶粒"
+        ]
+      },
+      {
+        "id": "optical",
+        "title": "短距光通信演示",
+        "models": [
+          "Micro LED 阵列光源"
+        ],
+        "role": "富采与友达、鼎元联合展示光通信方案，富采提供发光端。",
+        "check": "展示材料给出的是光源数据还是含收发、封装在内的链路数据？",
+        "url": "https://www.ennostar.com/en/news/news/69ccc6d4ae09d",
+        "keywords": [
+          "光互连",
+          "光互联",
+          "光通信",
+          "optical",
+          "interconnect"
+        ]
+      }
+    ],
+    "more": [
+      {
+        "label": "富采 · 晶元光电与隆达电子合并计划",
+        "url": "https://www.ennostar.com/news/news/113"
+      }
+    ]
+  },
+  "extron": {
+    "name": "爱思创",
+    "aliases": [
+      "Extron"
+    ],
+    "branches": [
+      {
+        "id": "network",
+        "title": "NAV 网络编码器",
+        "models": [
+          "NAV E 501"
+        ],
+        "role": "把 HDMI、音频和 USB 等信号送入 IP 网络，供下游端点接入。",
+        "check": "核对系统解码端、交换机组播设置和 USB 设备的兼容范围。",
+        "url": "https://media.extron.com/public/download/files/userman/68-2751-01_C_NAV-E-501-101.pdf#page=9",
+        "keywords": [
+          "NAV",
+          "AV over IP"
+        ],
+        "label": "Extron · NAV 编码器手册"
+      }
+    ]
+  },
+  "fabulux": {
+    "name": "领灿科技",
+    "aliases": [
+      "Fabulux"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "户外广告显示",
+        "models": [
+          "PTF 系列"
+        ],
+        "role": "面向户外媒体，产品目录列出平面与转角拼接方式。",
+        "check": "在转角位置，像素映射、箱体接缝和模组防护如何同时验收？",
+        "url": "https://www.fabuluxled.cn/products_2",
+        "keywords": [
+          "户外",
+          "DOOH",
+          "显示屏"
+        ]
+      }
+    ]
+  },
+  "favite": {
+    "name": "晶彩科技",
+    "aliases": [
+      "Favite"
+    ],
+    "branches": [
+      {
+        "id": "image",
+        "title": "晶粒检测与量测",
+        "models": [
+          "Micro LED COW/COC/CPO 检量测机"
+        ],
+        "role": "在生产环节检查芯片偏移、旋转和缺陷，区别于现场整屏校正。",
+        "check": "在实际晶粒尺寸和节拍下，误报与漏检如何抽样验证？",
+        "url": "https://www.favite.com/zh-hans/product/micro-led-cow-coc-aoi/",
+        "keywords": [
+          "光学检测",
+          "检量测",
+          "Micro LED",
+          "AOI"
+        ]
+      }
+    ]
+  },
+  "fsl": {
+    "name": "佛山照明",
+    "aliases": [
+      "佛山电器照明",
+      "FSL Lighting"
+    ],
+    "branches": [
+      {
+        "id": "lighting",
+        "title": "通用照明",
+        "models": [
+          "LED 光源",
+          "LED 灯具"
+        ],
+        "role": "年报将通用照明的光源、灯具和解决方案与其他业务分开介绍。",
+        "check": "询价清单列的是可替换光源、完整灯具还是包含灯控的工程方案？",
+        "url": "https://www.chinafsl.com/light/upfile/2024/04/20240418210310_836.pdf#page=12",
+        "keywords": [
+          "照明",
+          "灯具",
+          "光源"
+        ],
+        "label": "佛山照明 2023 年报 · 第 12 页"
+      },
+      {
+        "id": "automotive",
+        "title": "汽车照明",
+        "models": [
+          "前照灯",
+          "后组合灯"
+        ],
+        "role": "年报按汽车照明的产品类别列出外部灯具。",
+        "check": "核对零部件和整灯各自对应的供应商、出货口径及车型。",
+        "url": "https://www.chinafsl.com/light/upfile/2024/04/20240418210310_836.pdf#page=12",
+        "keywords": [
+          "车灯",
+          "前照灯",
+          "汽车照明"
+        ],
+        "label": "佛山照明 2023 年报 · 第 12 页"
+      }
+    ]
+  },
+  "fuman": {
+    "name": "富满微",
+    "aliases": [
+      "富满电子",
+      "Fuman Micro"
+    ],
+    "branches": [
+      {
+        "id": "driver",
+        "title": "全彩模组驱动",
+        "models": [
+          "FM6353D",
+          "FM6565B"
+        ],
+        "role": "产品选型表列出了适配室内和户外贴片模组的驱动器件。",
+        "check": "核对封装、扫描设计和驱动电流，换芯片后要更新哪些接收端参数？",
+        "url": "https://superchip.cn/frontEn/product?id=2",
+        "keywords": [
+          "驱动",
+          "LED 显示",
+          "FM6353"
+        ],
+        "segments": [
+          "LED 灯、LED 控制及驱动类芯片"
+        ]
+      }
+    ],
+    "legal": "富满微电子集团股份有限公司",
+    "code": "300671",
+    "market": "深交所创业板",
+    "disclosure": "合并项目无法拆出显示驱动 IC 的单独收入。服务费收入本期原表金额留白，保留其他有金额的行。"
+  },
+  "genergy": {
+    "name": "巨能伟业",
+    "aliases": [
+      "G-Energy",
+      "深圳市巨能伟业"
+    ],
+    "branches": [
+      {
+        "id": "power",
+        "title": "恒压显示电源",
+        "models": [
+          "JPS200V"
+        ],
+        "role": "产品页列出输入电压的切换方式和直流输出规格。",
+        "check": "铭牌、输入档位和项目供电是否对应？检查电源安装位置与维护空间。",
+        "url": "https://en.g-energy.cn/product/detail/108.html",
+        "keywords": [
+          "恒压",
+          "显示屏电源",
+          "JPS"
+        ]
+      }
+    ]
+  },
+  "gkgd": {
+    "name": "高科光电",
+    "aliases": [
+      "GKGD",
+      "高科华烨",
+      "高科华杰"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "固装与租赁显示产品",
+        "models": [
+          "太行系列",
+          "琉璃系列",
+          "GKGD 智慧屏 SE3"
+        ],
+        "role": "产品目录分别列出户内固装、户外租赁，以及一体化智慧屏。",
+        "check": "同系列有多种用途，报价单有没有写清户内外、防护等级与装配方式？",
+        "url": "https://www.gkgd.cn/gkgd/chanpinzhongxin/xianshipingchanpin/",
+        "keywords": [
+          "智慧屏",
+          "模组",
+          "COB",
+          "拼接屏"
+        ]
+      }
+    ],
+    "more": [
+      {
+        "label": "高科集团与高科光电",
+        "url": "https://www.gkgd.cn/gkgd/guanyuwomen/gongsigaikuang/"
+      }
+    ]
+  },
+  "gloshine": {
+    "name": "光祥科技",
+    "aliases": [
+      "Gloshine"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "租赁与现场显示",
+        "models": [
+          "MV Ultra 1.95"
+        ],
+        "role": "产品案例列出演出与活动搭建采用的屏体系列。",
+        "check": "跨场地复用时，箱体的弧度锁、吊装件与备件批次是否匹配？",
+        "url": "https://www.gloshine.com/",
+        "keywords": [
+          "租赁",
+          "LED 屏",
+          "LED wall"
+        ]
+      }
+    ]
+  },
+  "goerpixel": {
+    "name": "歌尔视显",
+    "aliases": [
+      "GoerPixel"
+    ],
+    "branches": [
+      {
+        "id": "near",
+        "title": "微显示产线验证",
+        "models": [
+          "2.5 μm 像素间距 Micro LED 微显示样品"
+        ],
+        "role": "报道记录了首批微显示器件点亮，面向近眼显示。",
+        "check": "点亮后还需哪些良率、一致性和客户验证记录，才能确认达到交付条件？",
+        "url": "https://www.microled-info.com/goerpixel-lights-its-first-25-micron-microled-microdisplays-says-its-8-inch",
+        "keywords": [
+          "微显示",
+          "microdisplay",
+          "Micro LED"
+        ],
+        "more": [
+          {
+            "label": "LEDinside · 产线点亮报道",
+            "url": "https://www.ledinside.cn/news/20261224-63377.html"
+          }
+        ],
+        "label": "MicroLED-Info · 歌尔视显"
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-12",
+        "title": "报道记录首批 Micro LED 微显示产品点亮",
+        "lines": [
+          "near"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 产线点亮报道",
+            "url": "https://www.ledinside.cn/news/20261224-63377.html"
+          }
+        ]
+      }
+    ]
+  },
+  "goertek": {
+    "name": "歌尔股份",
+    "aliases": [
+      "Goertek",
+      "歌尔光学"
+    ],
+    "branches": [
+      {
+        "id": "near",
+        "title": "近眼显示光波导模组",
+        "models": [
+          "Star G-E1"
+        ],
+        "role": "歌尔光学将刻蚀光栅与全彩显示方案组合为 AR 光波导模组。",
+        "check": "把波导透过率、视场角与显示光源效率分开核对，最终入眼指标怎样测？",
+        "url": "https://www.goertek.com/content/details15_449247.html",
+        "keywords": [
+          "光波导",
+          "AR 眼镜",
+          "近眼",
+          "微显示"
+        ]
+      }
+    ]
+  },
+  "hangte": {
+    "name": "航特科技",
+    "aliases": [
+      "航特电子"
+    ],
+    "branches": [
+      {
+        "id": "power",
+        "title": "显示屏电源",
+        "models": [
+          "LPH300S5U8F"
+        ],
+        "role": "拆解样本记录了显示屏用开关电源、外壳散热与输出配置。",
+        "check": "核实到货铭牌、输入范围和实际输出电压，不能把一个样本外推到全系列。",
+        "url": "https://www.chongdiantou.com/archives/1751535031309.html",
+        "keywords": [
+          "显示屏电源",
+          "超薄电源"
+        ],
+        "label": "充电头网 · 电源拆解记录"
+      }
+    ]
+  },
+  "hcp": {
+    "name": "中麒光电",
+    "aliases": [
+      "东莞中麒",
+      "中麒"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "COB 大模组",
+        "models": [
+          "H3 系列"
+        ],
+        "role": "企业介绍了商业展示与专业显示使用的大尺寸 COB 模组。",
+        "check": "单块模组变大后，拼缝数量、备件成本和现场更换空间如何变化？",
+        "url": "https://www.hangjianet.com/topic/1797569226981",
+        "keywords": [
+          "COB",
+          "大模组",
+          "显示屏",
+          "H3 系列"
+        ],
+        "more": [
+          {
+            "label": "中麒光电官网",
+            "url": "https://www.hcpled.cn/"
+          }
+        ],
+        "label": "行家说 · 中麒 H3 模组"
+      }
+    ]
+  },
+  "hcsemitek": {
+    "name": "华灿光电",
+    "aliases": [
+      "京东方华灿",
+      "HC SemiTek"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "Micro LED 晶圆与像素器件",
+        "models": [
+          "COW",
+          "MPD"
+        ],
+        "role": "公司在 Micro LED 业务页分别列出晶圆和像素器件的产线与交付节点。",
+        "check": "出货单位是晶圆、芯片还是像素器件？统计是否涵盖大屏以外的用途？",
+        "url": "https://www.hcsemitek.com/MicroLED.html",
+        "keywords": [
+          "晶圆",
+          "芯片",
+          "Micro LED",
+          "像素器件"
+        ],
+        "segments": [
+          "LED 芯片"
+        ]
+      },
+      {
+        "id": "optical",
+        "title": "高速发光器件",
+        "models": [
+          "Micro LED 光互连芯片"
+        ],
+        "role": "公司调研报道提到光互连芯片的送样和交付进展。",
+        "check": "客户验证、样品交付与持续出货有何分别？",
+        "url": "https://www.ledinside.cn/news/20260713-62096.html",
+        "keywords": [
+          "光互连",
+          "光互联",
+          "光通信",
+          "interconnect"
+        ],
+        "label": "LEDinside · 华灿调研记录报道"
+      }
+    ],
+    "history": [
+      {
+        "period": "2024-11",
+        "title": "金湾 Micro LED 晶圆制造和封装测试基地投产",
+        "lines": [
+          "parts"
+        ],
+        "evidence": [
+          {
+            "label": "华灿光电 · Micro LED 沿革",
+            "url": "https://www.hcsemitek.com/MicroLED.html"
+          }
+        ]
+      },
+      {
+        "period": "2025-03",
+        "title": "厂商记录 COW 和 MPD 产品交付",
+        "lines": [
+          "parts"
+        ],
+        "evidence": [
+          {
+            "label": "华灿光电 · Micro LED 沿革",
+            "url": "https://www.hcsemitek.com/MicroLED.html"
+          }
+        ]
+      }
+    ],
+    "legal": "京东方华灿光电股份有限公司",
+    "code": "300323",
+    "market": "深交所创业板",
+    "disclosure": "这是华灿光电的报告。LED 芯片覆盖多类应用，不能把该行全部归入直显，更不能与京东方集团数据简单相加。",
+    "more": [
+      {
+        "label": "华灿光电 · 公司沿革",
+        "url": "https://www.hcsemitek.com/About.html"
+      }
+    ]
+  },
+  "hecoos": {
+    "name": "hecoos",
+    "aliases": [],
+    "branches": [
+      {
+        "id": "media",
+        "title": "舞台编排与异形映射",
+        "models": [
+          "hecoos Studio",
+          "hecoos Server"
+        ],
+        "role": "先设计场景和编排内容，再把画面映射到异形 LED 屏或投影面。",
+        "check": "工程从设计端交给现场时，三维模型、素材路径和输出映射如何移交？",
+        "url": "https://www.hecoos.com/software",
+        "keywords": [
+          "播控",
+          "媒体服务器",
+          "实时渲染"
+        ]
+      }
+    ]
+  },
+  "hella": {
+    "name": "佛瑞亚海拉",
+    "aliases": [
+      "FORVIA HELLA",
+      "海拉",
+      "HELLA"
+    ],
+    "branches": [
+      {
+        "id": "automotive",
+        "title": "高分辨率车灯控制",
+        "models": [
+          "SSL | HD 控制单元"
+        ],
+        "role": "控制单元驱动可单独控制的 LED 像素阵列，配合前照灯分配光线。",
+        "check": "控制器可管理的像素、灯具实际发光像素和投影分辨率分别是多少？",
+        "url": "https://www.hella.com/electronics/en/product-portfolio/ssl-hd-control-units.html",
+        "keywords": [
+          "SSL",
+          "headlamp",
+          "车灯",
+          "大灯",
+          "汽车照明",
+          "汽车",
+          "车用"
+        ]
+      }
+    ]
+  },
+  "hikvision": {
+    "name": "海康威视",
+    "aliases": [
+      "Hikvision"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "室内小间距 LED 单元",
+        "models": [
+          "DS-D4012CS-2F"
+        ],
+        "role": "室内全彩 LED 屏的产品页给出箱体像素、维护方式与配件资料。",
+        "check": "接收卡是否可单独替换？按具体型号后缀核对备件与校正流程。",
+        "url": "https://partners.hikvision.com/product/detail/3b9d4e97",
+        "keywords": [
+          "小间距",
+          "LED 显示",
+          "LED display",
+          "DS-D4"
+        ]
+      },
+      {
+        "id": "card",
+        "title": "机框内 LED 发送板",
+        "models": [
+          "DS-C33S LED 输出板"
+        ],
+        "role": "C33S 集中式拼控器的 LED 输出板集成发送卡功能，直接连接屏体。",
+        "check": "标准带载模式需要哪些配套屏体？拿到板卡、接收端和固件的组合清单。",
+        "integrated": true,
+        "url": "https://partners.hikvision.com/product/detail/3b9d725e",
+        "keywords": [
+          "发送卡",
+          "LED 输出板"
+        ]
+      },
+      {
+        "id": "video",
+        "title": "集中式拼控器",
+        "models": [
+          "DS-C33S"
+        ],
+        "role": "机框内组合输入与输出资源，面向电视墙与 LED 屏拼接。",
+        "check": "输入解码、开窗和 LED 输出同时工作时，如何分配槽位与带宽？",
+        "url": "https://partners.hikvision.com/product/detail/3b9d725e",
+        "keywords": [
+          "C33S",
+          "拼控",
+          "视频拼接"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 展出采用共阴驱动的镜系列 MiP 屏",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ],
+    "legal": "杭州海康威视数字技术股份有限公司",
+    "code": "002415",
+    "market": "深交所主板",
+    "disclosure": "原表没有单列 LED 显示屏、拼控器或发送板，不能把集团营收用作这三类产品的规模。"
+  },
+  "hisense": {
+    "name": "海信",
+    "aliases": [
+      "Hisense",
+      "海信商显",
+      "海信视像"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "室内 LED 显示",
+        "models": [
+          "XIHFE 系列"
+        ],
+        "role": "商用室内屏系列列有亮度、刷新和灰阶等显示参数。",
+        "check": "调到项目需要的工作亮度后，灰阶和刷新率能否同时保持？",
+        "url": "https://www.hisense-b2b.com/en/xihfe-series-indoor-led-display",
+        "keywords": [
+          "LED display",
+          "直显",
+          "LED 屏"
+        ]
+      },
+      {
+        "id": "backlight",
+        "title": "RGB Mini LED 电视",
+        "models": [
+          "116UX"
+        ],
+        "role": "采用 RGB Mini LED 背光的电视系列。",
+        "check": "确认测试的是哪个尺寸和地区型号，区分分区控制和逐像素驱动。",
+        "url": "https://www.hisense-usa.com/support/televisions-116-class-ux-rgb-miniled-uled-4k-google-tv-116ux",
+        "keywords": [
+          "RGB Mini LED",
+          "电视",
+          "背光"
+        ]
+      }
+    ]
+  },
+  "hkc": {
+    "name": "惠科",
+    "aliases": [
+      "HKC"
+    ],
+    "branches": [
+      {
+        "id": "backlight",
+        "title": "RGB Mini LED 背光显示器",
+        "models": [
+          "HKC M10 Ultra"
+        ],
+        "role": "行业报道介绍了显示器的三色背光方案，分区负责调节背光。",
+        "check": "把背光分区数与液晶面板的实际分辨率分开核对。",
+        "url": "https://www.displaychina.com.cn/zh-cn/News-Center/Industry-News/2026/1/4.html",
+        "keywords": [
+          "RGB Mini LED",
+          "背光",
+          "Mini LED"
+        ],
+        "label": "国际新型显示技术展 · 惠科显示器"
+      }
+    ]
+  },
+  "hongli": {
+    "name": "鸿利智汇",
+    "aliases": [
+      "鸿利显示",
+      "Hongli Display",
+      "Honglitronic"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "Mini LED 直显",
+        "models": [
+          "鸿屏 II 代"
+        ],
+        "role": "集团年报披露鸿利显示的直显产品，也提到半户外与户外 COB 应用。",
+        "check": "分开核实直显与背光业务，项目所用型号是否符合现场的环境条件？",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225237119.PDF#page=16",
+        "keywords": [
+          "直显",
+          "鸿屏",
+          "COB"
+        ],
+        "label": "鸿利智汇 2025 年报 · 第 16 页"
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 展出 135 英寸和 163 英寸 COB 一体机",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ],
+    "legal": "鸿利智汇集团股份有限公司",
+    "code": "300219",
+    "market": "深交所创业板",
+    "disclosure": "同页的技术说明与收入表范围不同，没有据此提取某款面板或一体机的销售额。"
+  },
+  "hoson": {
+    "name": "新益昌",
+    "aliases": [
+      "Hoson Technology"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "LED 固晶设备",
+        "models": [
+          "HAD129F",
+          "GS128V"
+        ],
+        "role": "产品目录将直插式高速固晶机列在 LED 生产设备中。",
+        "check": "先确认封装形式和芯片尺寸，再比较固晶精度、节拍与良率。",
+        "url": "https://www.szhech.com/col.jsp?id=115",
+        "keywords": [
+          "固晶机",
+          "固晶",
+          "设备"
+        ],
+        "segments": [
+          "固晶机"
+        ]
+      }
+    ],
+    "legal": "深圳新益昌科技股份有限公司",
+    "code": "688383",
+    "market": "上交所科创板",
+    "disclosure": "固晶机包括不同应用的设备。没有依据把全部固晶机收入算作 Micro LED 产线收入。"
+  },
+  "infiled": {
+    "name": "视爵光旭",
+    "aliases": [
+      "INFiLED"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "舞台与拍摄显示屏",
+        "models": [
+          "DB Series V2"
+        ],
+        "role": "DB 系列由拼装式 LED 箱体组成，可用于核对租赁和拍摄项目的屏体配置。",
+        "check": "核对箱体重量、连接件和搭建方式，再按实际拍摄角度测试侧视色差。",
+        "url": "https://www.infiled.com/wp-content/uploads/2024/01/db-series.pdf#page=2",
+        "keywords": [
+          "DB Series",
+          "LED screen",
+          "LED display",
+          "虚拟拍摄"
+        ],
+        "label": "INFiLED · DB 系列手册"
+      }
+    ],
+    "more": [
+      {
+        "label": "视爵光旭与 INFiLED",
+        "url": "https://www.infiled.cn/about/"
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 展示租赁与固定安装两类显示产品",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ]
+  },
+  "infineon": {
+    "name": "英飞凌",
+    "aliases": [
+      "Infineon"
+    ],
+    "branches": [
+      {
+        "id": "automotive",
+        "title": "像素式车灯光源合作",
+        "models": [
+          "µPLS"
+        ],
+        "role": "与日亚化学共同开发集成像素光源，供小糸的自适应前照灯使用。",
+        "check": "确认光源和驱动部分的交付范围，区分组件供货与整灯交付。",
+        "url": "https://www.nichia.co.jp/en/newsroom/2026/2026_122201.html",
+        "label": "日亚与英飞凌联合公告",
+        "keywords": [
+          "大灯",
+          "前照灯",
+          "像素光源",
+          "ADB",
+          "headlamp"
+        ]
+      }
+    ]
+  },
+  "infobit": {
+    "name": "INFOBIT",
+    "aliases": [
+      "INFOBIT AV"
+    ],
+    "branches": [
+      {
+        "id": "network",
+        "title": "网络音视频收发器",
+        "models": [
+          "iSwitch 2000H-TR"
+        ],
+        "role": "HDMI 视频端点可配置为发送或接收，支持网络供电及双向串口控制。",
+        "check": "配对的编码端和解码端采用哪种协议？核对交换机供电预算和控制器版本。",
+        "url": "https://www.infobitav.com/iswitch-2000h-tr/",
+        "keywords": [
+          "AV over IP",
+          "iSwitch",
+          "NDI"
+        ]
+      }
+    ]
+  },
+  "inspur": {
+    "name": "浪潮智能终端",
+    "aliases": [
+      "浪潮元耀"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "户外节能显示",
+        "models": [
+          "元耀系列"
+        ],
+        "role": "ISLE 展商资料介绍了采用共阴设计的户外显示屏及前后维护方式。",
+        "check": "按实际朝向和环境温度复核亮度、配电与维修通道。",
+        "url": "https://www.isle.org.cn/news/detail/enterprises?id=838",
+        "keywords": [
+          "元耀",
+          "LED 屏",
+          "户外屏"
+        ],
+        "label": "ISLE 2026 · 浪潮智能终端"
+      }
+    ]
+  },
+  "inventronics": {
+    "name": "英飞特",
+    "aliases": [
+      "Inventronics"
+    ],
+    "branches": [
+      {
+        "id": "lighting",
+        "title": "可编程照明驱动电源",
+        "models": [
+          "EUM-050SxxxDE"
+        ],
+        "role": "该系列按恒流输出设计，主要给灯具中的 LED 光源供电。",
+        "check": "光源串的工作电压和调光范围能否与驱动器匹配？与显示箱体的恒压电源分开选型。",
+        "url": "https://www.inventronics-co.com/wp-content/uploads/2021/01/DS-EUM-050SxxxDE_Rev.C-1.pdf#page=1",
+        "keywords": [
+          "EUM-",
+          "照明驱动",
+          "LED driver"
+        ]
+      }
+    ]
+  },
+  "itc": {
+    "name": "保伦电子",
+    "aliases": [
+      "itc",
+      "广东保伦"
+    ],
+    "branches": [
+      {
+        "id": "network",
+        "title": "跨会议室信号分发",
+        "models": [
+          "itc AI 智慧分布式系统"
+        ],
+        "role": "将摄像机与其他视频源接入多个房间，按区域选择信号上屏。",
+        "check": "现有摄像头的协议、编解码格式和并发预览数量是否都在支持范围内？",
+        "url": "https://infotv.itc-pa.cn/pro/index/fl/410.html",
+        "keywords": [
+          "分布式",
+          "坐席"
+        ]
+      },
+      {
+        "id": "platform",
+        "title": "多房间集中管控",
+        "models": [
+          "itc AI 智慧分布式系统"
+        ],
+        "role": "按房间和区域组织设备控制，配合信号切换执行联动。",
+        "check": "断开管理服务器后，哪些功能仍能通过本地面板完成？",
+        "url": "https://infotv.itc-pa.cn/pro/index/fl/410.html",
+        "keywords": [
+          "联动",
+          "管控"
+        ]
+      }
+    ]
+  },
+  "jbd": {
+    "name": "JBD",
+    "aliases": [
+      "上海显耀",
+      "显耀显示",
+      "Jade Bird Display"
+    ],
+    "branches": [
+      {
+        "id": "near",
+        "title": "AR 全彩光引擎",
+        "models": [
+          "Hummingbird II"
+        ],
+        "role": "把 Micro LED 微显示器与投影光学结合，为 AR 眼镜提供图像。",
+        "check": "对比的是微显示面板、光引擎出口还是整机入眼的亮度？",
+        "url": "https://www.jb-display.com/product_des/17.html",
+        "keywords": [
+          "蜂鸟",
+          "走鹃",
+          "光引擎",
+          "microdisplay"
+        ]
+      }
+    ]
+  },
+  "jucan": {
+    "name": "聚灿光电",
+    "aliases": [
+      "聚灿",
+      "Focus Lightings"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "LED 外延与芯片",
+        "models": [
+          "LED 外延片",
+          "Micro LED 芯片研发"
+        ],
+        "role": "公司中报区分外延生长、芯片制造和面向不同应用的研发进展。",
+        "check": "披露的客户验证、小批量交付与研发计划分别对应哪个应用？",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-07-25/1225439975.PDF#page=10",
+        "keywords": [
+          "芯片",
+          "外延",
+          "Micro LED"
+        ],
+        "label": "聚灿光电 2026 年中报 · 第 10 页"
+      }
+    ]
+  },
+  "kinglight": {
+    "name": "晶台",
+    "aliases": [
+      "Kinglight"
+    ],
+    "branches": [
+      {
+        "id": "package",
+        "title": "微间距 MiP 器件",
+        "models": [
+          "MC1010P-B-M1"
+        ],
+        "role": "采用 MiP 封装的显示器件，用于微间距模组。",
+        "check": "比对色度与亮度分档、贴装和返修要求，整屏均匀性还要怎样复测？",
+        "url": "https://www.kinglight.com/products/mip1010",
+        "keywords": [
+          "封装",
+          "MiP",
+          "灯珠",
+          "display LED"
+        ]
+      }
+    ]
+  },
+  "koito": {
+    "name": "小糸制作所",
+    "aliases": [
+      "KOITO",
+      "小糸製作所"
+    ],
+    "branches": [
+      {
+        "id": "automotive",
+        "title": "自适应前照灯",
+        "models": [
+          "BladeScan ADB"
+        ],
+        "role": "在车灯光学系统中通过扫描和 LED 控制调节照射分布。",
+        "check": "核对车型、传感器输入与整灯版本，区分光源、控制器和整灯的性能。",
+        "url": "https://www.koito.co.jp/english/technology/system/",
+        "keywords": [
+          "BladeScan",
+          "ADB",
+          "前照灯",
+          "headlamp",
+          "大灯",
+          "车灯"
+        ],
+        "more": [
+          {
+            "label": "日亚 · 小糸前灯配套案例",
+            "url": "https://www.nichia.co.jp/en/newsroom/2026/2026_122201.html"
+          }
+        ]
+      }
+    ]
+  },
+  "konica": {
+    "name": "柯尼卡美能达",
+    "aliases": [
+      "Konica Minolta"
+    ],
+    "branches": [
+      {
+        "id": "image",
+        "title": "显示色彩测量",
+        "models": [
+          "CA-410"
+        ],
+        "role": "用显示色彩分析仪测量亮度和色度，为调试与验收提供读数。",
+        "check": "低灰测试使用什么探头、距离和同步设置？测点覆盖多少个像素？",
+        "url": "https://www.konicaminolta.com/global-en/design/works/ca-410.html",
+        "keywords": [
+          "色彩分析仪",
+          "测量",
+          "校准"
+        ]
+      }
+    ]
+  },
+  "kramer": {
+    "name": "克莱默",
+    "aliases": [
+      "Kramer"
+    ],
+    "branches": [
+      {
+        "id": "network",
+        "title": "KDS 网络解码器",
+        "models": [
+          "KDS-DEC7"
+        ],
+        "role": "将以太网传来的音视频流解码，输出到 HDMI 显示设备。",
+        "check": "先确认上游编码器与码流格式，再核对解码端缩放和切换延时。",
+        "url": "https://www1.kramerav.com/us/product/KDS-DEC7",
+        "keywords": [
+          "KDS-",
+          "AVoIP"
+        ],
+        "more": [
+          {
+            "label": "KDS 收发端快速指南",
+            "url": "https://cdn.kramerav.com/web/downloads/manuals/kramer-kds-en7-kds-dec7-qs-4.pdf#page=1"
+          }
+        ]
+      }
+    ]
+  },
+  "kulicke": {
+    "name": "Kulicke & Soffa",
+    "aliases": [
+      "Kulicke and Soffa",
+      "库力索法"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "Mini 与 Micro LED 贴装",
+        "models": [
+          "LUMINEX",
+          "PIXALUX"
+        ],
+        "role": "设备厂披露了面向 Mini LED 背光与直显的贴装平台和合作计划。",
+        "check": "试验、客户验证和批量交付分别到了哪一步？测算是否包含返修？",
+        "url": "https://investor.kns.com/2023-08-08-Kulicke-Soffa-Collaborates-with-TSMT",
+        "keywords": [
+          "贴装",
+          "Mini LED",
+          "placement"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2023-08",
+        "title": "宣布与 TSMT 合作开发 Mini LED 背光和直显工艺",
+        "lines": [
+          "parts"
+        ],
+        "evidence": [
+          {
+            "label": "K&S · 合作公告",
+            "url": "https://investor.kns.com/2023-08-08-Kulicke-Soffa-Collaborates-with-TSMT"
+          }
+        ]
+      }
+    ]
+  },
+  "latticepower": {
+    "name": "晶能光电",
+    "aliases": [
+      "LatticePower"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "硅衬底显示芯片",
+        "models": [
+          "垂直结构蓝绿光 Mini LED 芯片"
+        ],
+        "role": "行业报道介绍了晶能的硅衬底垂直结构芯片及其在 RGB 显示中的应用。",
+        "check": "比较芯片结构时，尺寸、封装方式、点间距和电流条件是否一致？",
+        "url": "https://microled.cn/news/827.html",
+        "keywords": [
+          "垂直",
+          "硅衬底",
+          "芯片"
+        ],
+        "label": "MicroLED 网 · 垂直结构芯片"
+      }
+    ]
+  },
+  "ledil": {
+    "name": "LEDiL",
+    "aliases": [
+      "LEDIL Optics"
+    ],
+    "branches": [
+      {
+        "id": "lighting",
+        "title": "照明二次光学",
+        "models": [
+          "AMY-X",
+          "AMY-50-WX"
+        ],
+        "role": "为深藏式灯具设计透镜，处理光源位置、光束与光学损耗的关系。",
+        "check": "对比效率时是否使用同款光源、相同下沉深度与出光口径？",
+        "url": "https://www.ledil.com/news_all/amy-x-designed-to-recess-deep-engineered-to-perform-high/",
+        "keywords": [
+          "透镜",
+          "光学",
+          "lens",
+          "optics"
+        ]
+      }
+    ]
+  },
+  "ledman": {
+    "name": "雷曼光电",
+    "aliases": [
+      "Ledman",
+      "康硕展",
+      "KSZ LED",
+      "雷曼"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "COB 超高清显示与创意球幕",
+        "models": [
+          "QS Series Icescreen",
+          "康硕展 KC 系列"
+        ],
+        "role": "QS 系列覆盖多档点间距。控股子公司康硕展的 KC 系列包括内球幕和透声球幕。",
+        "check": "比较功耗前要统一亮度、画面平均电平和连续点亮时间。",
+        "url": "https://www.ledman.com/product/qsseries-icescreen",
+        "keywords": [
+          "COB",
+          "显示屏",
+          "LED display",
+          "Micro LED",
+          "冷屏",
+          "球幕",
+          "康硕展"
+        ],
+        "segments": [
+          "LED 显示屏"
+        ],
+        "more": [
+          {
+            "label": "康硕展 · 球幕应用",
+            "url": "https://www.kszled.cn/company-news/infocomm-usa-2026kangshuozhanjileimanguangdian.html"
+          },
+          {
+            "report": "ledmanA",
+            "page": 19
+          }
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 展出 QS0.9 与玻璃基家庭巨幕",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      },
+      {
+        "period": "2026-06",
+        "title": "康硕展与雷曼在美国 InfoComm 分设展位",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "康硕展 · 展会记录",
+            "url": "https://www.kszled.cn/company-news/infocomm-usa-2026kangshuozhanjileimanguangdian.html"
+          }
+        ]
+      }
+    ],
+    "legal": "深圳雷曼光电科技股份有限公司",
+    "code": "300162",
+    "market": "深交所创业板",
+    "disclosure": "显示屏一行包含多种产品，无法据此估算 COB、MiP 或单一产品销量。"
+  },
+  "lg": {
+    "name": "LG 电子",
+    "aliases": [
+      "LG Electronics",
+      "LG电子",
+      "LG"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "MAGNIT Micro LED 显示屏",
+        "models": [
+          "LG MAGNIT",
+          "LSAB009"
+        ],
+        "role": "由多个箱体组成显示墙，系统控制器与箱体间连接方式需要分别核对。",
+        "check": "官网区分峰值与常规亮度，验收约定的是哪种测试窗口和持续时间？",
+        "url": "https://www.lg.com/global/business/commercial-display/led-signage/lg-magnit-micro-led/lsab009/",
+        "keywords": [
+          "MAGNIT",
+          "LED signage",
+          "Micro LED 显示屏"
+        ]
+      },
+      {
+        "id": "backlight",
+        "title": "电视背光展示",
+        "models": [
+          "116 英寸四色背光电视"
+        ],
+        "role": "报道介绍了采用多色光源的电视背光演示。",
+        "check": "比较颜色覆盖范围时，先确认光源构成、电视模式与测试色域。",
+        "url": "https://www.ledinside.cn/qiye/20261218-63329.html",
+        "label": "行业报道 · 四色背光电视",
+        "keywords": [
+          "背光",
+          "电视",
+          "backlight"
+        ]
+      }
+    ]
+  },
+  "liantronics": {
+    "name": "联建光电",
+    "aliases": [
+      "LianTronics"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "室内小间距拼接显示",
+        "models": [
+          "VAⅡ 系列"
+        ],
+        "role": "用小间距箱体组成高分辨率显示墙。",
+        "check": "确认合同中的系列代次、实际点间距与模组尺寸，再配备件。",
+        "url": "https://www.liantronics.com/VA%E2%85%A1-Series-Ultra-High-Definition-Fine-Pitch-LED-Display.html",
+        "keywords": [
+          "VAII",
+          "小间距",
+          "显示屏"
+        ],
+        "segments": [
+          "数字设备"
+        ]
+      }
+    ],
+    "legal": "深圳市联建光电股份有限公司",
+    "code": "300269",
+    "market": "深交所创业板",
+    "disclosure": "表中公司整体销售模式与显示屏销售模式分别列示，两个直销占比的分母不同。"
+  },
+  "linsn": {
+    "name": "灵星雨",
+    "aliases": [
+      "Linsn"
+    ],
+    "branches": [
+      {
+        "id": "card",
+        "title": "全彩显示发送卡",
+        "models": [
+          "TS802D"
+        ],
+        "role": "把 DVI 输入画面分送到网口，可以在既有工程中对照级联和配屏方式。",
+        "check": "核对接收端型号、级联数量和输出刷新条件，再判断旧屏能否复用。",
+        "url": "https://www.linsn.com/product/url/539bb23d1f10df99",
+        "keywords": [
+          "接收卡",
+          "发送卡",
+          "LEDStudio"
+        ]
+      }
+    ]
+  },
+  "lumileds": {
+    "name": "Lumileds",
+    "aliases": [
+      "亮锐",
+      "LUXEON"
+    ],
+    "branches": [
+      {
+        "id": "automotive",
+        "title": "车用 LED 光源",
+        "models": [
+          "LUXEON Altilon Intense"
+        ],
+        "role": "面向车灯的 LED 光源，供整灯设计选用。",
+        "check": "核对光源型号后，还需哪些驱动、散热与光学配套才能形成整灯？",
+        "url": "https://lumileds.com/wp-content/uploads/files/Leaflet_Lumileds_LUXEON_Altilon_Intense_ISAL_2021.pdf#page=1",
+        "keywords": [
+          "LUXEON",
+          "汽车照明",
+          "车灯",
+          "headlamp"
+        ]
+      }
+    ]
+  },
+  "macroblock": {
+    "name": "聚积科技",
+    "aliases": [
+      "Macroblock",
+      "聚積科技"
+    ],
+    "branches": [
+      {
+        "id": "driver",
+        "title": "恒流与灰阶控制",
+        "models": [
+          "MBI5264"
+        ],
+        "role": "为扫描显示屏的 LED 提供恒流输出和灰阶控制，应用包括租赁屏和虚拟制片。",
+        "check": "核对扫描数、灰阶、刷新率和接收卡支持，按实际相机快门试拍。",
+        "url": "https://www.mblock.com.tw/cn/Driver_ICs/LED_Driver_ICs/detail/92",
+        "keywords": [
+          "驱动",
+          "Driver IC",
+          "MBI"
+        ],
+        "label": "聚积 · MBI5264"
+      }
+    ]
+  },
+  "magnimage": {
+    "name": "迈普视通",
+    "aliases": [
+      "Magnimage"
+    ],
+    "branches": [
+      {
+        "id": "video",
+        "title": "工程视频处理器",
+        "models": [
+          "MIG-W5000",
+          "LED-W2000",
+          "LED-750H"
+        ],
+        "role": "在多路输入与显示端之间完成画面拼接、开窗与预监。",
+        "check": "同一工程同时开预监和跨屏窗口时，还能用几个独立输出？",
+        "url": "https://www.magnimage.com.cn/article/VideoProcessorpoj",
+        "keywords": [
+          "视频处理器",
+          "切换台",
+          "MIG-"
+        ]
+      }
+    ]
+  },
+  "marelli": {
+    "name": "马瑞利",
+    "aliases": [
+      "Marelli"
+    ],
+    "branches": [
+      {
+        "id": "automotive",
+        "title": "数字车灯模块",
+        "models": [
+          "h-Digi microLED"
+        ],
+        "role": "通过多像素 LED 提供动态照明与图案投射。",
+        "check": "区分样车展示功能与量产车型实际开放的功能。",
+        "url": "https://www.marelli.com/en/news/marelli-launches-h-digi-microled.html",
+        "keywords": [
+          "h-Digi",
+          "headlamp",
+          "车灯",
+          "像素大灯"
+        ]
+      }
+    ]
+  },
+  "meanwell": {
+    "name": "明纬电源",
+    "aliases": [
+      "MEAN WELL",
+      "明緯",
+      "明纬"
+    ],
+    "branches": [
+      {
+        "id": "power",
+        "title": "LED 箱体开关电源",
+        "models": [
+          "UDP-200",
+          "UDP-300",
+          "UDP-400"
+        ],
+        "role": "UDP 系列面向薄型显示箱体，有多种输出电压和功率。",
+        "check": "核对功率后缀、输入范围和散热降额，冗余并联是否需要指定版本？",
+        "url": "https://www.meanwell.com/CN/newsInfo.aspx?c=1&i=1554",
+        "keywords": [
+          "显示屏电源",
+          "LED display power supply",
+          "UDP-"
+        ],
+        "more": [
+          {
+            "label": "显示电源选型",
+            "url": "https://display.meanwell.com/productSeries.aspx"
+          }
+        ]
+      }
+    ]
+  },
+  "megapixel": {
+    "name": "Megapixel",
+    "aliases": [
+      "Megapixel VR"
+    ],
+    "branches": [
+      {
+        "id": "card",
+        "title": "HELIOS 屏端处理卡",
+        "models": [
+          "PX1"
+        ],
+        "role": "PX1 嵌入兼容 HELIOS 的箱体，参与视频、色彩和元数据处理。",
+        "check": "先看箱体厂的兼容清单，再按卡型核对链路速率和像素数。",
+        "url": "https://megapixelvr.com/px1/",
+        "keywords": [
+          "receiver"
+        ]
+      },
+      {
+        "id": "video",
+        "title": "HELIOS 处理系统",
+        "models": [
+          "HELIOS"
+        ],
+        "role": "联动处理器与屏端卡，管理多箱体拼成的显示画面。",
+        "check": "多台处理器拼接时，同步信号和颜色参数由哪一端统一分发？",
+        "url": "https://megapixelvr.com/px1/",
+        "keywords": [
+          "processing system",
+          "HELIOS"
+        ]
+      }
+    ]
+  },
+  "meiyadi": {
+    "name": "美亚迪光电",
+    "aliases": [
+      "美亚迪"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "橱窗透明屏",
+        "models": [
+          "ST 系列透明屏"
+        ],
+        "role": "安装在玻璃橱窗等场所，在展示广告内容的同时保留部分采光。",
+        "check": "通透率按灯条还是含框整屏计算？白天的室内外亮度差有多大？",
+        "url": "https://www.mydled.com/productdetail/regular-transparent-led-screen.html",
+        "keywords": [
+          "透明屏",
+          "格栅屏"
+        ]
+      }
+    ]
+  },
+  "mls": {
+    "name": "木林森",
+    "aliases": [
+      "MLS Co.",
+      "朗德万斯",
+      "LEDVANCE"
+    ],
+    "branches": [
+      {
+        "id": "package",
+        "title": "室内外显示灯珠",
+        "models": [
+          "室内 LED 显示灯珠",
+          "户外 LED 显示灯珠"
+        ],
+        "role": "公司年报按使用环境列示显示器件，另列出照明应用。",
+        "check": "器件的目标亮度、使用温度与防护条件属于哪个产品分组？",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225219826.PDF#page=16",
+        "keywords": [
+          "灯珠",
+          "封装",
+          "显示器件"
+        ],
+        "label": "木林森 2025 年报 · 第 16 页"
+      },
+      {
+        "id": "lighting",
+        "title": "朗德万斯与木林森照明",
+        "models": [
+          "LED 贴片",
+          "LED 灯珠"
+        ],
+        "role": "公司按品牌发布收入信息，年报的产品说明另列照明光源、器件及应用。",
+        "check": "比较照明业务时，区分品牌收入、发光器件和成品灯具。",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225219826.PDF#page=15",
+        "keywords": [
+          "朗德万斯",
+          "LEDVANCE",
+          "照明",
+          "Lighting"
+        ],
+        "label": "木林森 2025 年报 · 第 15 页"
+      }
+    ],
+    "legal": "木林森股份有限公司",
+    "code": "002745",
+    "market": "深交所主板",
+    "disclosure": "产品表采用品牌分类，没有把显示器件与照明收入按用途拆开。原表金额有换行，复核时需连读小数。"
+  },
+  "modulopi": {
+    "name": "Modulo Pi",
+    "aliases": [],
+    "branches": [
+      {
+        "id": "media",
+        "title": "媒体播放与实时制作",
+        "models": [
+          "Modulo Player",
+          "Modulo Kinetic"
+        ],
+        "role": "两套平台有不同的服务器配置，用来组织视听项目中的播放和实时画面。",
+        "check": "新旧硬件的输出数量和显示接口是否相同？原工程和授权能否一起迁移？",
+        "url": "https://www.modulo-pi.com/new-hardware-generation/",
+        "keywords": [
+          "Modulo Kinetic",
+          "Modulo Player",
+          "media server"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-12",
+        "title": "公布 Modulo Player 与 Modulo Kinetic 的新一代硬件配置",
+        "lines": [
+          "media"
+        ],
+        "evidence": [
+          {
+            "label": "Modulo Pi · 硬件更新说明",
+            "url": "https://www.modulo-pi.com/new-hardware-generation/"
+          }
+        ]
+      }
+    ]
+  },
+  "mooncell": {
+    "name": "摩西尔",
+    "aliases": [
+      "Mooncell"
+    ],
+    "branches": [
+      {
+        "id": "card",
+        "title": "接收卡与独立主控",
+        "models": [
+          "A712",
+          "MTB2000E"
+        ],
+        "role": "在多面屏方案中，主控把画面分到各网口，接收卡再驱动模组。",
+        "check": "曲面拐角的非标模组怎样走线？切换主控后，映射和校正数据是否保留？",
+        "url": "https://www.mooncell.com.cn/solutions/44.html",
+        "keywords": [
+          "AutoLED",
+          "接收卡",
+          "主控",
+          "发送卡"
+        ]
+      },
+      {
+        "id": "media",
+        "title": "声光视频联动",
+        "models": [
+          "VJ 联动服务器"
+        ],
+        "role": "把演出视频和灯光控制放进同一套现场调度流程。",
+        "check": "音频触发和手动切换发生冲突时，哪个信号优先？",
+        "url": "https://www.mooncell.com.cn/news/company/7.html",
+        "keywords": [
+          "播控",
+          "声光电"
+        ]
+      }
+    ]
+  },
+  "mtc": {
+    "name": "兆驰股份",
+    "aliases": [
+      "兆驰晶显",
+      "兆驰半导体",
+      "兆驰集团"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "COB 显示模组",
+        "models": [
+          "Mini COB 显示模组"
+        ],
+        "role": "公司报告将兆驰晶显的 COB 模组与其他显示业务分开说明。",
+        "check": "按实际点间距、出货形态和报告期核对模组产量，不能直接折算整屏销量。",
+        "url": "https://www.szmtc.com.cn/pdf/2024120412395080.pdf#page=12",
+        "keywords": [
+          "COB",
+          "直显",
+          "晶显"
+        ],
+        "label": "兆驰股份 2024 中报 · 第 12 页",
+        "segments": [
+          "LED 产业链"
+        ]
+      },
+      {
+        "id": "parts",
+        "title": "上游 Mini RGB 芯片",
+        "models": [
+          "Mini RGB 芯片"
+        ],
+        "role": "公司报告介绍了从芯片到显示模组的配套关系。",
+        "check": "披露的芯片数量是对外销售还是内部自用？背光和直显如何拆分？",
+        "url": "https://www.szmtc.com.cn/pdf/2024120412395080.pdf#page=12",
+        "keywords": [
+          "芯片",
+          "半导体"
+        ],
+        "label": "兆驰股份 2024 中报 · 第 12 页",
+        "segments": [
+          "LED 产业链"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 兆驰晶显展出 135 英寸一体机和租赁模组",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ],
+    "legal": "深圳市兆驰股份有限公司",
+    "code": "002429",
+    "market": "深交所主板",
+    "disclosure": "芯片、封装和显示业务都可能进入产业链口径。不可把整行数值当作兆驰晶显的模组销售额。"
+  },
+  "nationstar": {
+    "name": "国星光电",
+    "aliases": [
+      "NationStar",
+      "REESTAR"
+    ],
+    "branches": [
+      {
+        "id": "package",
+        "title": "RGB 显示器件",
+        "models": [
+          "REESTAR"
+        ],
+        "role": "国星按应用设计 RGB 器件，虚拟拍摄、地砖屏和透明屏对封装的要求不同。",
+        "check": "在相同光学条件下，分开看侧视色偏、表面反光和机械承载。",
+        "url": "https://www.nationstar.com/home/content/2816",
+        "keywords": [
+          "封装",
+          "MiP",
+          "IMD",
+          "RGB",
+          "灯珠"
+        ],
+        "more": [
+          {
+            "label": "MiP 与 IMD 产品表",
+            "url": "https://www.nationstar.com/home/channel/MIP_IMD"
+          }
+        ],
+        "segments": [
+          "LED 封装及组件产品"
+        ]
+      }
+    ],
+    "legal": "佛山市国星光电股份有限公司",
+    "code": "002449",
+    "market": "深交所主板",
+    "disclosure": "LED 封装及组件包括不同场景的器件，不能作为单一显示封装路线的销售额。"
+  },
+  "nichia": {
+    "name": "日亚化学",
+    "aliases": [
+      "Nichia",
+      "日亚化学工业"
+    ],
+    "branches": [
+      {
+        "id": "package",
+        "title": "户外显示用透镜器件",
+        "models": [
+          "NSSM237B"
+        ],
+        "role": "在全彩 RGB 表贴器件中加入透镜，面向户外广告显示。",
+        "check": "安装仰角改变后，目标观看区域的有效亮度和视角是否足够？",
+        "url": "https://led-ld.nichia.co.jp/cn/product/display_rgb_lens.html",
+        "keywords": [
+          "显示器件",
+          "RGB",
+          "display LED"
+        ]
+      },
+      {
+        "id": "lighting",
+        "title": "照明用 LED",
+        "models": [
+          "Optisolis"
+        ],
+        "role": "照明系列用于需要还原物体颜色的场景，厂商列有博物馆应用。",
+        "check": "在相同色温与照度下，样品的光谱和显色表现有何区别？",
+        "url": "https://led-ld.nichia.co.jp/cn/product/lighting_optisolis.html",
+        "keywords": [
+          "照明",
+          "光源",
+          "Lighting",
+          "Optisolis"
+        ]
+      },
+      {
+        "id": "automotive",
+        "title": "车灯像素光源",
+        "models": [
+          "µPLS"
+        ],
+        "role": "将 Micro LED 与驱动电路集成，作为与英飞凌联合开发的像素光源。",
+        "check": "产品资料中的像素数指发光阵列还是整灯最终投射的分区？",
+        "url": "https://www.nichia.co.jp/en/newsroom/2026/2026_122201.html",
+        "label": "与英飞凌联合公告",
+        "keywords": [
+          "大灯",
+          "前照灯",
+          "车灯",
+          "ADB",
+          "headlamp"
+        ]
+      }
+    ]
+  },
+  "nvc": {
+    "name": "雷士照明",
+    "aliases": [
+      "NVC Lighting",
+      "NVC雷士"
+    ],
+    "branches": [
+      {
+        "id": "lighting",
+        "title": "建筑筒灯",
+        "models": [
+          "NLED920F",
+          "NLED948"
+        ],
+        "role": "目录区分嵌入安装和明装机型，适用于不同吊顶条件。",
+        "check": "开孔尺寸、吊顶深度、调光方式和光束角分别是多少？",
+        "url": "https://product.nvc-lighting.com.cn/seriesSelect?category=92&scene=",
+        "keywords": [
+          "照明",
+          "筒灯"
+        ]
+      }
+    ]
+  },
+  "onbon": {
+    "name": "仰邦科技",
+    "aliases": [
+      "Onbon",
+      "仰邦"
+    ],
+    "branches": [
+      {
+        "id": "card",
+        "title": "单双色控制器",
+        "models": [
+          "BX-5M",
+          "BX-6M",
+          "BX-6E"
+        ],
+        "role": "为信息屏更新文字和动态区域。普通节目与动态区的存储和掉电行为不同。",
+        "check": "高频变化的信息放在哪个区域？断电重启后，显示内容由哪一端恢复？",
+        "url": "https://doc.onbonbx.com/zh/dual/dual/",
+        "keywords": [
+          "控制卡",
+          "BX-6",
+          "单双色"
+        ],
+        "more": [
+          {
+            "label": "仰邦 · 控制器开发文档",
+            "url": "https://doc.onbonbx.com/"
+          }
+        ]
+      },
+      {
+        "id": "media",
+        "title": "异步全彩播放器",
+        "models": [
+          "BX-Y04",
+          "BX-Y08",
+          "BX-Y1",
+          "BX-Y2"
+        ],
+        "role": "播放节目并接收动态区更新。厂商开发文档列出了 Y 与 YQ 系列的适用范围。",
+        "check": "网络连接中断后保留哪版节目？动态区怎样恢复？",
+        "url": "https://doc.onbonbx.com/zh/y/y/",
+        "keywords": [
+          "BX-Y",
+          "播放器",
+          "异步"
+        ]
+      }
+    ]
+  },
+  "opple": {
+    "name": "欧普照明",
+    "aliases": [
+      "OPPLE"
+    ],
+    "branches": [
+      {
+        "id": "lighting",
+        "title": "室内 LED 面板灯",
+        "models": [
+          "LED Panel EcoMax"
+        ],
+        "role": "面向室内空间的面板灯，选型涉及配光与安装方式。",
+        "check": "在相同安装高度下，照度均匀性、眩光和驱动规格是否满足项目要求？",
+        "url": "https://mobile.opple.com/en/led-professional-luminaires/panel-recessed/eco-max-panel",
+        "keywords": [
+          "面板灯",
+          "Panel",
+          "照明"
+        ]
+      }
+    ]
+  },
+  "panasonic": {
+    "name": "松下",
+    "aliases": [
+      "Panasonic",
+      "松下投影显示"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "AD 系列一体式显示",
+        "models": [
+          "TL-165AD19A",
+          "TL-137AD15A",
+          "TL-110AD12A"
+        ],
+        "role": "产品表将不同尺寸的显示机型并排列出，便于按观看距离选型。",
+        "check": "不同尺寸的原生像素数和点间距各是多少？按实际座位距离查看文字。",
+        "url": "https://docs.connect.panasonic.com/prodisplay_led/products/ad/",
+        "keywords": [
+          "AD Series",
+          "LED display",
+          "LED 一体机"
+        ]
+      }
+    ]
+  },
+  "polar": {
+    "name": "Polar Light Technologies",
+    "aliases": [
+      "Polar Light"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "Micro LED 开发套件",
+        "models": [
+          "PLT Green DK-1"
+        ],
+        "role": "以绿色 Micro LED 开发套件供客户评估金字塔型发光结构。",
+        "check": "工程评估套件与量产芯片在尺寸、亮度和封装一致性上有何差别？",
+        "url": "https://www.polar-light-technologies.com/products/",
+        "keywords": [
+          "Green DK",
+          "开发套件",
+          "MicroLED"
+        ]
+      }
+    ]
+  },
+  "qiangli": {
+    "name": "强力巨彩",
+    "aliases": [
+      "Qiangli Jucai",
+      "QLLED"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "室内全彩显示单元板",
+        "models": [
+          "Q 系列 Pro 版"
+        ],
+        "role": "用标准尺寸的单元板拼装室内显示屏，驱动与供电配置影响改造方式。",
+        "check": "尺寸相同的旧模组能否保留？核对电压、扫描方式和接插件位置。",
+        "url": "https://qlled.com/product/product_polymerization_3442",
+        "keywords": [
+          "单元板",
+          "模组",
+          "显示屏"
+        ]
+      },
+      {
+        "id": "card",
+        "title": "屏内集成发送",
+        "models": [
+          "GPMI Type-C 直显屏"
+        ],
+        "role": "ISLE 2026 展出的直显屏将发送卡集成在屏体内。",
+        "check": "先核对输入端的协议和适配清单，确认检修时能否单换发送板。",
+        "integrated": true,
+        "url": "https://www.ledinside.cn/showreport/20260309-61221.html",
+        "label": "LEDinside · ISLE 2026 展品记录",
+        "keywords": [
+          "GPMI",
+          "发送卡"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 展出集成发送卡的 GPMI 直显屏",
+        "lines": [
+          "display",
+          "card"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ]
+  },
+  "qsys": {
+    "name": "Q-SYS",
+    "aliases": [
+      "QSYS",
+      "QSC"
+    ],
+    "branches": [
+      {
+        "id": "network",
+        "title": "网络视频端点",
+        "models": [
+          "NV-32-H"
+        ],
+        "role": "在外设模式下，可以编码或解码多路视频，用于网络化 HDMI 分发。",
+        "check": "设计指定的是外设模式还是核心处理模式？切换角色后还有哪些视频通道可用？",
+        "url": "https://www.qsys.com/products/q-sys/video/nv-series/nv-32-h-core-capable/",
+        "keywords": [
+          "NV 系列",
+          "网络视频"
+        ]
+      },
+      {
+        "id": "platform",
+        "title": "会议系统控制与处理",
+        "models": [
+          "NV-32-H (Core Capable)"
+        ],
+        "role": "可按项目需要配置为平台核心处理设备或视频端点。",
+        "check": "复用同一硬件时，核对运行模式、外设接口和所需的软件许可。",
+        "url": "https://www.qsys.com/products/q-sys/video/nv-series/nv-32-h-core-capable/",
+        "keywords": [
+          "Core Capable",
+          "会议控制"
+        ]
+      }
+    ]
+  },
+  "radiant": {
+    "name": "Radiant Vision Systems",
+    "aliases": [
+      "瑞淀光学"
+    ],
+    "branches": [
+      {
+        "id": "image",
+        "title": "LED 屏亮色校正",
+        "models": [
+          "VisionCAL"
+        ],
+        "role": "测量显示屏的亮度和色彩差异，用校正数据改善画面均匀性。",
+        "check": "测量数据如何转换为目标系统的系数？更换模组后需要重测哪一块？",
+        "url": "https://www.radiantvisionsystems.com/products/application-software/visioncal-led-screen-correction-system",
+        "keywords": [
+          "校正",
+          "calibration",
+          "uniformity"
+        ]
+      }
+    ]
+  },
+  "rayneo": {
+    "name": "雷鸟创新",
+    "aliases": [
+      "RayNeo",
+      "雷鸟眼镜"
+    ],
+    "branches": [
+      {
+        "id": "near",
+        "title": "AR 眼镜整机",
+        "models": [
+          "RayNeo X3 Pro",
+          "Firefly 2.0"
+        ],
+        "role": "将全彩 Micro LED 显示集成到眼镜整机内，便于核对模组指标与佩戴效果的区别。",
+        "check": "比较整机续航时，画面内容、持续显示时间和工作亮度分别如何设定？",
+        "url": "https://www.rayneo.com/products/x3-pro-ai-display-glasses?variant=51473095033119",
+        "keywords": [
+          "AR",
+          "眼镜",
+          "光引擎"
+        ],
+        "more": [
+          {
+            "label": "MicroLED-Info · 雷鸟光引擎",
+            "url": "https://www.microled-info.com/rayneo-unveils-015-cc-full-color-microled-light-engine-debut-its-upcoming-io-ai"
+          }
+        ]
+      }
+    ]
+  },
+  "refond": {
+    "name": "瑞丰光电",
+    "aliases": [
+      "Refond"
+    ],
+    "branches": [
+      {
+        "id": "automotive",
+        "title": "车用光源与交互显示",
+        "models": [
+          "Mini LED 像素车尾灯",
+          "Mini LED 像素动态车标"
+        ],
+        "role": "车用器件覆盖内外照明与显示，尾灯和车标使用的产品形态不同。",
+        "check": "哪些是通用 LED 器件，哪些是与车型匹配的模组？",
+        "url": "https://cn.refond.com/product/Automotiveapplication.html",
+        "keywords": [
+          "车灯",
+          "车标",
+          "车用",
+          "尾灯"
+        ]
+      }
+    ]
+  },
+  "retop": {
+    "name": "锐拓显示",
+    "aliases": [
+      "Retop",
+      "深圳锐拓"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "场馆与户外显示",
+        "models": [
+          "SP-L",
+          "TES II PRO"
+        ],
+        "role": "体育围栏与户外广告采用不同的箱体和安装方式。",
+        "check": "场边快速拆装与长期户外安装，各需要哪些防护件和检修空间？",
+        "url": "https://www.szretop.cn/",
+        "keywords": [
+          "围栏",
+          "户外广告",
+          "LED display"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-06",
+        "title": "美国 InfoComm 展出户外租赁屏和体育场馆系列",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · InfoComm 展品",
+            "url": "https://www.ledinside.cn/showreport/20260622-61918.html"
+          }
+        ]
+      }
+    ]
+  },
+  "rgblink": {
+    "name": "视诚科技",
+    "aliases": [
+      "RGBlink",
+      "厦门视诚"
+    ],
+    "branches": [
+      {
+        "id": "video",
+        "title": "模块化拼接与切换",
+        "models": [
+          "X3"
+        ],
+        "role": "通过可选输入模块接入不同信号，组织图层并输出到多块显示设备。",
+        "check": "安装哪些输入板、启用哪些图层时，才有项目需要的独立输出数？",
+        "url": "https://www.rgblink.com/product-details/57.html",
+        "keywords": [
+          "视频处理",
+          "video wall",
+          "videowall"
+        ]
+      }
+    ]
+  },
+  "salestars": {
+    "name": "数视达",
+    "aliases": [
+      "Salestars"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "柔性透明显示",
+        "models": [
+          "LED 柔性透明膜屏",
+          "LED 全息隐形屏"
+        ],
+        "role": "用薄膜或透明结构在橱窗、展馆和建筑幕墙等位置显示内容。",
+        "check": "按现场玻璃的尺寸和弧度怎样分片？损坏后能否局部更换？",
+        "url": "https://www.salestars.cn/about-us/",
+        "keywords": [
+          "柔性",
+          "透明",
+          "全息"
+        ]
+      }
+    ]
+  },
+  "samsung": {
+    "name": "三星电子",
+    "aliases": [
+      "Samsung",
+      "三星"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "The Wall 商用显示",
+        "models": [
+          "The Wall IWA",
+          "LH012IWAMWS/XU"
+        ],
+        "role": "The Wall IWA 用于大尺寸商业显示。官网按地区和具体产品代码列规格。",
+        "check": "先核对地区型号和配套控制设备，再比较有效画幅、安装与服务条件。",
+        "url": "https://www.samsung.com/my/business/led-signage/the-wall/2021-the-wall-lh012iwamws-xu/",
+        "keywords": [
+          "The Wall",
+          "Onyx",
+          "LED signage",
+          "电影屏"
+        ]
+      },
+      {
+        "id": "backlight",
+        "title": "Neo QLED 液晶电视",
+        "models": [
+          "Neo QLED"
+        ],
+        "role": "Neo QLED 系列使用 Mini LED 背光。商用直显墙另列在屏体与应用。",
+        "check": "先核对年款和地区版本，再比较背光分区与整机功耗。",
+        "url": "https://www.samsung.com/ph/tvs/neo-qled-tv/",
+        "keywords": [
+          "Mini LED 电视",
+          "Neo QLED",
+          "背光"
+        ]
+      }
+    ]
+  },
+  "sanan": {
+    "name": "三安光电",
+    "aliases": [
+      "Sanan Optoelectronics",
+      "湖北三安",
+      "厦门三安",
+      "艾迈谱",
+      "AMiP 光电"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "显示用 Micro LED 芯片",
+        "models": [
+          "蓝光 Micro LED 芯片",
+          "绿光 Micro LED 芯片"
+        ],
+        "role": "年报列出不同尺寸蓝绿光 Micro LED 芯片的光效研发项目。",
+        "check": "芯片提亮是在什么电流、尺寸和温度下测得？封装后的模组还需哪些验证？",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225193540.PDF#page=29",
+        "keywords": [
+          "芯片",
+          "外延",
+          "Micro LED",
+          "Mini LED"
+        ],
+        "label": "三安光电 2025 年报 · 第 29 页",
+        "segments": [
+          "LED 外延芯片"
+        ]
+      },
+      {
+        "id": "package",
+        "title": "艾迈谱显示器件",
+        "models": [
+          "Micro-MiP"
+        ],
+        "role": "展商资料列出艾迈谱的 Micro-MiP 器件和显示面板，三安年报可查所属主体。",
+        "check": "采购的是器件还是完成贴装的面板？对比黑位和色差时使用什么环境光？",
+        "url": "https://m.isle.org.cn/exhibitor/directory-detail?id=7671",
+        "label": "ISLE · 艾迈谱企业资料",
+        "more": [
+          {
+            "report": "sananA",
+            "page": 187
+          }
+        ],
+        "keywords": [
+          "艾迈谱",
+          "MiP",
+          "器件"
+        ]
+      }
+    ],
+    "legal": "三安光电股份有限公司",
+    "code": "600703",
+    "market": "上交所主板",
+    "disclosure": "LED 外延芯片和 LED 应用产品分列，不能从两行直接拆出 Micro LED 芯片或某家子公司的收入。"
+  },
+  "sansi": {
+    "name": "上海三思",
+    "aliases": [
+      "SANSI"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "交通信息显示",
+        "models": [
+          "隧道内情报板"
+        ],
+        "role": "模块化 LED 情报板用于隧道信息发布，带故障回报和亮度调节。",
+        "check": "确认现场监控能定位到哪一级模块，备份电源是否列入具体配置。",
+        "url": "https://www.sansitech.com/product/suidaoqingbaoban.html",
+        "keywords": [
+          "情报板",
+          "交通",
+          "户外",
+          "显示屏"
+        ]
+      }
+    ]
+  },
+  "saphlux": {
+    "name": "赛富乐斯",
+    "aliases": [
+      "Saphlux"
+    ],
+    "branches": [
+      {
+        "id": "near",
+        "title": "AR 全彩微显示",
+        "models": [
+          "T3 系列"
+        ],
+        "role": "面向 AR 设备的全彩微显示器，属于整机光学系统的上游部件。",
+        "check": "比较颜色转换、面板分辨率和光学效率时，测试对象及工作电流是否相同？",
+        "url": "https://www.saphlux.com/blog-3/saphlux-launches-t3-series-full-color-mled-microdisplay-to-power-the-next-gen-ar-devices",
+        "keywords": [
+          "microdisplay",
+          "微显示",
+          "AR眼镜"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2025-06",
+        "title": "发布 T3 系列全彩微显示器",
+        "lines": [
+          "near"
+        ],
+        "evidence": [
+          {
+            "label": "Saphlux 发布说明",
+            "url": "https://www.saphlux.com/blog-3/saphlux-launches-t3-series-full-color-mled-microdisplay-to-power-the-next-gen-ar-devices"
+          }
+        ]
+      }
+    ]
+  },
+  "seoulsemi": {
+    "name": "首尔半导体",
+    "aliases": [
+      "Seoul Semiconductor",
+      "首爾半導體"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "芯片直接贴装",
+        "models": [
+          "WICOP"
+        ],
+        "role": "厂商介绍了省去传统封装、把芯片直接装到基板的技术路线。",
+        "check": "比较工艺时怎样计入基板、贴装、测试和返修成本？",
+        "url": "https://www.seoulsemicon.com/en/technology/wicop",
+        "keywords": [
+          "芯片",
+          "WICOP",
+          "直显"
+        ]
+      },
+      {
+        "id": "automotive",
+        "title": "车用发光器件",
+        "models": [
+          "车内照明 LED",
+          "车载显示用 LED"
+        ],
+        "role": "车用方案覆盖内部照明和显示相关器件。",
+        "check": "所选器件承担背光、显示还是照明？对应的光学与寿命条件是什么？",
+        "url": "https://www.seoulsemicon.com/en/applications/automotive",
+        "keywords": [
+          "车灯",
+          "车载",
+          "automotive"
+        ]
+      },
+      {
+        "id": "backlight",
+        "title": "液晶电视 RGB 背光",
+        "models": [
+          "WICOP Pixel"
+        ],
+        "role": "RGB 发光器件用在液晶电视的背光层。",
+        "check": "分区控制、面板透过率和显示画质分别采用了什么测试条件？",
+        "url": "https://led-professional.com/artikel/seoul-semiconductor-wicop-pixel-rgb-backlight-lcd-beyond-oled",
+        "label": "LED professional · WICOP Pixel",
+        "keywords": [
+          "背光",
+          "backlight",
+          "液晶电视"
+        ]
+      }
+    ]
+  },
+  "seventhsense": {
+    "name": "7thSense",
+    "aliases": [
+      "7th Sense"
+    ],
+    "branches": [
+      {
+        "id": "media",
+        "title": "场馆媒体播放",
+        "models": [
+          "Actor Media Server"
+        ],
+        "role": "用媒体服务器为多画面体验项目提供内容播放。",
+        "check": "按输出画布和素材格式测试连续运行，重启后能否恢复指定时间点？",
+        "url": "https://7thsense.one/product/actor-media-server",
+        "keywords": [
+          "Actor",
+          "media server"
+        ]
+      }
+    ]
+  },
+  "shanghai": {
+    "name": "上影东方",
+    "aliases": [],
+    "branches": [
+      {
+        "id": "display",
+        "title": "影院 LED 直显",
+        "models": [
+          "10 米级 4K COB 电影屏"
+        ],
+        "role": "面向影厅放映的 LED 显示系统。整屏交付包含屏体与配套显示技术。",
+        "check": "验收依据覆盖哪个尺寸和版本？分别核对播放服务器、放映链路与音响布置。",
+        "url": "https://www.ledinside.cn/news/20261225-63382.html",
+        "keywords": [
+          "影院",
+          "影厅",
+          "电影屏"
+        ],
+        "label": "LEDinside · 电影屏报道"
+      }
+    ],
+    "more": [
+      {
+        "label": "上海电影 2025 年报 · 第 20 页",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225153256.PDF#page=20"
+      }
+    ],
+    "legal": "上影东方（上海）文化科技有限公司"
+  },
+  "sharp": {
+    "name": "夏普",
+    "aliases": [
+      "Sharp Display Solutions",
+      "Sharp/NEC",
+      "Sharp NEC"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "商用直显产品",
+        "models": [
+          "FE Series",
+          "FE-E Series"
+        ],
+        "role": "Sharp/NEC 的直显目录区分可拼装系列和按标准分辨率搭配的整套方案。",
+        "check": "核对区域目录与交付年份。报价中包含哪些控制器、壁挂件和备件？",
+        "url": "https://www.sharpdisplays.eu/p/download/cp/Products/Shared/Brochures/Brochures_DirectViewLED/LED_DirectViewLED/SharpNEC_LED_Brochure.pdf?fn=SharpNEC-DirectView-LED.pdf#page=3",
+        "keywords": [
+          "dvLED",
+          "直显",
+          "LED display"
+        ],
+        "label": "Sharp/NEC · 直显目录"
+      }
+    ]
+  },
+  "signify": {
+    "name": "昕诺飞",
+    "aliases": [
+      "Signify",
+      "飞利浦照明",
+      "Philips Lighting",
+      "Philips Hue",
+      "Signify Interact"
+    ],
+    "branches": [
+      {
+        "id": "lighting",
+        "title": "家居与联网照明",
+        "models": [
+          "Philips Hue",
+          "Signify Interact",
+          "Dynalite"
+        ],
+        "role": "面向家用灯具、专业场所和楼宇控制的产品分别归入不同品牌及平台。",
+        "check": "已有灯具采用哪种接口？墙控、网关、平台授权和维护服务由谁提供？",
+        "url": "https://www.signify.com/global/brands",
+        "keywords": [
+          "照明",
+          "Lighting",
+          "Hue",
+          "Interact"
+        ]
+      }
+    ]
+  },
+  "sinyopto": {
+    "name": "芯映光电",
+    "aliases": [
+      "Sinyopto",
+      "湖北芯映"
+    ],
+    "branches": [
+      {
+        "id": "package",
+        "title": "MiP 显示器件",
+        "models": [
+          "MiP0202",
+          "MiP0404"
+        ],
+        "role": "厂商展品说明介绍两类器件如何通过封装引出芯片电极，便于后续测试和贴装。",
+        "check": "器件尺寸变化后，贴装精度、检测标准与返修工具是否匹配？",
+        "url": "https://www.sinyopto.com/news/115.html",
+        "keywords": [
+          "MiP",
+          "器件",
+          "封装"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2024-03",
+        "title": "在深圳 ISLE 展示采用 MiP0202 的显示屏",
+        "lines": [
+          "package"
+        ],
+        "evidence": [
+          {
+            "label": "芯映光电 · ISLE 2024",
+            "url": "https://www.sinyopto.com/news/115.html"
+          }
+        ]
+      }
+    ]
+  },
+  "sitan": {
+    "name": "思坦科技",
+    "aliases": [
+      "SiTan Technology",
+      "深圳思坦"
+    ],
+    "branches": [
+      {
+        "id": "near",
+        "title": "Micro LED 微显示模组",
+        "models": [
+          "单色 Micro LED 微显示模组",
+          "单屏全彩微显示模组"
+        ],
+        "role": "目录分列单色和全彩器件，应用涉及近眼投影与小型显示。",
+        "check": "按相同颜色通道、分辨率和光学接口比较，确认是否需要合色。",
+        "url": "https://www.szsitan.com/productinfo/858583.html",
+        "keywords": [
+          "微显示",
+          "光引擎"
+        ]
+      },
+      {
+        "id": "optical",
+        "title": "光通信用发光器件",
+        "models": [
+          "Micro-LED 光通讯芯片"
+        ],
+        "role": "厂商提供按波长和亮度定制的光通信研究用模块。",
+        "check": "研究样品对应什么调制条件？是否已有收发两端共同测得的链路结果？",
+        "url": "https://www.szsitan.com/productinfo/1027742.html",
+        "keywords": [
+          "光互连",
+          "光通讯",
+          "光通信"
+        ]
+      }
+    ]
+  },
+  "sony": {
+    "name": "索尼",
+    "aliases": [
+      "Sony"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "Crystal LED 摄影棚屏体",
+        "models": [
+          "Crystal LED VERONA"
+        ],
+        "role": "面向虚拟制作的 LED 背景墙，与摄影机和制片流程配套使用。",
+        "check": "用计划采用的机身、镜头和拍摄距离实测反光、摩尔纹与暗部表现。",
+        "url": "https://pro.sony/ue_US/products/led-video-walls/verona",
+        "keywords": [
+          "Crystal LED",
+          "VERONA",
+          "虚拟制作"
+        ]
+      },
+      {
+        "id": "near",
+        "title": "微显示技术研究",
+        "models": [
+          "0.26 英寸 LED 微显示器"
+        ],
+        "role": "索尼公布了将氮化镓发光层与 CMOS 背板按像素连接的研究。",
+        "check": "研究样品的工作条件、像素尺寸与量产可用性分别有哪些资料？",
+        "url": "https://www.sony.com/en/SonyInfo/technology/publications/026-inch-led-microdisplay-using-pixel-level-cu-cu-connections-of-transferred-gan-si-and-cmos-backplane-wafer/",
+        "keywords": [
+          "microdisplay",
+          "微显示",
+          "近眼"
+        ]
+      }
+    ]
+  },
+  "stanley": {
+    "name": "斯坦雷电气",
+    "aliases": [
+      "Stanley Electric",
+      "斯坦雷"
+    ],
+    "branches": [
+      {
+        "id": "automotive",
+        "title": "汽车前灯系统",
+        "models": [
+          "ADB 前照灯"
+        ],
+        "role": "在汽车外部照明中结合光源、灯具与自适应配光控制。",
+        "check": "供应清单中包含完整灯具、控制器还是独立光源？",
+        "url": "https://www.stanley-electric.com/en/products/solution/car-exterior/f-head-lamp/",
+        "keywords": [
+          "ADB",
+          "前灯",
+          "headlamp"
+        ]
+      }
+    ]
+  },
+  "starauto": {
+    "name": "星宇股份",
+    "aliases": [
+      "星宇车灯",
+      "常州星宇"
+    ],
+    "branches": [
+      {
+        "id": "automotive",
+        "title": "智能前照灯研发",
+        "models": [
+          "HD-ADB 投影前照灯",
+          "Micro LED 智能前灯"
+        ],
+        "role": "年报列出高分辨率前灯与 Micro LED 等技术方向，研发与量产需要分别核实。",
+        "check": "有没有对应的客户定点、车型和批量交付证据？",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-20/1225018561.PDF#page=11",
+        "keywords": [
+          "ADB",
+          "车灯",
+          "前照灯"
+        ],
+        "label": "星宇股份 2025 年报 · 第 11 页"
+      }
+    ]
+  },
+  "sunmoon": {
+    "name": "明微电子",
+    "aliases": [
+      "Sunmoon Microelectronics"
+    ],
+    "branches": [
+      {
+        "id": "driver",
+        "title": "行扫描驱动",
+        "models": [
+          "SM5369P",
+          "SM5369PS"
+        ],
+        "role": "用移位寄存器和多通道 PMOS 驱动控制 LED 模组的行选通。",
+        "check": "区分行选芯片与列恒流芯片，核对扫描时序、供电和峰值电流。",
+        "url": "https://www.chinaasic.com/en/chipDetails/detail_453.html",
+        "keywords": [
+          "行驱",
+          "行扫",
+          "驱动芯片"
+        ],
+        "segments": [
+          "显示驱动"
+        ]
+      }
+    ],
+    "legal": "深圳市明微电子股份有限公司",
+    "code": "688699",
+    "market": "上交所科创板",
+    "disclosure": "同一附注还按地区和销售渠道拆分收入。这里不把不同维度的金额相加，也不拆到单一芯片。"
+  },
+  "sysolution": {
+    "name": "熙讯电子",
+    "aliases": [
+      "熙讯",
+      "Sysolution",
+      "LEDOK"
+    ],
+    "branches": [
+      {
+        "id": "card",
+        "title": "异步全彩控制卡",
+        "models": [
+          "Y12D"
+        ],
+        "role": "用于灯杆屏、车载屏等分散点位，可以接入外设和传感器。",
+        "check": "项目需要的定位、通信模块和亮度探头是否随卡交付？",
+        "url": "https://ledok.cn/products/control_system/lamp_pole/Y12D/Y12D.html",
+        "keywords": [
+          "异步全彩",
+          "控制卡"
+        ]
+      },
+      {
+        "id": "media",
+        "title": "设备集群与节目下发",
+        "models": [
+          "LEDOK IOT",
+          "LedOK Express"
+        ],
+        "role": "配套平台和电脑软件用于编辑节目、管理终端和远程发布。",
+        "check": "区分下发成功、终端下载完成和屏幕实际播放三种状态。",
+        "url": "https://ledok.cn/products/control_system/lamp_pole/Y12D/Y12D.html",
+        "keywords": [
+          "云发布",
+          "云平台"
+        ]
+      }
+    ]
+  },
+  "tcl": {
+    "name": "TCL 商显与华星",
+    "aliases": [
+      "TCL",
+      "TCL 华星",
+      "TCL CSOT",
+      "TCL 商显"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "商业一体机与大尺寸显示",
+        "models": [
+          "ACE136MA",
+          "163 英寸 COB 一体机",
+          "163 英寸 MLED 展品"
+        ],
+        "role": "TCL 商显与 TCL 华星分别展示过大尺寸显示产品，两处资料采用不同名称。",
+        "check": "同为 163 英寸，是否为同一款整机？逐项核对型号、模组与服务主体。",
+        "url": "https://www.tcl.com/cn/zh/news/tcl-commercial-display-hosts-autumn-new-product-launch-and-key-customer-event-in-wuhan",
+        "keywords": [
+          "COB",
+          "MLED",
+          "直显"
+        ],
+        "more": [
+          {
+            "label": "TCL 华星 · ISE 2026",
+            "url": "https://en.tclcsot.com/News/1055.html"
+          },
+          {
+            "label": "TCL · ACE136MA",
+            "url": "https://www.tcl.com/global/en/commercial-display/led-displays/ace136ma"
+          }
+        ]
+      },
+      {
+        "id": "backlight",
+        "title": "电视背光",
+        "models": [
+          "X11L SQD-Mini LED"
+        ],
+        "role": "X11L 是采用分区背光的消费电视产品，需与商业直显方案分开看。",
+        "check": "比较调光时，核对实际屏幕尺寸、分区、亮度测试窗口和模式。",
+        "url": "https://www.tcl.com/global/en/tvs/x11l",
+        "keywords": [
+          "背光",
+          "电视",
+          "SQD",
+          "X11L"
+        ]
+      }
+    ]
+  },
+  "tvone": {
+    "name": "tvONE",
+    "aliases": [],
+    "branches": [
+      {
+        "id": "video",
+        "title": "多画布视频处理",
+        "models": [
+          "CORIOmaster2"
+        ],
+        "role": "用视频墙处理器组织多屏画布，处理多个视频源的缩放和布局。",
+        "check": "输出接口数能否同时满足各块屏的实际分辨率和刷新要求？",
+        "url": "https://tvone.com/products/video-wall-processors/cm2-547-mk2",
+        "keywords": [
+          "CORIOmaster",
+          "video wall"
+        ]
+      }
+    ]
+  },
+  "tyntek": {
+    "name": "鼎元光电",
+    "aliases": [
+      "Tyntek",
+      "鼎元光電"
+    ],
+    "branches": [
+      {
+        "id": "optical",
+        "title": "短距光传输接收端",
+        "models": [
+          "Micro PD"
+        ],
+        "role": "参与富采、友达的光通信展示，提供微型光探测器，承担接收端光电转换。",
+        "check": "发射和接收端的阵列间距、耦合方式与测试条件是否一致？",
+        "url": "https://www.ennostar.com/en/news/news/69ccc6d4ae09d",
+        "keywords": [
+          "光通信",
+          "光互连",
+          "photodetector"
+        ]
+      }
+    ]
+  },
+  "uniview": {
+    "name": "宇视科技",
+    "aliases": [
+      "Uniview"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "SMD 室内显示单元",
+        "models": [
+          "MW7215-E-T"
+        ],
+        "role": "产品页列出双电源、双接收卡选项，便于核实项目的主备配置。",
+        "check": "订货清单是否包含双电源与双卡？拔掉主链路后，画面能否保持？",
+        "url": "https://cn.uniview.com/Products/LED/SMD/P1.5/MW7215-E-T/",
+        "keywords": [
+          "显示单元",
+          "SMD",
+          "小间距",
+          "LED 屏"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 展出会议屏与多类 LED 模组",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ]
+  },
+  "valeo": {
+    "name": "法雷奥",
+    "aliases": [
+      "Valeo"
+    ],
+    "branches": [
+      {
+        "id": "automotive",
+        "title": "像素化前照灯",
+        "models": [
+          "PictureBeam Monolithic"
+        ],
+        "role": "以多像素光源实现车灯照射区域的分区控制。",
+        "check": "项目资料描述的是光源模块、完整灯具还是具体车型的配置？",
+        "url": "https://www.valeo.com/en/picturebeam-monolithic-adaptive-headlights/",
+        "keywords": [
+          "PictureBeam",
+          "ADB",
+          "headlamp",
+          "车灯"
+        ]
+      }
+    ]
+  },
+  "vdwall": {
+    "name": "唯奥视讯",
+    "aliases": [
+      "VDWall"
+    ],
+    "branches": [
+      {
+        "id": "video",
+        "title": "多画面处理器",
+        "models": [
+          "A6000",
+          "LVP615"
+        ],
+        "role": "产品页和应用方案分别给出多画面处理与信号同步显示的例子。",
+        "check": "核对输入接口、输出分辨率和预设切换过程，再确认是否需要外置发送器。",
+        "url": "https://www.vdwall.cn/",
+        "keywords": [
+          "多画面",
+          "处理器",
+          "LVP"
+        ]
+      }
+    ]
+  },
+  "viewsonic": {
+    "name": "优派",
+    "aliases": [
+      "ViewSonic"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "可折叠移动显示",
+        "models": [
+          "LDS138-151"
+        ],
+        "role": "把直显 LED 屏与移动支架组合为可折叠一体机。",
+        "check": "折叠和升降后，屏面平整度与接缝能否复现首次安装状态？",
+        "url": "https://www.viewsonic.com/education/products/direct-view-led/LDS138-151",
+        "keywords": [
+          "折叠",
+          "LED display",
+          "一体机"
+        ]
+      }
+    ]
+  },
+  "vistar": {
+    "name": "辰显光电",
+    "aliases": [
+      "Vistar Display",
+      "成都辰显"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "TFT 基 Micro LED 显示",
+        "models": [
+          "VMA 系列"
+        ],
+        "role": "微间距拼接采用 TFT 基板和主动矩阵驱动，可用于会议和控制室。",
+        "check": "安装时怎样校准单元间的亮度与拼缝？现场更换的最小单元是什么？",
+        "url": "https://vistardisplay.com/tft_products/22.html",
+        "keywords": [
+          "TFT",
+          "Micro LED",
+          "玻璃基"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-03",
+        "title": "ISLE 深圳展 · 展出 TFT 基 Micro LED 拼接屏",
+        "lines": [
+          "display"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 3 月 9 日展会报道",
+            "url": "https://www.ledinside.cn/showreport/20260309-61221.html"
+          }
+        ]
+      }
+    ]
+  },
+  "vtron": {
+    "name": "威创",
+    "aliases": [
+      "VTRON"
+    ],
+    "branches": [
+      {
+        "id": "video",
+        "title": "分布式多屏图像处理",
+        "models": [
+          "Digicom CLink"
+        ],
+        "role": "通过多个网络节点处理信号，给控制中心的大屏开窗和拼接。",
+        "check": "节点异常影响哪些窗口？替换后布局和信号映射能否自行恢复？",
+        "url": "https://www.vtron.com.cn/product_view_86.html",
+        "keywords": [
+          "CLink",
+          "图像处理",
+          "拼接"
+        ]
+      },
+      {
+        "id": "network",
+        "title": "网络化信号分发",
+        "models": [
+          "Digicom CLink"
+        ],
+        "role": "多屏系统通过网络共享信号与控制信息。",
+        "check": "跨系统共享视频时，源权限和控制权是否也会跟随？",
+        "url": "https://www.vtron.com.cn/product_view_86.html",
+        "keywords": [
+          "分布式",
+          "网络节点"
+        ]
+      }
+    ]
+  },
+  "wgtech": {
+    "name": "沃格光电",
+    "aliases": [
+      "WG Tech",
+      "WGTECH"
+    ],
+    "branches": [
+      {
+        "id": "parts",
+        "title": "Mini 与 Micro 显示基板",
+        "models": [
+          "Mini/Micro 显示玻璃基板"
+        ],
+        "role": "玻璃基板用于芯片承载和布线，产品页列有基板尺寸及线宽线距。",
+        "check": "基板尺寸、走线间距与下游转移设备和返修工艺是否匹配？",
+        "url": "https://www.wgtechjx.com/products/151.html",
+        "keywords": [
+          "基板",
+          "玻璃基",
+          "Mini LED"
+        ]
+      }
+    ]
+  },
+  "wyrestorm": {
+    "name": "WyreStorm",
+    "aliases": [],
+    "branches": [
+      {
+        "id": "network",
+        "title": "NetworkHD 网络传输",
+        "models": [
+          "NHD-500-TX/RX V2"
+        ],
+        "role": "以编码、解码端点传送 HDMI 信号，支持铜缆或光纤接入。",
+        "check": "核对交换机端口、光模块和每路码流，检查多路同时切换是否丢帧。",
+        "url": "https://www.wyrestorm.com/global/product/nhd-500-tx-rx-v2/",
+        "keywords": [
+          "NetworkHD",
+          "AV over IP"
+        ]
+      }
+    ]
+  },
+  "xingyao": {
+    "name": "星钥半导体",
+    "aliases": [],
+    "branches": [
+      {
+        "id": "near",
+        "title": "单片全彩微显示",
+        "models": [
+          "垂直堆叠全彩 Micro LED 样品"
+        ],
+        "role": "报道提到垂直堆叠方案及产线点亮进展。",
+        "check": "核对点亮的是单颗器件还是完整面板，产线验证与客户供货到了哪一步？",
+        "url": "https://www.ledinside.cn/news/20261218-63319.html",
+        "keywords": [
+          "微显示",
+          "全彩",
+          "Micro LED"
+        ],
+        "label": "LEDinside · 样品点亮报道"
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-12",
+        "title": "披露单片全彩微显示样品点亮进度",
+        "lines": [
+          "near"
+        ],
+        "evidence": [
+          {
+            "label": "LEDinside · 12 月 18 日报道",
+            "url": "https://www.ledinside.cn/news/20261218-63319.html"
+          }
+        ]
+      }
+    ]
+  },
+  "xinshitong": {
+    "name": "新视通",
+    "aliases": [
+      "重庆新视通"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "数字艺术屏",
+        "models": [
+          "变色龙系列"
+        ],
+        "role": "ISLE 的展商介绍将艺术屏与常规小间距显示分别列出。",
+        "check": "亮屏画面和关屏装饰效果分别怎样验收？表面处理是否影响色彩校正？",
+        "url": "https://www.isle.org.cn/news/detail/enterprises?id=762&lang=zh",
+        "keywords": [
+          "艺术屏",
+          "显示屏"
+        ],
+        "label": "ISLE 2026 · 重庆新视通"
+      }
+    ]
+  },
+  "xmplus": {
+    "name": "凌阳华芯",
+    "aliases": [
+      "XM-Plus",
+      "厦门凌阳"
+    ],
+    "branches": [
+      {
+        "id": "driver",
+        "title": "拍摄与电影屏驱动",
+        "models": [
+          "XM10486G",
+          "XM11202G"
+        ],
+        "role": "厂商分别介绍了虚拟拍摄与电影屏应用的驱动芯片。",
+        "check": "整屏测试覆盖的是哪一版模组、驱动和控制系统组合？",
+        "url": "https://www.xm-plus.com/",
+        "keywords": [
+          "虚拍",
+          "驱动芯片",
+          "电影屏"
+        ]
+      }
+    ]
+  },
+  "yestech": {
+    "name": "新亚胜",
+    "aliases": [
+      "YES TECH",
+      "新亚胜光电"
+    ],
+    "branches": [
+      {
+        "id": "display",
+        "title": "舞台租赁屏",
+        "models": [
+          "Magic Stage MG7S"
+        ],
+        "role": "厂商的电影节案例列出开幕式主屏使用的魔幻舞台系列箱体。",
+        "check": "主屏拆成其他造型后，吊点、承重、转角和配屏文件要怎样调整？",
+        "url": "https://www.yes-led.com/news/yes-tech-illuminates-the-5th-hainan-island-international-film-festival.html",
+        "keywords": [
+          "Magic Stage",
+          "租赁",
+          "舞台"
+        ]
+      }
+    ]
+  },
+  "zhonghang": {
+    "name": "中航软件",
+    "aliases": [
+      "郑州中航",
+      "Zhonghang LED"
+    ],
+    "branches": [
+      {
+        "id": "card",
+        "title": "门店异步控制卡",
+        "models": [
+          "ZH-A1M"
+        ],
+        "role": "控制卡装在屏内，可由电脑或手机更新图片、文字和视频。",
+        "check": "先核对输出方式、接收卡级联和屏体实际分辨率，再试离线播放。",
+        "url": "https://www.zhonghangled.com/cn/cpzs/zhqckzxt/ybxt/2026-04-08/1360.html",
+        "keywords": [
+          "异步",
+          "控制卡",
+          "ZH-A"
+        ]
+      }
+    ]
+  },
+  "zkw": {
+    "name": "ZKW",
+    "aliases": [
+      "ZKW Group"
+    ],
+    "branches": [
+      {
+        "id": "automotive",
+        "title": "矩阵式 LED 前灯",
+        "models": [
+          "Audi Q3 数字矩阵大灯"
+        ],
+        "role": "供应商公开案例介绍了数字 Micro LED 在特定车型前灯上的应用。",
+        "check": "按车型年款和销售地区检查灯具版本，确认哪些属于选装配置。",
+        "url": "https://zkw-group.com/en/home/newsroom/news/zkw-equips-the-new-audi-q3-with-digital-matrix-led-headlights/",
+        "keywords": [
+          "Matrix LED",
+          "headlight",
+          "车灯",
+          "大灯"
+        ]
+      }
+    ]
+  }
+}

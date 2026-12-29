@@ -8,10 +8,9 @@ import unicodedata
 from datetime import date
 from decimal import Decimal
 from hashlib import sha256
-from pathlib import Path
 from urllib.parse import urlsplit
 
-ATLAS = Path(__file__).resolve().parent.parent / "data" / "atlas"
+from .industry import ATLAS, WIDER_LANES, directory_records, product_profile, subjects
 # A public observation is not a launch. Editorial changes have their own evidence.
 KINDS = {
     "product": ["型号扩展", "多线发布", "能力扩展", "明确修复", "版本待核"],
@@ -71,8 +70,10 @@ def check_reports(companies, reports, as_of):
 def validate(atlas):
     companies, lanes = atlas["companies"], atlas["lanes"]
     as_of = date.fromisoformat(atlas["asOf"])
-    need(set([atlas["reference"], *atlas["rivals"]]) <= companies.keys() and
-         len({atlas["reference"], *atlas["rivals"]}) == 1 + len(atlas["rivals"]), "Comparison group")
+    # Existing subscribers to rivals.xml keep their original opt-in scope.
+    need("reference" not in atlas, "A company cannot be the default reference")
+    need(set(atlas["rivals"]) <= companies.keys() and
+         len(set(atlas["rivals"])) == len(atlas["rivals"]), "Legacy subscription group")
     reports = check_reports(companies, atlas["reports"], as_of)
 
     def evidence(items, co):
@@ -86,13 +87,18 @@ def validate(atlas):
                 valid_link(item["url"])
                 need(item["label"], f"Source name: {co}")
 
-    available = {}
+    evidence(atlas["selection"], [])
+    available, names = {}, {}
     for co, company in companies.items():
+        need(re.fullmatch("[a-z][a-z0-9-]{1,39}", co), f"Company ID: {co}")
+        for name in [company["name"], *company.get("aliases", [])]:
+            key = compact(name)
+            need(key and names.setdefault(key, co) == co, f"Ambiguous alias: {name}")
         evidence(company["sources"], co)
         branches = company["branches"]
         available[co] = {b["id"] for b in branches}
         segments = {s["name"] for r in reports.values() if r["company"] == co for s in r["segments"]}
-        need(len(available[co]) == len(branches) and available[co] <= lanes.keys(), f"Branch IDs: {co}")
+        need(branches and len(available[co]) == len(branches) and available[co] <= lanes.keys(), f"Branch IDs: {co}")
         previous = ""
         for h in company["history"]:
             period = h["period"]
@@ -102,6 +108,7 @@ def validate(atlas):
             evidence(h["evidence"], co)
             previous = period
         for b in branches:
+            need(all(b.get(k) for k in ("title", "check", "role")), f"Missing product description: {co}")
             need(b["groups"] and all(g["family"] and g["models"] for g in b["groups"]), f"Empty line: {co}")
             need(set(b["segments"]) <= segments, f"Unknown reporting label: {co} {b['title']}")
             evidence(b["evidence"], co)
@@ -145,6 +152,10 @@ def load_atlas(directory=ATLAS):
 
     atlas = {**read("profiles"), "reports": read("reports"), "changes": read("changes"),
              "relationships": read("relationships"), "kinds": KINDS}
+    for key, record in directory_records(directory).items():
+        need(key not in atlas["companies"], f"Duplicate company: {key}")
+        atlas["companies"][key] = product_profile(record)
+    atlas["companies"] = dict(sorted(atlas["companies"].items()))
     validate(atlas)
     return atlas
 
@@ -221,7 +232,7 @@ def attach(edition):
                  for e in c["evidence"] if "url" in e and e["label"].startswith(("资料", "原始"))}
     leads = []
     for event in edition["events"] + edition["archive"]:
-        for co in (event.get("control") or {}).get("companies", []):
+        for co in subjects(event):
             if co not in companies or (co, event["id"]) in known:
                 continue
             matches = [annotated[co, r["url"]] for r in event["reports"] if (co, r["url"]) in annotated]
@@ -234,7 +245,7 @@ def attach(edition):
             if report and event["day"] == report["published"]:
                 report["story"] = event["id"]
                 continue
-            control = event["control"]
+            control = event.get("control") or {}
             bucket = {"新品与升级":"product","经营动向":"direction","项目交付":"context"}.get(control.get("signal"))
             if control.get("stage") in ("展会展示","技术交流") or re.search("展位演示|展会预告",event["title"]):
                 bucket="context"
@@ -244,11 +255,18 @@ def attach(edition):
                 bucket="direction"
             if control.get("stage")=="技术交流" and "新品" not in event["title"]:
                 bucket="context"
+            lines = control.get("lines", {}).get(co)
+            if lines is not None:
+                need(set(lines) <= {b["id"] for b in companies[co]["branches"]}, f"Unknown business: {co}")
+            else:
+                lines = locate(companies[co], event["title"])
+                if not control:
+                    lines = [k for k in lines if k in WIDER_LANES or k in ("package", "image", "parts")]
             leads.append(dict(company=co, bucket=bucket, story=event["id"], id="story-" + co + "-" + event["id"],
                               title=event["title"], day=event["day"], kind="报道待核",
                               clock={"下载页更新":"下载页日期", "版本说明":"版本说明日", "公司公告":"公告标注日",
-                                     "投资者问答":"记录披露日"}.get(event["control"].get("stage"),"报道日期"),
-                              lines=locate(companies[co], event["title"]), periodEnd=period,
+                                     "投资者问答":"记录披露日"}.get(control.get("stage"),"报道日期"),
+                              lines=lines, periodEnd=period,
                               url=event["reports"][0]["url"]))
     for c in edition["control"]["catalogs"]:
         co = c["company"]

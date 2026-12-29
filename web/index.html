@@ -6,14 +6,17 @@
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
-  <title>LEDHOT · 专业显控、LED 系统卡与行业资讯</title>
-  <meta name="description" content="查诺瓦、卡莱特、凯视达、灰度等厂商的型号与版本变化，核对 10G 光口、整屏带载和接收卡交接。提供中英文工程算例、原厂出处与 RSS。">
-  <meta property="og:title" content="LEDHOT · LED 行业资讯与每日简报">
+  {% set headline = "LED 显示屏计算器、报价明细与显控资讯" %}
+  {% set description = "按箱体或尺寸计算 LED 显示屏分辨率和网口数，下载报价明细表，排查 NovaLCT 未检测到发送卡。按业务环节查显控、视频处理、屏体与上游器件厂商，跟踪版本、财报和 LED 行业动态。" %}
+  <title>{{ headline }} | LEDHOT</title>
+  <meta name="description" content="{{ description }}">
+  <meta property="og:title" content="{{ headline }} | LEDHOT">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ data.site }}">
   <meta property="og:image" content="{{ data.site }}social.png">
-  <meta property="og:description" content="追踪 LED 行业新品、技术进展与应用，每条资讯可回到原文。">
+  <meta property="og:description" content="{{ description }}">
   <link rel="canonical" href="{{ data.site }}">
+  {% if google_verification %}<meta name="google-site-verification" content="{{ google_verification }}">{% endif %}
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="LEDHOT 资讯" href="feed.xml">
   <link rel="alternate" type="application/rss+xml" title="LEDHOT 每日简报" href="daily.xml">
@@ -21,7 +24,7 @@
   <link rel="stylesheet" href="pro.css?v={{ hashes['pro.css'] }}">
   <link rel="alternate" type="application/rss+xml" title="显控实务" href="guides/feed.xml">
   <link rel="alternate" type="application/rss+xml" title="专业显控" href="control.xml">
-  <link rel="alternate" type="application/rss+xml" title="四家显控公司动态" href="feeds/rivals.xml">
+  <link rel="alternate" type="application/rss+xml" title="公司图谱动态" href="feeds/atlas.xml">
   <link rel="stylesheet" href="atlas.css?v={{ hashes['atlas.css'] }}">
   <script defer src="atlas.js?v={{ hashes['atlas.js'] }}"></script>
   <script defer src="pro.js?v={{ hashes['pro.js'] }}"></script>
@@ -60,14 +63,19 @@
     </div>
   </header>
   <main class="shell" id="main" tabindex="-1">
-    <h1 class="sr-only">LEDHOT · LED 行业资讯</h1>
+    <h1 class="sr-only">LEDHOT · {{ headline }}</h1>
     <div id="notice"></div>
     <div id="main-content">
       <section class="field-links panel" id="field-guides" aria-label="显控实务">
         <div class="field-lead"><h2>显控实务</h2><a href="guides/feed.xml">订阅 RSS</a></div>
-        <a data-vendor="novastar" data-terms="诺瓦 NovaStar 发送卡 H2 8K 10bit 10 bit 光口 带载 报价 选型 H_4xfiber" href="{{ guides.h2_cn }}"><small>下单前 · H2</small>8K 屏到底要几个光口？</a>
-        <a data-vendor="novastar kystar colorlight huidu" data-terms="凯视达 KYSTAR Kommander V3.3.1 V3.2.1 V2.2.10 2.13.426 2.13.409 卡莱特 Colorlight HCF10 LEDSetting V2.6 灰度 Huidu HD-R8s R5s Plus 诺瓦 NovaStar Q-SYS V2.3.0.0 版本下载" href="{{ guides.versions_cn }}"><small>升级前 · 四家对照</small>新版本能用在旧项目上吗？</a>
-        <a data-vendor="novastar" data-terms="诺瓦 NovaStar RCFGX SCR 接收卡 换卡 偏亮 校正 配置 备份 交接 验收" href="{{ guides.handover_cn }}"><small>换卡前 · 交接单</small>有了箱体参数，还缺什么？</a>
+        <div class="field-tools">
+          <a href="{{ guides.novalct_cn }}" data-company="novastar" data-terms="NovaLCT 配屏软件 诺瓦软件未检测到发送卡 诺瓦软件下载中心 No Hardware No Screen screen configuration 显示屏配置 连屏图 USB scfg">NovaLCT 找不到发送卡</a>
+          <a href="{{ guides.calculator_cn }}" data-terms="LED显示屏计算器 LED显示屏分辨率怎么算 LED显示屏尺寸怎么算 分辨率计算公式 面积计算 网口数 LED wall calculator 诺瓦 NovaStar MX40 Pro 主备 180 箱 逐口备份">LED 屏分辨率计算器</a>
+          <a href="{{ guides.quotes_cn }}" data-terms="LED显示屏报价明细 LED显示屏报价表格模板 LED显示屏报价5米x3米 LED大屏多少钱一平米 Excel P3.91">LED 显示屏报价明细表</a>
+        </div>
+        <a data-vendor="novastar" data-terms="{{ pages.h2_cn.title }} {{ pages.h2_cn.summary }} 诺瓦 NovaStar 发送卡 H2 8K 10bit 10 bit 光口 带载 报价 选型 H_4xfiber" href="{{ guides.h2_cn }}"><small>下单前 · H2</small>8K 屏到底要几个光口？</a>
+        <a data-vendor="novastar kystar colorlight huidu" data-terms="{{ pages.versions_cn.title }} {{ pages.versions_cn.summary }} 凯视达 KYSTAR Kommander V3.3.1 V3.2.1 V2.2.10 2.13.426 2.13.409 卡莱特 Colorlight HCF10 LEDSetting V2.6 灰度 Huidu HD-R8s R5s Plus 诺瓦 NovaStar Q-SYS V2.3.0.0 版本下载" href="{{ guides.versions_cn }}"><small>升级前 · 四家对照</small>新版本能用在旧项目上吗？</a>
+        <a data-vendor="novastar" data-terms="{{ pages.handover_cn.title }} {{ pages.handover_cn.summary }} 诺瓦 NovaStar RCFGX SCR 接收卡 换卡 换卡交接单 偏亮 校正 配置 备份 交接 验收" href="{{ guides.handover_cn }}"><small>换卡前 · 交接单</small>有了箱体参数，还缺什么？</a>
       </section>
       <div class="panel no-js">
         <h2>专业显控与 LED 行业资讯</h2>
@@ -82,6 +90,12 @@
       </div>
     </div>
   </main>
+  {# Search also covers Chinese guides outside the three featured links. #}
+  <template id="other-guides">
+    {% for key, page in pages.items() if page.lang == 'zh-CN' and key not in ('h2_cn', 'versions_cn', 'handover_cn') %}
+    <a data-vendor="" data-terms="{{ page.summary }}" href="{{ guides[key] }}"><small>{{ page.section }}</small>{{ page.title }}</a>
+    {% endfor %}
+  </template>
   <div class="shell field-policy">{% with en=false, repo=data.repo %}{% include "guides/independence.html" %}{% endwith %}</div>
   <footer class="shell">
     <span>LEDHOT <b>·</b> 开源 LED 行业资讯</span>

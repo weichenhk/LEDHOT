@@ -35,6 +35,12 @@ footer strong{color:#71e5ca}
 </article>
 <script>
 const cards = {
+  novalct:["NovaLCT   /   Screen configuration","No Hardware\nor No Screen?","Check the device list before touching the screen map.","USB   /   Ethernet   /   Existing screen settings","Find the next check →"],
+  novalct_cn:["诺瓦 NovaLCT   /   配屏排查","找不到发送卡，\n还是读不到屏？","先看设备列表，再核对现有连屏图","控制连接   /   屏幕配置   /   备份文件","按现象核对 →"],
+  calculator:["LED video wall calculator","How many ports\nfor 77 cabinets?","Check size, resolution and whole rows.","11 × 7 cabinets   /   128 × 128 px each   /   650,000 px per port","Try your layout →"],
+  calculator_cn:["LED 显示屏分辨率计算器","77 个箱体，\n2 个网口够吗？","输入屏幕尺寸或箱体行列数，核对原生分辨率","11 列 7 行   /   每箱 128 × 128 像素   /   假设单口 65 万点","试算自己的屏 →"],
+  quotes:["LED video wall price   /   P3.91","Four quotes for\na 5 × 3 m wall","Which extras would erase a $1,301 saving?","Reported packages in USD   /   Historical example","Get the Excel template →"],
+  quotes_cn:["LED 显示屏报价明细表","5 米 × 3 米的屏，\n报价里缺什么？","分开核对整包、另计费用和保修责任","户外 P3.91   /   买家历史报价   /   美元","下载双语 Excel 模板 →"],
   home:["LED wall field guides","Plan the wall.\nCheck the quote.","Cabinets, ports and processor limits","Worked examples   /   Vendor sources","Open the guides →"],
   h2:["NovaStar H2   /   10-bit output","8K on seven ports?\nFour cabinets short.","144 cabinets, 480 × 480 pixels each","Two enhanced cards   /   4.8 M per primary port","Check the port map →"],
   h2_cn:["诺瓦 H2   /   10 bit 输出","8K 屏用 7 个光口，\n为什么还差 4 箱？","144 个箱体，每箱 480 × 480 像素","两张增强卡   /   假设每主口 480 万点","查看分箱图 →"],
@@ -53,7 +59,19 @@ function draw(key) {
   $("#detail").innerText=detail;
   $("#next").innerText=action;
   const art=$("#art");
-  if(key.startsWith("versions")) {
+  if(key.startsWith("novalct")) {
+    art.className="data";
+    art.innerHTML=(cn?["设备详情","控制连接","显示屏连接"]:["Device details","Control path","Screen map"]).map(
+      (name,i)=>"<span><i>"+(i===0?"✓":"")+"</i>"+name+"</span>").join("");
+  } else if(key.startsWith("calculator")){
+    art.className="data";
+    art.innerHTML=(cn?["按整箱","整行走线","整列走线"]:["By count","Full rows","Full columns"]).map(
+      (name,i)=>"<span>"+name+"<b>"+[2,3,3][i]+(cn?" 口":" ports")+"</b></span>").join("");
+  } else if(key.startsWith("quotes")){
+    art.className="data";
+    art.innerHTML=["10,555","11,856","15,629.50","24,070"].map(
+      (price,i)=>"<span>"+(cn?"报价 ":"Offer ")+"ABCD"[i]+"<b>$"+price+"</b></span>").join("");
+  } else if(key.startsWith("versions")) {
     art.className="data";
     art.innerHTML=(cn?["中文页","英文体验版","英文新版"]:["Chinese site","EN · Experience","English · New"]).map(
       (name,i)=>"<span>"+name+"<b>"+["V3.3.1","V3.2.1","V2.2.10"][i]+"</b></span>").join("");

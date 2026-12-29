@@ -11,11 +11,14 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from lxml import etree, html
 
+from .industry import listed_companies
+
 BJT = timezone(timedelta(hours=8))
 RETENTION = 45
 CONTROL_DAYS = 365
 MAX_REPORTS = 1600
-STOCKS = ("301589", "301391", "603516", "300296", "300232")
+ISSUERS = listed_companies()
+STOCKS = tuple(ISSUERS)
 
 
 @dataclass(frozen=True)
@@ -67,6 +70,18 @@ SOURCES = {
                        "异形屏、互动控制、收发卡与演艺方案。", (("mooncell", "/news/company/"),)),
     "brompton": Source("Brompton Technology", "https://www.bromptontech.com", "厂商官网", "en",
                        "Tessera 处理器、接收卡、虚拟拍摄与租赁演出。", (("brompton", "/latest/news/"),)),
+    "aoto": Source("奥拓电子海外站", "https://en.aoto.com", "厂商官网", "en",
+                   "虚拟制作、广播演播室和现场显示的产品与案例。", (("rss", "/feed/"),)),
+    "ledman": Source("雷曼光电海外站", "https://www.ledman.com", "厂商官网", "en",
+                     "COB 显示、LED 视频墙和工程应用。", (("rss", "/feed"),)),
+    "dicolor": Source("Dicolor 海外站", "https://www.dicolorled.com", "厂商官网", "en",
+                      "舞台租赁与商业显示。仅收录有日期且关联显示技术或应用的条目。", (("rss", "/feed/"),)),
+    "dicolorcn": Source("深德彩中文站", "https://dicolorled.cn", "厂商官网", "zh",
+                        "租赁屏、模组和节能技术。与海外站合并计算出版方。", (("rss", "/feed/"),), "dicolor"),
+    "avicena": Source("Avicena", "https://avicena.tech", "厂商官网", "en",
+                      "Micro LED 短距光互连、评估套件与产业合作。", (("rss", "/feed/"),)),
+    "polar": Source("Polar Light Technologies", "https://www.polar-light-technologies.com", "厂商官网", "en",
+                    "Micro LED 器件、开发套件与制造技术。", (("rss", "/feed.xml"),)),
     "novastar": Source("诺瓦星云", "https://www.novastar-led.cn", "厂商官网", "zh",
                        "LED 显示控制、视频处理及工程应用。", (("novastar", "/index/news/index.html"),)),
     "hynamic": Source("嗨动视觉", "https://www.hynamic.cn", "厂商官网", "zh",
@@ -111,7 +126,7 @@ SOURCES = {
                    tuple(("neeq", f"/api/gg/list?page_index={page}&type=&begin=&end=&securitycodes=874660&content=&sortRule=1")
                          for page in (1, 2)), "digibird"),
     "disclosures": Source("新浪财经 · 公司公告", "https://vip.stock.finance.sina.com.cn", "公开披露", "zh",
-                          "跟踪诺瓦、卡莱特、淳中、利亚德和洲明的定期报告、调研、合同及投资项目。转载公告以发行人原文为准。",
+                          f"跟踪图谱中 {len(STOCKS)} 家 A 股公司的定期报告、调研、合同及投资项目。以发行人原文为准。",
                           tuple(("disclosures", f"/corp/go.php/vCB_AllBulletin/stockid/{code}.phtml") for code in STOCKS)),
 }
 

@@ -1,0 +1,60 @@
+{% extends "guides/base.html" %}
+{% from "guides/shared.html" import ask %}
+{% set manual = "https://oss.novastar.tech/uploads/2025/09/NovaLCT-LED-Configuration-Tool-for-Synchronous-Control-System-User-Manual-V5.8.0.pdf" %}
+{% set downloads = "https://www.novastar.tech/download/download.html?catid=7" %}
+{% set downloads_cn = "https://www.novastar-led.cn/index/downloadcenter/downloaddatacontent/cateID/15/type/software/catename/%E6%98%BE%E7%A4%BA%E5%B1%8F%E8%B0%83%E8%AF%95%E8%BD%AF%E4%BB%B6+NovaLCT.html" %}
+{% block lead %}{% if en %}Check the sending device in the main window first. If it is missing, check the control connection. If it is listed but the screen is missing, read the existing screen map. Leave a working wall’s settings in place.{% else %}先看主窗口的设备详情。找不到发送卡，先查控制连接。能看到发送卡却读不到屏，先核对已有连屏图。现场还在正常播放时，保留当前设置。{% endif %}{% endblock %}
+{% block body %}
+<div class="jump-list" role="navigation" aria-label="{{ 'Find your symptom' if en else '按现象定位' }}">
+  <a href="#no-hardware">{{ 'No Hardware' if en else '找不到发送卡' }}</a>
+  <a href="#no-screen">{{ 'No Screen' if en else '有卡无屏' }}</a>
+  <a href="#files">{{ 'Configuration files' if en else '配置文件' }}</a>
+  <a href="#download">{{ 'Official download' if en else '官方下载' }}</a>
+</div>
+<p class="fine">{% if en %}These steps follow the <a href="{{ manual }}#page=7">NovaLCT V5.8.0 synchronous control manual</a>. Check your exact device, software version and permissions. The manual uses an MCTRL4K as its example.{% else %}下文按<a href="{{ manual }}#page=7">同步控制系统英文手册 V5.8.0</a>举例。手册以 MCTRL4K 为例，页面名称和功能请以现场型号、软件版本和权限为准。{% endif %}</p>
+<h2 id="no-hardware">{{ 'No hardware detected in NovaLCT' if en else 'NovaLCT 未检测到发送卡，先查哪根线？' }}</h2>
+{% if en %}
+<p>On the main window, open <strong>View Details of Device</strong>. Match the device name and communication port to the controller you intend to use. A picture over HDMI tells you the video path works. The computer still needs a separate control connection.</p>
+{% else %}
+<p>在主窗口打开<strong>查看设备详情</strong>，按名称和通信端口找出目标设备。电脑通过 HDMI 能把视频送到大屏，只能说明视频链路可用。NovaLCT 还要通过控制线与发送设备通信。</p>
+{% endif %}
+<dl class="roles">
+  <dt>{{ "USB control" if en else "用 USB 控制" }}</dt>
+  <dd>{% if en %}Trace the cable to the controller’s USB control port. Look for USB in the port name. If installation showed a driver error and this connection fails, check <a href="{{ manual }}#page=143">the driver note on PDF p. 143</a> before changing any software.{% else %}确认线接在设备的 USB 控制口。正常识别后，通信端口名称中应有 USB。安装时曾报驱动错误、现在又连不上 USB 时，再核对<a href="{{ manual }}#page=143">手册 PDF 第 143 页的驱动说明</a>。{% endif %}</dd>
+  <dt>{{ "Ethernet control" if en else "用网口控制" }}</dt>
+  <dd>{% if en %}Check the port marked for control on this model. Compare the IP address shown in device details with the installation record. The numbered outputs going to cabinets serve a different purpose.{% else %}按设备标识核对控制网口，查看设备详情中的 IP 地址是否与现场记录一致。留意接往箱体的编号输出口和控制口各自的用途。{% endif %}</dd>
+  <dt>{{ "Missing a second device?" if en else "只认到第一台？" }}</dt>
+  <dd>{% if en %}On a cascade, check whether <strong>Disable cascade communication</strong> is selected under Detect Config. It limits discovery to the first device. Record the current setting before discussing changes with the operator. <a href="{{ manual }}#page=8">PDF p. 8</a>.{% else %}级联时，在 Detect Config 中查看是否勾选了停用级联通信（Disable cascade communication）。勾选后只检测第一台。先记录状态，交由现场负责人决定是否调整。<a href="{{ manual }}#page=8">PDF 第 8 页</a>。{% endif %}</dd>
+</dl>
+<p>{% if en %}Once the operator has confirmed the target and a suitable time, use <strong>System → Reconnect</strong> and check the list again. If the controller is still absent, keep the port details for support. Loading a cabinet file cannot repair a missing control connection.{% else %}确认目标设备并与值守人员约好操作时间后，可在 <strong>System → Reconnect</strong> 重新连接，再看设备列表。仍找不到时，记录通信端口交给技术支持。导入箱体参数解决不了控制链路未连通的问题。{% endif %}</p>
+<h2 id="no-screen">{{ 'The controller is listed, but NovaLCT says No Screen' if en else '有发送卡，亮度窗口却显示 No Screen' }}</h2>
+{% if en %}
+<p>In <a href="{{ manual }}#page=144">figure 12-4 on PDF p. 144</a>, the title says “No Hardware” while the panel says “No Screen”. The manual lists two possibilities. Reading the configuration failed, or the wall has never been configured. Check the project history before choosing a path.</p>
+{% else %}
+<p><a href="{{ manual }}#page=144">手册 PDF 第 144 页图 12-4</a>里，窗口标题有 “No Hardware”，中间又写着 “No Screen”。手册列了两种可能，一是没读到配置，二是还没配过屏。先确认这块屏以前是否正常工作。</p>
+{% endif %}
+<ol class="steps">
+  <li>{% if en %}<strong>Already commissioned.</strong> Preserve any unsaved work first. With the correct device selected, open Screen Configuration → Screen Connection → <strong>Read from HW</strong>. Compare the returned grid and port order with the last working drawing. If the read fails or the map differs, stop before sending changes.{% else %}<strong>原来能用。</strong>先保留界面中未保存的工作，核准通信端口。在“显示屏配置 → 显示屏连接”中选择 <strong>Read from HW（从硬件读取）</strong>。把读出的行列和逐口顺序与原图对照。读取失败或不一致，先停在这里，别下发。{% endif %}</li>
+  <li>{% if en %}<strong>New wall or unknown history.</strong> Request the cabinet data and physical wiring map. For a new installation, the manual covers input, receiving card settings and screen connections in <a href="{{ manual }}#page=11">section 5.2</a>. Have the installer verify the target and recovery plan before writing.{% else %}<strong>新装或历史不明。</strong>先要箱体参数和现场走线图。新装屏的输入、接收卡与显示屏连接步骤见<a href="{{ manual }}#page=11">第 5.2 节</a>。由调试人员确认写入对象和恢复方案后再操作。{% endif %}</li>
+</ol>
+<div class="callout">
+  <h3>{{ 'If the physical wall is dark' if en else '如果是现场大屏真的黑了' }}</h3>
+  <p>{{ 'Confirm what the audience sees. If the controller and map are visible, ask the operator to check the selected input, signal status and blackout state before changing receiver settings. A missing preview alone cannot identify the fault.' if en else '先向值守人员确认实际画面。若设备和连屏图都能读到，请先核对当前输入源、信号状态和黑屏开关。仅凭软件窗口没有预览，不能判断故障位置。' }}</p>
+</div>
+<h2 id="files">{{ 'Which screen configuration file do you need?' if en else '配屏备份要找哪种文件？' }}</h2>
+<dl class="roles">
+  <dt>.scfg</dt>
+  <dd>{{ 'Local system configuration from the save workflow in section 5.2.4. Record the exact project and version before restoring.' if en else '第 5.2.4 节的本地系统配置文件。恢复前要核对所属工程和版本。' }}</dd>
+  <dt>.rcfgx / .rcfg</dt>
+  <dd>{{ 'Receiver or cabinet parameters. Confirm the module type and card revision. You still need the wiring map.' if en else '接收卡或箱体参数。要核对模组和卡的版本，整屏怎么连还要看走线图。' }}</dd>
+  <dt>.scr</dt>
+  <dd>{{ 'Screen connections. In this version the cloud workflow lists this file separately. The local system save does not promise a separate .scr.' if en else '显示屏连接文件。在该版本的云端保存流程中单独列出。本地保存系统配置后，可能只看到 .scfg。' }}</dd>
+</dl>
+<p>{% if en %}See <a href="{{ manual }}#page=13">receiver settings</a> and <a href="{{ manual }}#page=32">local and cloud saves</a>. Before a swap, use the <a href="{{ links.handover }}">receiving card handover checklist</a> to include calibration records as well.{% else %}对照原厂的<a href="{{ manual }}#page=13">接收卡设置</a>和<a href="{{ manual }}#page=32">本地与云端保存说明</a>。准备换卡时，还要用<a href="{{ links.handover_cn }}">接收卡交接单</a>核对校正记录。{% endif %}</p>
+<h2 id="download">{{ 'Where to download NovaLCT and the manual' if en else '诺瓦 NovaLCT 软件下载和手册在哪？' }}</h2>
+<p>{% if en %}Open <a href="{{ downloads }}">NovaStar Downloads</a>, select Software and look for NovaLCT. Choose the manual for your control system. The <a href="{{ downloads_cn }}">Chinese download page</a> lists separate manuals for synchronous systems and multimedia players. Match the version used on site before considering an update.{% else %}打开<a href="{{ downloads_cn }}">诺瓦星云官方下载中心的 NovaLCT 专页</a>，按现场版本选择软件和说明书。同步控制系统和多媒体播放器有各自的手册。找英文资料可从 <a href="{{ downloads }}">NovaStar Downloads</a> 的 Software 栏进入。{% endif %}</p>
+<p class="fine">{% if en %}Examples of reported symptoms include a <a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1q3sfww/">lost H2 connection</a> and a <a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1jrosj8/">missing configuration port</a>. Neither report establishes the cause on another wall.{% else %}同行曾遇到 <a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1q3sfww/">H2 原本能连接，后来找不到</a>和<a href="https://www.reddit.com/r/VIDEOENGINEERING/comments/1jrosj8/">配置端口列表没有目标设备</a>。这些求助只能说明现象，原因要按现场排查。{% endif %}</p>
+{% call ask("connection-question", en) %}
+  {% if en %}Controller model ___, NovaLCT version ___, control connection USB / Ethernet ___. The main window lists ___ sending devices. The wall currently shows ___. The last successful connection was ___. Please confirm which communication port and backup belong to this wall before we send any changes.{% else %}发送设备型号___，NovaLCT 版本___，控制方式为 USB / 网口___，主窗口识别到___台，现场画面___，上次正常连接时间___。请先确认该用哪个通信端口、哪份备份对应这块屏，再决定是否需要下发。{% endif %}
+{% endcall %}
+{% endblock %}
