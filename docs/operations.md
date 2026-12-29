@@ -17,7 +17,7 @@ GitHub 展示工作流已启用，只能说明配置当前可用。在[信源库
 
 ### 静态镜像的启用与恢复
 
-先在目标账户确认独立 Worker 的归属、无其他路由、无脚本绑定。仅使用已有的 workers.dev 子域名。按 [Cloudflare 资源权限](https://developers.cloudflare.com/workers/authorization/workers/)给专用 CI 令牌配置单个 `ledhot-static` Worker 的 Editor 权限。仓库密钥 `LEDHOT_CF_TOKEN` 只交给最后部署步骤。仓库变量 `LEDHOT_CF_ACCOUNT_ID` 选择账户，`LEDHOT_CF_URL` 是最后设置的启用开关，必须为该 Worker 的 HTTPS 根网址。请勿给个人 OAuth 凭据、账户全局令牌或其他站点令牌配置此用途。
+先在目标账户确认独立 Worker 的归属、无其他路由、无脚本绑定。仅使用已有的 workers.dev 子域名。按 [Cloudflare 资源权限](https://developers.cloudflare.com/workers/authorization/workers/)给专用 CI 令牌配置单个 `ledhot-static` Worker 的 Editor 权限。仓库机密 `LEDHOT_CF_TOKEN` 和 `LEDHOT_CF_ACCOUNT_ID` 只交给最后部署步骤，分别提供单个 Worker 的令牌与目标账户标识。公开的临时站网址使用仓库变量 `LEDHOT_CF_URL`，它是最后设置的启用开关，必须为该 Worker 的 HTTPS 根网址。请勿给个人 OAuth 凭据、账户全局令牌或其他站点令牌配置此用途。
 
 主站继续提供规范 URL、语言互链、站点地图及订阅。临时镜像以 `X-Robots-Tag: noindex, nofollow` 排除索引，仍然是公开站点。运行 `python tools/check_site.py --url 主站网址` 可复核主站。镜像需另核对响应头和本次运行编号。离线构建只供本机检查，不用于上线。
 
