@@ -113,7 +113,27 @@ def english_news(events: list[dict]) -> list[dict]:
     return sorted(news, key=lambda row: row["day"], reverse=True)[:24]
 
 
-def guide_feed(site: str, lang: str, news: list[dict] | None = None) -> bytes:
+# Identities already delivered by the original publisher. Keep these even if
+# the hostname or slugs change. Forks and future articles use their own URLs.
+ORIGINAL_GUIDS = {
+    "novalct": "https://weichenhk.github.io/LEDHOT/en/novalct-screen-configuration/",
+    "novalct_cn": "https://weichenhk.github.io/LEDHOT/guides/novalct-screen-configuration/",
+    "quotes": "https://weichenhk.github.io/LEDHOT/en/compare-led-wall-quotes/",
+    "quotes_cn": "https://weichenhk.github.io/LEDHOT/guides/led-display-quote/",
+    "calculator": "https://weichenhk.github.io/LEDHOT/en/led-wall-calculator/",
+    "calculator_cn": "https://weichenhk.github.io/LEDHOT/guides/led-display-calculator/",
+    "vx": "https://weichenhk.github.io/LEDHOT/en/novastar-vx400-vx600-vx1000/",
+    "h2": "https://weichenhk.github.io/LEDHOT/en/absen-novastar-h2/",
+    "h2_cn": "https://weichenhk.github.io/LEDHOT/guides/novastar-h2/",
+    "versions": "https://weichenhk.github.io/LEDHOT/en/led-controller-versions/",
+    "versions_cn": "https://weichenhk.github.io/LEDHOT/guides/led-controller-versions/",
+    "handover": "https://weichenhk.github.io/LEDHOT/en/led-wall-receiving-card-handover/",
+    "handover_cn": "https://weichenhk.github.io/LEDHOT/guides/led-wall-receiving-card-handover/",
+    "maintenance": "https://weichenhk.github.io/LEDHOT/guides/led-maintenance-cost/"
+}
+
+
+def guide_feed(site: str, lang: str, news: list[dict] | None = None, *, repo: str = "") -> bytes:
     """A separate, low-volume feed for original work in each language."""
     english = lang == "en"
     if news is not None:
@@ -133,24 +153,21 @@ def guide_feed(site: str, lang: str, news: list[dict] | None = None) -> bytes:
     ET.SubElement(channel, "language").text = lang
     ET.SubElement(channel, "{http://www.w3.org/2005/Atom}link", href=site + path,
                   rel="self", type="application/rss+xml")
-    items = [(p.reviewed, p.title, site + p.path, "LEDHOT", p.summary)
-             for p in PAGES.values() if p.lang == lang and p.reviewed]
+    ids = ORIGINAL_GUIDS if repo == "https://github.com/weichenhk/LEDHOT" else {}
+    items = [(p.reviewed, p.title, site + p.path, "LEDHOT", p.summary, ids.get(key, site + p.path))
+             for key, p in PAGES.items() if p.lang == lang and p.reviewed]
     if news:
-        items.extend((n["day"], n["title"], n["url"], n["publisher"], n["kind"] + " · Original source")
+        items.extend((n["day"], n["title"], n["url"], n["publisher"], n["kind"] + " · Original source", n["url"])
                      for n in news)
-    for day, title, link, publisher, summary in sorted(items, key=lambda item: item[0], reverse=True):
+    for day, title, link, publisher, summary, guid in sorted(items, key=lambda item: item[0], reverse=True):
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = f"{publisher} · {title}"
         ET.SubElement(item, "link").text = link
-        ET.SubElement(item, "guid", isPermaLink="true").text = link
+        ET.SubElement(item, "guid", isPermaLink="true" if guid == link else "false").text = guid
         ET.SubElement(item, "description").text = summary
         stamp = datetime.combine(date.fromisoformat(day), time.min, tzinfo=BJT)
         ET.SubElement(item, "pubDate").text = format_datetime(stamp)
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
-
-
-def english_feed(site: str, news: list[dict]) -> bytes:
-    return guide_feed(site, "en", news)
 
 
 def page_links(offline: bool, root: str = "") -> dict[str, str]:
@@ -187,6 +204,6 @@ def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None
             newsletter=newsletter, contact=contact, news=news, offline=data["offline"], edition=data["updated"][:10], rfq_text=rfq_text,
         )
         (folder / "index.html").write_text(document, encoding="utf-8")
-    (out / "en" / "feed.xml").write_bytes(english_feed(data["site"], news))
+    (out / "en" / "feed.xml").write_bytes(guide_feed(data["site"], "en", news, repo=data["repo"]))
     for lang, path in GUIDE_FEEDS.items():
-        (out / path).write_bytes(guide_feed(data["site"], lang))
+        (out / path).write_bytes(guide_feed(data["site"], lang, repo=data["repo"]))
