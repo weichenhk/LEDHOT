@@ -80,7 +80,9 @@ class GuidesTest(unittest.TestCase):
             render(edition(site), self.out)
             self.assertEqual(self.page("en/").xpath('//a[contains(@href,"/field-notes/")]/@href'),
                              [site + "field-notes/"])
-            self.assertTrue(self.page("en/").xpath('//a[@href="mailto:hello@example.org"]'))
+            self.assertFalse(self.page("en/").xpath('//a[starts-with(@href,"mailto:")]'))
+            for guide in PAGES.values():
+                self.assertFalse(self.page(guide.path).xpath('//a[starts-with(@href,"https://github.com/")]'), guide.path)
             render(edition(site, True), self.out)
             self.assertFalse(self.page("en/").xpath('//a[contains(@href,"/field-notes/")]'))
             with self.assertRaises(ValueError):

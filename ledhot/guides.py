@@ -184,14 +184,13 @@ def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None
     section_script = (Path(__file__).resolve().parents[1] / "web/guides/section.js").read_text(encoding="utf8")
     section_hash = base64.b64encode(hashlib.sha256(section_script.encode()).digest()).decode("ascii")
     # Only enable the separate, same-origin signup page after live acceptance.
-    newsletter = contact = ""
+    newsletter = ""
     if not data["offline"] and os.environ.get("LEDHOT_NEWSLETTER") == "enabled":
         site = urlsplit(data["site"])
         if site.scheme != "https" or site.path != "/" or not site.hostname or site.hostname.endswith(
                 (".github.io", ".workers.dev")):
             raise ValueError("Newsletter needs a verified custom HTTPS root domain")
         newsletter = data["site"] + "field-notes/"
-        contact = "hello@" + site.hostname
     rfq_text = (out / "led-wall-rfq.txt").read_text(encoding="utf-8-sig")
     for key, page in PAGES.items():
         folder = out / page.path
@@ -207,7 +206,7 @@ def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None
             page=page, key=key, pages=PAGES, links=page_links(data["offline"], root),
             root=root, cn=root + ("index.html" if data["offline"] else ""),
             canonical=data["site"] + page.path, repo=data["repo"], hashes=hashes,
-            newsletter=newsletter, contact=contact, news=news, offline=data["offline"], edition=data["updated"][:10], rfq_text=rfq_text,
+            newsletter=newsletter, news=news, offline=data["offline"], edition=data["updated"][:10], rfq_text=rfq_text,
         )
         (folder / "index.html").write_text(document, encoding="utf-8")
     (out / "en" / "feed.xml").write_bytes(guide_feed(data["site"], "en", news, repo=data["repo"]))
