@@ -13,6 +13,8 @@ on:
   schedule:
     # UTC. Keep tools/refresh_due.py aligned with the three scheduled slots.
     - cron: "37 4,12,20 * * *"
+    # Check once after each slot. Only a confirmed late edition can be replaced.
+    - cron: "17 1,9,17 * * *"
 
 concurrency:
   group: pages
@@ -39,9 +41,10 @@ jobs:
           cache: pip
       - run: "python -m pip install --only-binary=:all: -r requirements.txt"
       - id: clock
-        name: Skip duplicate scheduled editions
+        name: Check the edition and skip duplicate or unnecessary updates
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: python tools/refresh_due.py
       - name: Check logic and client syntax
         if: steps.clock.outputs.publish == 'true'
