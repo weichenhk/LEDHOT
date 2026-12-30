@@ -339,7 +339,6 @@ body:has(dialog[open]) #toast{display:none}
   .hero h2{font-size:28px}
   .hero-body{max-width:68%}
   .hero p{font-size:14px}
-  .actions .github{display:none}
   .feed,.briefing{padding-inline:24px}
   nav{gap:18px}
   #search{width:172px}
@@ -367,7 +366,6 @@ body:has(dialog[open]) #toast{display:none}
   .brand{gap:7px;padding-left:3px;font-size:22px;justify-self:start}
   .actions{gap:6px}
   .actions .tool{width:32px}
-  .actions .github{display:inline-flex}
   .searching #search{top:10px}
   nav{grid-column:1/-1;grid-row:2;margin:0;justify-content:space-between;gap:0}
   nav a{font-size:14px;padding:0 7px 5px;font-weight:500}
@@ -433,7 +431,6 @@ body:has(dialog[open]) #toast{display:none}
   .alert{font-size:12px}
 }
 @media(max-width:370px){
-  .site-header .actions .github{display:none}
   .shell{width:calc(100% - 20px)}
   .chips button{padding-inline:3px;font-size:13px}
   .filters{gap:5px}

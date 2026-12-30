@@ -155,7 +155,6 @@ nav{gap:clamp(17px,2vw,31px);margin-left:clamp(28px,3.65vw,56px)}
   .lens button{padding-inline:8px}
 }
 @media(max-width:1040px){
-  .actions .github{display:none}
   .pro-feed .feed-bar{flex-wrap:wrap}
   .pro-feed .lens{margin-left:auto}
   .pro-filters .chips button{padding-inline:8px}
@@ -186,13 +185,11 @@ nav{gap:clamp(17px,2vw,31px);margin-left:clamp(28px,3.65vw,56px)}
   .mobile-brands a{font-size:14px;color:var(--text);padding:5px 8px;background:var(--surface);border:1px solid var(--border);border-radius:8px}
   .mobile-brands a:hover{color:var(--blue)}
   .pro-filters .chips button{font-size:14px;padding-inline:10px}
-  .actions .github{display:inline-flex}
   .pro-feed .lens{flex:0 0 auto;margin:0 0 0 auto}
   .pro-feed .feed-bar{justify-content:flex-start}
 }
 @media(max-width:760px){
   nav{gap:14px}
-  .actions .github{display:none}
   .topic-grid,.catalog-grid{grid-template-columns:minmax(0,1fr)}
   .mobile-brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .mobile-brands a{text-align:center}
@@ -207,7 +204,6 @@ nav{gap:clamp(17px,2vw,31px);margin-left:clamp(28px,3.65vw,56px)}
 @media(max-width:640px){
   nav{margin:0;gap:0}
   nav a{padding-inline:3px;font-size:14px}
-  .actions .github{display:inline-flex}
   .actions{gap:6px}
   .actions .tool{width:33px}
   .mobile-brands a{font-size:13px;padding:6px 4px}

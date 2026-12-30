@@ -57,7 +57,6 @@
         </form>
         <button class="tool mobile-search" data-action="search" data-icon="search" aria-label="搜索资讯"></button>
         <button class="tool" data-action="rss" data-icon="rss" aria-label="RSS 订阅" title="RSS 订阅"></button>
-        <a class="tool github" href="{{ data.repo }}" target="_blank" rel="noopener noreferrer" data-icon="github" aria-label="GitHub 源码" title="GitHub 源码"></a>
         <button class="tool" id="theme" data-action="theme" data-icon="moon" aria-label="切换深色模式" title="切换深色模式"></button>
       </div>
     </div>
@@ -96,9 +95,9 @@
     <a data-vendor="" data-terms="{{ page.summary }}" href="{{ guides[key] }}"><small>{{ page.section }}</small>{{ page.title }}</a>
     {% endfor %}
   </template>
-  <div class="shell field-policy">{% with en=false, repo=data.repo %}{% include "guides/independence.html" %}{% endwith %}</div>
+  <div class="shell field-policy">{% with en=false %}{% include "guides/independence.html" %}{% endwith %}</div>
   <footer class="shell">
-    <span>LEDHOT <b>·</b> 开源 LED 行业资讯</span>
+    <span>LEDHOT <b>·</b> LED 行业资讯</span>
     <div>
       <a href="{{ guides.h2_cn }}">H2 光口试算</a><a href="{{ guides.versions_cn }}">四家版本核对</a><a href="{{ guides.handover_cn }}">换卡交接单</a>
       <a href="{{ guides.maintenance }}">维保报价试算</a>
@@ -107,8 +106,6 @@
       <a href="?view=sources" data-view="sources">收录规则</a>
       <a href="column/{{ 'index.html' if data.offline else '' }}" target="_blank" rel="noopener noreferrer">写作台</a><a data-go href="?view=catalog">版本跟踪</a><a href="feed.xml" data-action="rss">RSS</a>
       <a href="api/v1.json" target="_blank" rel="noopener">JSON</a>
-      <a href="{{ data.repo }}/issues/new/choose" target="_blank" rel="noopener noreferrer">反馈与纠错</a>
-      <a href="{{ data.repo }}" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </footer>
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>

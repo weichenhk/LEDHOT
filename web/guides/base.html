@@ -109,10 +109,10 @@
     <div class="wrap foot">
       {% if en %}
       <p><strong>LEDHOT</strong> · LED display technology<br>Guides use public sources and worked examples. Confirm the exact hardware with your supplier.</p>
-      <div><a href="{{ repo }}">GitHub</a><a href="{{ repo }}/issues/new/choose">Report a correction</a><a href="{{ root }}en/feed.xml">English RSS</a></div>
+      <div><a href="{{ root }}en/feed.xml">English RSS</a></div>
       {% else %}
       <p><strong>LEDHOT</strong> · 公开资料与教学算例<br>请用项目的真实清单及合同条款复核。</p>
-      <div>{% if survey %}<a href="{{ survey }}">参与读者选题</a>{% endif %}<a href="{{ links.maintenance }}">维保报价试算</a><a href="{{ repo }}">GitHub</a><a href="{{ repo }}/issues/new/choose">反馈与纠错</a><a href="{{ root }}control.xml">显控 RSS</a></div>
+      <div>{% if survey %}<a href="{{ survey }}">参与读者选题</a>{% endif %}<a href="{{ links.maintenance }}">维保报价试算</a><a href="{{ root }}control.xml">显控 RSS</a></div>
       {% endif %}
     </div>
   </footer>

@@ -203,7 +203,7 @@ function atlasPage() {
     ${state.q?atlasLookup(state.q):mode==="compare"?comparison():mode==="history"?historyPage():mode==="links"?relations():mode==="timeline"?timeline():
       mode==="reports"?(co?financials(co):reportIndex()):co?overview(co):companyIndex()}
     <footer class="at-foot">业务归类与变化解读核至 ${esc(model.asOf)}。自动线索采集于 ${stamp(data.updated)}。以厂商原文、正式报告及实际交付为准。
-    ${outLink(data.site+"api/atlas.json","图谱数据")} ${outLink(data.repo+"/blob/main/docs/company-atlas.md","收录依据")}</footer>
+    ${outLink(data.site+"api/atlas.json","图谱数据")}</footer>
   </div>`;
 }
 function companySelect(id,chosen,ids=companyIds(),empty="全部公司"){

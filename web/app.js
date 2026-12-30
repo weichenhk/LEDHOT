@@ -48,7 +48,6 @@ const symbols = {
   search:'<circle cx="10.7" cy="10.7" r="7.1"/><path d="m16.1 16.1 4.2 4.2"/>',
   rss:'<circle cx="5" cy="19" r="1.25" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>',
   bookmark:'<path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21z"/>',
-  github:'<path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.55v-2.14c-3.22.7-3.9-1.34-3.9-1.34-.52-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1 1.77 2.66 1.26 3.32.96.1-.76.4-1.26.73-1.56-2.57-.29-5.26-1.28-5.26-5.69 0-1.26.45-2.3 1.19-3.1-.12-.3-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.06.74.8 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.78 1.07.78 2.15v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   moon:'<path d="M20.9 14.1A9 9 0 0 1 9.9 3.1a9 9 0 1 0 11 11Z"/>',
   left:'<path d="m15 6-6 6 6 6"/>',
@@ -500,8 +499,6 @@ function releaseMethod(){
   if(!run||!Object.hasOwn(labels,run.trigger))return "";
   return `<div class="quick-links release-method">
     <span>本期更新方式　<strong>${labels[run.trigger]}</strong></span>
-    ${run.run?outLink(run.run,"查看本期运行记录"):""}
-    ${outLink(data.repo+"/actions/workflows/publish.yml?query=event%3Aschedule","只看定时记录")}
   </div>`;
 }
 function directory() {
@@ -511,7 +508,7 @@ function directory() {
   return `<section class="directory">
     <div class="section-bar">
       <h2>${icon("grid",22)}信源库</h2>
-      <div class="quick-links">${actionLink({view:"sources",tab:"directory"},"公司与资料渠道")}<a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>推荐信源 ${icon("external",15)}</a></div>
+      <div class="quick-links">${actionLink({view:"sources",tab:"directory"},"公司与资料渠道")}</div>
     </div>
     <p class="hint">北京时间 ${data.updated.slice(0,16).replace("T"," ")} · ${healthy} / ${data.sources.filter(s=>s.status!=="paused").length} 个采集来源完整读取。暂停采集的站点仅保留资料索引。采集正常时也可能尚无符合条件的报道。</p>
     ${releaseMethod()}
@@ -533,13 +530,12 @@ function directory() {
       <p>LEDHOT 每 8 小时尝试读取公开的 RSS、新闻列表及产品目录，按标题筛选 LED 相关内容，覆盖显示、封装、照明、汽车与光互连。我们会过滤纯 OLED 新闻、活动招募和常见获奖稿。部分来源仅展示编辑整理的事实、主题索引和出处，已暂停的来源不再自动采集或从历史索引回填。显控页面的判断提示是编辑建议，不能代替设备实测。首次发现的目录变化单独标注，并不等同于官方首次发布。</p>
       <h3>如何读懂时间与热度</h3>
       <p>首页按最近一篇报道的日期排列，时间统一为北京时间。只有日期的来源不补写时分，报道日期可能晚于产品发布或论文发表时间。全行业收录近 ${data.retention} 天，专业显控回看近 ${data.control.days} 天，最多保留 1,600 篇报道。</p>
-      <p>相近标题按规则归组，也可通过开源仓库补充跨语言对应关系。多源热点按近七天事件的出版方数量排序，LED在线和 LEDinside 同属集邦，只计一家。多家报道可能来自同一份新闻稿。</p>
+      <p>相近标题按规则归组。多源热点按近七天事件的出版方数量排序，LED在线和 LEDinside 同属集邦，只计一家。多家报道可能来自同一份新闻稿。</p>
       <p>话题图按日统计去重后的事件数，一件事可以属于多个话题。热门排序兼顾时效、出版方、厂商来源、具体参数和技术或新品属性。显控焦点结合时效、动态类别、摘要与编辑判断，优先覆盖不同公司，不给固定厂商加分。收录数量受来源覆盖影响，不能据此判断市场份额。</p>
-      <h3>如何纠错与使用数据</h3>
+      <h3>数据使用说明</h3>
       <p>本页显示本次读取状态。个别入口不可用时保留过往记录，大范围失败时继续提供上一版。归组、分类与翻译可能有误，厂商参数请以原始资料和实测为准。原文归各发布方所有。</p>
       <p>站内搜索在本机执行。收藏、关注、选题夹和外观设置存于浏览器。页面托管方和点开的外部网站可能依据各自政策记录访问请求。</p>
-      <div class="line-buttons"><div class="quick-links">${actionLink({view:"sources",tab:"directory"},"公司与资料渠道")}<a class="soft" href="${safeLink(data.repo)}/issues/new/choose" ${external}>提交纠错 ${icon("external",14)}</a>
-      <a class="soft" href="${safeLink(data.repo)}/blob/main/ledhot/editor.py" ${external}>阅读筛选规则 ${icon("external",14)}</a></div>
+      <div class="line-buttons"><div class="quick-links">${actionLink({view:"sources",tab:"directory"},"公司与资料渠道")}</div>
     </div>
   </section>`;
 }
@@ -566,7 +562,6 @@ function story(e) {
         <div><span>${esc(sourceName(r.source))} · ${esc(sources.get(r.source)?.kind)} · ${esc(r.day)} ${esc(r.time)}</span><strong>${esc(r.title)}</strong></div>${icon("external",18)}</a>`).join("")}
       ${e.references.length ? `<h3>补充出处</h3>${e.references.map(([title,url])=>`<a class="report" href="${safeLink(url)}" ${external}>${esc(title)} ${icon("external",16)}</a>`).join("")}`:""}
     </div>
-    <a href="${safeLink(data.repo)}/issues/new/choose" class="how" ${external}>反馈与纠错 ${icon("external",13)}</a>
   </div>`);
 }
 function openStory(id) {
@@ -801,7 +796,7 @@ window.addEventListener("storage",e=>{
     render();
   }
 });
-all("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon,el.dataset.icon==="github"?21:19));
+all("[data-icon]").forEach(el=>el.innerHTML=icon(el.dataset.icon,19));
 setTheme(memory.read("theme","light")==="dark"?"dark":"light");
 initPro(); render(); freshness();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)freshness();});
