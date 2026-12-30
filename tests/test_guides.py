@@ -231,7 +231,8 @@ class GuidesTest(unittest.TestCase):
         data["drafts"] = [{"markdown": "DO NOT PUBLISH THIS"}]
         render(data, self.out)
         doc = self.page("en")
-        self.assertEqual(len(doc.xpath("//script")), 1)
+        self.assertEqual([s.get("src", "").split("?")[0].split("/")[-1] for s in doc.xpath("//script")],
+                         ["picker.js", "guides.js"])
         self.assertIn(headline, doc.xpath('string(//li[@data-kind]/div/a)'))
         xml = ET.parse(self.out / "en/feed.xml")
         self.assertIn("LEDinside · " + headline, [t.text for t in xml.findall("channel/item/title")])

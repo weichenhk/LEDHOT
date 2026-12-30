@@ -339,7 +339,7 @@ def render(data: dict, out: Path) -> None:
         raise ValueError("An empty edition is not publishable")
     out.mkdir(parents=True, exist_ok=True)
     # Only copy explicit public assets. Never publish a checkout, logs or raw HTML.
-    files = ["app.js", "style.css", "pro.js", "pro.css", "atlas.js", "atlas.css",
+    files = ["picker.js", "picker.css", "app.js", "style.css", "pro.js", "pro.css", "atlas.js", "atlas.css",
              "logo.svg", "matrix.webp", "matrix-2.webp", "matrix-3.webp", "social.png",
              "guides.css", "guides.js", "led-wall-rfq.txt", "led-wall-quote.xlsx"]
     (out / "share").mkdir(exist_ok=True)

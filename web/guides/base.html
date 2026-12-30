@@ -37,6 +37,8 @@
       "dateModified": page.reviewed
   }|tojson }}</script>
   {% endif %}
+  <link rel="stylesheet" href="{{ root }}picker.css?v={{ hashes['picker.css'] }}">
+  <script defer src="{{ root }}picker.js?v={{ hashes['picker.js'] }}"></script>
   <script defer src="{{ root }}guides.js?v={{ hashes['guides.js'] }}"></script>
 </head>
 {% set en = page.lang == 'en' %}

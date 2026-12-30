@@ -208,7 +208,7 @@ function atlasPage() {
 }
 function companySelect(id,chosen,ids=companyIds(),empty="全部公司"){
   return `<select id="${id}" aria-label="选择公司"><option value="">${empty}</option>
-    ${ids.map(co=>`<option value="${co}" ${co===chosen?"selected":""}>${esc(atlasName(co))}</option>`).join("")}</select>`;
+    ${ids.map(co=>`<option value="${co}" data-search="${esc([co,...(atlasCo(co)?.aliases||[]),atlasCo(co)?.code,atlasCo(co)?.legal].join(" "))}" ${co===chosen?"selected":""}>${esc(atlasName(co))}</option>`).join("")}</select>`;
 }
 function firmTabs(mode,selected) {
   const timed=["timeline","history"].includes(mode),mine=viewerCompanies();

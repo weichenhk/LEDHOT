@@ -1,0 +1,10 @@
+dialog.option-picker{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(410px,94vw);max-width:94vw;max-height:90dvh;padding:14px;border:1px solid var(--border,#8886);border-radius:16px;background:var(--surface,Canvas);color:var(--ink,CanvasText);font:15px/1.5 system-ui,sans-serif}
+.option-picker::backdrop{background:#07102266}
+.option-picker header{position:static;display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px;background:none}
+.option-picker header button{background:none;color:inherit;border:none;font-size:24px;width:40px;height:40px;cursor:pointer}
+.option-picker input{box-sizing:border-box;width:100%;padding:10px 12px;font:16px system-ui;color:inherit;background:transparent;border:1px solid #8889;border-radius:8px}
+#picker-list{overflow:auto;overscroll-behavior:contain;max-height:52vh;max-height:52dvh;margin-top:10px}
+#picker-list [role=option]{cursor:pointer;padding:11px 12px;border-radius:7px;overflow-wrap:anywhere}
+#picker-list .active,#picker-list [role=option]:hover{background:#527fff24}
+#picker-list [aria-selected=true]{font-weight:700}
+#picker-list [aria-selected=true]::after{content:" ✓"}
