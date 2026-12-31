@@ -56,9 +56,10 @@ PAGES = {
     "vx": Page("en/novastar-vx400-vx600-vx1000/", "NovaStar VX400 vs VX600 vs VX1000",
                "Compare the Ethernet outputs and pixel limits of three NovaStar controllers. "
                "Check how a change in cabinet resolution affects the decision.", "Controller comparison"),
-    "signal": Page("en/led-wall-10g-fiber-hdmi/", "10G fiber or HDMI straight into the LED wall: do you need it?",
-                   "See which cable 10G receiving cards and HDMI-input LED screens replace, "
-                   "and check by pixel count whether your wall needs either one.", "Signal path", "2026-12-31"),
+    "signal": Page("en/led-wall-10g-fiber-hdmi/", "10G fiber and direct HDMI for LED walls: what can you leave out?",
+                   "Compare 1G, 5G and 10G data outputs for your LED wall, check the native resolution "
+                   "of direct HDMI displays, and see what to request before approving a quote.",
+                   "Signal path", "2026-12-31"),
     "h2": Page("en/absen-novastar-h2/", "Can one NovaStar H2 drive an 8K wall at 10-bit?",
                "Check H2 sending cards, receiving cards and whole cabinets per optical port. "
                "Compare the 41.6 M and 52 M ratings and ask for a port map.", "Quote check", "2026-12-27"),

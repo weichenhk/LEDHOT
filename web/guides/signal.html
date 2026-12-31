@@ -1,61 +1,79 @@
 {% extends "guides/base.html" %}
 {% from "guides/shared.html" import ask %}
-{% set coex = "https://coex.novastar.wiki/en/Solution/10G-Solution" %}
-{% set board = "https://coex.novastar.wiki/en/Sub-Card/MX_4%C3%9710GSFP+OutputCard" %}
-{% block lead %}Most LED walls still use Ethernet cables between the controller and the receiving cards. Two newer designs drop them. Large walls can take 10G fiber straight into the cabinet. Small walls can take HDMI. Start with your pixel count, because many walls need neither.{% endblock %}
+{% set brochure = "https://oss.novastar.tech/uploads/2026/12/2026%20New%20Solution%20Brochure%EF%BC%88%E7%94%B5%E5%AD%90%E7%89%88%EF%BC%891214.pdf" %}
+{% set manual = "https://oss.novastar.tech/uploads/2025/09/MX6000-Pro-LED-Display-Controller-User-Manual-V1.5.0.pdf" %}
+{% set panasonic = "https://docs.connect.panasonic.com/prodisplay_led/products/lv/" %}
+{% set absen = "https://www.absen.com/absen-a55-series-micro-led-plug-and-play/" %}
+{% block lead %}Direct 10G fiber can remove the converters and copper runs near an LED wall. A display with built-in HDMI processing can remove the external LED controller. Whether either one helps depends on your pixel count, cable runs and video sources.{% endblock %}
 {% block body %}
-<h2 id="paths">Which cable goes away?</h2>
+<h2 id="paths">What changes in the signal path?</h2>
 <dl class="paths">
-  <dt>Usual wall</dt>
-  <dd><ol><li>Video source</li><li>Controller</li><li><b>Ethernet cables</b></li><li>Receiving card in each cabinet</li></ol>
-    <p>On a long run, 10G fiber can link the controller to a converter near the screen. The converter turns it back into Ethernet.</p></dd>
-  <dt>10G to the cabinet</dt>
-  <dd><ol><li>Video source</li><li>Controller</li><li><b>10G fiber</b></li><li>10G receiving card in each cabinet</li></ol>
-    <p>The converter and its Ethernet cables go away. The controller stays.</p></dd>
-  <dt>HDMI to the cabinet</dt>
-  <dd><ol><li>Video source</li><li><b>HDMI cable</b></li><li>Control board inside the screen</li></ol>
-    <p>The separate controller goes away. Some designs also drop the receiving cards.</p></dd>
+  <dt>Conventional LED wall</dt>
+  <dd><ol><li>Video source</li><li>LED controller</li><li><b>Copper Ethernet</b></li><li>Receiving cards inside the cabinets</li></ol>
+    <p>On a long run, fiber links the controller to a converter near the wall. The converter breaks it out into copper Ethernet.</p></dd>
+  <dt>Direct 10G fiber to the cabinets</dt>
+  <dd><ol><li>Video source</li><li>LED controller</li><li><b>10G fiber</b></li><li>10G receiving cards inside compatible cabinets</li></ol>
+    <p>No separate converter. You still need the controller and the cabling between cabinets.</p></dd>
+  <dt>Direct HDMI with built-in processing</dt>
+  <dd><ol><li>Video source</li><li><b>HDMI</b></li><li>LED display with its own control board</li></ol>
+    <p>No external LED controller for a simple setup. Some models also drop the separate receiving cards.</p></dd>
 </dl>
-<p>So two familiar lines on a quote are not news by themselves. A 10G port on the controller may still feed a converter, and an HDMI port on the controller is just the video input. <strong>Ask what the cable plugs into at the screen.</strong></p>
+<p>A 10G port or HDMI input on a quote doesn’t tell you how the wall is wired. The 10G port may feed a converter, and the HDMI input may only be where the source connects to the controller. <strong>Ask what each cable plugs into at the wall.</strong></p>
 
-<h2 id="count">Does your wall have enough pixels to need 10G?</h2>
-<p>NovaStar lists 659,722 pixels for one Gigabit Ethernet port at 8-bit, 60 Hz. One 10G port carries ten times that. Divide your pixel count by those limits.</p>
-<div class="table-wrap"><table>
-  <caption>Fewest ports by pixel count alone. Backup lines and whole-cabinet wiring add more.</caption>
-  <thead><tr><th>Wall</th><th>Video</th><th>1G Ethernet</th><th>10G fiber</th></tr></thead>
+<h2 id="count">How many data outputs does your wall need?</h2>
+<p>Divide the wall’s native pixel count by the capacity of one output, then round up. Use the video frame rate, such as 60 Hz. The panel’s advertised refresh rate, such as 3,840 Hz, is a separate specification.</p>
+<div class="table-wrap"><table class="tight">
+  <caption>Minimum active outputs by pixel count alone, for 8-bit video at 60 Hz</caption>
+  <thead><tr><th>Wall</th><th>1G</th><th>5G</th><th>10G fiber</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Stadium board, 420 × 189 pixels</th><td>8-bit, 60 Hz</td><td>1</td><td>1</td></tr>
-    <tr><th scope="row">4K, 3840 × 2160</th><td>8-bit, 60 Hz</td><td>13</td><td>2</td></tr>
-    <tr><th scope="row">4K, 3840 × 2160</th><td>10-bit, 60 Hz</td><td>17</td><td>2</td></tr>
-    <tr><th scope="row">8K, 7680 × 4320</th><td>10-bit, 120 Hz</td><td>135</td><td>14</td></tr>
+    <tr><th scope="row">Scoreboard, 420 × 189</th><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th scope="row">4K, 3840 × 2160</th><td>13</td><td>3</td><td>2</td></tr>
+    <tr><th scope="row">8K, 7680 × 4320</th><td>51</td><td>12</td><td>6</td></tr>
   </tbody>
 </table></div>
-<p class="fine">Our arithmetic from NovaStar’s <a href="{{ board }}">1G port table</a> and <a href="{{ coex }}#even-at-higher-bit-depth-the-loading-capacity-per-port-remains-impressive">10G port table</a>. The stadium example is a 22 × 10 ft screen with 16 mm pixel spacing.</p>
-<p>That stadium board fills about 12% of one Ethernet port. It may still need fiber to cover the distance from the press box, but it does not need a 10G receiving card. The case for 10G starts when you are counting cables by the dozen. For an 8192 × 4320 wall at 60 Hz, <a href="{{ coex }}">NovaStar’s own comparison</a> replaces 64 Ethernet cables and eight converters with six fibers.</p>
-
-<h2 id="fiber">10G receiving cards you can ask about</h2>
-<div class="table-wrap"><table>
-  <thead><tr><th>Card</th><th>Works with</th><th>Largest area per card</th></tr></thead>
-  <tbody>
-    <tr><th scope="row"><a href="https://coex.novastar.wiki/en/RV-Card/XA100-OPT">NovaStar XA100 OPT</a></th><td><a href="{{ coex }}">MX2000 Pro or MX6000 Pro</a> with a 4×10G SFP+ output card</td><td>1024 × 512 at 60 Hz, 8 or 10-bit<br>620 × 512 at 60 Hz, 12-bit</td></tr>
-    <tr><th scope="row"><a href="https://en.colorlightinside.com/news/technology/15622.html">Colorlight HCF10</a><br>Published December 24, 2026</th><td>Universe Series, such as the U3 Max</td><td>960 × 540 at 60 Hz, 12-bit<br>768 × 432 at 120 Hz, 12-bit</td></tr>
-    <tr><th scope="row"><a href="https://www.bromptontech.com/product/receiver-cards/">Brompton Tessera G1</a><br><a href="https://www.tvtechnology.com/news/brompton-technology-unveils-groundbreaking-receiver-card">Announced January 2023</a></th><td>Brompton processors. Confirm the model.</td><td>1 million pixels</td></tr>
-  </tbody>
-</table></div>
-<p>The rows use different video settings, so they are not a ranking. The idea is also older than this winter’s launches, as the Brompton date shows.</p>
-<p>A 10G card needs a cabinet built for it. <a href="{{ coex }}">NovaStar’s wiring diagram</a> shows two fiber sockets on every cabinet, linked by fiber or by short copper cables of up to 3 m. Do not assume that a card swap will upgrade a wall you already own.</p>
-
-<h2 id="hdmi">Screens that take HDMI directly</h2>
+<p class="fine">Calculated from NovaStar’s published capacities: 659,722 pixels per <a href="{{ manual }}#page=48">1G output</a>, 2.95 million per <a href="{{ brochure }}#page=19">5G output</a> and 6.597 million per <a href="{{ brochure }}#page=20">10G output</a> with the XA100 OPT card. Other brands need their own figures.</p>
 <ul>
-  <li><strong>Panasonic TL-55LV12A.</strong> A 55-inch panel with 1.26 mm pixel spacing and no external controller. Panels link by HDMI, with <a href="https://output.nl/nieuws/i3116/nieuw-panasonic-55-dvled-tl-55lv12aw">4K as the listed maximum input</a> (in Dutch).</li>
-  <li><strong>M-Shine COB wall.</strong> The maker describes <a href="https://www.m-shineled.com/CompanyNews/show-289.html">one control board inside the screen</a>, no sending or receiving cards, and an HDMI 2.0 input up to 4096 × 2160 at 60 Hz.</li>
-  <li><strong>Chipone control boards.</strong> A chip supplier for screen makers. Its <a href="https://www.chiponeic.com/qydt/730">September 2026 demo</a> (in Chinese) combined sending and receiving on one board with a 4K HDMI input.</li>
+  <li><strong>Resolution matters more than size.</strong> That scoreboard is about 22 ft wide at a 16 mm pixel pitch, yet it uses 12% of one gigabit output. A long run may still justify fiber, even with conventional receiving cards.</li>
+  <li><strong>Whole cabinets raise the count.</strong> Build the 4K wall from 100 cabinets of 384 × 216 pixels and each gigabit output can take only seven. You need at least 15 outputs, not 13. Backup lines add more.</li>
+  <li><strong>Receiving cards change the answer.</strong> For 10-bit video, the same 4K wall needs at least 17 gigabit outputs with NovaStar’s A10s Pro or A8s Pro. The <a href="{{ manual }}#page=49">lower limit listed for other Armor cards</a> makes it 26.</li>
 </ul>
-<p>This suits a meeting room or lobby where one 4K source fills the screen. You give up the separate box that usually handles several inputs, layouts and backup. If the built-in board fails, you may depend on the screen maker for the replacement.</p>
 
-{% call ask("signal-question", true) %}For our exact wall, name the part that each data cable plugs into at the screen. List the controller, output card, any converters and the receiving card, with full model numbers. How many main and backup cables do we need at our frame rate and bit depth? Which part do we replace if one cabinet loses its signal, who stocks it, and does the calibration survive the swap?{% endcall %}
+<h2 id="fiber">When does direct fiber make sense?</h2>
+<p>NovaStar publishes <a href="{{ brochure }}#page=17">an 8K example</a> with three designs. The counts cover the links from the controller to the wall. Cabling between cabinets is extra.</p>
+<div class="table-wrap"><table class="tight">
+  <thead><tr><th>Design</th><th>Fiber runs</th><th>Converters</th><th>Copper runs</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1G</th><td>8</td><td>8</td><td>64</td></tr>
+    <tr><th scope="row">5G</th><td>2</td><td>2</td><td>16</td></tr>
+    <tr><th scope="row">10G</th><td>6</td><td>0</td><td>0</td></tr>
+  </tbody>
+</table></div>
+<p>Get a 5G price too. On a 4K wall it needs only one more output than 10G. Fewer links can also mean that one failure darkens more cabinets, so compare the backup design as well.</p>
+<p>These receiving cards accept 10G fiber directly. The limits below are per card. One 10G output can feed several cards.</p>
+<ul>
+  <li><strong><a href="https://coex.novastar.wiki/en/RV-Card/XA100-OPT">NovaStar XA100 OPT</a></strong>, with an MX2000 Pro or MX6000 Pro and the 4×10G SFP+ output card. With PWM driver ICs at 60 Hz, up to 1024 × 512 pixels for 8 or 10-bit video, or 620 × 512 for 12-bit.</li>
+  <li><strong><a href="https://en.colorlightinside.com/news/technology/15622.html">Colorlight HCF10</a></strong>, with Universe Series processors such as the U3 Max. For 12-bit video, up to 960 × 540 at 60 Hz or 768 × 432 at 120 Hz.</li>
+  <li><strong><a href="https://www.bromptontech.com/product/g1/">Brompton Tessera G1</a></strong>, up to one million pixels per panel. Brompton documents <a href="https://www.bromptontech.com/case-study/brompton-technology-powers-norwich-university-of-the-arts-new-virtual-production-studio/">G1 panels connected directly to a Tessera SX40</a>.</li>
+</ul>
+<p>Do not assume that a card swap will upgrade a wall you already own. Colorlight says the HCF10 is pin-compatible with its K Series and 5G cards. The cabinet still needs the right connectors, firmware and cooling.</p>
 
-<h2 id="unknown">What we have not confirmed</h2>
-<p>These are published claims. We have not tested the hardware, and we found no public prices or independent test results for the two newest 10G cards. Panasonic’s own product page was offline when we checked, so its figures come from a trade report. Ask for a working demo with your video settings before you pay extra for either design.</p>
-<p><a class="button" href="{{ links.calculator }}">Count the pixels and ports on your wall <span aria-hidden="true">→</span></a></p>
+<h2 id="hdmi">Does direct HDMI give you native 4K?</h2>
+<p>Not always. Two 55-inch displays with HDMI inputs can build very different walls.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>55-inch display</th><th><a href="{{ panasonic }}">Panasonic TL-55LV12A</a></th><th><a href="{{ absen }}">Absen A55</a></th></tr></thead>
+  <tbody>
+    <tr><th scope="row">One panel</th><td>960 × 540</td><td>1920 × 1080</td></tr>
+    <tr><th scope="row">2 × 2 wall</th><td>1920 × 1080</td><td>3840 × 2160</td></tr>
+    <tr><th scope="row">Panels for native 4K</th><td>16</td><td>4</td></tr>
+    <tr><th scope="row">Longest HDMI chain</th><td>4 panels</td><td>4 panels</td></tr>
+  </tbody>
+</table></div>
+<p>So a wall can accept a 4K signal and still show 1080p. If you need more than four panels, ask how the signal is split between chains.</p>
+<p>Built-in processing may be enough for one source on a standard rectangle. For seamless switching, several windows or backup inputs, confirm that the display can do it or budget for an external processor.</p>
+
+{% call ask("signal-question", true) %}Please send a signal-flow diagram, a full bill of materials and a port-by-port cabinet map for our wall. State the native resolution, frame rate and bit depth, and mark the main and backup paths. Show which cabinets go dark if one link fails, and who stocks the replacement parts. For a direct HDMI display, include the maximum input format and the daisy-chain limit. Quote the installed and commissioned price, including optics, cabling, labor, calibration and spares.{% endcall %}
+
+<h2 id="limits">Sources and limitations</h2>
+<p>The figures come from manufacturer documents. We have not tested this hardware or compared installed prices. Before you approve a design, ask for a demonstration with your own source, including small text, source switching and recovery after a cable is pulled.</p>
+<p><a class="button" href="{{ links.calculator }}">Estimate your wall’s resolution and data outputs <span aria-hidden="true">→</span></a></p>
 {% endblock %}
