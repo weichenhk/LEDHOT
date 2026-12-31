@@ -1486,5 +1486,38 @@
         "barco": []
       }
     }
+  },
+  {
+    "id": "us-tariff-china-1203",
+    "links": [
+      "https://www.federalregister.gov/documents/2026/12/03/2026-24549/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301"
+    ],
+    "title": "美国提议对中国商品再加关税，1 月 25 日听证",
+    "summary": "提议税率最高 20%，扣除 7 月起征的强迫劳动关税后计算，附件 A 的商品最高 10%。1 月 5 日截止评论，目前没有生效。",
+    "category": "产业动态",
+    "control": {
+      "signal": "经营动向",
+      "stage": "征求意见",
+      "angles": {
+        "business": "没有核对 LED 屏的税号归在哪一类。手上有没清关的订单，先问供应商，税率变了由谁承担。"
+      }
+    }
+  },
+  {
+    "id": "pma-dvled-price-q3",
+    "links": [
+      "https://pmaresearch.com/press-releases/pma-research-tracking-shows-major-price-shifts-in-direct-view-led/",
+      "https://pmaresearch.com/flat-panel-blogs/major-price-shifts-in-dvled/"
+    ],
+    "title": "北美 LED 屏每平方米成交均价，三季度比去年四季度低 41%",
+    "summary": "PMA Research 统计北美经销商、集成商和分销商的成交。同期平均点间距降到约 1.6 毫米，原文没有解释降价原因。",
+    "category": "市场研究",
+    "control": {
+      "signal": "经营动向",
+      "stage": "成交数据",
+      "angles": {
+        "business": "这是成交均价，不是出厂价。同一年中国屏厂多次发调价函，两组数字不能直接相减。"
+      }
+    }
   }
 ]
