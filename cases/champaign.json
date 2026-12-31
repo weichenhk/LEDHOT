@@ -2,11 +2,27 @@
   "checked": "2026-12-31",
   "lines": [
     {"key": "display", "label": "Video display, scoreboard and play clocks", "nevco": 104008, "daktronics": 176884},
-    {"key": "install", "label": "Installation on new posts, with the old structure removed", "nevco": 81816, "daktronics": 141960},
+    {"key": "install", "label": "Installation on new supports, with the old structure removed", "nevco": 81816, "daktronics": 141960},
     {"key": "sound", "label": "Sound system", "nevco": 46101, "daktronics": 50325},
-    {"key": "panel", "label": "Ad panels for the play clocks", "nevco": null, "daktronics": 788}
+    {"key": "panel", "label": "Optional ad panel for the play clocks", "nevco": null, "daktronics": 788}
   ],
-  "award": {"nevco": 231925, "daktronics": 369957},
+  "bids": {"nevco": 231925, "daktronics": 369957},
+  "award": 231925,
+  "scope": [
+    ["Video display, scoreboard and two play clocks", "$104,008 in the bid", "vendor"],
+    ["New steel supports, installation and removal of the old structure", "$81,816 in the bid", "vendor"],
+    ["Sound system, installed", "$46,101 in the bid, as an option", "vendor"],
+    ["Stamped engineering drawings, controls, laptop, software, training and freight", "Vendor, with no separate price", "vendor"],
+    ["Decorative truss with lettering and both schools’ logos", "Vendor, with no separate price", "vendor"],
+    ["Power and data from the board to the press box", "Vendor, with no separate price. Conduit was already there.", "vendor"],
+    ["Protecting the track and turf", "Vendor, with no separate price", "vendor"],
+    ["Electrical connection and breaker panel", "District. We found no amount.", "district"],
+    ["Extra power or data from the school to the press box", "District, if needed. We found no amount.", "district"],
+    ["Cameras and streaming", "Not in the RFP", "open"],
+    ["Permits", "Not mentioned in the RFP", "open"],
+    ["Yearly software, support and repairs after the warranty", "No yearly cost in the records", "open"],
+    ["Contingency", "None shown in the records", "open"]
+  ],
   "payments": [
     {"date": "2023-08-02", "activity": "60969.75", "capital": "47914.56", "tort": "7077.97"},
     {"date": "2023-09-08", "activity": "60969.97", "capital": "47914.30", "tort": "7078.00"}
@@ -16,22 +32,23 @@
   "screen_ft": [9.9, 22.05],
   "sources": {
     "rfp": {"title": "Request for proposals, February 2023", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/2d26d2d8-e49e-40ec-8793-a79a312aa11d/LED_Multi-sport_Outdoor_Scoreboard.pdf?disposition=inline", "shows": "What bidders were asked to supply, and what the district would supply (pages 6 to 13)"},
-    "addendum": {"title": "Addendum 1, March 13, 2023", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/a9c7d03d-beec-46e6-836f-eceb6333ee59/ADDENDUM__1_-_LED_Multi-sport_Outdoor_Scoreboa.pdf?disposition=inline", "shows": "Changed screen size, answers to bidders, who handles power and data"},
-    "form": {"title": "Blank proposal form", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/4a6c9543-9ff8-4640-8631-86805de88e1b/LED_Multi-sport_Outdoor_Scoreboard_RFP_Proposa.pdf?disposition=inline", "shows": "What each price line was meant to include (page 2)"},
-    "tab": {"title": "Bid tabulation", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/c2cac69a-6601-4217-af5b-023240ee1b1a/Scoreboard_RFP_Tabulation.pdf?disposition=inline", "shows": "Both accepted bids, line by line, with warranties"},
-    "minutes": {"title": "Board minutes, March 27, 2023", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/a13a7921-9301-401f-8ce6-3b42da3296dd/March_27_2023_RegMtg_Minutes.pdf?disposition=inline#page=8", "shows": "The award, the disqualified bids and the funding sources (pages 7 to 9)"},
-    "aug": {"title": "Check register, August 2023", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/b6fb8f63-2072-4196-96fc-74aeee3a22e2/Check_Register_-_August_2023.pdf?disposition=inline#page=64", "shows": "First payment (pages 40, 64 and 66)"},
-    "sep": {"title": "Check register, September 2023", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/6fc89eb8-65c0-4780-8f6b-2c4470f512c0/Check_Register_-_September_2023.pdf?disposition=inline#page=73", "shows": "Second payment (pages 52, 73 and 75)"},
-    "jul": {"title": "Check register, July 2023", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/758d3515-3b80-4cfa-b9a8-17bc14c012e7/Check_Register_-_July_2023.pdf?disposition=inline#page=9", "shows": "A separate $823.77 order for a wireless controller (page 9)"},
-    "asa": {"title": "Annual Statement of Affairs, year ending June 30, 2024", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/08b7b3e8-21ed-49a8-8aab-e68a92659fa7/FY24_Annual_Statement_of_Affairs.pdf?disposition=inline#page=23", "shows": "Everything paid to Nevco that year (page 23)"},
+    "addendum": {"title": "Addendum 1, March 13, 2023", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/a9c7d03d-beec-46e6-836f-eceb6333ee59/ADDENDUM__1_-_LED_Multi-sport_Outdoor_Scoreboa.pdf?disposition=inline", "shows": "Revised display size, comparable sizes allowed, existing conduit, and who handles power and data (pages 1 to 3)"},
+    "form": {"title": "Blank proposal form", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/4a6c9543-9ff8-4640-8631-86805de88e1b/LED_Multi-sport_Outdoor_Scoreboard_RFP_Proposa.pdf?disposition=inline", "shows": "What each bid item was meant to include (page 2)"},
+    "tab": {"title": "Bid tabulation", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/c2cac69a-6601-4217-af5b-023240ee1b1a/Scoreboard_RFP_Tabulation.pdf?disposition=inline", "shows": "The two qualifying bids, item by item, with warranties"},
+    "minutes": {"title": "Board minutes, March 27, 2023", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/a13a7921-9301-401f-8ce6-3b42da3296dd/March_27_2023_RegMtg_Minutes.pdf?disposition=inline#page=8", "shows": "The award, the disqualified bids and the funding sources (pages 8 and 9)"},
+    "aug": {"title": "Check register, August 2023", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/b6fb8f63-2072-4196-96fc-74aeee3a22e2/Check_Register_-_August_2023.pdf?disposition=inline#page=64", "shows": "Checks dated August 2 (pages 40, 64 and 66)"},
+    "sep": {"title": "Check register, September 2023", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/6fc89eb8-65c0-4780-8f6b-2c4470f512c0/Check_Register_-_September_2023.pdf?disposition=inline#page=73", "shows": "Checks dated September 8 (pages 52, 73 and 75)"},
+    "jul": {"title": "Check register, July 2023", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/758d3515-3b80-4cfa-b9a8-17bc14c012e7/Check_Register_-_July_2023.pdf?disposition=inline#page=9", "shows": "A separate $823.77 check for wireless equipment and shipping (page 9)"},
+    "asa": {"title": "Annual Statement of Affairs, year ending June 30, 2024", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3247/Cu4_Sd/08b7b3e8-21ed-49a8-8aab-e68a92659fa7/FY24_Annual_Statement_of_Affairs.pdf?disposition=inline#page=23", "shows": "Total paid to Nevco Sports LLC in fiscal 2024 (page 23)"},
     "folder": {"title": "The district’s page for this RFP", "kind": "District page", "url": "https://www.champaignschools.org/documents/departments/finance/district-bids-%26-rfps/awarded-bids-%26-rfps/2023-awarded-bids/tommy-stewart-field-scoreboard-rfp-documents/431320", "shows": "Where to find the bid files if a link above moves"},
     "nevco": {"title": "Nevco project page, Tommy Stewart Field", "kind": "Vendor page", "url": "https://www.nevco.com/project/champaign-central-centennial-high-school/", "shows": "Size of the installed screen, truss and sign"},
     "york": {"title": "Patch, March 13, 2024", "kind": "News report", "url": "https://patch.com/illinois/elmhurst/high-cost-defensible-elmhurst-d205", "shows": "York High School: price, what it covers, 15 × 25 ft"},
     "york2": {"title": "Patch, March 11, 2024", "kind": "News report", "url": "https://patch.com/illinois/elmhurst/259k-york-high-scoreboard-table-district", "shows": "York High School: same price, 13 × 25 ft"},
-    "richmond": {"title": "Richmond County Schools RFP, March 24, 2025", "kind": "District document", "url": "https://resources.finalsite.net/images/v1743164688/richmondk12ncus/rwzuf5ptken93t0q1mml/RSHSVideoBoardRFP3-24-25Rev7Addendum1.pdf", "shows": "Minimum size, pixel spacing and scope"},
-    "richmond2": {"title": "Richmond Observer, April 2025", "kind": "News report", "url": "https://www.richmondobserver.com/stories/winner-takes-half-5050-raffle-planned-to-help-pay-for-raider-stadium-upgrades,39960", "shows": "Projected cost and the board’s approval"},
-    "spring": {"title": "Spring Grove Area School District agenda, March 27, 2023", "kind": "District document", "url": "https://resources.finalsite.net/images/v1685384991/sgasdcom/uaoflc2vllp8olgyfh06/2023-03-27RegularVotingMeetingAgenda.pdf#page=7", "shows": "Two prices for one size of screen (pages 5 and 7)"},
-    "ventura": {"title": "Ventura Unified bid form, September 2024", "kind": "District document", "url": "https://resources.finalsite.net/images/v1752863300/venturausdorg/natf0wbvqujuhq6shtek/E8-24BHSScoreboardARDALAN-BidFormandDesigofSubs092024.pdf#page=3", "shows": "One contractor’s bid to install a scoreboard"},
+    "york3": {"title": "Patch, July 26, 2024", "kind": "News report", "url": "https://patch.com/illinois/elmhurst/delays-mean-old-york-scoreboard-may-return", "shows": "York High School: city review delays, 15 × 25 ft"},
+    "richmond": {"title": "Richmond County Schools RFP, Addendum 1, March 24, 2025", "kind": "District document", "url": "https://resources.finalsite.net/images/v1743164688/richmondk12ncus/rwzuf5ptken93t0q1mml/RSHSVideoBoardRFP3-24-25Rev7Addendum1.pdf", "shows": "Minimum size, pixel spacing and scope"},
+    "richmond2": {"title": "Richmond County Board of Education minutes, April 8, 2025", "kind": "District document", "url": "https://resources.finalsite.net/images/v1749210223/richmondk12ncus/pupbznta6tm19nkkm3h9/4-8-25BOEOpenMinutes.pdf#page=4", "shows": "The one bid received, two optional costs and the board’s vote (page 4)"},
+    "spring": {"title": "Spring Grove Area School District agenda, March 27, 2023", "kind": "District document", "url": "https://resources.finalsite.net/images/v1685384991/sgasdcom/uaoflc2vllp8olgyfh06/2023-03-27RegularVotingMeetingAgenda.pdf#page=7", "shows": "The recommended 10 mm board and a 16 mm alternative (pages 5 and 7)"},
+    "ventura": {"title": "Ventura Unified bid form, September 2024", "kind": "District document", "url": "https://resources.finalsite.net/images/v1752863300/venturausdorg/natf0wbvqujuhq6shtek/E8-24BHSScoreboardARDALAN-BidFormandDesigofSubs092024.pdf#page=3", "shows": "One contractor’s construction bid (PDF page 3)"},
     "ventura2": {"title": "Ventura Unified project manual, 2024", "kind": "District document", "url": "https://resources.finalsite.net/images/v1752862653/venturausdorg/qhv9kabe7gg3v96ywx06/E08-24ProjectManualandSpecialConditions.pdf", "shows": "That the scoreboard itself was supplied by the district"}
   }
 }

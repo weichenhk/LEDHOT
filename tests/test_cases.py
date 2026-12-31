@@ -18,8 +18,12 @@ class CasePageTest(unittest.TestCase):
         cls.page = html.fromstring(cls.text)
 
     def test_bids_add_up_to_the_tabulated_totals(self):
-        for vendor, total in self.case["award"].items():
+        for vendor, total in self.case["bids"].items():
             self.assertEqual(sum(line[vendor] or 0 for line in self.case["lines"]), total)
+
+    def test_checklist_repeats_the_bid_amounts(self):
+        for line, (_, where, _) in zip(self.case["lines"][:3], self.case["scope"]):
+            self.assertTrue(where.startswith("${:,} in the bid".format(line["nevco"])))
 
     def test_payments_match_the_yearly_total(self):
         paid = sum(Decimal(row[f]) for row in self.case["payments"] for f in ("activity", "capital", "tort"))
@@ -28,8 +32,9 @@ class CasePageTest(unittest.TestCase):
 
     def test_links_are_known_https_sources_and_each_is_used(self):
         known = {s["url"] for s in self.case["sources"].values()}
-        links = [a for a in self.page.xpath("//a/@href") if not a.startswith("#")]
-        self.assertEqual(set(links), known)
+        links = {a for a in self.page.xpath("//a/@href") if not a.startswith("#")}
+        self.assertLessEqual(known, links)
+        self.assertEqual({a.split("#")[0] for a in links}, {url.split("#")[0] for url in known})
         self.assertTrue(all(urlsplit(url).scheme == "https" for url in known))
         for anchor in self.page.xpath("//a[starts-with(@href,'#')]/@href"):
             self.assertTrue(self.page.xpath("//*[@id=$name]", name=anchor[1:]))
