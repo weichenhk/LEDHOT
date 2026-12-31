@@ -1,6 +1,8 @@
 """The English publication shares the public edition, never the local research desk."""
 from datetime import datetime
 import json
+import math
+import re
 from zipfile import ZipFile
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -121,6 +123,17 @@ class GuidesTest(unittest.TestCase):
                     self.assertIn(term, text)
         self.assertEqual(len(self.page(PAGES["handover"].path).xpath('//input[@type="checkbox"]')), 7)
         self.assertFalse(self.page(PAGES["vx"].path).xpath('//*[@hreflang]'))
+
+    def test_signal_guide_port_counts_follow_the_vendor_limits(self):
+        render(edition("https://example.org/"), self.out)
+        rows = self.page(PAGES["signal"].path).xpath('//table')[0].xpath('.//tbody/tr')
+        limit = {"8-bit, 60 Hz": 659_722, "10-bit, 60 Hz": 494_792, "10-bit, 120 Hz": 247_396}
+        for row in rows:
+            wall, video, copper, fiber = [cell.text_content() for cell in row]
+            width, height = (int(n) for n in re.findall(r"\d+", wall)[-2:])
+            self.assertEqual([int(copper), int(fiber)],
+                             [math.ceil(width * height / (limit[video] * n)) for n in (1, 10)], wall)
+        self.assertEqual(len(rows), 4)
 
     def test_search_includes_each_chinese_guide_title_once_even_outside_home_selection(self):
         for offline in (True, False):

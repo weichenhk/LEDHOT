@@ -97,7 +97,7 @@
         <aside class="next">
           <h2>{{ 'Related guides' if en else '相关实务' }}</h2>
           <div class="related">
-            {% set related = (['novalct','calculator','quotes','vx','h2','versions','handover'] if en else ['novalct_cn','calculator_cn','quotes_cn','h2_cn','versions_cn','handover_cn','maintenance']) %}
+            {% set related = (['novalct','calculator','quotes','vx','signal','h2','versions','handover'] if en else ['novalct_cn','calculator_cn','quotes_cn','h2_cn','versions_cn','handover_cn','maintenance']) %}
             {% for slug in related if slug != key %}
               {% set separate = key == 'calculator' and slug == 'vx' %}
               <a href="{{ links[slug] }}"{% if separate %} target="_blank" rel="noopener noreferrer"{% endif %}><small>{{ pages[slug].section }}{% if separate %} · new tab ↗{% endif %}</small>{{ pages[slug].title }}</a>
