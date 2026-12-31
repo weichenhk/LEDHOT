@@ -24,11 +24,11 @@ DIRECTORY_ONLY = frozenset({
     "unilumin", "unilumincn", "mooncell", "macroblock", "avicena", "planar", "cree", "dicolor", "itav",
 })
 # Generate index labels for secondary reports, never syndicate their headlines.
-INDEX_ONLY = frozenset({"micro", "ssl", "inavate", "brompton", "leyard"})
+INDEX_ONLY = frozenset({"micro", "ssl", "inavate", "brompton", "leyard", "pma"})
 PRIMARY = frozenset({
     "kingcn", "kinglight", "nichia", "aoto", "ledman", "dicolorcn",
     "polar", "novastar", "hynamic", "colorlight", "colorcn", "digibird", "yukit",
-    "kystar", "kommander", "huidu", "tricolor", "disclosures",
+    "kystar", "kommander", "huidu", "tricolor", "disclosures", "fedreg",
 })
 ACTIVE = PRIMARY | INDEX_ONLY
 NO_LINK = ("eastmoney.com", "dfcfw.com", "unilumin.com", "chiponeic.com")

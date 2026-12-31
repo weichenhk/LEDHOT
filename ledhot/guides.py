@@ -92,7 +92,8 @@ SHARE_IMAGES = {name: f"share/{name}.png" for name in ("home", *MATE)}
 # display names only. Topic labels point to the selected English-language report.
 EN_TOPICS = json.loads((Path(__file__).resolve().parents[1] / 'data/english-topics.json').read_bytes())
 EN_NAMES = {"kinglight": "Kinglight", "nichia": "Nichia", "unilumin": "Unilumin",
-            "colorlight": "Colorlight", "leyard": "Leyard Europe"}
+            "colorlight": "Colorlight", "leyard": "Leyard Europe", "fedreg": "Federal Register"}
+EN_KINDS = {"厂商官网": "Manufacturer", "公开披露": "Official notice"}
 
 
 def english_news(events: list[dict]) -> list[dict]:
@@ -111,7 +112,7 @@ def english_news(events: list[dict]) -> list[dict]:
         source = SOURCES[row["source"]]
         news.append(dict(title=topic or row["title"], url=row["url"], day=row["day"],
                          publisher=EN_NAMES.get(row["source"], source.name),
-                         kind="Manufacturer" if source.kind == "厂商官网" else "Trade press"))
+                         kind=EN_KINDS.get(source.kind, "Trade press")))
     return sorted(news, key=lambda row: row["day"], reverse=True)[:24]
 
 

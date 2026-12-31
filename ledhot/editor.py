@@ -34,6 +34,7 @@ NOISE = re.compile(
     r"early bird|register now|audio brief|latest members|awards?\b|showroom opening|"
     r"led by |at the helm|– ES$|where to meet|are available$|seeks .*engineers|^new on microled-info", re.I,
 )
+TARIFF = re.compile(r"\bSection 301\b|\btariffs?\b|\bduties\b", re.I)
 TOPICS = {
     "Micro LED": r"(?:micro|µ|μ)[\s\-‐–]*led|ledos|[μµ]pls|微型发光二极管",
     "Mini LED": r"mini[\s\-‐–]*(?:led|/micro)|micro[\s-]*rgb|四色背光",
@@ -53,6 +54,13 @@ def relevant(row: Report) -> bool:
     t = row.title
     if t.startswith("资料索引 · "):
         return True
+    # Two sources that can change an open quote. Their other notices and
+    # projector news say nothing about the price of an LED wall.
+    if row.source == "fedreg":
+        return bool(TARIFF.search(t) and re.search(r"\bChin(?:a|ese)\b|\b(?:60|Various) Economies\b", t, re.I)
+                    and not re.search(r"maritime|shipbuilding", t, re.I))
+    if row.source == "pma":
+        return bool(re.search(r"\b(?:DV)?LED\b", t, re.I) and re.search(r"\b(?:pric(?:e|es|ing)|sales|sell-through|revenue)\b", t, re.I))
     if NOISE.search(t):
         return False
     if row.source in ("itav", "inavate"):
