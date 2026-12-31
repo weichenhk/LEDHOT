@@ -1,0 +1,292 @@
+{% macro cite(key, text) -%}
+<a href="{{ src[key].url }}">{{ text }}</a>
+{%- endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>High school video board cost: one $231,925 project, line by line</title>
+<meta name="claude:search" content="A case page showing what one Illinois school district paid for a 10 by 22 ft football video board, with a scale drawing, both bids, the payments, similar school boards and questions to ask scoreboard vendors.">
+<meta name="description" content="What a 10 × 22 ft football video board cost one Illinois school district: both bids, what each line covered, what was finally paid, and what to ask your vendors.">
+{% if not site.public %}<meta name="robots" content="noindex,nofollow">{% endif %}
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(data:font/woff2;base64,{{ font }}) format("woff2")}
+:root{color-scheme:light;--turf:#123c2d;--ink:#14201b;--soft:#4b5a53;--line:#d5ddd8;--chalk:#f1f5f2;--display:#c98500;--install:#3f7fd0;--sound:#d1495b;--link:#0b5c40}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig,th.v{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,62px);line-height:1}
+h2{font-size:clamp(29px,3.4vw,40px)}
+h3{font-size:23px}
+p,ul,ol,dl,dd,figure{margin:0}
+a{color:var(--link);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--display);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.note{background:#ffe9b8;color:#3a2a00;font-size:14px;padding:8px 0}
+.top{background:var(--turf);color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;font-size:15px}
+.bar a{color:#fff}
+.bar b{font:600 23px "Barlow Condensed","Arial Narrow",Arial,sans-serif}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px;align-items:end}
+.hero>div{padding:22px 0 52px;align-self:center}
+.lead{font-size:19px;margin-top:20px;color:#e6efe9;max-width:33em}
+.lead a{color:#fff}
+.hero figure{align-self:end}
+.hero svg{display:block;width:100%;height:auto}
+.hero svg text{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600}
+.cap{font-size:14px;color:#cfdfd6;padding:10px 0 0}
+.under a{color:#fff}
+.under{background:#0c2c20;color:#cfdfd6;font-size:14px;padding:12px 0}
+section{padding:60px 0}
+section.alt{background:var(--chalk)}
+section>.wrap>p{max-width:42em;margin-top:16px}
+.split{display:flex;gap:2px;height:46px;margin:30px 0 0}
+.split i{display:block;flex-basis:0}
+.split i:first-child{border-radius:4px 0 0 4px}.split i:last-child{border-radius:0 4px 4px 0}
+.d{background:var(--display)}.i{background:var(--install)}.s{background:var(--sound)}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
+.lines h3{margin-top:4px}
+.fig{font-size:42px;display:flex;align-items:center;gap:12px}
+.fig i{width:14px;height:14px;border-radius:3px;flex:none}
+.fig small{font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--soft)}
+.lines p{margin-top:10px;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:44px}
+.two ul,.gaps{padding-left:1.15em;margin-top:10px}
+li{margin:7px 0}
+table{border-collapse:collapse;width:100%;margin-top:28px;font-variant-numeric:tabular-nums;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink);font-size:15px}
+thead th.v{font-size:23px}
+.bids{max-width:820px}
+.bids td{white-space:nowrap}
+.bids .wty td{white-space:normal}
+.bids .sum>*{font-weight:700;border-bottom:2px solid var(--ink)}
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.steps li{margin:0;border-top:4px solid var(--turf);padding-top:12px;font-size:16px}
+.steps .paid{border-color:var(--display)}
+.steps b{display:block;font:600 23px/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;margin-bottom:6px}
+.stage{display:block;font-size:14px;color:var(--soft)}
+.big{font:600 23px/1.15 "Barlow Condensed","Arial Narrow",Arial,sans-serif;display:block}
+.ask{counter-reset:q;list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px 56px}
+.ask li{counter-increment:q;margin:0;padding-left:46px;position:relative}
+.ask li::before{content:counter(q);position:absolute;left:0;top:-3px;font:600 34px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--link)}
+.ask p{font-size:16px;color:var(--soft);margin-top:8px}
+button{font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--link);color:#fff;border:0;border-radius:6px;min-height:46px;padding:10px 20px;margin-top:32px;cursor:pointer}
+button:hover{background:var(--turf)}
+#said{margin-left:14px;font-size:15px}
+.src{list-style:none;padding:0;margin-top:26px;columns:2;column-gap:56px;font-size:15px}
+.src li{break-inside:avoid;margin:0 0 16px}
+.src span{display:block;color:var(--soft)}
+footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:0}.hero>div{padding:14px 0 30px}
+  .lines{grid-template-columns:1fr;gap:26px}.two,.ask{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:20px}
+  .src{columns:1}section{padding:46px 0}
+}
+@media(max-width:700px){
+  body{font-size:16px}.lead{font-size:17px}
+  .bids{font-size:15px}.bids th,.bids td{padding-right:10px}.bids td{white-space:normal}
+  .stack thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .stack,.stack tbody{display:block}
+  .stack tr{display:block;border-top:2px solid var(--ink);padding:14px 0 20px}
+  .stack th,.stack td{display:block;border:0;padding:3px 0}
+  .stack td[data-l]::before{content:attr(data-l) ": ";font-weight:700}
+  .stack td[data-l=Price]::before{content:none}
+}
+@media print{.note,button,#said{display:none}body{font-size:12px}section{padding:18px 0}.hero svg{max-height:300px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+{% if not site.public %}<div class="note"><div class="wrap">Draft preview. The site name is a placeholder, and no one in the scoreboard business has reviewed this page yet.</div></div>{% endif %}
+<header class="top">
+  <div class="wrap">
+    <div class="bar"><b>{{ site.name }}</b><a href="#ask">Questions for vendors</a></div>
+    <div class="hero">
+      <div>
+        <h1>What one school district paid for a 10 × 22 ft football video board</h1>
+        <p class="lead">Champaign, Illinois replaced a storm-damaged scoreboard in 2023 for {{ case.award.nevco|usd }}. That covered the screen, new posts, installation and a sound system. The only other bid the district could accept was {{ case.award.daktronics|usd }}.</p>
+        <p class="lead">If you are budgeting your first video board, this shows where the money goes and what to ask before you compare quotes.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 700 640" role="img" aria-label="Drawing of the board. A truss with the sound system on top, a video display 9.9 by 22.05 feet showing $231,925 paid, a scoreboard strip, an ad sign, and two posts. A six-foot person stands beside it.">
+          <g fill="#3f7fd0"><path d="M176 440h26v200h-26zM478 440h26v200h-26z"/></g>
+          <g fill="none" stroke="#e6efe9" stroke-width="5"><path d="M92 104V58Q340-22 588 58v46"/><path d="M92 104l50-60 40 60 44-74 40 74M588 104l-50-60-40 60-44-74-40 74" stroke-width="2.5"/></g>
+          <rect x="222" y="28" width="236" height="68" rx="4" fill="#d1495b"/><text x="340" y="73" font-size="31" text-anchor="middle" fill="#fff">Sound system</text>
+          <rect x="119" y="104" width="441" height="198" fill="#07100c" stroke="#c98500" stroke-width="6"/>
+          <text x="340" y="222" font-size="126" text-anchor="middle" fill="#ffcf5c">$231,925</text>
+          <text x="340" y="272" font-size="34" text-anchor="middle" fill="#ffcf5c">total cost awarded</text>
+          <rect x="90" y="308" width="500" height="76" fill="#c98500"/><text x="340" y="357" font-size="33" text-anchor="middle" fill="#14201b">Scoreboard and play clocks</text>
+          <rect x="100" y="390" width="480" height="58" fill="#e6efe9"/><text x="340" y="429" font-size="29" text-anchor="middle" fill="#14201b">Sponsor sign, 24 × 3 ft</text>
+          <text x="340" y="530" font-size="33" text-anchor="middle" fill="#fff">New posts</text><text x="340" y="568" font-size="33" text-anchor="middle" fill="#fff">and installation</text>
+          <g stroke="#e6efe9" stroke-width="2"><path d="M610 104v198M603 104h14M603 302h14"/></g>
+          <text x="622" y="213" font-size="31" fill="#fff">9.9 ft</text>
+          <g fill="#cfdfd6"><circle cx="42" cy="530" r="11"/><path d="M29 545h26v44h-5v49h-7v-46h-2v46h-7v-49h-5z"/></g>
+          <text x="66" y="600" font-size="28" fill="#cfdfd6">6 ft</text>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</header>
+<div class="under"><div class="wrap">The screen and sign use the sizes on {{ cite('nevco', 'the vendor’s project page') }}. Post height, scoreboard strip and speaker position are illustrative.</div></div>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>The screen package was less than half the price</h2>
+    <p>The winning bid had three price lines. The {{ cite('tab', 'bid tabulation') }} gives the amounts, and the {{ cite('form', 'proposal form') }} says what each line had to include.</p>
+    <div class="split" role="img" aria-label="Video display, scoreboard and play clocks 45 percent, installation 35 percent, sound system 20 percent">
+      {% for line, c in [(case.lines[0],'d'),(case.lines[1],'i'),(case.lines[2],'s')] %}
+      <i class="{{ c }}" style="flex-grow:{{ line.nevco }}"></i>
+      {% endfor %}
+    </div>
+    <div class="lines">
+      {% for line, c, body in [
+        (case.lines[0],'d','A full-color LED screen with 16 mm pixel spacing, a separate football scoreboard and two play clocks. The records do not price the screen by itself.'),
+        (case.lines[1],'i','New posts, labor, and removal of the old structure. The tabulation gives one total, with no split between steel, concrete and labor.'),
+        (case.lines[2],'s','Listed as an optional add-on. The RFP asked for coverage of up to 4,000 fans, a mixer and microphones, installed.')] %}
+      <div>
+        <div class="fig"><i class="{{ c }}"></i>{{ line.nevco|usd }} <small>{{ '%.0f'|format(line.nevco / case.award.nevco * 100) }}%</small></div>
+        <h3>{{ line.label }}</h3>
+        <p>{{ body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="two">
+      <div>
+        <h3>Also required, with no price line of its own</h3>
+        <ul>
+          <li>Control system, laptop, software and training</li>
+          <li>Arched truss with lettering and school logos</li>
+          <li>Engineer-stamped drawings for the new structure</li>
+          <li>Freight</li>
+          <li>Power and data from the board to the press box</li>
+          <li>Protecting the track and turf during the work</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Left to the district</h3>
+        <ul>
+          <li>The breaker panel and electrical connection</li>
+          <li>Any extra power or data from the school to the press box</li>
+        </ul>
+        <p style="margin-top:12px">We could not find what the district spent on this part. Treat {{ case.award.nevco|usd }} as the vendor’s price, not the full project cost.</p>
+      </div>
+    </div>
+    <p style="font-size:15px;color:var(--soft)">These lists come from the {{ cite('rfp', 'RFP') }} and its {{ cite('addendum', 'addendum') }}. They show what bidders were asked for. We did not find the vendor’s own proposal.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>The other bid for the same job was {{ case.award.daktronics|usd }}</h2>
+    <table class="bids">
+      <thead><tr><th>Price line</th><th class="v">Nevco</th><th class="v">Daktronics</th></tr></thead>
+      <tbody>
+        {% for line in case.lines %}
+        <tr><td style="white-space:normal">{{ line.label }}</td><td>{{ line.nevco|usd if line.nevco else 'No bid' }}</td><td>{{ line.daktronics|usd }}</td></tr>
+        {% endfor %}
+        <tr class="sum"><td>Total</td><td>{{ case.award.nevco|usd }}</td><td>{{ case.award.daktronics|usd }}</td></tr>
+        <tr class="wty"><td>Warranty</td><td>10 years parts, 5 years labor, spare parts package</td><td>5 years parts and on-site labor</td></tr>
+      </tbody>
+    </table>
+    <p>So for one 10 × 22 ft board with new posts and sound, the two real prices in 2023 were 60% apart. Installation differed almost as much as equipment: {{ (case.lines[1].daktronics - case.lines[1].nevco)|usd }} against {{ (case.lines[0].daktronics - case.lines[0].nevco)|usd }}. We have not found the two full proposals, so we can’t say whether the equipment was equal or which bid was the better value.</p>
+    <div class="two">
+      <div><h3>Neither company would price the old posts</h3><p style="margin-top:10px">The district first asked for a price on its existing structure. It had no structural drawings, and both companies entered “No bid.” Look for the drawings of your current posts before you ask for quotes.</p></div>
+      <div><h3>Two more bids were thrown out</h3><p style="margin-top:10px">Four companies submitted. One proposal arrived unsealed and another arrived late, according to the {{ cite('minutes', 'board minutes') }}. That left two prices to compare.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The district paid what it had approved</h2>
+    <p>A bid is an offer. An award is permission to spend. A payment is what it cost. For this project, all three are public.</p>
+    <ol class="steps">
+      <li><b>February 28, 2023</b>RFP posted, according to its own schedule. A site visit on March 8 was mandatory.</li>
+      <li><b>March 20</b>Bids due and opened, 20 days after posting.</li>
+      <li><b>March 27</b>Board {{ cite('minutes', 'awards the job') }} 5–0, for no more than {{ case.award.nevco|usd }}.</li>
+      <li class="paid"><b>August 2</b>First payment: {{ paid[0]|usd }}. {{ cite('aug', 'Check register') }}</li>
+      <li class="paid"><b>September 8</b>Second payment: {{ paid[1]|usd }}. {{ cite('sep', 'Check register') }}</li>
+    </ol>
+    <p>The two payments add up to <strong>{{ paid_total|usd }}</strong>, 45 cents under the award. The money came from three funds: {{ funds.activity|usd }} from the Activity Fund, {{ funds.capital|usd }} from Capital Projects and {{ funds.tort|usd }} from the Tort Immunity Fund. The minutes describe the sources as high school budgets, insurance proceeds and capital projects.</p>
+    <p>We searched every monthly check register from March 2023 through December 2024. The only other Nevco payment was {{ cite('jul', '$' ~ case.other_payment.amount) }} for a wireless controller. Together they match the {{ cite('asa', 'district’s yearly total for Nevco') }} to the cent.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>What similar school boards cost</h2>
+    <p>There is no reliable price per square foot here. The largest screen below has about 2.6 times the area of Champaign’s, but its price was only a third higher. Posts, sound, electrical work and year all change the total. Prices are not adjusted for inflation.</p>
+    <table class="stack">
+      <thead><tr><th>School</th><th>Screen</th><th>Price and what kind</th><th>Covers</th><th>Not known</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Champaign, Illinois<span class="stage">2023</span></th><td data-l="Screen">9.9 × 22.05 ft, 16 mm</td><td data-l="Price"><span class="big">$231,925</span>Awarded, and paid</td><td data-l="Covers">New posts, removal, installation, scoreboard, sound</td><td data-l="Not known">District’s own electrical cost</td></tr>
+        <tr><th scope="row">York High School, Elmhurst, Illinois<span class="stage">2024</span></th><td data-l="Screen">{{ cite('york2', '13 × 25 ft') }} or {{ cite('york', '15 × 25 ft') }}. The reports differ.</td><td data-l="Price"><span class="big">$259,000</span>Board vote, from {{ cite('york', 'news reports') }}</td><td data-l="Covers">New footings and steel, removal, wiring, shipping</td><td data-l="Not known">Pixel spacing, sound, final payment</td></tr>
+        <tr><th scope="row">Richmond Senior High, North Carolina<span class="stage">2025</span></th><td data-l="Screen">At least 14 × 25 ft, 10 mm, per the {{ cite('richmond', 'RFP') }}</td><td data-l="Price"><span class="big">About $260,000</span>Projected cost, from a {{ cite('richmond2', 'news report') }}</td><td data-l="Covers">Removal, installation, electrical, taxes, connection to the existing sound system</td><td data-l="Not known">Size installed, whether posts were replaced, final payment</td></tr>
+        <tr><th scope="row">Spring Grove, Pennsylvania<span class="stage">2023</span></th><td data-l="Screen">16 × 35 ft, 10 mm</td><td data-l="Price"><span class="big">$308,202</span>Upper limit {{ cite('spring', 'recommended to the board') }}</td><td data-l="Covers">Installation, play clocks, video software, camera capability, sponsor panel</td><td data-l="Not known">Whether posts were replaced, the recorded vote, final payment</td></tr>
+      </tbody>
+    </table>
+    <div class="two">
+      <div><h3>A sharper screen added about 11%</h3><p style="margin-top:10px">Spring Grove had two prices for the same 16 × 35 ft size: $278,680.10 at 16 mm and $308,202 at 10 mm. The smaller number means pixels sit closer together. That is one vendor and one size, so ask for both prices on yours.</p></div>
+      <div><h3>Installation can cost more than it did here</h3><p style="margin-top:10px">In Ventura, California, one contractor {{ cite('ventura', 'bid $349,800') }} in 2024 for foundations, underground power, installation and removal of the old board. The district {{ cite('ventura2', 'supplied the new scoreboard') }} itself. We did not find the size or the final award.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="wrap">
+    <h2>What to ask every vendor</h2>
+    <p>Send the same list to each company, so the answers line up.</p>
+    <ol class="ask">
+      <li><h3>Is that size the lit picture or the whole cabinet?</h3><p>Champaign’s RFP listed a 25 ft wide cabinet and 352 pixels across. At 16 mm, that is a picture about 18.5 ft wide.</p></li>
+      <li><h3>Can our existing posts hold it, and what is the price if they can’t?</h3><p>Ask who pays the engineer. In Champaign, both bidders priced only new posts.</p></li>
+      <li><h3>Can you price the screen, scoreboard, steel and footings, installation, electrical, sound and controls separately?</h3><p>One lump sum hides why two quotes differ.</p></li>
+      <li><h3>Which power and data work is ours?</h3><p>Ask for the start and end point of each run, and who supplies the panel.</p></li>
+      <li><h3>Who removes the old board and repairs the track or turf?</h3><p>Champaign put both on the vendor, in writing.</p></li>
+      <li><h3>What would the same size cost at 10 mm and at 16 mm?</h3><p>Then stand at your farthest and nearest seats and decide if the difference matters.</p></li>
+      <li><h3>How many years of parts, and how many years of on-site labor?</h3><p>They were 10 and 5 years in one Champaign bid, 5 and 5 in the other.</p></li>
+      <li><h3>What will we pay every year?</h3><p>Ask about software, support and camera fees. The Champaign records don’t show any yearly cost.</p></li>
+      <li><h3>Is this a not-to-exceed price, and what could change it?</h3><p>Ask about soil, permits and weather delays, and when each payment is due.</p></li>
+    </ol>
+    <button type="button" id="copy">Copy the questions</button><span id="said" role="status"></span>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>What we could not confirm</h2>
+    <ul class="gaps" style="max-width:44em">
+      <li>The signed contract and the two full proposals. We did not find them online.</li>
+      <li>The size of the lit picture. The vendor lists 9.9 × 22.05 ft. The addendum pairs that size with 180 rows of pixels, which at 16 mm would be about 9.4 ft tall.</li>
+      <li>What each check was for beyond the words “VIDEO SCOREBOARD,” because the register cuts the description short.</li>
+      <li>Whether the board was finished by the August 19, 2023 target, or how it has held up.</li>
+      <li>Today’s price for the same job. These are 2023 numbers.</li>
+    </ul>
+    <h2 style="margin-top:52px">Sources</h2>
+    <p>Links opened and numbers checked on {{ case.checked|day }}. If a file has moved, start from the {{ cite('folder', 'district’s page for this RFP') }}.</p>
+    <ul class="src">
+      {% for s in src.values() %}
+      <li><a href="{{ s.url }}">{{ s.title }}</a><span>{{ s.kind }}. {{ s.shows }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">{{ site.name }} collects public records on school video boards. It does not sell displays, and no vendor paid for or reviewed this page. This is not engineering or legal advice.</div></footer>
+<script>
+{
+  const button = document.getElementById("copy"), said = document.getElementById("said");
+  const text = [...document.querySelectorAll(".ask h3")].map((h, i) => `${i + 1}. ${h.textContent}`).join("\n");
+  button.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(text); said.textContent = "Copied. Paste it into your email."; }
+    catch { said.textContent = "Your browser blocked copying. Select the questions above instead."; }
+  });
+}
+</script>
+</body>
+</html>
