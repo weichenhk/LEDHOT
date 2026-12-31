@@ -1,0 +1,32 @@
+{
+  "checked": "2026-12-31",
+  "example": {"price": 150000, "site": 42000, "software": 7500, "years": 10, "share": 25, "sales": 10000},
+  "catasauqua": {"pays": 49900, "back": 35900, "years": 7},
+  "masuk": {"board": 134732, "install": [39450, 36950, 13450], "power": 70000, "total": 294582, "raised": 170224, "gap": 124358},
+  "glenbrook": {"first_paid": [175000, 200000], "first_years": 5, "next_paid": [10000, 30000], "next_years": 2, "panels": 16, "panels_sold_later": 4},
+  "income": [
+    {"who": "Brainerd, Minnesota", "low": 162000, "text": "$162,000", "kind": "plan", "note": "Plan for 12 ad panels, December 2024", "src": "brainerd"},
+    {"who": "DS Media", "low": 100000, "text": "$100,000+", "kind": "plan", "note": "Seller’s website, average per school", "src": "dsmedia"},
+    {"who": "Daktronics", "low": 50000, "high": 70000, "text": "$50,000 to $70,000", "kind": "plan", "note": "Seller’s estimate, average per board", "src": "fos"},
+    {"who": "Glenbrook, Illinois, first 5 years", "low": 37500, "text": "$37,500", "kind": "paid", "note": "Paid, average per stadium", "src": "glenbrook"},
+    {"who": "Glenbrook, next 2 years", "low": 10000, "text": "$10,000", "kind": "paid", "note": "Paid, average per stadium", "src": "glenbrook"}
+  ],
+  "sources": {
+    "exedra": {"title": "Piedmont Exedra, March 10, 2026", "kind": "News report", "url": "https://piedmontexedra.com/2026/03/school-board-approves-10-year-deal-for-new-digital-scoreboard-in-binks-gym", "shows": "Piedmont’s approval, term, software fee, ad share and the $150,000 estimate"},
+    "piedmont": {"title": "Piedmont Unified memo, September 9, 2026", "kind": "District document", "url": "https://resources.finalsite.net/images/v1789059056/piedmontk12caus/e9yfo1ursqqwd4biv8lu/UA2025-26BoardMemo.pdf#page=5", "shows": "$42,000 for electrical and structural prep work (page 5)"},
+    "falcon": {"title": "The Saratoga Falcon", "kind": "Student newspaper", "url": "https://saratogafalcon.org/31685/news/new-led-video-scoreboards-to-level-up-large-gym-experience/", "shows": "Los Gatos-Saratoga: 10-year lease, what the district pays, 20% commission"},
+    "catasauqua": {"title": "Lehigh Valley Press, September 24, 2025", "kind": "News report", "url": "https://www.lvpnews.com/20250924/school-board-approves-agreement-for-new-digital-scoreboards/", "shows": "Catasauqua: seven-year payments and reimbursement"},
+    "avon": {"title": "The Westside Buzz, March 2026", "kind": "Local news", "url": "https://www.thewestsidebuzz.com/articles/short-takes-march-24", "shows": "Avon, Ohio: proposed terms before the vote"},
+    "gateway1": {"title": "TribLive, July 24, 2025", "kind": "News report", "url": "https://community.triblive.com/news/3843304", "shows": "Gateway: vote postponed over the 10-year term and lack of other bids"},
+    "gateway2": {"title": "TribLive, February 13, 2026", "kind": "News report", "url": "https://community.triblive.com/news/3980500", "shows": "Gateway: board value, software cost and 25% share"},
+    "southfayette": {"title": "South Fayette Township agenda, March 18, 2025", "kind": "District document", "url": "https://www.southfayette.org/Downloads/Minutes%203-18-25.pdf", "shows": "Recommendation for two gym boards and $7,500 a year for software"},
+    "mansfield": {"title": "Mansfield School Committee minutes, November 1, 2022", "kind": "District document", "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5014/Mps/47c5512e-aa51-4a0a-b8d9-d47c5a14a801/SC_Minutes_11-01-22.pdf?disposition=inline", "shows": "The questions members asked about a 10-year offer (pages 1 to 3)"},
+    "glenbrook": {"title": "Glenbrook District 225 memo, October 22, 2019", "kind": "District document", "url": "https://glenbrook.schoolboard.net/sites/il.glenbrook.schoolboard.net/files/04.00%20Stadium%20Scoreboard%20Advertising.pdf#page=2", "shows": "What sponsors paid at two stadiums (pages 1 to 3)"},
+    "masuk": {"title": "The Monroe Sun, May 27, 2026", "kind": "News report", "url": "https://themonroesun.com/school-board-lends-funds-for-masuk-video-board-project-to-move-forward/", "shows": "Masuk High School: sponsorships, full project cost and the gap"},
+    "brainerd": {"title": "Brainerd Dispatch, December 13, 2024", "kind": "News report", "url": "https://www.brainerddispatch.com/news/local/video-scoreboard-proposed-for-bhs-football-field", "shows": "Brainerd’s $162,000 a year sponsorship plan"},
+    "fos": {"title": "Front Office Sports, November 30, 2026", "kind": "News report", "url": "https://frontofficesports.com/article/high-schools-are-pouring-money-into-state-of-the-art-video-boards/", "shows": "Daktronics’ income estimate, and a board life of about 10 years"},
+    "dsmedia": {"title": "DS Media", "kind": "Vendor page", "url": "https://digitalscoreboardsmedia.net/", "shows": "Its $100,000+ average and its repayment guarantee"},
+    "smedia": {"title": "Scoreboard Media, FAQ for schools", "kind": "Vendor page", "url": "https://www.scoreboardmedia.com/schools", "shows": "What the company pays for, and the choices when a contract ends"},
+    "eastbrunswick": {"title": "Patch, December 2, 2026", "kind": "News report", "url": "https://patch.com/new-jersey/eastbrunswick/amp/35312551/sponsor-banners-bus-ads-could-be-coming-to-east-brunswick-schools", "shows": "East Brunswick: an ad sales contract the district can end at any time"}
+  }
+}
