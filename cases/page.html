@@ -77,7 +77,10 @@ thead th.v{font-size:23px}
 .ask p{font-size:16px;color:var(--soft);margin-top:8px}
 button{font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--link);color:#fff;border:0;border-radius:6px;min-height:46px;padding:10px 20px;margin-top:32px;cursor:pointer}
 button:hover{background:var(--turf)}
-#said{margin-left:14px;font-size:15px}
+.use{margin-top:44px}
+#note{margin:16px 0 0;padding:4px 24px 20px;border:1px solid var(--soft);max-width:44em}
+#note p{margin-top:16px}
+.said{margin-left:14px;font-size:15px}
 .src{list-style:none;padding:0;margin-top:26px;columns:2;column-gap:56px;font-size:15px}
 .src li{break-inside:avoid;margin:0 0 16px}
 .src span{display:block;color:var(--soft)}
@@ -98,11 +101,11 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
   .stack td[data-l]::before{content:attr(data-l) ": ";font-weight:700}
   .stack td[data-l=Price]::before{content:none}
 }
-@media print{.note,button,#said{display:none}body{font-size:12px}section{padding:18px 0}.hero svg{max-height:300px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{.note,button,.said{display:none}body{font-size:12px}section{padding:18px 0}.hero svg{max-height:300px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
-{% if not site.public %}<div class="note"><div class="wrap">Draft preview. The site name is a placeholder, and no one in the scoreboard business has reviewed this page yet.</div></div>{% endif %}
+{% if not site.public %}<div class="note"><div class="wrap">Draft preview. This page is not online, and no one in the scoreboard business has reviewed this page yet.</div></div>{% endif %}
 <header class="top">
   <div class="wrap">
     <div class="bar"><b>{{ site.name }}</b><a href="#ask">Questions for vendors</a></div>
@@ -215,6 +218,12 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
     </ol>
     <p>The two payments add up to <strong>{{ paid_total|usd }}</strong>, 45 cents under the award. The money came from three funds: {{ funds.activity|usd }} from the Activity Fund, {{ funds.capital|usd }} from Capital Projects and {{ funds.tort|usd }} from the Tort Immunity Fund. The minutes describe the sources as high school budgets, insurance proceeds and capital projects.</p>
     <p>We searched every monthly check register from March 2023 through December 2024. The only other Nevco payment was {{ cite('jul', '$' ~ case.other_payment.amount) }} for a wireless controller. Together they match the {{ cite('asa', 'district’s yearly total for Nevco') }} to the cent.</p>
+    <h3 class="use">Use this in your budget request</h3>
+    <blockquote id="note">
+      <p>In March 2023, Champaign Unit 4 School District in Illinois approved up to {{ case.award.nevco|usd }} to replace the outdoor video scoreboard at Tommy Stewart Field. The winning bid was {{ case.lines[0].nevco|usd }} for the video display, scoreboard and play clocks, {{ case.lines[1].nevco|usd }} for new posts, installation and removal of the old structure, and {{ case.lines[2].nevco|usd }} for a sound system. District check registers show {{ paid_total|usd }} in video scoreboard payments to the vendor. Electrical work left to the district is not included. This is one 2023 project, not a current quote.</p>
+      <p>Sources: {{ cite('tab', 'bid tabulation') }}, {{ cite('minutes', 'board minutes') }}, check registers for {{ cite('aug', 'August') }} and {{ cite('sep', 'September 2023') }}.</p>
+    </blockquote>
+    <button type="button" data-copy="note">Copy this note with its links</button><span class="said" role="status"></span>
   </div>
 </section>
 
@@ -253,7 +262,7 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
       <li><h3>What will we pay every year?</h3><p>Ask about software, support and camera fees. The Champaign records don’t show any yearly cost.</p></li>
       <li><h3>Is this a not-to-exceed price, and what could change it?</h3><p>Ask about soil, permits and weather delays, and when each payment is due.</p></li>
     </ol>
-    <button type="button" id="copy">Copy the questions</button><span id="said" role="status"></span>
+    <button type="button" data-copy="questions">Copy the questions</button><span class="said" role="status"></span>
   </div>
 </section>
 
@@ -280,11 +289,17 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
 <footer><div class="wrap">{{ site.name }} collects public records on school video boards. It does not sell displays, and no vendor paid for or reviewed this page. This is not engineering or legal advice.</div></footer>
 <script>
 {
-  const button = document.getElementById("copy"), said = document.getElementById("said");
-  const text = [...document.querySelectorAll(".ask h3")].map((h, i) => `${i + 1}. ${h.textContent}`).join("\n");
-  button.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(text); said.textContent = "Copied. Paste it into your email."; }
-    catch { said.textContent = "Your browser blocked copying. Select the questions above instead."; }
+  const text = {
+    questions: () => [...document.querySelectorAll(".ask h3")].map((h, i) => `${i + 1}. ${h.textContent}`).join("\n"),
+    note: () => {
+      const [body, sources] = document.querySelectorAll("#note p");
+      return `${body.textContent}\n\nSources:\n` + [...sources.querySelectorAll("a")].map(a => a.href).join("\n");
+    },
+  };
+  for (const button of document.querySelectorAll("[data-copy]")) button.addEventListener("click", async () => {
+    const said = button.nextElementSibling;
+    try { await navigator.clipboard.writeText(text[button.dataset.copy]()); said.textContent = "Copied. Paste it into your email or document."; }
+    catch { said.textContent = "Your browser blocked copying. Select the text above instead."; }
   });
 }
 </script>
