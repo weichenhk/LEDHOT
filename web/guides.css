@@ -427,5 +427,5 @@ html:lang(zh) .reader h1,html:lang(zh) .reader h2{letter-spacing:0;line-height:1
 .paths li:not(:last-child)::after{content:"\2192";margin:0 10px;color:var(--muted)}
 .paths b{background:var(--soft);color:var(--accent);border-radius:6px;padding:3px 9px}
 .paths dd p{margin:10px 0 0;font-size:16px}
-@media(max-width:640px){.table-wrap .tight :is(th,td){padding-inline:6px;font-size:13px}}
+@media(max-width:640px){.table-wrap .tight{table-layout:auto;overflow-wrap:break-word}}
 @media print{.paths dd{break-inside:avoid}}
