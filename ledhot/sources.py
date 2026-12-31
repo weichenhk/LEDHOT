@@ -119,6 +119,13 @@ SOURCES = {
                    "大屏拼接、发送控制与视听工程，可补充厂商新闻。", (("itav", "/bt/"),)),
     "inavate": Source("Inavate", "https://www.inavateonthenet.net", "行业媒体", "en",
                       "海外专业视听设备、AV over IP、媒体服务器及系统集成。", (("inavate", "/products"),)),
+    "pma": Source("PMA Research", "https://pmaresearch.com", "行业媒体", "en",
+                  "北美经销商与集成商的显示屏成交均价和销量。只收录 LED 屏的价格与销售数据，不转发原题。",
+                  (("rss", "/feed/"),)),
+    "fedreg": Source("美国联邦公报", "https://www.federalregister.gov", "公开披露", "en",
+                     "美国贸易代表办公室涉及中国商品的 301 关税公告。税率以公告原文和商品税号为准。",
+                     (("rss", "/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D="
+                              "trade-representative-office-of-united-states&conditions%5Bterm%5D=%22Section+301%22+China"),)),
     "ofweek": Source("OFweek 显示网", "https://display.ofweek.com", "行业媒体", "zh",
                      "显示产业、芯片与屏厂动态，含转载和企业供稿。", (("ofweek", "/CAT-230001-LEDxianshi.html"),)),
     "neeq": Source("东方财富 · 新三板公告", "https://xinsanban.eastmoney.com", "公开披露", "zh",
@@ -195,7 +202,8 @@ def read_rss(key: str, payload: bytes) -> list[Report]:
                 continue
             local = when.astimezone(BJT)
             # Some manufacturer feeds supply midnight for every date.
-            clock = "" if key == "nichia" or when.time().isoformat() == "00:00:00" else local.strftime("%H:%M")
+            # The Federal Register stamps every notice with midnight in Washington.
+            clock = "" if key in ("nichia", "fedreg") or when.time().isoformat() == "00:00:00" else local.strftime("%H:%M")
             rows.append(report(key, item.findtext("link", ""), item.findtext("title", ""),
                                local.date().isoformat(), clock))
         except (ValueError, TypeError, OverflowError):
