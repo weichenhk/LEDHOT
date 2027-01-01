@@ -1,6 +1,7 @@
-name: 纠错与撤下请求
+name: 纠错与撤下请求 / Correction or removal
 description: 反馈失效链接、误合并、翻译或归类问题，或申请移除来源。
 title: "[纠错] "
+assignees: ["weichenhk"]
 body:
   - type: input
     id: story

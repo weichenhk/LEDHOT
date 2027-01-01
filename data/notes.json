@@ -7,6 +7,10 @@
     ],
     "title": "上影东方发布 10 米级 4K COB 电影屏",
     "shift": "厂商称，这是第一块通过 DCI 新版测试（CTP 1.6）的 COB 电影屏。",
+    "en": {
+      "title": "Shanghai Film and BOE’s joint venture launches a 10-metre 4K COB cinema screen",
+      "shift": "The maker says it is the first COB cinema screen to pass the latest DCI test plan, CTP 1.6."
+    },
     "milestone": {"label": "发布会日期", "day": "2026-12-24"},
     "summary": "这块屏宽 10.24 米，点间距 2.5 毫米，由京东方珠海产线生产。它支持最高 144 Hz 刷新率和主动式 3D 放映。",
     "category": "新品发布",
@@ -20,6 +24,10 @@
     ],
     "title": "厦大红光 Micro LED 像素越小，效率反而越高",
     "shift": "通常像素越小，红光效率越低。这次从 30 微米缩到 2.5 微米，效率反而从 13.2% 升到 21.5%。",
+    "en": {
+      "title": "Xiamen University’s red microLEDs get more efficient as they shrink",
+      "shift": "Red chips normally lose efficiency at small sizes. Here it rose from 13.2% at 30 µm to 21.5% at 2.5 µm."
+    },
     "milestone": {"label": "论文发表日", "day": "2026-12-02"},
     "summary": "厦大披露，约 615 nm 下，器件从 30 μm 缩至 2.5 μm，峰值外量子效率由 13.2% 升至 21.5%。外媒报道的 25.7% 对应 610 nm。",
     "category": "技术进展",
@@ -98,6 +106,10 @@
     ],
     "title": "歌尔视显点亮首批 Micro LED 与 Micro OLED 产品",
     "shift": "公司称 8 英寸线已完成研发验证，正进入量产阶段。首批产品像素间距 2.5 微米。",
+    "en": {
+      "title": "Goerpixel lights its first microLED and micro-OLED microdisplays",
+      "shift": "The company says its 8-inch microLED line has finished R&D checks and is entering mass production. Pixel pitch is 2.5 µm."
+    },
     "summary": "歌尔视显称，两条产线已完成研发验证。8 英寸 Micro LED 产线的首批产品像素间距为 2.5 μm，面向智能眼镜等近眼显示设备。",
     "category": "技术进展",
     "feature": 2
@@ -110,6 +122,10 @@
     ],
     "title": "海信发布 2027 款 RGB-Mini LED 电视 E8T",
     "shift": "背光、画质芯片和屏幕一起换代。厂商称控色分区比上一代多 54.3%，真彩高亮度高 25%。",
+    "en": {
+      "title": "Hisense launches the E8T, its 2027 RGB mini LED TV",
+      "shift": "Backlight, picture chip and panel all change at once. Hisense claims 54.3% more dimming zones than the previous model."
+    },
     "summary": "E8T 和 E8T Pro 均有 75、85、100 英寸版本。系列最高配置支持 16,200 个控色分区，已于 12 月 23 日开启预售。",
     "category": "新品发布"
   },
@@ -197,6 +213,10 @@
     ],
     "title": "晶台将 MiP 封装拓展到户外显示，覆盖 P0.93 至 P2.0",
     "shift": "以前 MiP 主要用在室内小间距，这次做到户外，间距覆盖 P0.93 到 P2.0。",
+    "en": {
+      "title": "Kinglight takes MiP LED packages outdoors, P0.93 to P2.0",
+      "shift": "MiP has mostly been used indoors at fine pitch. These packages are meant for outdoor screens."
+    },
     "summary": "晶台公布的产品包括 0606-M2、1010-M2 和 1010-M3 等型号。媒体报道最高亮度可达 6,000 尼特。",
     "category": "新品发布",
     "control": {
@@ -217,6 +237,10 @@
     ],
     "title": "韩媒称三星开始测试智能手表用 Micro LED 屏",
     "shift": "从研发进到样品测试。是否替换现有 OLED、何时上市都没定。",
+    "en": {
+      "title": "Samsung is testing microLED smartwatch displays, Korean media report",
+      "shift": "The work has moved from R&D to sample testing. Launch timing, and whether it replaces OLED, are both open."
+    },
     "summary": "目前披露的是样品测试，能否替换现有 OLED 屏以及何时上市仍待确认。",
     "category": "技术进展"
   },
@@ -256,6 +280,10 @@
     ],
     "title": "福州大学团队在 70 °C 镀镍液中完成 Micro LED 键合",
     "shift": "键合不用加压，也不用专门的键合设备，70 °C 就能完成。样机像素良率 99.5%。",
+    "en": {
+      "title": "Fuzhou University bonds microLEDs to a backplane at 70 °C",
+      "shift": "No pressure and no bonding machine are needed. The demo display reached a 99.5% pixel yield."
+    },
     "summary": "研究人员在常压下将芯片连接到 TFT 背板，报告的样机像素良率为 99.5%。",
     "category": "技术进展"
   },
@@ -341,6 +369,10 @@
     ],
     "title": "LG 展示 116 英寸四色背光电视，在 RGB 之外引入青色",
     "shift": "比 LG 现有的 RGB 背光多一种青色，并配了四色滤光片。它仍是 LCD 电视，不是 Micro LED 直显。",
+    "en": {
+      "title": "LG shows a 116-inch TV with a four-colour backlight",
+      "shift": "It adds cyan LEDs to the RGB backlight of LG’s current sets, with a matching colour filter. It is still an LCD TV."
+    },
     "summary": "MRGB99 采用 LCD 面板，新增的青色 LED 用于背光。",
     "category": "新品发布"
   },
@@ -371,6 +403,10 @@
     ],
     "title": "索尼展示绿色 Micro LED 微显示原型，亮度达 600 万尼特",
     "shift": "去年同架构的蓝光原型约 56 万尼特，这次绿光到了 600 万。颜色不同，不能直接当成十倍提升。",
+    "en": {
+      "title": "Sony’s green microLED prototype reaches 6 million nits",
+      "shift": "Last year’s blue prototype on the same architecture reached about 560,000 nits. Different colours, so not a like-for-like gain."
+    },
     "category": "技术进展"
   },
   {
@@ -401,6 +437,10 @@
     ],
     "title": "Polar Light 推出首款绿色 Micro LED 开发套件",
     "shift": "这是它第一款能下单的开发套件，开发者可以自己评估。目前只有绿色。",
+    "en": {
+      "title": "Polar Light opens orders for its first microLED development kit",
+      "shift": "Developers can now evaluate the technology themselves. Green only for now."
+    },
     "summary": "PLT Green DK-1 配有 CMOS 背板及 MIPI、HDMI 接口，预计 2027 年初发货。",
     "category": "新品发布"
   },
@@ -412,6 +452,10 @@
     ],
     "title": "雷鸟创新发布体积 0.15 cm³ 的全彩 Micro LED 光引擎",
     "shift": "厂商称体积比上一代小近六成，同样性能下省电 36%。",
+    "en": {
+      "title": "RayNeo’s full-colour microLED light engine shrinks to 0.15 cc",
+      "shift": "RayNeo claims it is nearly 60% smaller than the previous one and uses 36% less power at the same performance."
+    },
     "summary": "厂商称 Firefly 2.0 光引擎的体积较前代缩小近六成，面向下一代智能眼镜。",
     "category": "新品发布"
   },
@@ -526,6 +570,10 @@
     "title": "联建光电把户外 LED 屏的整流电源移到屏外",
     "summary": "方案叫 Lianergy，2026 年 11 月推出，已完成样机和小批量验证。整流柜、直流母线和改造费用要另算。",
     "shift": "以前 220V 交流直接进箱体，现在先在屏外变成 400V 直流，箱内只留降压。厂商实测白屏时控制盒从 80 °C 降到 68 °C。",
+    "en": {
+      "title": "Liantronics moves AC/DC power supplies out of the outdoor LED screen",
+      "shift": "Instead of 220 V AC into every cabinet, a separate unit feeds 400 V DC. The maker measured its control box at 68 °C, down from 80 °C, on full white."
+    },
     "category": "技术进展",
     "control": {
       "stage": "工程分析",
@@ -690,7 +738,11 @@
     "title": "海目星推出不接触晶圆的 Micro LED 点亮检测设备",
     "summary": "韩国 Top Engineering 也有不接触检测设备，可测小至 10 微米的芯片。",
     "category": "技术进展",
-    "shift": "不用探针碰芯片，也能逐颗通电检查，4 英寸晶圆约 11 分钟测完。"
+    "shift": "不用探针碰芯片，也能逐颗通电检查，4 英寸晶圆约 11 分钟测完。",
+    "en": {
+      "title": "Hymson launches a non-contact inspection system for microLED wafers",
+      "shift": "It lights and checks every chip without probes. A 4-inch wafer takes about 11 minutes."
+    }
   },
   {
     "id": "0044fdb26b490c26",
@@ -987,7 +1039,11 @@
     "title": "京东方华灿点亮全彩 Micro LED AR 光机",
     "summary": "采用 X-Cube 三色合光。访谈预计全彩 AR 眼镜在 2028 年前后放量。",
     "category": "技术进展",
-    "shift": "之前只有单色微显示屏小批量交付，这次是红绿蓝合成的全彩光机，目前只是点亮。"
+    "shift": "之前只有单色微显示屏小批量交付，这次是红绿蓝合成的全彩光机，目前只是点亮。",
+    "en": {
+      "title": "HC SemiTek lights a full-colour microLED engine for AR glasses",
+      "shift": "Until now it had shipped only small batches of single-colour microdisplays. This one combines red, green and blue, and is an early demo."
+    }
   },
   {
     "id": "raxium-ramp",
@@ -997,6 +1053,10 @@
     "title": "谷歌旗下 Raxium 开始为 Micro LED 量产招人",
     "summary": "招聘信息没有写产品、产量或日期。",
     "category": "技术进展",
-    "shift": "谷歌称正从概念验证转向制造。产品和时间都没公布。"
+    "shift": "谷歌称正从概念验证转向制造。产品和时间都没公布。",
+    "en": {
+      "title": "Google’s Raxium is hiring for microLED mass production",
+      "shift": "Google says the move from proof of concept to manufacturing is under way. No product or date is given."
+    }
   }
 ]

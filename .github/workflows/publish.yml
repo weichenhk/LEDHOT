@@ -54,6 +54,7 @@ jobs:
           node --check web/pro.js
           node --check web/atlas.js
           node --check web/guides.js
+          node --check web/feedback.js
           node --check column/studio.js
       - name: Load the last published index
         if: steps.clock.outputs.publish == 'true'

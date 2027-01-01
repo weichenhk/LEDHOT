@@ -338,6 +338,10 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
+INBOX_SITE = "https://weichenhk.github.io/LEDHOT/"
+INBOX = "https://ledhot-notes.pages.dev/"
+
+
 def render(data: dict, out: Path) -> None:
     if not data["events"]:
         raise ValueError("An empty edition is not publishable")
@@ -346,7 +350,7 @@ def render(data: dict, out: Path) -> None:
     shared_assets = ["picker.js", "picker.css"]
     files = [*shared_assets, "app.js", "style.css", "pro.js", "pro.css", "atlas.js", "atlas.css",
              "logo.svg", "matrix.webp", "matrix-2.webp", "matrix-3.webp", "social.png",
-             "guides.css", "guides.js", "led-wall-rfq.txt", "led-wall-quote.xlsx"]
+             "guides.css", "guides.js", "feedback.js", "led-wall-rfq.txt", "led-wall-quote.xlsx"]
     (out / "share").mkdir(exist_ok=True)
     for image in SHARE_IMAGES.values():
         shutil.copyfile(ASSETS / image, out / image)
@@ -358,6 +362,8 @@ def render(data: dict, out: Path) -> None:
     template = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(),
                            undefined=StrictUndefined)
     template.policies["json.dumps_kwargs"] = dict(ensure_ascii=False, separators=(",", ":"))
+    # Only the official site has a message box. Forks and offline copies keep the GitHub link.
+    template.globals["inbox"] = INBOX if data["site"] == INBOX_SITE and not data["offline"] else ""
     search_tag = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip() or SEARCH_TAGS.get(data["site"], "")
     document = template.get_template("index.html").render(
         google_verification="" if data["offline"] else search_tag,

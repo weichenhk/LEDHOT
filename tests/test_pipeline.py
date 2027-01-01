@@ -172,7 +172,7 @@ class PublicationTest(unittest.TestCase):
             out = Path(td)/"dist"
             render(data,out)
             doc = html.fromstring((out/"index.html").read_text(encoding="utf8"))
-            self.assertEqual([src.split("?")[0] for src in doc.xpath("//script/@src")], ["picker.js","atlas.js","pro.js","app.js"])
+            self.assertEqual([src.split("?")[0] for src in doc.xpath("//script/@src")], ["picker.js","atlas.js","pro.js","feedback.js","app.js"])
             self.assertEqual(len(doc.xpath("//script[not(@src)]")),1)
             parsed = json.loads(doc.xpath('string(//script[@id="edition"])'))
             api = json.loads((out/"api/v1.json").read_text(encoding="utf8"))

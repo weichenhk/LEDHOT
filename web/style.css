@@ -501,3 +501,20 @@ dialog .shift{margin-bottom:10px}
   .lead-news,.money{padding:18px 16px}
   .money .section-bar{flex-wrap:wrap;gap:0 10px}
 }
+
+/* The same open question closes every page. */
+.feedback{margin-top:30px;padding:22px 26px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.feedback h2{font-size:19px;letter-spacing:normal}
+.feedback label{display:block;margin:12px 0 6px;font-size:14px;color:var(--muted)}
+.feedback textarea,.feedback input{display:block;width:100%;max-width:720px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+.feedback input{max-width:360px;min-height:44px}
+.feedback .feedback-trap{position:absolute;left:-9999px}
+.feedback-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px}
+.feedback-row button{min-height:44px;padding:9px 24px;border:0;border-radius:9px;background:#2852dd;color:#fff;font-size:15px;font-weight:650;cursor:pointer}
+.feedback-row button:hover{background:#1945cf}
+.feedback-row button:disabled{opacity:.6;cursor:default}
+.feedback-row p{font-size:15px}
+.feedback-note{font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:10px}
+@media(max-width:640px){.feedback{padding:18px}}
+.feedback-note a{text-decoration:underline}
+@media print{.feedback{display:none}}

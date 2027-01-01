@@ -1,6 +1,7 @@
 name: 提交报道线索
 description: 提交公开的厂商、公众号、行业报道或研究出处。这里是公开页面。
 title: "[线索] "
+assignees: ["weichenhk"]
 body:
   - type: input
     id: url

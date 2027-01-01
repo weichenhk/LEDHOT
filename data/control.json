@@ -23,7 +23,11 @@
         "https://www.colorlightinside.com/product/download/381"
       ]
     ],
-    "shift": "U3 Max 可直接拉光纤到接收卡，不用再外接光电转换器。厂商称主干线缆比千兆网线少 90%。"
+    "shift": "U3 Max 可直接拉光纤到接收卡，不用再外接光电转换器。厂商称主干线缆比千兆网线少 90%。",
+    "en": {
+      "title": "Colorlight HCF10 receiving card takes 10G fiber directly",
+      "shift": "Fiber runs from the U3 Max straight to the card, with no external converter. Colorlight claims 90% fewer main cables than 1G Ethernet."
+    }
   },
   {
     "id": "coex-10g",
@@ -400,7 +404,11 @@
         "business": "同一批箱体能否覆盖平面和弧面项目，会改变租赁商的库存周转与备件策略。"
       }
     },
-    "shift": "新增弧面和转角箱体，能和标准箱体接在一起，拼出连续弧面、90 度角和立方体。"
+    "shift": "新增弧面和转角箱体，能和标准箱体接在一起，拼出连续弧面、90 度角和立方体。",
+    "en": {
+      "title": "Planar Mantis rental walls gain curve and corner cabinets",
+      "shift": "The new cabinets join standard ones to make smooth curves, 90-degree corners and cubes."
+    }
   },
   {
     "id": "leyard-res",
@@ -432,7 +440,11 @@
       "stage": "媒体报道",
       "angles": {}
     },
-    "shift": "箱体上没有中央电源盒，透明度 92%，前后 IP65，可用于户外舞台。报道没给出与旧款的对比。"
+    "shift": "箱体上没有中央电源盒，透明度 92%，前后 IP65，可用于户外舞台。报道没给出与旧款的对比。",
+    "en": {
+      "title": "Absen launches the Aether Max see-through LED display",
+      "shift": "No central power box, 92% transparency and IP65 front and rear. The report gives no comparison with earlier models."
+    }
   },
   {
     "id": "inavate-sony",
