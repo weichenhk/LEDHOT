@@ -75,7 +75,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
 {% block main %}
 <section>
   <div class="wrap">
-    <h2>Seven districts got offers. The fine print differed.</h2>
+    <h2 id="offers">Seven districts got offers. The fine print differed.</h2>
     <p>Two setups are common. In one, the company owns the board and sells the ads, while the school pays for site work and yearly software. In the other, the district buys the board on credit and the ad company pays it back each year. Not every district below signed.</p>
     <table class="cards">
       <thead><tr><th>District</th><th>Length</th><th>District pays</th><th>What comes back to the district</th></tr></thead>
@@ -98,7 +98,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
 
 <section>
   <div class="wrap">
-    <h2>What two contracts say about a bad year</h2>
+    <h2 id="contracts">What two contracts say about a bad year</h2>
     <p>These come from public board packets. Marengo, Illinois {{ cite('marengo_vote', 'voted 5 to 2') }} in May 2025 to buy a scoreboard through Power Ad. The Mid Valley, Pennsylvania paper is a draft from November 2026 with edits still showing. Neither copy is signed, so final terms may differ.</p>
     <table class="cards">
       <thead><tr><th>If this happens</th><th>Marengo, with Power Ad</th><th>Mid Valley, with DS Media</th></tr></thead>
@@ -120,7 +120,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
 
 <section id="calc">
   <div class="wrap">
-    <h2>Sign the deal, or buy your own board?</h2>
+    <h2 id="compare">Sign the deal, or buy your own board?</h2>
     <p>This compares a deal where the company owns the board with buying one outright. It starts with Piedmont’s reported figures. What buying would cost, what ads would sell for and when the share starts are our assumptions. Replace them all with your own quotes and contract terms.</p>
     <form id="form" class="calc" autocomplete="off">
       <div>
@@ -138,7 +138,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
         <label for="own_running"><span>Selling ads, repairs, loan interest, $ a year<small>Our guess. Get quotes.</small></span><input id="own_running" type="text" inputmode="numeric" value="{{ ex.own_running|num }}"></label>
       </div>
       <div class="out" aria-live="polite">
-        <div class="fig" id="verdict">The deal costs {{ (r.own - r.deal)|usd }} less</div>
+        <div class="fig" id="verdict">With these numbers, the deal costs {{ (r.own - r.deal)|usd }} less</div>
         <p id="erase">At your ad estimate, over {{ ex.years }} years. An extra {{ ((r.own - r.deal) / ex.years)|usd }} a year in costs on the cheaper side would erase that gap.</p>
         <table class="sheet">
           <thead><tr><th>Net cost over the term</th><th>Ad-funded deal</th><th>Buy your own</th></tr></thead>
@@ -157,7 +157,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
 
 <section>
   <div class="wrap">
-    <h2>Put every offer on one page</h2>
+    <h2 id="table">Put every offer on one page</h2>
     <p>Fill this in before the vote. If you borrow, put the loan payments in and leave the board’s full price out, or you count it twice. For “Total if no ads sell”, count only repayments you would still get, and name the budget that covers the gap.</p>
     <table class="sheet blank" id="sheet">
       <thead><tr><th>Over the full term</th><th>Ad-funded</th><th>Buy</th><th>Basic, or keep ours</th></tr></thead>
@@ -173,7 +173,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
 
 <section>
   <div class="wrap">
-    <h2>How much can ads bring in?</h2>
+    <h2 id="ads">How much can ads bring in?</h2>
     <p>Be careful with big yearly numbers. Daktronics estimates {{ cite('fos', '$50,000 to $70,000 a year') }} per video board. DS Media’s website says its schools {{ cite('dsmedia', 'average over $100,000') }}. Brainerd, Minnesota planned on {{ cite('brainerd', 'up to $162,000') }}, with gym and pool ads in the package. Two are sellers’ own figures and one is a plan. None is a budget for your school.</p>
     <div class="two">
       <div><h3>One district filled fewer panels the second time</h3><p>Glenbrook, near Chicago, sold printed ad panels on two stadium scoreboards. Sponsors paid {{ (d.glenbrook.first_paid|sum)|usd }} in the first five-year round, or {{ (d.glenbrook.first_paid|sum / d.glenbrook.first_years / 2)|usd }} a year per stadium. Two years into the second, {{ cite('glenbrook', 'four of 16 panels were filled') }}. Sponsors had paid {{ (d.glenbrook.next_paid|sum)|usd }} and owed {{ (d.glenbrook.still_owed|sum)|usd }} more. School administrators did the selling. A video board can rotate more ads.</p></div>
@@ -185,7 +185,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
 
 <section id="ask">
   <div class="wrap">
-    <h2>Nine questions to send the vendor</h2>
+    <h2 id="questions">Nine questions to send the vendor</h2>
     <p>Most of these came up at real board meetings. Get each answer in the contract, not in the presentation.</p>
     <ol class="ask">
       <li><h3>If no ads sell, what do we owe each year?</h3><p><span>Please send a year-by-year payment schedule with ad sales at zero, and say who we would be paying.</span></p></li>
@@ -213,7 +213,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
       <li>How the offers in Avon, Gateway, South Fayette and Mansfield ended.</li>
       <li>A district’s own records of what a video board earns in ads each year.</li>
     </ul>
-    <h2 style="margin-top:52px">Sources</h2>
+    <h2 id="sources" style="margin-top:52px">Sources</h2>
     <p>Sources last checked on {{ d.checked|day }}.</p>
     <ul class="src">
       {% for s in src.values() %}
@@ -254,7 +254,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
     const r = compare(x), diff = r.own - r.deal, span = x.years + (x.years === 1 ? " year" : " years");
     for (const id of ["deal0", "own0", "deal", "own"]) $(id).textContent = net(r[id]);
     const same = Math.abs(diff) < 0.5;
-    $("verdict").textContent = same ? "Both cost the same" : (diff > 0 ? "The deal costs " : "Buying costs ") + usd(Math.abs(diff)) + " less";
+    $("verdict").textContent = same ? "With these numbers, both cost the same" : (diff > 0 ? "With these numbers, the deal costs " : "With these numbers, buying costs ") + usd(Math.abs(diff)) + " less";
     $("erase").textContent = `At your ad estimate, over ${span}.` + (same ? "" : ` ${perYear(Math.abs(diff) / x.years)} a year in costs on the cheaper side would erase that gap.`);
     $("even").textContent = r.even !== null ? `The two cost the same at about ${usd(r.even)} a year in ads. Above that, buying costs less.`
       : r.own0 > r.deal0 ? "With these numbers, the deal costs less however many ads you sell. Check that share against the contract."

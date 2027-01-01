@@ -49,6 +49,9 @@
 <div class="page">
 <div class="wrap">{% block hero %}{% endblock %}</div>
 {% block under %}{% endblock %}
+{% if page.toc %}
+<nav class="toc" aria-label="On this page"><div class="wrap">{% for id, name in page.toc.items() %}<a href="#{{ id }}">{{ name }}</a>{% endfor %}</div></nav>
+{% endif %}
 <main id="main">
 {% block main %}{% endblock %}
 {% if page.card %}

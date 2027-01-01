@@ -90,7 +90,7 @@ thead th.v{font-size:17px;color:var(--ink);letter-spacing:-.01em}
 {% block main %}
 <section>
   <div class="wrap">
-    <h2>How the winning bid broke down</h2>
+    <h2 id="breakdown">How the winning bid broke down</h2>
     <p>Nevco’s bid had three priced items. The {{ cite('tab', 'bid tabulation') }} gives the amounts, and the {{ cite('form', 'proposal form') }} says what each item had to include.</p>
     <div class="split" role="img" aria-label="Video display, scoreboard and play clocks 45 percent, installation 35 percent, sound system 20 percent">
       {% for line, c in [(case.lines[0],'d'),(case.lines[1],'i'),(case.lines[2],'s')] %}
@@ -115,7 +115,7 @@ thead th.v{font-size:17px;color:var(--ink);letter-spacing:-.01em}
 
 <section>
   <div class="wrap">
-    <h2>What to put in your own budget</h2>
+    <h2 id="budget">What to put in your own budget</h2>
     <p>Use Champaign as a checklist. The last six lines are the ones a vendor’s total can leave out.</p>
     <table class="scope">
       <thead><tr><th>Cost</th><th>In Champaign</th></tr></thead>
@@ -132,7 +132,7 @@ thead th.v{font-size:17px;color:var(--ink);letter-spacing:-.01em}
 
 <section>
   <div class="wrap">
-    <h2>Two qualifying bids, {{ (case.bids.daktronics - case.bids.nevco)|usd }} apart</h2>
+    <h2 id="bids">Two qualifying bids, {{ (case.bids.daktronics - case.bids.nevco)|usd }} apart</h2>
     <table class="bids">
       <thead><tr><th>Bid item</th><th class="v">Nevco</th><th class="v">Daktronics</th></tr></thead>
       <tbody>
@@ -153,7 +153,7 @@ thead th.v{font-size:17px;color:var(--ink);letter-spacing:-.01em}
 
 <section>
   <div class="wrap">
-    <h2>Recorded payments came within 45 cents of the award</h2>
+    <h2 id="payments">Recorded payments came within 45 cents of the award</h2>
     <ol class="steps">
       <li><b>February 28, 2023</b>RFP posted, according to its own schedule. A site visit on March 8 was mandatory.</li>
       <li><b>March 20</b>Proposals due, 20 days after posting.</li>
@@ -174,7 +174,7 @@ thead th.v{font-size:17px;color:var(--ink);letter-spacing:-.01em}
 
 <section>
   <div class="wrap">
-    <h2>What three other districts approved or proposed</h2>
+    <h2 id="others">What three other districts approved or proposed</h2>
     <p>Use these to compare what was included, not to work out a price per square foot. The sizes may not describe the same part of each system, and the supports, sound, electrical work and year all differ. Prices are not adjusted for inflation.</p>
     <table class="stack">
       <thead><tr><th>School</th><th>Display</th><th>Amount and status</th><th>Scope in the records</th><th>Not confirmed</th></tr></thead>
@@ -193,7 +193,7 @@ thead th.v{font-size:17px;color:var(--ink);letter-spacing:-.01em}
 
 <section id="ask">
   <div class="wrap">
-    <h2>What to ask every vendor</h2>
+    <h2 id="questions">What to ask every vendor</h2>
     <p>Send the same list to each company, so the answers line up.</p>
     <ol class="ask">
       <li><h3>What are the active display area, the cabinet size and the pixel resolution?</h3><p>Ask for all three on one drawing. A cabinet can be larger than the picture it shows.</p></li>
@@ -222,7 +222,7 @@ thead th.v{font-size:17px;color:var(--ink);letter-spacing:-.01em}
       <li>Whether the board was finished by the August 19, 2023 target, or how it has held up.</li>
       <li>Today’s price for the same job.</li>
     </ul>
-    <h2 style="margin-top:52px">Sources</h2>
+    <h2 id="sources" style="margin-top:52px">Sources</h2>
     <p>Links opened and numbers checked on {{ case.checked|day }}. If a file has moved, start from the {{ cite('folder', 'district’s page for this RFP') }}.</p>
     <ul class="src">
       {% for s in src.values() %}

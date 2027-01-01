@@ -26,17 +26,20 @@ COST, FREE, TARIFF = "high-school-video-scoreboard-cost", "free-school-scoreboar
 PAGES = [
     {"slug": "index", "template": "home.html", "nav": "", "title": "Video Wall Scout: what school video scoreboards cost, and what the price leaves out",
      "description": "What U.S. school districts paid for video scoreboards, taken from bids, board minutes and check registers, with questions to ask before you sign."},
-    {"slug": COST, "template": "champaign.html", "nav": "Cost",
+    {"slug": COST, "template": "champaign.html",
+     "toc": {"breakdown": "Price breakdown", "budget": "Budget checklist", "bids": "Two bids", "payments": "Payments", "others": "Other districts", "questions": "Vendor questions", "sources": "Sources"}, "nav": "Cost",
      "title": "High school video scoreboard cost: a $231,925 award, item by item",
      "description": "What one Illinois school district paid for a football video scoreboard system: both bids, what the price covered, what it left out, and what to ask your vendors.",
      "question": "What does a video scoreboard cost?",
      "card": "One Illinois district’s $231,925 award, line by line, and the costs it left out."},
-    {"slug": FREE, "template": "free-boards.html", "nav": "“Free” boards",
+    {"slug": FREE, "template": "free-boards.html",
+     "toc": {"offers": "Seven offers", "contracts": "Two contracts", "compare": "Calculator", "table": "Comparison table", "ads": "Ad money", "questions": "Vendor questions", "sources": "Sources"}, "nav": "“Free” boards",
      "title": "Free digital scoreboards for schools: what districts still pay",
      "description": "What a “free” ad-funded scoreboard costs a school district: seven real offers, two contracts compared, a calculator for buying versus signing, and nine questions for the vendor.",
      "question": "Is a “free” scoreboard really free?",
      "card": "Seven districts’ offers, two contracts, and a calculator for signing versus buying."},
-    {"slug": TARIFF, "template": "tariffs.html", "nav": "Tariffs",
+    {"slug": TARIFF, "template": "tariffs.html",
+     "toc": {"court": "The ruling", "terms": "Seller’s terms", "records": "Records email", "arena": "One arena’s refund", "orders": "School orders", "before": "Before you sign", "sources": "Sources"}, "nav": "Tariffs",
      "title": "Tariff charge on a school video board: what to check first",
      "description": "For school business offices charged for tariffs on a video board: which tariffs were ruled unlawful, who gets refunds, contract deadlines, and a records request to copy.",
      "question": "Were you charged for tariffs?",
@@ -85,7 +88,7 @@ def render(slug: str, site: dict) -> str:
             return "/" if target == "index" else f"/{target}"
         return f"{target}.html"
 
-    page = {"question": "", "card": "", "disclaimer": ""} | next(p for p in PAGES if p["slug"] == slug)
+    page = {"question": "", "card": "", "toc": {}, "disclaimer": ""} | next(p for p in PAGES if p["slug"] == slug)
     return env.get_template(page["template"]).render(
         site=site, page=page, pages=[{"card": ""} | p for p in PAGES], href=href, root="/" if site["public"] else "", brand=brand(),
         links={"cost": href(COST), "free": href(FREE), "tariff": href(TARIFF)}, **DATA.get(slug, dict)())
