@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block hero %}
+<div style="padding:64px 0 60px"><h1>How we check the numbers</h1>
+<p class="lead">{{ site.name }} shows what U.S. schools pay for video scoreboards. Everything here comes from public records and news reports that anyone can open.</p></div>
+{% endblock %}
+{% block main %}
+<section><div class="wrap">
+  <h2>We are independent</h2>
+  <p>We don’t sell displays, and vendors can’t pay to change what we publish. We are not scoreboard engineers, so we stick to what the records show.{% if site.email %} You can write to us at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.{% endif %}</p>
+</div></section>
+<section><div class="wrap">
+  <h2>Where the numbers come from</h2>
+  <p>We start with the district’s own files: requests for proposals, bid tabulations, board minutes and check registers. When only a news report or a vendor’s page has the number, we say so next to it.</p>
+  <p>Each article links to the records behind its prices. We link to the original, so you can check it yourself and cite the district, not us.</p>
+  <p>Each article ends with what we could not confirm. If we don’t know whether a board was finished on time, or what the district’s own electrical work cost, the page says that.</p>
+</div></section>
+<section><div class="wrap">
+  <h2>What we do and don’t do</h2>
+  <p>We compare each figure with its source before a page goes up. Mistakes can still slip through, so open the record before you rely on a number. No scoreboard professional has reviewed these pages for us yet.</p>
+  <p>We don’t publish salespeople’s names, and we don’t judge whether a structure or its wiring is safe. That takes an engineer who has seen your site.</p>
+</div></section>
+<section id="mistakes"><div class="wrap">
+  <h2>Report a mistake</h2>
+  {% if site.email %}
+  <p>Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a> with the page and, if you can, the public record that shows the right number. We’ll correct the page and say what changed.</p>
+  {% else %}
+  <p>[Email address to be added before launch.]</p>
+  {% endif %}
+</div></section>
+<section><div class="wrap">
+  <h2>What we count</h2>
+  <p>Cloudflare hosts this site and counts visits for us. We also count how often someone copies a table, note or email. For each copy we store the day, the page, which button it was and the country, not your name or IP address. What you type into the calculator stays in your browser, and we don’t use cookies.</p>
+  <p>To avoid counting the same copy twice, the page leaves a small marker in your own browser.</p>
+</div></section>
+{% endblock %}

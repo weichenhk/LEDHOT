@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block hero %}
+<div style="padding:64px 0 60px"><h1>That page isn’t here</h1>
+<p class="lead">The address may have a typo. Try one of these instead.</p></div>
+{% endblock %}
+{% block main %}
+<section><div class="wrap"><ul>
+  {% for p in pages if p.card %}
+  <li><a href="{{ href(p.slug) }}">{{ p.question }}</a></li>
+  {% endfor %}
+</ul></div></section>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% from 'cite.html' import cite with context %}
+{% block css %}
+<style>
+.open{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:64px;padding:64px 0 68px;align-items:center}
+.open figcaption{font-size:13.5px;line-height:1.5;color:var(--soft);margin-top:16px}
+.open figcaption b{display:block;color:var(--ink);font-weight:600}
+/* The district's own sheet, shown as a piece of paper. Its yellow is theirs, and the label says so. */
+.open .sheet{background:#fff;border-radius:5px;box-shadow:var(--lift);padding:18px 18px 20px}
+.open img{display:block;width:100%;height:auto}
+.open .by{margin:0 0 0 48%;border-left:1px solid var(--muted);padding:0 0 6px 8px;font:500 12.5px/1.35 var(--display);color:var(--soft);text-wrap:balance}
+.paid{border-collapse:collapse;width:100%;margin-top:20px;font-variant-numeric:tabular-nums}
+.paid th{font-weight:500;font-size:17px;padding:17px 16px 17px 0}
+.paid small{font-size:15px;font-weight:400;color:var(--muted);margin-left:10px}
+.paid td{text-align:right;color:var(--soft);font-size:15px;padding:17px 0}
+.paid .fig{float:right;width:170px;font-size:21px;line-height:1.1;color:var(--ink)}
+.ways{list-style:none;padding:0;margin-top:12px}
+.ways li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:6px 48px;padding:26px 0;border-bottom:1px solid var(--line)}
+.ways li:last-child{border:0;padding-bottom:0}
+.ways a{grid-row:span 2;justify-self:start;align-self:start;font:700 21px/1.28 var(--display);letter-spacing:-.016em}
+.ways p+p{color:var(--soft);font-size:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:26px}
+.three p{margin-top:8px;font-size:17px;line-height:1.55;color:var(--soft)}
+@media(max-width:900px){.open{grid-template-columns:minmax(0,1fr);gap:36px;padding:40px 0 46px}.open figure{max-width:480px}.ways li,.three{grid-template-columns:minmax(0,1fr);gap:8px}.three{gap:26px}}
+@media(max-width:620px){.open .sheet{padding:12px}.paid th{font-size:16px}.paid small{display:block;margin:0}.paid td{font-size:14px}.paid .fig{float:none;display:block;width:auto;font-size:20px;margin-bottom:5px}}
+</style>
+{% endblock %}
+{% block hero %}
+<div class="open">
+  <div>
+    <h1>What a school video scoreboard costs, and what the price leaves out</h1>
+    <p class="lead">Vendors rarely post prices. Public school districts keep records of theirs. We read their bids, board minutes and check registers, and show what each price covered and what it left out.</p>
+    <p class="lead">For anyone who has to explain a scoreboard budget and has never bought one before.</p>
+  </div>
+  <figure>
+    <div class="sheet">
+      <p class="by">Highlighted by the district, not by us</p>
+      <a href="{{ src.tab.url }}"><img src="{{ root }}champaign-bid-sheet.png" width="1180" height="1340" alt="The district’s bid sheet. Nevco Sports, highlighted in yellow, totals $231,925. Daktronics totals $369,957."></a>
+    </div>
+    <figcaption><b>Champaign, Illinois, 2023: two bids for one stadium board</b>From the district’s own {{ cite('tab', 'bid sheet') }}. <a href="{{ links.cost }}">See what each price covered</a></figcaption>
+  </figure>
+</div>
+{% endblock %}
+{% block main %}
+<section><div class="wrap">
+  <h2>Four high school stadium boards</h2>
+  <table class="paid">
+    <tr><th scope="row">Champaign, Illinois<small>2023</small></th><td><span class="fig">{{ case.award|usd }}</span>Awarded, and paid within 45 cents</td></tr>
+    {% for o in case.others %}
+    <tr><th scope="row">{{ o.school }}<small>{{ o.year }}</small></th><td><span class="fig">{{ o.amount }}</span>{{ o.status }}</td></tr>
+    {% endfor %}
+  </table>
+  <p>Different sizes, years and scopes, so don’t average them. Sources and what each one included are on the <a href="{{ links.cost }}">cost page</a>.</p>
+</div></section>
+<section><div class="wrap">
+  <h2>Start with your question</h2>
+  <ul class="ways">
+    <li><a href="{{ links.cost }}">What does a video scoreboard cost?</a><p>One district’s {{ case.award|usd }} award, item by item. The video display, scoreboard and play clocks were 45% of it. The electrical connection wasn’t in it at all.</p><p>Includes a budget checklist you can copy.</p></li>
+    <li><a href="{{ links.free }}">Is a “free” scoreboard really free?</a><p>Some companies put up the board and sell the ads on it. Seven districts got offers, and the school’s share of the costs was different each time.</p><p>Includes a calculator for signing versus buying.</p></li>
+    <li><a href="{{ links.tariff }}">Were you charged for tariffs?</a><p>Some 2025 tariffs were ruled unlawful. That doesn’t mean your district is owed a refund, and a hasty letter can work against you.</p><p>Includes what to check first and a records request you can copy.</p></li>
+  </ul>
+</div></section>
+<section><div class="wrap">
+  <h2>Three things to ask about any price</h2>
+  <div class="three">
+    <div><h3>Is it a bid, an award or a payment?</h3><p>A bid is what a company offered. An award is the company and the price the district chose. A payment is money that left the district’s account. None of them alone is the full project cost.</p></div>
+    <div><h3>What did it cover?</h3><p>Two boards of the same size can differ by the supports, the sound system, the wiring and who removed the old one.</p></div>
+    <div><h3>Who paid for the rest?</h3><p>Work the district did itself rarely shows up in the vendor’s price. Look for it in the bid documents.</p></div>
+  </div>
+  <p><a href="{{ href('about') }}">How we check each number</a></p>
+</div></section>
+{% endblock %}
