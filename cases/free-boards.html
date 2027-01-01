@@ -104,7 +104,7 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
     <div class="hero">
       <div>
         <h1>Is a “free” school scoreboard really free?</h1>
-        <p class="lead">Some companies will put a video scoreboard in your gym at no charge, then sell the ads on it. Your district can still pay for wiring, software and repairs. In Piedmont, California, those costs could reach about {{ r.deal0|usd }} over 10 years, before any ad income.</p>
+        <p class="lead">Some companies will put a video scoreboard in your gym at no charge, then sell the ads on it. Your district can still pay for wiring, software and repairs. In Piedmont, California, site work and software alone would come to about {{ r.deal0|usd }} over 10 years if the software fee never goes up, before any ad income.</p>
         <p class="lead">That can still be a fair deal. Before your board votes, find out one thing: if no ads sell next year, how much do we owe, and to whom?</p>
       </div>
       <figure>
@@ -157,17 +157,17 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
     <table class="cards">
       <thead><tr><th>If this happens</th><th>Marengo, with Power Ad</th><th>Mid Valley, with DS Media</th></tr></thead>
       <tbody>
-        <tr><th scope="row">The board is delivered</th><td data-l="Marengo">The school puts in {{ d.marengo.school_puts_in|usd }} of {{ d.marengo.price|usd }}. Its share of ad money pays off the rest, and it {{ cite('marengo', 'gets no cash until then') }}.</td><td data-l="Mid Valley">The district buys it through a lender. DS Media {{ cite('midvalley', 'pays back ' ~ d.midvalley.repaid|usd ~ ' a year') }}.</td></tr>
-        <tr><th scope="row">Ad money falls short</th><td data-l="Marengo">If a major sponsor stops paying, the school pays that sponsor’s yearly amount until a replacement is found.</td><td data-l="Mid Valley">DS Media can end the deal on 30 days’ notice if it expects a material drop in ad income. The payments stop. The district still owes the lender.</td></tr>
-        <tr><th scope="row">Someone submits an ad</th><td data-l="Marengo">No answer in five days counts as approval. Pulling an ad later can cost the school that sponsor’s whole contract.</td><td data-l="Mid Valley">No answer means no. The district can also approve an advertiser once, for its whole term.</td></tr>
-        <tr><th scope="row">Something breaks</th><td data-l="Marengo">The school pays for repairs, installation and power.</td><td data-l="Mid Valley">Not DS Media’s job. A separate sales contract covers it.</td></tr>
-        <tr><th scope="row">The term ends</th><td data-l="Marengo">At least 10 years, or longer until the equipment is paid off. Then it renews for three years unless someone gives notice.</td><td data-l="Mid Valley">Seven years. No automatic renewal.</td></tr>
+        <tr><th scope="row">The board is delivered</th><td data-l="Marengo">The school puts in {{ d.marengo.school_puts_in|usd }} of {{ d.marengo.price|usd }}. Its share of ad money goes to the other {{ (d.marengo.price - d.marengo.school_puts_in)|usd }}, plus shipping and other project costs. It {{ cite('marengo', 'gets no cash until those are paid') }}.</td><td data-l="Mid Valley">The district buys it through a lender. DS Media {{ cite('midvalley', 'pays back ' ~ d.midvalley.repaid|usd ~ ' a year') }} for seven years, as long as the district hasn’t broken the contract.</td></tr>
+        <tr><th scope="row">Ad money falls short</th><td data-l="Marengo">If one of the top two tiers of sponsor, Title or Diamond, stops paying, the school pays that sponsor’s yearly amount until it is replaced.</td><td data-l="Mid Valley">DS Media can end the deal on 30 days’ notice if it reasonably expects a material drop in ad income. It pays what has already built up, then the yearly repayments stop. The district still owes the lender. DS Media’s website calls the repayment {{ cite('dsmedia', 'guaranteed') }}.</td></tr>
+        <tr><th scope="row">Someone submits an ad</th><td data-l="Marengo">The school must ask in writing, within 30 days of signing, to review ads. After that, no written objection within five days counts as approval. Pulling an ad later can cost the sponsor’s full contract amount plus removal and legal costs.</td><td data-l="Mid Valley">No answer means no. The district can also approve an advertiser once, for its whole term.</td></tr>
+        <tr><th scope="row">Something breaks</th><td data-l="Marengo">The school pays for repairs, installation and power.</td><td data-l="Mid Valley">Not DS Media’s job. Who pays depends on the separate sales contract and the warranty.</td></tr>
+        <tr><th scope="row">The term ends</th><td data-l="Marengo">At least 10 years, and longer if equipment, repairs or installation are still unpaid. Then it renews for three years unless someone gives 60 days’ written notice.</td><td data-l="Mid Valley">Seven years. No automatic renewal.</td></tr>
       </tbody>
     </table>
     <div class="two">
       {% set mv = d.midvalley %}{% set fee = mv.example_sales * mv.management // 100 %}{% set left = mv.example_sales - fee - mv.repaid %}
       <div><h3>How a 25% share shrinks</h3><p>Take {{ mv.example_sales|usd }} of ads in a year under the Mid Valley draft. DS Media first keeps {{ mv.management }}% for management, or {{ fee|usd }}. The {{ mv.repaid|usd }} repayment comes off next. That leaves {{ left|usd }}, and the district’s {{ mv.share }}% of it is {{ (left * mv.share / 100)|usd }}.</p></div>
-      <div><h3>A guarantee is worth what the company is worth</h3><p>Coppell ISD in Texas was selling about {{ cite('coppell1', '$74,000 a year') }} of ads itself. In 2021 it signed a five-year deal that promised $96,000 a year. The company {{ cite('coppell2', 'went out of business') }} in 2023. The contract let the district keep the boards, and it now sells the ads with its booster clubs.</p></div>
+      <div><h3>A guarantee is worth what the company is worth</h3><p>Coppell ISD in Texas was selling about {{ cite('coppell1', '$74,000 a year') }} of ads itself. In 2021 it signed a five-year deal that promised $96,000 a year. The company {{ cite('coppell2', 'went out of business') }} in 2023. The contract let the district keep the boards. By early 2024 its own staff and booster clubs were selling the ads.</p></div>
     </div>
   </div>
 </section>
@@ -175,7 +175,7 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
 <section id="calc">
   <div class="wrap">
     <h2>Sign the deal, or buy your own board?</h2>
-    <p>This compares a deal where the company owns the board with buying one outright. It starts with Piedmont’s figures and two guesses of ours. Replace them with your own quotes.</p>
+    <p>This compares a deal where the company owns the board with buying one outright. It starts with Piedmont’s reported figures. What buying would cost, what ads would sell for and when the share starts are our assumptions. Replace them all with your own quotes and contract terms.</p>
     <form id="form" class="calc" autocomplete="off">
       <div>
         <h3>Both choices</h3>
@@ -212,11 +212,11 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
 <section class="alt">
   <div class="wrap">
     <h2>Put every offer on one page</h2>
-    <p>Fill this in before the vote. Start with “Total if no ads sell”. If the budget can’t carry that number, the rest doesn’t matter.</p>
+    <p>Fill this in before the vote. If you borrow, put the loan payments in and leave the board’s full price out, or you count it twice. For “Total if no ads sell”, count only repayments you would still get, and name the budget that covers the gap.</p>
     <table class="sheet blank" id="sheet">
       <thead><tr><th>Over the full term</th><th>Ad-funded</th><th>Buy</th><th>Basic, or keep ours</th></tr></thead>
       <tbody>
-        {% for row in ['Equipment and installation', 'Power and structural work', 'Software and support', 'Repairs, insurance, staff time', 'Loan payments and interest', 'Repayments written into the contract', 'Sponsor money we would lose', 'Ad money we would keep', 'Cost to keep the board at the end', 'Total if no ads sell', 'Total at a cautious ad estimate'] %}
+        {% for row in ['Equipment and installation, if not on a loan', 'Power and structural work', 'Software and support', 'Repairs, insurance, staff time', 'Loan payments and interest', 'Repayments written into the contract', 'Sponsor money we would lose', 'Ad money we would keep', 'Cost to keep the board at the end', 'Total if no ads sell', 'Total at a cautious ad estimate'] %}
         <tr><th scope="row">{{ row }}</th><td></td><td></td><td></td></tr>
         {% endfor %}
       </tbody>
@@ -294,6 +294,7 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
     return {deal0, own0, deal: deal0 - x.sales * paid, own: own0 - x.sales * x.years, even: slope > 0 && gap > 0 ? gap / slope : null};
   };
   /* sums:end */
+  const perYear = n => n < 1 ? "Less than an extra $1" : "An extra " + usd(n);
   const draw = () => {
     const x = Object.fromEntries(ids.map(id => [id, read($(id).value, id === "share" ? "%" : "$")]));
     const whole = n => Number.isInteger(n) && n >= 1;
@@ -308,7 +309,7 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
     for (const id of ["deal0", "own0", "deal", "own"]) $(id).textContent = net(r[id]);
     const same = Math.abs(diff) < 0.5;
     $("verdict").textContent = same ? "Both cost the same" : (diff > 0 ? "The deal costs " : "Buying costs ") + usd(Math.abs(diff)) + " less";
-    $("erase").textContent = `At your ad estimate, over ${span}.` + (same ? "" : ` An extra ${usd(Math.abs(diff) / x.years)} a year in costs on the cheaper side would erase that gap.`);
+    $("erase").textContent = `At your ad estimate, over ${span}.` + (same ? "" : ` ${perYear(Math.abs(diff) / x.years)} a year in costs on the cheaper side would erase that gap.`);
     $("even").textContent = r.even !== null ? `The two cost the same at about ${usd(r.even)} a year in ads. Above that, buying costs less.`
       : r.own0 > r.deal0 ? "With these numbers, the deal costs less however many ads you sell. Check that share against the contract."
       : r.own0 < r.deal0 ? "With these numbers, buying costs less even if no ads sell."
