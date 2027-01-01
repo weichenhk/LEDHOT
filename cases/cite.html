@@ -1,3 +1,0 @@
-{% macro cite(key, text, page=none) -%}
-<a href="{{ src[key].url.split('#')[0] ~ '#page=' ~ page if page else src[key].url }}">{{ text }}</a>
-{%- endmacro %}
