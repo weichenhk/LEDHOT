@@ -4,13 +4,13 @@
   --display:"Libre Franklin","Franklin Gothic Medium",Arial,sans-serif;
   --text:"Source Serif 4",Charter,Georgia,serif; /* long reading; tables and controls use --display */
   --ground:#f6f6f4;--paper:#fff;--ink:#1f1f1d;--soft:#5d5c58;--muted:#85847f;--tint:#f8f8f6;
-  --line:rgba(31,31,29,.13);--brand:#1c2f5c;
+  --line:rgba(31,31,29,.13);--brand:#1b1b1a; /* ink on purpose: the only bright colour on a page is the one in the original record */
   /* Depth: the page is one sheet; only originals and tools sit above it. */
   --edge:0 0 0 1px rgba(31,31,29,.08);
   --sheet:var(--edge),0 1px 2px rgba(31,31,29,.04),0 24px 60px -30px rgba(31,31,29,.18);
   --lift:var(--edge),0 1px 2px rgba(31,31,29,.05),0 14px 34px -14px rgba(31,31,29,.22);
-  --screen:var(--brand);--screen-text:#fff;--screen-line:#5b6b94;
-  --part1:var(--brand);--part2:#8d9bbd;--part3:#dfe4ef; /* three parts of one price, told apart by lightness and label */
+  --screen:var(--brand);--screen-text:#fff;--screen-line:#6b6a66;
+  --part1:var(--brand);--part2:#9a9993;--part3:#e3e2dd; /* three parts of one price, told apart by lightness and label */
   --note:transparent;--note-ink:var(--soft)
 }
 @font-face{font-family:"Libre Franklin";font-weight:400 800;font-display:swap;src:url(libre-franklin.woff2) format("woff2")}

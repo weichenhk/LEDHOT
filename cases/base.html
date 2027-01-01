@@ -37,7 +37,7 @@
 <header class="top">
   <div class="wrap">
     <div class="bar">
-      <a class="brand" href="{{ href('index') }}">{% if 'logo-light.svg' in brand %}<img src="{{ root }}logo-light.svg" width="241" height="54" alt="{{ site.name }}">{% else %}{{ site.name }}{% endif %}</a>
+      <a class="brand" href="{{ href('index') }}">{% if 'logo-light.svg' in brand %}<img src="{{ root }}logo-light.svg" width="332" height="54" alt="{{ site.name }}">{% else %}{{ site.name }}{% endif %}</a>
       <nav aria-label="Site">
         {% for p in pages if p.nav %}
         <a href="{{ href(p.slug) }}"{% if p.slug == page.slug %} aria-current="page"{% endif %}>{{ p.nav }}</a>
