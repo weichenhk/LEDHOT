@@ -1,0 +1,22 @@
+{
+  // Separate from ledhot-static. Not deployed by any workflow.
+  "name": "videowallscout",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "videowallscout.com", "custom_domain": true },
+    { "pattern": "www.videowallscout.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../outputs/site",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  // Ten copies a minute from one address. The address is used for the limit and never stored.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "2701", "simple": { "limit": 10, "period": 60 } }],
+  "d1_databases": [{ "binding": "DB", "database_name": "videowallscout", "database_id": "17db053e-1349-4e6d-9c41-1b8a6402e403" }]
+}
