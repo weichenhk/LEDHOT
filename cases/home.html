@@ -3,9 +3,11 @@
 {% block css %}
 <style>
 .open{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;padding:44px 0 60px}
-.open figcaption{font-size:15px;line-height:1.45;margin-bottom:12px}
+.open figcaption{font-size:15px;line-height:1.45;margin-bottom:8px}
 .open figcaption b{display:block}
 .open img{display:block;width:100%;height:auto}
+/* Points at the yellow column, so nobody takes it for our endorsement. */
+.open .by{margin:0 0 0 48%;border-left:2px solid var(--ink);padding:0 0 6px 7px;font-size:14px;font-weight:700;line-height:1.3;text-wrap:balance}
 .open figure p{font-size:15px;margin-top:12px}
 .paid{border-collapse:collapse;width:100%;margin-top:18px;border-top:2px solid var(--ink);font-variant-numeric:tabular-nums}
 .paid th{font-weight:400;font-size:19px;padding:15px 16px 15px 0}
@@ -30,7 +32,8 @@
     <p class="lead">For anyone who has to explain a scoreboard budget and has never bought one before.</p>
   </div>
   <figure>
-    <figcaption><b>Champaign, Illinois, 2023: two bids for one stadium board</b>From the district’s own {{ cite('tab', 'bid sheet') }}. The district highlighted the bid it chose.</figcaption>
+    <figcaption><b>Champaign, Illinois, 2023: two bids for one stadium board</b>From the district’s own {{ cite('tab', 'bid sheet') }}.</figcaption>
+    <p class="by">Highlighted by the district, not by us</p>
     <a href="{{ src.tab.url }}"><img src="{{ root }}champaign-bid-sheet.png" width="1180" height="1340" alt="The district’s bid sheet. Nevco Sports, highlighted in yellow, totals $231,925. Daktronics totals $369,957."></a>
     <p><a href="{{ links.cost }}">See what each price covered</a></p>
   </figure>
