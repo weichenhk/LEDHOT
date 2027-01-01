@@ -1,0 +1,331 @@
+{% macro cite(key, text) -%}
+<a href="{{ src[key].url }}">{{ text }}</a>
+{%- endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free digital scoreboards for schools: what districts still pay</title>
+<meta name="claude:search" content="A guide to ad-funded school scoreboards. It compares offers made to seven districts, shows what two contracts say when ad money falls short, and has a buy-or-sign calculator, a comparison sheet and questions for the vendor.">
+<meta name="description" content="What a “free” ad-funded scoreboard costs a school district: seven real offers, two contracts compared, a calculator for buying versus signing, and nine questions for the vendor.">
+{% if not site.public %}<meta name="robots" content="noindex,nofollow">{% endif %}
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(data:font/woff2;base64,{{ font }}) format("woff2")}
+:root{color-scheme:light;--turf:#123c2d;--ink:#14201b;--soft:#4b5a53;--line:#d5ddd8;--chalk:#f1f5f2;--gold:#c98500;--blue:#3f7fd0;--link:#0b5c40}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig,.bar b{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,62px);line-height:1}
+h2{font-size:clamp(29px,3.4vw,40px)}
+h3{font-size:23px}
+p,ul,ol,figure{margin:0}
+a{color:var(--link);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.note{background:#ffe9b8;color:#3a2a00;font-size:14px;padding:8px 0}
+.top{background:var(--turf);color:#fff}
+.top a{color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;font-size:15px}
+.bar b{font-size:23px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px;align-items:center}
+.hero>div{padding:22px 0 52px}
+.lead{font-size:19px;margin-top:20px;color:#e6efe9;max-width:33em}
+.hero figure{align-self:end}
+.hero svg{display:block;width:100%;height:auto}
+.hero svg text{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;text-anchor:middle}
+.under{background:#0c2c20;color:#cfdfd6;font-size:14px;padding:12px 0}
+.under a{color:#fff}
+section{padding:60px 0}
+section.alt{background:var(--chalk)}
+section>.wrap>p{max-width:42em;margin-top:16px}
+table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink);font-size:15px}
+.stage{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:40px}
+.two p{margin-top:10px}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;margin-top:32px}
+.calc label{display:grid;grid-template-columns:1fr 132px;gap:14px;align-items:center;font-size:16px;line-height:1.35;padding:9px 0;border-bottom:1px solid var(--line)}
+.calc label small{display:block;font-size:14px;color:var(--soft)}
+.calc input{font:16px inherit;font-family:inherit;font-size:16px;width:100%;height:44px;padding:0 10px;text-align:right;border:1px solid #87958d;border-radius:6px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.calc h3{margin-top:26px}
+.calc>div>h3:first-child{margin-top:0}
+.fig{font-size:clamp(32px,4vw,46px)}
+.out{align-self:start;position:sticky;top:20px}
+.out p{margin-top:12px}
+.fine{font-size:15px;color:var(--soft)}
+.sheet th,.sheet td{padding:11px 12px 11px 0;font-variant-numeric:tabular-nums}
+.sheet td,.sheet thead th+th{text-align:right}
+.sheet tbody th{font-weight:400}
+.blank{table-layout:fixed;background:#fff}
+.blank th,.blank td{border:1px solid var(--line);padding:11px 12px}
+.blank th:first-child{width:40%}
+.blank tbody tr:nth-last-child(-n+2) th{font-weight:700}
+.ask{counter-reset:q;list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px 56px}
+.ask li{counter-increment:q;padding-left:46px;position:relative}
+.ask li::before{content:counter(q);position:absolute;left:0;top:-3px;font:600 34px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--link)}
+.ask span{color:var(--ink)}
+.ask p{font-size:16px;color:var(--soft);margin-top:8px}
+button{font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--link);color:#fff;border:0;border-radius:6px;min-height:46px;padding:10px 20px;margin-top:32px;cursor:pointer}
+button:hover{background:var(--turf)}
+.said{margin-left:14px;font-size:15px}
+.gaps{padding-left:1.15em;margin-top:14px;max-width:44em}
+.gaps li{margin:7px 0}
+.src{list-style:none;padding:0;margin-top:26px;columns:2;column-gap:56px;font-size:15px}
+.src li{break-inside:avoid;margin:0 0 16px}
+.src span{display:block;color:var(--soft)}
+footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:0}.hero>div{padding:14px 0 30px}
+  .two,.ask,.calc{grid-template-columns:1fr}.calc{gap:34px}.out{position:static}
+  .src{columns:1}section{padding:46px 0}
+}
+@media(max-width:700px){
+  body{font-size:16px}.lead{font-size:17px}
+  .sheet{font-size:15px}.blank th,.blank td{padding:9px 7px}.blank{font-size:14px;hyphens:auto}
+  .cards thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .cards,.cards tbody{display:block}
+  .cards tr{display:block;border-top:2px solid var(--ink);padding:14px 0 20px}
+  .cards th,.cards td{display:block;border:0;padding:3px 0}
+  .cards td::before{content:attr(data-l) ": ";font-weight:700}
+}
+@media print{.note,button,.said{display:none}body{font-size:12px}section{padding:18px 0}.hero svg{max-height:300px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+{% if not site.public %}<div class="note"><div class="wrap">Draft preview. The site name is a placeholder, and no one in the scoreboard business has reviewed this page yet.</div></div>{% endif %}
+<header class="top">
+  <div class="wrap">
+    <div class="bar"><b>{{ site.name }}</b><a href="#ask">Questions for the vendor</a></div>
+    <div class="hero">
+      <div>
+        <h1>Is a “free” school scoreboard really free?</h1>
+        <p class="lead">Some companies will put a video scoreboard in your gym at no charge, then sell the ads on it. Your district can still pay for wiring, software and repairs. In Piedmont, California, site work and software alone would come to about {{ r.deal0|usd }} over 10 years if the software fee never goes up, before any ad income.</p>
+        <p class="lead">That can still be a fair deal. Before your board votes, find out one thing: if no ads sell next year, how much do we owe, and to whom?</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 700 560" role="img" aria-label="A gym scoreboard showing estimated costs in Piedmont over 10 years. Vendor: a board the district values at about {{ ex.price|usd }}, installation included. District: about {{ r.deal0|usd }}, made up of {{ ex.site|usd }} reported for electrical and structural work and {{ (ex.software * ex.years)|usd }} for software if the starting fee never changes.">
+          <path d="M0 470h700v90H0z" fill="#c4935a"/><path d="M0 470L-420 560M50 470L-310 560M100 470L-200 560M150 470L-90 560M200 470L20 560M250 470L130 560M300 470L240 560M350 470L350 560M400 470L460 560M450 470L570 560M500 470L680 560M550 470L790 560M600 470L900 560M650 470L1010 560M700 470L1120 560" stroke="#a87743" stroke-width="2"/><path d="M0 505h700" stroke="#f1f5f2" stroke-width="5"/>
+          <path d="M150 0v44M550 0v44" stroke="#8fa79a" stroke-width="6"/>
+          <rect x="30" y="40" width="640" height="380" rx="10" fill="#07100c" stroke="#8fa79a" stroke-width="6"/>
+          <rect x="30" y="40" width="640" height="62" rx="10" fill="#1d5440"/><text x="350" y="83" font-size="36" fill="#fff">Piedmont, 10-year estimate</text>
+          <path d="M350 122v276" stroke="#2f4a3f" stroke-width="3"/>
+          <text x="190" y="158" font-size="36" fill="#9cc3f2">Vendor</text><text x="510" y="158" font-size="36" fill="#ffcf5c">District</text>
+          <text x="190" y="256" font-size="92" fill="#9cc3f2">${{ ex.price // 1000 }}K</text><text x="510" y="256" font-size="92" fill="#ffcf5c">${{ r.deal0 // 1000 }}K</text>
+          <text x="190" y="314" font-size="28" fill="#e6efe9">Board and installation,</text><text x="190" y="352" font-size="28" fill="#e6efe9">at the district’s estimate</text>
+          <text x="510" y="314" font-size="28" fill="#e6efe9">${{ ex.site // 1000 }}K power and structure</text>
+          <text x="510" y="352" font-size="28" fill="#e6efe9">${{ ex.software * ex.years // 1000 }}K software, if the</text><text x="510" y="386" font-size="28" fill="#e6efe9">fee never goes up</text>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</header>
+<div class="under"><div class="wrap">The {{ ex.site|usd }} is in the district’s {{ cite('piedmont', 'unaudited year-end figures') }}. The software total is our sum: ten years at the {{ cite('exedra', 'starting fee of ' ~ ex.software|usd) }}. The district had raised about $16,000 toward upfront costs and expected its share of ad money to cover the software.</div></div>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Seven districts got offers. The fine print differed.</h2>
+    <p>Two setups are common. In one, the company owns the board and sells the ads, while the school pays for site work and yearly software. In the other, the district buys the board on credit and the ad company pays it back each year. Not every district below signed.</p>
+    <table class="cards">
+      <thead><tr><th>District</th><th>Length</th><th>District pays</th><th>What comes back to the district</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Piedmont, California<span class="stage">Approved, March 2026</span></th><td data-l="Length">10 years</td><td data-l="District pays">Software from {{ ex.software|usd }} a year, engineer, wiring</td><td data-l="Comes back">{{ cite('exedra', '25% of net') }}, on sponsors the district refers</td></tr>
+        <tr><th scope="row">Los Gatos-Saratoga, California<span class="stage">Signed, reported October 2025</span></th><td data-l="Length">10 years</td><td data-l="District pays">Software at about $7,000 a year, electrical upgrades, shot clocks</td><td data-l="Comes back">{{ cite('falcon', '20%') }}, on new advertisers a school refers</td></tr>
+        <tr><th scope="row">Catasauqua, Pennsylvania<span class="stage">{{ cite('catasauqua_vote', 'Approved') }}, September 2025</span></th><td data-l="Length">7 years</td><td data-l="District pays">{{ d.catasauqua.pays|usd }} a year for two boards, with software and installation</td><td data-l="Comes back">{{ cite('catasauqua', d.catasauqua.back|usd ~ ' a year') }} from the ad company</td></tr>
+        <tr><th scope="row">Avon, Ohio<span class="stage">Proposed, March 2026</span></th><td data-l="Length">Not reported</td><td data-l="District pays">Software, amount not reported</td><td data-l="Comes back">{{ cite('avon', '25%') }}, on sponsors the district finds</td></tr>
+        <tr><th scope="row">Gateway, Pennsylvania<span class="stage">Tabled July 2025, discussed again February 2026</span></th><td data-l="Length">10 years, {{ cite('gateway1', 'as first proposed') }}</td><td data-l="District pays">Software at $7,500 a year</td><td data-l="Comes back">{{ cite('gateway2', '25%') }}. We could not confirm which ads count.</td></tr>
+        <tr><th scope="row">South Fayette, Pennsylvania<span class="stage">Recommended, pending legal review, March 2025</span></th><td data-l="Length">Not stated</td><td data-l="District pays">{{ cite('southfayette', 'Software at $7,500 a year') }} for two boards</td><td data-l="Comes back">Not stated in the agenda</td></tr>
+        <tr><th scope="row">Mansfield, Massachusetts<span class="stage">Discussed, no vote, November 2022</span></th><td data-l="Length">10 years</td><td data-l="District pays">Software, put at $10,000 a year by a committee member</td><td data-l="Comes back">{{ cite('mansfield_oct', '25% of ad profits, from year four') }}</td></tr>
+      </tbody>
+    </table>
+    <div class="two">
+      <div><h3>25% of what, and from when?</h3><p>Say advertisers pay $40,000 a year, and $10,000 of that comes from sponsors your school referred. A 25% share of everything is $10,000. A 25% share of referred sales is $2,500, before any costs come off. If it starts in year four, the first three years bring nothing.</p></div>
+      <div><h3>Money back depends on being paid back</h3><p>Catasauqua’s payments add up to {{ (d.catasauqua.pays * d.catasauqua.years)|usd }} over seven years. If every reimbursement arrives, {{ (d.catasauqua.back * d.catasauqua.years)|usd }} comes back and the difference is {{ ((d.catasauqua.pays - d.catasauqua.back) * d.catasauqua.years)|usd }}. So ask what date each payment is due, and who still owes the lender if one is missed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>What two contracts say about a bad year</h2>
+    <p>These come from public board packets. Marengo, Illinois {{ cite('marengo_vote', 'voted 5 to 2') }} in May 2025 to buy a scoreboard through Power Ad. The Mid Valley, Pennsylvania paper is a draft from November 2026 with edits still showing. Neither copy is signed, so final terms may differ.</p>
+    <table class="cards">
+      <thead><tr><th>If this happens</th><th>Marengo, with Power Ad</th><th>Mid Valley, with DS Media</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The board is delivered</th><td data-l="Marengo">The school puts in {{ d.marengo.school_puts_in|usd }} of {{ d.marengo.price|usd }}. Its share of ad money goes to the other {{ (d.marengo.price - d.marengo.school_puts_in)|usd }}, plus shipping and other project costs. It {{ cite('marengo', 'gets no cash until those are paid') }}.</td><td data-l="Mid Valley">The district buys it through a lender. DS Media {{ cite('midvalley', 'pays back ' ~ d.midvalley.repaid|usd ~ ' a year') }} for seven years, as long as the district hasn’t broken the contract.</td></tr>
+        <tr><th scope="row">Ad money falls short</th><td data-l="Marengo">If one of the top two tiers of sponsor, Title or Diamond, stops paying, the school pays that sponsor’s yearly amount until it is replaced.</td><td data-l="Mid Valley">DS Media can end the deal on 30 days’ notice if it reasonably expects a material drop in ad income. It pays what has already built up, then the yearly repayments stop. The district still owes the lender. DS Media’s website calls the repayment {{ cite('dsmedia', 'guaranteed') }}.</td></tr>
+        <tr><th scope="row">Someone submits an ad</th><td data-l="Marengo">The school must ask in writing, within 30 days of signing, to review ads. After that, no written objection within five days counts as approval. Pulling an ad later can cost the sponsor’s full contract amount plus removal and legal costs.</td><td data-l="Mid Valley">No answer means no. The district can also approve an advertiser once, for its whole term.</td></tr>
+        <tr><th scope="row">Something breaks</th><td data-l="Marengo">The school pays for repairs, installation and power.</td><td data-l="Mid Valley">Not DS Media’s job. Who pays depends on the separate sales contract and the warranty.</td></tr>
+        <tr><th scope="row">The term ends</th><td data-l="Marengo">At least 10 years, and longer if equipment, repairs or installation are still unpaid. Then it renews for three years unless someone gives 60 days’ written notice.</td><td data-l="Mid Valley">Seven years. No automatic renewal.</td></tr>
+      </tbody>
+    </table>
+    <div class="two">
+      {% set mv = d.midvalley %}{% set fee = mv.example_sales * mv.management // 100 %}{% set left = mv.example_sales - fee - mv.repaid %}
+      <div><h3>How a 25% share shrinks</h3><p>Take {{ mv.example_sales|usd }} of ads in a year under the Mid Valley draft. DS Media first keeps {{ mv.management }}% for management, or {{ fee|usd }}. The {{ mv.repaid|usd }} repayment comes off next. That leaves {{ left|usd }}, and the district’s {{ mv.share }}% of it is {{ (left * mv.share / 100)|usd }}.</p></div>
+      <div><h3>A guarantee is worth what the company is worth</h3><p>Coppell ISD in Texas was selling about {{ cite('coppell1', '$74,000 a year') }} of ads itself. In 2021 it signed a five-year deal that promised $96,000 a year. The company {{ cite('coppell2', 'went out of business') }} in 2023. The contract let the district keep the boards. By early 2024 its own staff and booster clubs were selling the ads.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <h2>Sign the deal, or buy your own board?</h2>
+    <p>This compares a deal where the company owns the board with buying one outright. It starts with Piedmont’s reported figures. What buying would cost, what ads would sell for and when the share starts are our assumptions. Replace them all with your own quotes and contract terms.</p>
+    <form id="form" class="calc" autocomplete="off">
+      <div>
+        <h3>Both choices</h3>
+        <label for="years"><span>Length, whole years</span><input id="years" type="text" inputmode="numeric" value="{{ ex.years }}"></label>
+        <label for="site"><span>Power and structural work, $</span><input id="site" type="text" inputmode="numeric" value="{{ ex.site|num }}"></label>
+        <label for="sales"><span>Ads your school could sell, $ a year<small>Our guess. Use local sponsors’ commitments.</small></span><input id="sales" type="text" inputmode="numeric" value="{{ ex.sales|num }}"></label>
+        <h3>The ad-funded deal</h3>
+        <label for="software"><span>Software, $ a year</span><input id="software" type="text" inputmode="numeric" value="{{ ex.software|num }}"></label>
+        <label for="share"><span>Your share of those ads, %</span><input id="share" type="text" inputmode="decimal" value="{{ ex.share }}"></label>
+        <label for="start"><span>First year you get a share</span><input id="start" type="text" inputmode="numeric" value="{{ ex.start }}"></label>
+        <h3>Buying your own</h3>
+        <label for="price"><span>Board and installation, $</span><input id="price" type="text" inputmode="numeric" value="{{ ex.price|num }}"></label>
+        <label for="own_software"><span>Software, $ a year</span><input id="own_software" type="text" inputmode="numeric" value="{{ ex.own_software|num }}"></label>
+        <label for="own_running"><span>Selling ads, repairs, loan interest, $ a year<small>Our guess. Get quotes.</small></span><input id="own_running" type="text" inputmode="numeric" value="{{ ex.own_running|num }}"></label>
+      </div>
+      <div class="out" aria-live="polite">
+        <div class="fig" id="verdict">The deal costs {{ (r.own - r.deal)|usd }} less</div>
+        <p id="erase">At your ad estimate, over {{ ex.years }} years. An extra {{ ((r.own - r.deal) / ex.years)|usd }} a year in costs on the cheaper side would erase that gap.</p>
+        <table class="sheet">
+          <thead><tr><th>Net cost over the term</th><th>Ad-funded deal</th><th>Buy your own</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">If no ads sell</th><td id="deal0">{{ r.deal0|usd }}</td><td id="own0">{{ r.own0|usd }}</td></tr>
+            <tr><th scope="row">At your ad estimate</th><td id="deal">{{ r.deal|usd }}</td><td id="own">{{ r.own|usd }}</td></tr>
+          </tbody>
+        </table>
+        <p id="even">The two cost the same at about {{ r.even|usd }} a year in ads. Above that, buying costs less.</p>
+        <p class="fine">This is a rough comparison. It assumes your school sells the same ads either way and earns its share on all of them. Costs taken off before the split make the deal worse than shown. A share of ads the company sells makes it better. Price rises, the board’s value at the end and any sponsors you would lose are left out. It does not fit deals where the district borrows and gets paid back.</p>
+      </div>
+    </form>
+    <p>There is a third choice. At Mansfield’s meeting, a digital board was put at about $100,000 for the gym or $200,000 for the field, and {{ cite('mansfield', 'a basic scoreboard at around $40,000') }}.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Put every offer on one page</h2>
+    <p>Fill this in before the vote. If you borrow, put the loan payments in and leave the board’s full price out, or you count it twice. For “Total if no ads sell”, count only repayments you would still get, and name the budget that covers the gap.</p>
+    <table class="sheet blank" id="sheet">
+      <thead><tr><th>Over the full term</th><th>Ad-funded</th><th>Buy</th><th>Basic, or keep ours</th></tr></thead>
+      <tbody>
+        {% for row in ['Equipment and installation, if not on a loan', 'Power and structural work', 'Software and support', 'Repairs, insurance, staff time', 'Loan payments and interest', 'Repayments written into the contract', 'Sponsor money we would lose', 'Ad money we would keep', 'Cost to keep the board at the end', 'Total if no ads sell', 'Total at a cautious ad estimate'] %}
+        <tr><th scope="row">{{ row }}</th><td></td><td></td><td></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button type="button" id="copysheet">Copy the table</button><span class="said" role="status"></span>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How much can ads bring in?</h2>
+    <p>Be careful with big yearly numbers. Daktronics estimates {{ cite('fos', '$50,000 to $70,000 a year') }} per video board. DS Media’s website says its schools {{ cite('dsmedia', 'average over $100,000') }}. Brainerd, Minnesota planned on {{ cite('brainerd', 'up to $162,000') }}, with gym and pool ads in the package. Two are sellers’ own figures and one is a plan. None is a budget for your school.</p>
+    <div class="two">
+      <div><h3>One district filled fewer panels the second time</h3><p>Glenbrook, near Chicago, sold printed ad panels on two stadium scoreboards. Sponsors paid {{ (d.glenbrook.first_paid|sum)|usd }} in the first five-year round, or {{ (d.glenbrook.first_paid|sum / d.glenbrook.first_years / 2)|usd }} a year per stadium. Two years into the second, {{ cite('glenbrook', 'four of 16 panels were filled') }}. Sponsors had paid {{ (d.glenbrook.next_paid|sum)|usd }} and owed {{ (d.glenbrook.still_owed|sum)|usd }} more. School administrators did the selling. A video board can rotate more ads.</p></div>
+      <div><h3>Pledges covered the screen, not the project</h3><p>Masuk High School in Connecticut lined up {{ cite('masuk', 'more than $151,000') }} in sponsorships, some of it in pledges, for a {{ d.masuk.board|usd }} stadium screen. With steel, installation and power, the estimate came to {{ d.masuk.total|usd }}. In May 2026 board members backed the idea of covering the missing {{ d.masuk.gap|usd }} from special revenue funds, and asked the finance director to check whether that was possible.</p></div>
+    </div>
+    <p>So ask your booster club for names, not a total: which businesses, how much a year, for how many years? Count signed commitments, then assume some won’t renew.</p>
+  </div>
+</section>
+
+<section class="alt" id="ask">
+  <div class="wrap">
+    <h2>Nine questions to send the vendor</h2>
+    <p>Most of these came up at real board meetings. Get each answer in the contract, not in the presentation.</p>
+    <ol class="ask">
+      <li><h3>If no ads sell, what do we owe each year?</h3><p><span>Please send a year-by-year payment schedule with ad sales at zero, and say who we would be paying.</span></p></li>
+      <li><h3>Do we share in every ad, or only sponsors we bring in?</h3><p><span>Please send a sample yearly statement showing total sales, everything taken off, and our payment.</span></p></li>
+      <li><h3>What would our boosters have to stop selling?</h3><p><span>Please list every banner, program ad and existing sponsor this agreement would restrict.</span> Mansfield’s committee was told booster groups {{ cite('mansfield_oct', 'could no longer sell printed program ads') }}. The company offered to help offset the loss.</p></li>
+      <li><h3>Can we review and reject each ad before it runs?</h3><p><span>If we don’t reply in time, is the ad approved or rejected?</span> The two contracts above give opposite answers.</p></li>
+      <li><h3>Who can end the contract early, and what does it cost?</h3><p><span>Please list each side’s exit rights and what we would pay in each year.</span> {{ cite('eastbrunswick', 'East Brunswick, New Jersey') }} says it can end its ad sales contract at any time, but that company did not pay for a scoreboard.</p></li>
+      <li><h3>What happens if your company closes or sells the contract?</h3><p><span>Do we keep the board, who holds the sponsor contracts, and can we refuse a new owner?</span></p></li>
+      <li><h3>Who pays for power, structural work, shot clocks and repairs?</h3><p><span>Please put each one in writing, with the warranty length.</span> Scoreboard Media says {{ cite('smedia', 'schools pay for power and infrastructure') }}. A Mansfield member said the warranty didn’t seem to match the contract’s length.</p></li>
+      <li><h3>What does it cost to keep the board at the end?</h3><p><span>Please give a dollar figure or a formula.</span> Scoreboard Media’s site offers a “deeply discounted residual value” with no number. Daktronics puts the life of its own video boards at about 10 years.</p></li>
+      <li><h3>Can our lawyer have the final version before the vote?</h3><p><span>Please send the full contract with every exhibit, and mark any later change.</span> In Mansfield, town counsel had read an early version but not the edits. Gateway’s board {{ cite('gateway1', 'asked for other bids') }} first.</p></li>
+    </ol>
+    <button type="button" id="copy">Copy the questions</button><span class="said" role="status"></span>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What we could not confirm</h2>
+    <ul class="gaps">
+      <li>Any signed copy. We read two contracts in board packets, both unsigned. We did not find Mid Valley’s vote.</li>
+      <li>What Piedmont will pay in the end, whether its software fee can rise, or how much ad money it has received.</li>
+      <li>Which ads count toward Gateway’s 25%. The one news report we read does not say.</li>
+      <li>Los Gatos-Saratoga’s terms beyond one student newspaper story.</li>
+      <li>How the offers in Avon, Gateway, South Fayette and Mansfield ended.</li>
+      <li>A district’s own records of what a video board earns in ads each year.</li>
+    </ul>
+    <h2 style="margin-top:52px">Sources</h2>
+    <p>Sources last checked on {{ d.checked|day }}.</p>
+    <ul class="src">
+      {% for s in src.values() %}
+      <li><a href="{{ s.url }}">{{ s.title }}</a><span>{{ s.kind }}. {{ s.shows }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">{{ site.name }} collects public records on school video boards. It does not sell displays or advertising, and no vendor paid for or reviewed this page. This is not legal advice.</div></footer>
+<script>
+{
+  const $ = id => document.getElementById(id), ids = ["years", "site", "sales", "software", "share", "start", "price", "own_software", "own_running"];
+  const usd = n => "$" + Math.round(n).toLocaleString("en-US"), net = n => Math.round(n) < 0 ? usd(-n) + " surplus" : usd(Math.max(n, 0));
+  /* sums:start */
+  const read = (text, unit) => {
+    const t = text.trim().replace(unit === "%" ? /\s*%$/ : /^\$\s*/, "");
+    return /^(\d{1,9}|\d{1,3}(,\d{3}){1,2})(\.\d+)?$/.test(t) ? +t.replace(/,/g, "") : NaN;
+  };
+  const compare = x => {
+    const paid = Math.max(x.years - x.start + 1, 0) * x.share / 100;
+    const deal0 = x.site + x.software * x.years, own0 = x.price + x.site + (x.own_software + x.own_running) * x.years;
+    const gap = own0 - deal0, slope = x.years - paid;
+    return {deal0, own0, deal: deal0 - x.sales * paid, own: own0 - x.sales * x.years, even: slope > 0 && gap > 0 ? gap / slope : null};
+  };
+  /* sums:end */
+  const perYear = n => n < 1 ? "Less than an extra $1" : "An extra " + usd(n);
+  const draw = () => {
+    const x = Object.fromEntries(ids.map(id => [id, read($(id).value, id === "share" ? "%" : "$")]));
+    const whole = n => Number.isInteger(n) && n >= 1;
+    if (Object.values(x).some(Number.isNaN) || !whole(x.years) || x.years > 50 || !whole(x.start) || x.share > 100) {
+      $("verdict").textContent = "Check the boxes";
+      $("erase").textContent = "Each one needs a plain number, such as 7,500. Years are whole numbers from 1 to 50, and a share is at most 100%.";
+      for (const id of ["deal0", "own0", "deal", "own"]) $(id).textContent = "–";
+      $("even").textContent = "";
+      return;
+    }
+    const r = compare(x), diff = r.own - r.deal, span = x.years + (x.years === 1 ? " year" : " years");
+    for (const id of ["deal0", "own0", "deal", "own"]) $(id).textContent = net(r[id]);
+    const same = Math.abs(diff) < 0.5;
+    $("verdict").textContent = same ? "Both cost the same" : (diff > 0 ? "The deal costs " : "Buying costs ") + usd(Math.abs(diff)) + " less";
+    $("erase").textContent = `At your ad estimate, over ${span}.` + (same ? "" : ` ${perYear(Math.abs(diff) / x.years)} a year in costs on the cheaper side would erase that gap.`);
+    $("even").textContent = r.even !== null ? `The two cost the same at about ${usd(r.even)} a year in ads. Above that, buying costs less.`
+      : r.own0 > r.deal0 ? "With these numbers, the deal costs less however many ads you sell. Check that share against the contract."
+      : r.own0 < r.deal0 ? "With these numbers, buying costs less even if no ads sell."
+      : "With these numbers, the two cost the same if no ads sell.";
+  };
+  $("form").addEventListener("input", draw);
+  $("form").addEventListener("submit", e => e.preventDefault());
+  draw();
+  const copier = (id, text, done) => $(id).addEventListener("click", async () => {
+    const said = $(id).nextElementSibling;
+    try { await navigator.clipboard.writeText(text); said.textContent = done; }
+    catch { said.textContent = "Your browser blocked copying. Select the text above instead."; }
+  });
+  copier("copy", [...document.querySelectorAll(".ask li")].map((li, i) => `${i + 1}. ${li.querySelector("h3").textContent}\n${li.querySelector("p span").textContent}`).join("\n\n"), "Copied. Paste it into your email.");
+  copier("copysheet", [...$("sheet").rows].map(row => [...row.cells].map(c => c.textContent.trim()).join("\t")).join("\n"), "Copied. Paste it into a spreadsheet.");
+}
+</script>
+</body>
+</html>
