@@ -17,12 +17,15 @@
 - 检查：`python -m unittest tests.test_cases tests.test_free_boards tests.test_site`
 - 本机试 Worker：先生成公开版，再到 `cases/worker/` 运行 `wrangler d1 execute videowallscout --local --file schema.sql` 和 `wrangler dev`。
 
-## 上线（站主点头后）
+## 发布
 
-1. 重开每个来源，改掉关税费页的核对日期。
-2. 建 D1 数据库，把编号填进 `worker/wrangler.jsonc`，执行 `schema.sql`。
-3. 把 `public` 改成 `true`，生成公开版，在 `cases/worker/` 运行 `wrangler deploy`，再挂域名。
-4. 自己打开线上页面时在网址后加一次 `#skip`，这个浏览器以后的复制就不计数。
+2027-01-01 首次上线。合并到 `main` 不会自动发布，要手动：
+
+1. `python -m cases.site --public`（`site.json` 里的 `public` 一直留 `false`，草稿才是默认）。
+2. 在 `cases/worker/` 运行 `wrangler deploy`。域名、数据库和限流都在 `wrangler.jsonc` 里。
+3. 打开线上页面看一遍。第一次打开时在网址后加 `#skip`，这个浏览器以后的复制就不计数。
+
+改关税费页时重开来源，并更新“Last checked”日期。
 
 ## 改内容
 

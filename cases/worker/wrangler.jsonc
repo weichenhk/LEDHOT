@@ -3,6 +3,10 @@
   "name": "videowallscout",
   "main": "index.js",
   "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "videowallscout.com", "custom_domain": true },
+    { "pattern": "www.videowallscout.com", "custom_domain": true }
+  ],
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
@@ -14,6 +18,5 @@
   },
   // Ten copies a minute from one address. The address is used for the limit and never stored.
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "2701", "simple": { "limit": 10, "period": 60 } }],
-  // database_id is filled in when the database is created, just before launch.
-  "d1_databases": [{ "binding": "DB", "database_name": "videowallscout", "database_id": "00000000-0000-0000-0000-000000000000" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "videowallscout", "database_id": "17db053e-1349-4e6d-9c41-1b8a6402e403" }]
 }
