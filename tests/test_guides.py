@@ -1,6 +1,8 @@
 """The English publication shares the public edition, never the local research desk."""
 from datetime import datetime
 import json
+import math
+import re
 from zipfile import ZipFile
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -121,6 +123,20 @@ class GuidesTest(unittest.TestCase):
                     self.assertIn(term, text)
         self.assertEqual(len(self.page(PAGES["handover"].path).xpath('//input[@type="checkbox"]')), 7)
         self.assertFalse(self.page(PAGES["vx"].path).xpath('//*[@hreflang]'))
+
+    def test_signal_guide_port_counts_follow_the_vendor_limits(self):
+        render(edition("https://example.org/"), self.out)
+        page = self.page(PAGES["signal"].path)
+        rows = page.xpath('//table')[0].xpath('.//tbody/tr')
+        for row in rows:
+            wall, *counts = [cell.text_content() for cell in row]
+            width, height = (int(n) for n in re.findall(r"\d+", wall)[-2:])
+            self.assertEqual([int(n) for n in counts],
+                             [math.ceil(width * height / limit) for limit in (659_722, 2_950_000, 6_597_000)], wall)
+        self.assertEqual(len(rows), 3)
+        cabinets = 659_722 // (384 * 216)
+        self.assertEqual((cabinets, math.ceil(100 / cabinets)), (7, 15))
+        self.assertEqual([math.ceil(3840 * 2160 / limit) for limit in (494_792, 329_861)], [17, 26])
 
     def test_search_includes_each_chinese_guide_title_once_even_outside_home_selection(self):
         for offline in (True, False):

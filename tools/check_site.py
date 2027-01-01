@@ -22,7 +22,8 @@ def verify_guides(read, site, public):
     locations = [node.text for node in sitemap.findall(".//{*}loc")]
     assert len(locations) == len(set(locations)), "Duplicate sitemap URL"
     assert site in locations
-    paths = ["en/", "en/novastar-vx400-vx600-vx1000/", "guides/led-maintenance-cost/"]
+    paths = ["en/", "en/novastar-vx400-vx600-vx1000/", "en/led-wall-10g-fiber-hdmi/",
+             "guides/led-maintenance-cost/"]
     pairs = [
         ("en/novalct-screen-configuration/", "guides/novalct-screen-configuration/"),
         ("en/led-wall-calculator/", "guides/led-display-calculator/"),
