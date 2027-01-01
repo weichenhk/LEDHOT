@@ -20,17 +20,20 @@ CLOCK_SKEW = timedelta(minutes=10)
 # Public directory and dated references to original research can remain even
 # when the automated index is paused. Do not open a session for a paused source.
 DIRECTORY_ONLY = frozenset({
-    "inside", "global", "hangjia", "professional", "ofweek", "neeq",
+    "inside", "global", "ofweek", "neeq",
     "unilumin", "unilumincn", "mooncell", "macroblock", "avicena", "planar", "cree", "dicolor", "itav",
 })
 # Generate index labels for secondary reports, never syndicate their headlines.
-INDEX_ONLY = frozenset({"micro", "ssl", "inavate", "brompton", "leyard", "pma"})
+INDEX_ONLY = frozenset({"brompton", "leyard", "pma"})
+# Trade press read by headline and link only. Checked 2027-01-01 for a free,
+# non-commercial site: docs/sources.md records the terms and robots of each one.
+HEADLINES = frozenset({"hangjia", "professional", "micro", "ssl", "inavate"})
 PRIMARY = frozenset({
     "kingcn", "kinglight", "nichia", "aoto", "ledman", "dicolorcn",
     "polar", "novastar", "hynamic", "colorlight", "colorcn", "digibird", "yukit",
     "kystar", "kommander", "huidu", "tricolor", "disclosures", "fedreg",
 })
-ACTIVE = PRIMARY | INDEX_ONLY
+ACTIVE = PRIMARY | HEADLINES | INDEX_ONLY
 NO_LINK = ("eastmoney.com", "dfcfw.com", "unilumin.com", "chiponeic.com")
 NEEQ_LOOKUP = "https://www.neeq.com.cn/disclosure/announcement.html"
 CNINFO_LOOKUP = "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code="

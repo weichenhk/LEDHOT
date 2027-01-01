@@ -12,7 +12,7 @@ from ledhot.build import model
 from ledhot.excerpts import reader
 from ledhot.catalog import evolve
 from ledhot.collect import collect_source
-from ledhot.publication import (ACTIVE, DIRECTORY_ONLY, INDEX_ONLY, PRIMARY, NO_LINK,
+from ledhot.publication import (ACTIVE, DIRECTORY_ONLY, HEADLINES, INDEX_ONLY, PRIMARY, NO_LINK,
                                 allowed_link, freshness, public_references, public_rows)
 from ledhot.sources import SOURCES, report
 from tools import release
@@ -23,7 +23,10 @@ class FieldPolicy(TestCase):
     def test_each_adapter_needs_an_explicit_policy(self):
         self.assertEqual(ACTIVE | DIRECTORY_ONLY, SOURCES.keys())
         self.assertFalse(ACTIVE & DIRECTORY_ONLY)
-        self.assertFalse(PRIMARY & INDEX_ONLY)
+        self.assertEqual(len(ACTIVE), len(PRIMARY) + len(HEADLINES) + len(INDEX_ONLY))
+        listed = (Path(__file__).parents[1] / "docs/sources.md").read_text(encoding="utf8")
+        for key in HEADLINES | DIRECTORY_ONLY:
+            self.assertIn(SOURCES[key].name, listed)
         self.assertIsNone(reader("https://www.itavcn.cn/news/202612/20261229/80006.shtml"))
         with patch("ledhot.collect.requests.Session", side_effect=AssertionError("network")):
             for key in DIRECTORY_ONLY:
@@ -32,7 +35,7 @@ class FieldPolicy(TestCase):
 
     def test_prior_snapshot_cannot_reintroduce_a_paused_source(self):
         old = report("inside", "/news/1234", "Article from an old edition", "2026-12-01")
-        row = report("micro", "/display", "The marketing slogan MicroLED in a pair of glasses", "2026-12-01")
+        row = report("brompton", "/latest/news/display", "The marketing slogan MicroLED in a pair of glasses", "2026-12-01")
         eligible = public_rows([old,row], {})
         self.assertEqual(len(eligible), 1)
         self.assertNotIn("slogan", eligible[0].title)
@@ -44,6 +47,12 @@ class FieldPolicy(TestCase):
         channels, saved = evolve({}, {"leyard-model":dict(values=["example"])},datetime.now().date())
         self.assertNotIn("leyard-model",saved)
         self.assertNotIn("leyard-model",[v["id"] for v in channels])
+
+    def test_trade_press_keeps_its_own_headline_and_link(self):
+        rows = [report(key, "/display", "MicroLED display from " + key, "2026-12-01") for key in sorted(HEADLINES)]
+        self.assertEqual(public_rows(rows, {}), rows)
+        # An edited Chinese title never rewrites the publisher's own record.
+        self.assertEqual(public_rows(rows, {rows[0].url: dict(title="编辑标题")}), rows)
 
     def test_all_public_views_share_the_same_link_policy(self):
         row = report("colorlight", "/news/technology/15000.html", "LED controllers receive an update", "2026-12-01")

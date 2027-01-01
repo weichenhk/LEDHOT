@@ -65,7 +65,7 @@ Try 11 columns and 7 rows of 128 × 128 pixel cabinets at 650,000 pixels per por
 
 [信源库](https://weichenhk.github.io/LEDHOT/?view=sources) 显示每个来源的最近读取结果与收录量。来源可用并不代表近期一定有符合条件的报道。
 
-[采集器](ledhot/collect.py) 只访问[注册表](ledhot/sources.py)中的公开 RSS、列表及 robots.txt，保留标题、日期、来源和链接。另对公开的软件版本和产品菜单保留文本基线。正文与原站图片不入库。日期来自源站，只有日期的记录不会补造发布时间。每天计划更新三次，每 8 小时一次。实际执行可能因 GitHub 排队或上游网络而延后。只有启用的来源参与采集，部分仅保留主题、日期和出处。
+[采集器](ledhot/collect.py) 只访问[注册表](ledhot/sources.py)中的公开 RSS、列表及 robots.txt，保留标题、日期、来源和链接。另对公开的软件版本和产品菜单保留文本基线。正文与原站图片不入库。日期来自源站，只有日期的记录不会补造发布时间。每天计划更新三次，每 8 小时一次。实际执行可能因 GitHub 排队或上游网络而延后。只有启用的来源参与采集，行业媒体只引用标题和链接。[哪些来源能用，依据是什么](docs/sources.md)
 
 [筛选规则](ledhot/editor.py) 覆盖显示屏、Micro LED、Mini LED、驱动控制、芯片封装、照明、车载、近眼显示与光通信。规则会排除纯 OLED 和常见活动宣传。相近标题可自动归组。[编辑补充](data/notes.json) 用来提供跨语言对应、中文标题、重点摘要及延伸出处。[显控规则](ledhot/control.py)、[专题规则](ledhot/topics.py)和[显控编译](data/control.json)均可查阅。未补充的报道保留原题，自动分类和归组可能有误。初版没有付费模型依赖。
 
