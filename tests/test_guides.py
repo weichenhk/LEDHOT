@@ -84,7 +84,9 @@ class GuidesTest(unittest.TestCase):
                              [site + "field-notes/"])
             self.assertFalse(self.page("en/").xpath('//a[starts-with(@href,"mailto:")]'))
             for guide in PAGES.values():
-                self.assertFalse(self.page(guide.path).xpath('//a[starts-with(@href,"https://github.com/")]'), guide.path)
+                # LEDHOT is an open-source site: every guide links to its code and public corrections.
+                links = self.page(guide.path).xpath('//a[starts-with(@href,"https://github.com/")]/@href')
+                self.assertTrue(any(link.endswith("/issues/new/choose") for link in links), guide.path)
             render(edition(site, True), self.out)
             self.assertFalse(self.page("en/").xpath('//a[contains(@href,"/field-notes/")]'))
             with self.assertRaises(ValueError):
