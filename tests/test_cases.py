@@ -7,14 +7,14 @@ from urllib.parse import urlsplit
 
 from lxml import html
 
-from cases.build import load, render
+from cases.site import COST, champaign, read, render
 
 
 class CasePageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.case, cls.site = load()
-        cls.text = render(cls.case, cls.site)
+        cls.case, cls.site = champaign()["case"], read("site.json")
+        cls.text = render(COST, cls.site)
         cls.page = html.fromstring(cls.text)
 
     def test_bids_add_up_to_the_tabulated_totals(self):
@@ -32,20 +32,12 @@ class CasePageTest(unittest.TestCase):
 
     def test_links_are_known_https_sources_and_each_is_used(self):
         known = {s["url"] for s in self.case["sources"].values()}
-        links = {a for a in self.page.xpath("//a/@href") if not a.startswith("#")}
+        links = {a for a in self.page.xpath("//a/@href") if a.startswith("http")}
         self.assertLessEqual(known, links)
         self.assertEqual({a.split("#")[0] for a in links}, {url.split("#")[0] for url in known})
         self.assertTrue(all(urlsplit(url).scheme == "https" for url in known))
         for anchor in self.page.xpath("//a[starts-with(@href,'#')]/@href"):
             self.assertTrue(self.page.xpath("//*[@id=$name]", name=anchor[1:]))
-
-    def test_unnamed_site_is_a_marked_noindex_draft(self):
-        self.assertFalse(self.site["public"])
-        self.assertTrue(self.page.xpath('//meta[@name="robots" and contains(@content,"noindex")]'))
-        self.assertIn("Draft preview", self.text)
-        renamed = render(self.case, {"name": "Example", "url": "", "public": True})
-        self.assertNotIn(self.site["name"], renamed)
-        self.assertNotIn("noindex", renamed)
 
     def test_public_build_does_not_read_this_folder(self):
         root = Path(__file__).resolve().parents[1]

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block hero %}
+<div style="padding:26px 0 52px"><h1>How we check the numbers</h1>
+<p class="lead">{{ site.name }} is a small independent site about what U.S. schools pay for video scoreboards. Everything here comes from public records and news reports that anyone can open.</p></div>
+{% endblock %}
+{% block main %}
+<section><div class="wrap">
+  <h2>Where the numbers come from</h2>
+  <p>We start with the district’s own files: requests for proposals, bid tabulations, board minutes and check registers. When only a news report or a vendor’s page has the number, we say so next to it.</p>
+  <p>Every price links to its source. We link to the original instead of hosting a copy, so you can check it yourself and cite the district, not us.</p>
+  <p>Each page ends with what we could not confirm. If we don’t know whether a board was finished on time, or what the district’s own electrical work cost, the page says that.</p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>How the pages are made</h2>
+  <p>We use AI tools to search records, draft pages and look for mistakes. Before a page goes up, its figures are checked against the source documents. Nobody in the scoreboard business has reviewed these pages yet.</p>
+  <p>We don’t sell displays or take money from vendors for coverage. We don’t publish salespeople’s names, and we don’t judge whether a structure or its wiring is safe. That takes an engineer who has seen your site.</p>
+</div></section>
+<section id="mistakes"><div class="wrap">
+  <h2>Report a mistake</h2>
+  {% if site.email %}
+  <p>Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a> with the page and, if you can, the public record that shows the right number. We’ll correct the page and say what changed.</p>
+  {% else %}
+  <p>[Email address to be added before launch.]</p>
+  {% endif %}
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>What we count</h2>
+  <p>We count visits, and how often someone copies a table, note or email from a page. For a copy we store the day, the page, which button it was and the country. We don’t store your name, your IP address or the numbers you type into the calculator, and we don’t use cookies.</p>
+  <p>To avoid counting the same copy twice, the page leaves a small marker in your own browser.</p>
+</div></section>
+{% endblock %}

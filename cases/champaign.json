@@ -8,6 +8,11 @@
   ],
   "bids": {"nevco": 231925, "daktronics": 369957},
   "award": 231925,
+  "others": [
+    {"school": "York High School, Elmhurst, Illinois", "year": 2024, "amount": "$259,000", "status": "Approved, per news reports"},
+    {"school": "Richmond Senior High, North Carolina", "year": 2025, "amount": "$260,274.56", "status": "Approved upper limit"},
+    {"school": "Spring Grove, Pennsylvania", "year": 2023, "amount": "$308,202", "status": "Recommended upper limit"}
+  ],
   "scope": [
     ["Video display, scoreboard and two play clocks", "$104,008 in the bid", "vendor"],
     ["New steel supports, installation and removal of the old structure", "$81,816 in the bid", "vendor"],

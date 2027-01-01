@@ -1,53 +1,17 @@
-{% macro cite(key, text, page=none) -%}
-<a href="{{ src[key].url.split('#')[0] ~ '#page=' ~ page if page else src[key].url }}">{{ text }}</a>
-{%- endmacro %}
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>High school video scoreboard cost: a $231,925 award, item by item</title>
-<meta name="claude:search" content="A case page showing what one Illinois school district paid its vendor for a football video scoreboard system, with a scale drawing, both bids, payment records, what the bid left out, other districts and questions for vendors.">
-<meta name="description" content="What one Illinois school district paid for a football video scoreboard system: both bids, what the price covered, what it left out, and what to ask your vendors.">
-{% if not site.public %}<meta name="robots" content="noindex,nofollow">{% endif %}
-<meta name="referrer" content="no-referrer">
+{% extends 'base.html' %}
+{% from 'cite.html' import cite with context %}
+{% block css %}
 <style>
-@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(data:font/woff2;base64,{{ font }}) format("woff2")}
-:root{color-scheme:light;--turf:#123c2d;--ink:#14201b;--soft:#4b5a53;--line:#d5ddd8;--chalk:#f1f5f2;--display:#c98500;--install:#3f7fd0;--sound:#d1495b;--link:#0b5c40}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,.fig,th.v{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,5.2vw,62px);line-height:1}
-h2{font-size:clamp(29px,3.4vw,40px)}
-h3{font-size:23px}
-p,ul,ol,dl,dd,figure{margin:0}
-a{color:var(--link);text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--display);outline-offset:3px}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-.note{background:#ffe9b8;color:#3a2a00;font-size:14px;padding:8px 0}
-.top{background:var(--turf);color:#fff}
-.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;font-size:15px}
-.bar a{color:#fff}
-.bar b{font:600 23px "Barlow Condensed","Arial Narrow",Arial,sans-serif}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px;align-items:end}
-.hero>div{padding:22px 0 52px;align-self:center}
-.lead{font-size:19px;margin-top:20px;color:#e6efe9;max-width:33em}
-.lead a{color:#fff}
-.hero figure{align-self:end}
-.hero svg{display:block;width:100%;height:auto}
+.hero>div{align-self:center}
 .hero svg text{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600}
 .cap{font-size:14px;color:#cfdfd6;padding:10px 0 0}
-.under a{color:#fff}
-.under{background:#0c2c20;color:#cfdfd6;font-size:14px;padding:12px 0}
-section{padding:60px 0}
-section.alt{background:var(--chalk)}
-section>.wrap>p{max-width:42em;margin-top:16px}
 .split{display:flex;gap:2px;height:46px;margin:30px 0 0}
 .split i{display:block;flex-basis:0}
-.split i:first-child{border-radius:4px 0 0 4px}.split i:last-child{border-radius:0 4px 4px 0}
-.d{background:var(--display)}.i{background:var(--install)}.s{background:var(--sound)}
+.split i:first-child{border-radius:4px 0 0 4px}
+.split i:last-child{border-radius:0 4px 4px 0}
+.d{background:var(--gold)}
+.i{background:var(--blue)}
+.s{background:var(--red)}
 .lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
 .lines h3{margin-top:4px}
 .fig{font-size:42px;display:flex;align-items:center;gap:12px}
@@ -58,8 +22,6 @@ section>.wrap>p{max-width:42em;margin-top:16px}
 .two ul,.gaps{padding-left:1.15em;margin-top:10px}
 li{margin:7px 0}
 table{border-collapse:collapse;width:100%;margin-top:28px;font-variant-numeric:tabular-nums;font-size:16px;line-height:1.45}
-th,td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-bottom:1px solid var(--line)}
-thead th{border-bottom:2px solid var(--ink);font-size:15px}
 thead th.v{font-size:23px}
 .bids{max-width:820px}
 .bids td{white-space:nowrap}
@@ -67,16 +29,11 @@ thead th.v{font-size:23px}
 .bids .sum>*{font-weight:700;border-bottom:2px solid var(--ink)}
 .steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .steps li{margin:0;border-top:4px solid var(--turf);padding-top:12px;font-size:16px}
-.steps .paid{border-color:var(--display)}
+.steps .paid{border-color:var(--gold)}
 .steps b{display:block;font:600 23px/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;margin-bottom:6px}
 .stage{display:block;font-size:14px;color:var(--soft)}
 .big{font:600 23px/1.15 "Barlow Condensed","Arial Narrow",Arial,sans-serif;display:block}
-.ask{counter-reset:q;list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px 56px}
 .ask li{counter-increment:q;margin:0;padding-left:46px;position:relative}
-.ask li::before{content:counter(q);position:absolute;left:0;top:-3px;font:600 34px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--link)}
-.ask p{font-size:16px;color:var(--soft);margin-top:8px}
-button{font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--link);color:#fff;border:0;border-radius:6px;min-height:46px;padding:10px 20px;margin-top:32px;cursor:pointer}
-button:hover{background:var(--turf)}
 .scope{max-width:900px}
 .scope td:first-child{width:52%}
 .scope .district td,.scope .open td{background:#fff6e2}
@@ -85,20 +42,15 @@ button:hover{background:var(--turf)}
 .use{margin-top:44px}
 #note{margin:16px 0 0;padding:4px 24px 20px;border:1px solid var(--soft);max-width:44em}
 #note p{margin-top:16px}
-.said{margin-left:14px;font-size:15px}
-.src{list-style:none;padding:0;margin-top:26px;columns:2;column-gap:56px;font-size:15px}
-.src li{break-inside:avoid;margin:0 0 16px}
-.src span{display:block;color:var(--soft)}
-footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;gap:0}.hero>div{padding:14px 0 30px}
-  .lines{grid-template-columns:1fr;gap:26px}.two,.ask{grid-template-columns:1fr}
+  .lines{grid-template-columns:1fr;gap:26px}
+  .two,.ask{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr;gap:20px}
-  .src{columns:1}section{padding:46px 0}
 }
 @media(max-width:700px){
-  body{font-size:16px}.lead{font-size:17px}
-  .bids{font-size:15px}.bids th,.bids td{padding-right:10px}.bids td{white-space:normal}
+  .bids{font-size:15px}
+  .bids th,.bids td{padding-right:10px}
+  .bids td{white-space:normal}
   .stack thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .stack,.stack tbody{display:block}
   .stack tr{display:block;border-top:2px solid var(--ink);padding:14px 0 20px}
@@ -106,14 +58,9 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
   .stack td[data-l]::before{content:attr(data-l) ": ";font-weight:700}
   .stack td[data-l=Price]::before{content:none}
 }
-@media print{.note,button,.said{display:none}body{font-size:12px}section{padding:18px 0}.hero svg{max-height:300px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
-</head>
-<body>
-{% if not site.public %}<div class="note"><div class="wrap">Draft preview. Not online yet, and not reviewed by anyone in the scoreboard business.</div></div>{% endif %}
-<header class="top">
-  <div class="wrap">
-    <div class="bar"><b>{{ site.name }}</b><a href="#ask">Questions for vendors</a></div>
+{% endblock %}
+{% block hero %}
     <div class="hero">
       <div>
         <h1>What one Illinois school district paid for a video scoreboard system</h1>
@@ -138,11 +85,11 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
         </svg>
       </figure>
     </div>
-  </div>
-</header>
+{% endblock %}
+{% block under %}
 <div class="under"><div class="wrap">The display and sign use the sizes on {{ cite('nevco', 'the vendor’s project page') }}. Support height, scoreboard strip and speaker position are illustrative. The two play clocks are not shown.</div></div>
-
-<main>
+{% endblock %}
+{% block main %}
 <section>
   <div class="wrap">
     <h2>How the winning bid broke down</h2>
@@ -234,9 +181,9 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
     <table class="stack">
       <thead><tr><th>School</th><th>Display</th><th>Amount and status</th><th>Scope in the records</th><th>Not confirmed</th></tr></thead>
       <tbody>
-        <tr><th scope="row">York High School, Elmhurst, Illinois<span class="stage">2024</span></th><td data-l="Display">{{ cite('york2', '13 × 25 ft') }} before the vote, {{ cite('york', '15 × 25 ft') }} after it</td><td data-l="Price"><span class="big">$259,000</span>Board vote, from {{ cite('york', 'news reports') }}</td><td data-l="Scope">New footings and steel, removal, wiring, shipping</td><td data-l="Not confirmed">Pixel spacing, sound, final payment</td></tr>
-        <tr><th scope="row">Richmond Senior High, North Carolina<span class="stage">2025</span></th><td data-l="Display">At least 14 × 25 ft, 10 mm, per the {{ cite('richmond', 'RFP') }}</td><td data-l="Price"><span class="big">$260,274.56</span>Upper limit {{ cite('richmond2', 'approved by the board') }}. One bid received.</td><td data-l="Scope">Display, installation (about $31,000), electrical, taxes, connection to the existing sound system, optional cameras (about $7,500)</td><td data-l="Not confirmed">Size installed, support work, whether the cameras were kept, final payment</td></tr>
-        <tr><th scope="row">Spring Grove, Pennsylvania<span class="stage">2023</span></th><td data-l="Display">16 × 35 ft, 10 mm</td><td data-l="Price"><span class="big">$308,202</span>Upper limit {{ cite('spring', 'recommended to the board') }}</td><td data-l="Scope">Installation, play clocks, video software, camera capability, sponsor panel</td><td data-l="Not confirmed">The board vote, support work, final payment</td></tr>
+        <tr><th scope="row">York High School, Elmhurst, Illinois<span class="stage">2024</span></th><td data-l="Display">{{ cite('york2', '13 × 25 ft') }} before the vote, {{ cite('york', '15 × 25 ft') }} after it</td><td data-l="Price"><span class="big">{{ case.others[0].amount }}</span>Board vote, from {{ cite('york', 'news reports') }}</td><td data-l="Scope">New footings and steel, removal, wiring, shipping</td><td data-l="Not confirmed">Pixel spacing, sound, final payment</td></tr>
+        <tr><th scope="row">Richmond Senior High, North Carolina<span class="stage">2025</span></th><td data-l="Display">At least 14 × 25 ft, 10 mm, per the {{ cite('richmond', 'RFP') }}</td><td data-l="Price"><span class="big">{{ case.others[1].amount }}</span>Upper limit {{ cite('richmond2', 'approved by the board') }}. One bid received.</td><td data-l="Scope">Display, installation (about $31,000), electrical, taxes, connection to the existing sound system, optional cameras (about $7,500)</td><td data-l="Not confirmed">Size installed, support work, whether the cameras were kept, final payment</td></tr>
+        <tr><th scope="row">Spring Grove, Pennsylvania<span class="stage">2023</span></th><td data-l="Display">16 × 35 ft, 10 mm</td><td data-l="Price"><span class="big">{{ case.others[2].amount }}</span>Upper limit {{ cite('spring', 'recommended to the board') }}</td><td data-l="Scope">Installation, play clocks, video software, camera capability, sponsor panel</td><td data-l="Not confirmed">The board vote, support work, final payment</td></tr>
       </tbody>
     </table>
     <div class="two">
@@ -286,8 +233,8 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
     </ul>
   </div>
 </section>
-</main>
-<footer><div class="wrap">{{ site.name }} collects public records on school video boards. It does not sell displays, and no vendor paid for or reviewed this page. This is not engineering or legal advice.</div></footer>
+{% endblock %}
+{% block script %}
 <script>
 {
   const text = {
@@ -301,10 +248,9 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
   };
   for (const button of document.querySelectorAll("[data-copy]")) button.addEventListener("click", async () => {
     const said = button.nextElementSibling;
-    try { await navigator.clipboard.writeText(text[button.dataset.copy]()); said.textContent = "Copied. Now paste it where you need it."; }
+    try { await navigator.clipboard.writeText(text[button.dataset.copy]()); said.textContent = "Copied. Now paste it where you need it."; dispatchEvent(new CustomEvent("copied", {detail: button.dataset.copy})); }
     catch { said.textContent = "Your browser blocked copying. Select the text above instead."; }
   });
 }
 </script>
-</body>
-</html>
+{% endblock %}

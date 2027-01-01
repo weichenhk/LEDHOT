@@ -1,5 +1,7 @@
 {
   "name": "Video Wall Scout",
-  "url": "",
-  "public": false
+  "url": "https://videowallscout.com",
+  "public": false,
+  "beacon": "148724a0b1924139a8158d2c31ac2f6b",
+  "email": "hello@videowallscout.com"
 }

@@ -1,0 +1,17 @@
+{
+  // Separate from ledhot-static. Not deployed by any workflow.
+  "name": "videowallscout",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../outputs/site",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  // database_id is filled in when the database is created, just before launch.
+  "d1_databases": [{ "binding": "DB", "database_name": "videowallscout", "database_id": "00000000-0000-0000-0000-000000000000" }]
+}

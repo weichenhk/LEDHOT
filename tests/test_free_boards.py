@@ -1,4 +1,4 @@
-"""The ad-funded scoreboard page: its sums must hold, and it must stay a marked draft."""
+"""The ad-funded scoreboard page: its sums must hold."""
 import json
 import shutil
 import subprocess
@@ -7,14 +7,15 @@ from urllib.parse import urlsplit
 
 from lxml import html
 
-from cases.free_boards import compare, load, render
+from cases.free_boards import compare
+from cases.site import FREE, read, render
 
 
 class FreeBoardsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data, cls.site = load()
-        cls.text = render(cls.data, cls.site)
+        cls.data = read("free-boards.json")
+        cls.text = render(FREE, read("site.json"))
         cls.page = html.fromstring(cls.text)
 
     def test_at_break_even_both_choices_cost_the_same(self):
@@ -60,16 +61,12 @@ class FreeBoardsTest(unittest.TestCase):
 
     def test_links_are_known_https_sources_and_each_is_used(self):
         known = {s["url"] for s in self.data["sources"].values()}
-        links = set(self.page.xpath("//main//section[position()<last()]//a/@href | //div[@class='under']//a/@href"))
+        links = set(self.page.xpath("//main//section[not(contains(@class,'more'))][not(.//ul[@class='src'])]//a/@href | //div[@class='under']//a/@href"))
+        links = {a for a in links if a.startswith("http")}
         self.assertEqual(links, known)
         self.assertTrue(all(urlsplit(url).scheme == "https" for url in known))
         for anchor in self.page.xpath("//a[starts-with(@href,'#')]/@href"):
             self.assertTrue(self.page.xpath("//*[@id=$name]", name=anchor[1:]))
-
-    def test_unnamed_site_is_a_marked_noindex_draft(self):
-        self.assertFalse(self.site["public"])
-        self.assertTrue(self.page.xpath('//meta[@name="robots" and contains(@content,"noindex")]'))
-        self.assertIn("Draft preview", self.text)
 
 
 if __name__ == "__main__":

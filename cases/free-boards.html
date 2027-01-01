@@ -1,50 +1,10 @@
-{% macro cite(key, text) -%}
-<a href="{{ src[key].url }}">{{ text }}</a>
-{%- endmacro %}
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free digital scoreboards for schools: what districts still pay</title>
-<meta name="claude:search" content="A guide to ad-funded school scoreboards. It compares offers made to seven districts, shows what two contracts say when ad money falls short, and has a buy-or-sign calculator, a comparison sheet and questions for the vendor.">
-<meta name="description" content="What a “free” ad-funded scoreboard costs a school district: seven real offers, two contracts compared, a calculator for buying versus signing, and nine questions for the vendor.">
-{% if not site.public %}<meta name="robots" content="noindex,nofollow">{% endif %}
-<meta name="referrer" content="no-referrer">
+{% extends 'base.html' %}
+{% from 'cite.html' import cite with context %}
+{% block css %}
 <style>
-@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(data:font/woff2;base64,{{ font }}) format("woff2")}
-:root{color-scheme:light;--turf:#123c2d;--ink:#14201b;--soft:#4b5a53;--line:#d5ddd8;--chalk:#f1f5f2;--gold:#c98500;--blue:#3f7fd0;--link:#0b5c40}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,.fig,.bar b{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,5.2vw,62px);line-height:1}
-h2{font-size:clamp(29px,3.4vw,40px)}
-h3{font-size:23px}
-p,ul,ol,figure{margin:0}
-a{color:var(--link);text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-.note{background:#ffe9b8;color:#3a2a00;font-size:14px;padding:8px 0}
-.top{background:var(--turf);color:#fff}
-.top a{color:#fff}
-.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;font-size:15px}
-.bar b{font-size:23px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px;align-items:center}
-.hero>div{padding:22px 0 52px}
-.lead{font-size:19px;margin-top:20px;color:#e6efe9;max-width:33em}
-.hero figure{align-self:end}
-.hero svg{display:block;width:100%;height:auto}
+.hero{align-items:center}
 .hero svg text{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;text-anchor:middle}
-.under{background:#0c2c20;color:#cfdfd6;font-size:14px;padding:12px 0}
-.under a{color:#fff}
-section{padding:60px 0}
-section.alt{background:var(--chalk)}
-section>.wrap>p{max-width:42em;margin-top:16px}
 table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-height:1.45}
-th,td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-bottom:1px solid var(--line)}
-thead th{border-bottom:2px solid var(--ink);font-size:15px}
 .stage{display:block;font-size:14px;font-weight:400;color:var(--soft)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:40px}
 .two p{margin-top:10px}
@@ -65,42 +25,28 @@ thead th{border-bottom:2px solid var(--ink);font-size:15px}
 .blank th,.blank td{border:1px solid var(--line);padding:11px 12px}
 .blank th:first-child{width:40%}
 .blank tbody tr:nth-last-child(-n+2) th{font-weight:700}
-.ask{counter-reset:q;list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:30px 56px}
 .ask li{counter-increment:q;padding-left:46px;position:relative}
-.ask li::before{content:counter(q);position:absolute;left:0;top:-3px;font:600 34px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--link)}
 .ask span{color:var(--ink)}
-.ask p{font-size:16px;color:var(--soft);margin-top:8px}
-button{font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--link);color:#fff;border:0;border-radius:6px;min-height:46px;padding:10px 20px;margin-top:32px;cursor:pointer}
-button:hover{background:var(--turf)}
-.said{margin-left:14px;font-size:15px}
 .gaps{padding-left:1.15em;margin-top:14px;max-width:44em}
 .gaps li{margin:7px 0}
-.src{list-style:none;padding:0;margin-top:26px;columns:2;column-gap:56px;font-size:15px}
-.src li{break-inside:avoid;margin:0 0 16px}
-.src span{display:block;color:var(--soft)}
-footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;gap:0}.hero>div{padding:14px 0 30px}
-  .two,.ask,.calc{grid-template-columns:1fr}.calc{gap:34px}.out{position:static}
-  .src{columns:1}section{padding:46px 0}
+  .two,.ask,.calc{grid-template-columns:1fr}
+  .calc{gap:34px}
+  .out{position:static}
 }
 @media(max-width:700px){
-  body{font-size:16px}.lead{font-size:17px}
-  .sheet{font-size:15px}.blank th,.blank td{padding:9px 7px}.blank{font-size:14px;hyphens:auto}
+  .sheet{font-size:15px}
+  .blank th,.blank td{padding:9px 7px}
+  .blank{font-size:14px;hyphens:auto}
   .cards thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .cards,.cards tbody{display:block}
   .cards tr{display:block;border-top:2px solid var(--ink);padding:14px 0 20px}
   .cards th,.cards td{display:block;border:0;padding:3px 0}
   .cards td::before{content:attr(data-l) ": ";font-weight:700}
 }
-@media print{.note,button,.said{display:none}body{font-size:12px}section{padding:18px 0}.hero svg{max-height:300px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
-</head>
-<body>
-{% if not site.public %}<div class="note"><div class="wrap">Draft preview. The site name is a placeholder, and no one in the scoreboard business has reviewed this page yet.</div></div>{% endif %}
-<header class="top">
-  <div class="wrap">
-    <div class="bar"><b>{{ site.name }}</b><a href="#ask">Questions for the vendor</a></div>
+{% endblock %}
+{% block hero %}
     <div class="hero">
       <div>
         <h1>Is a “free” school scoreboard really free?</h1>
@@ -122,11 +68,11 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
         </svg>
       </figure>
     </div>
-  </div>
-</header>
+{% endblock %}
+{% block under %}
 <div class="under"><div class="wrap">The {{ ex.site|usd }} is in the district’s {{ cite('piedmont', 'unaudited year-end figures') }}. The software total is our sum: ten years at the {{ cite('exedra', 'starting fee of ' ~ ex.software|usd) }}. The district had raised about $16,000 toward upfront costs and expected its share of ad money to cover the software.</div></div>
-
-<main>
+{% endblock %}
+{% block main %}
 <section>
   <div class="wrap">
     <h2>Seven districts got offers. The fine print differed.</h2>
@@ -276,8 +222,8 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
     </ul>
   </div>
 </section>
-</main>
-<footer><div class="wrap">{{ site.name }} collects public records on school video boards. It does not sell displays or advertising, and no vendor paid for or reviewed this page. This is not legal advice.</div></footer>
+{% endblock %}
+{% block script %}
 <script>
 {
   const $ = id => document.getElementById(id), ids = ["years", "site", "sales", "software", "share", "start", "price", "own_software", "own_running"];
@@ -320,12 +266,11 @@ footer{background:var(--turf);color:#dbe7e0;padding:30px 0;font-size:15px}
   draw();
   const copier = (id, text, done) => $(id).addEventListener("click", async () => {
     const said = $(id).nextElementSibling;
-    try { await navigator.clipboard.writeText(text); said.textContent = done; }
+    try { await navigator.clipboard.writeText(text); said.textContent = done; dispatchEvent(new CustomEvent("copied", {detail: id === "copy" ? "questions" : "sheet"})); }
     catch { said.textContent = "Your browser blocked copying. Select the text above instead."; }
   });
   copier("copy", [...document.querySelectorAll(".ask li")].map((li, i) => `${i + 1}. ${li.querySelector("h3").textContent}\n${li.querySelector("p span").textContent}`).join("\n\n"), "Copied. Paste it into your email.");
   copier("copysheet", [...$("sheet").rows].map(row => [...row.cells].map(c => c.textContent.trim()).join("\t")).join("\n"), "Copied. Paste it into a spreadsheet.");
 }
 </script>
-</body>
-</html>
+{% endblock %}

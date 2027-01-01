@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block css %}
+<style>
+.lead{font-size:19px;margin-top:20px;color:#e6efe9;max-width:36em}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.steps li{border-top:4px solid #ffb81c;padding-top:12px;font-size:16px;color:#dfeae4}
+.steps h2{font-size:27px;color:#fff;margin-bottom:8px}
+.line li{border-color:#7fa594;color:var(--ink)}
+.line .pay{border-color:var(--gold)}
+.line b{display:block;font-size:15px}
+.fig{display:block;font-size:34px;margin:4px 0 6px}
+section p{max-width:42em;margin-top:16px}
+.warn{border-left:4px solid var(--gold);padding-left:18px}
+blockquote{border:1px solid var(--line);background:#fff;padding:20px 24px;margin-top:22px;max-width:46em;font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-top:28px}
+.two p{margin-top:8px}
+.sum{font:600 38px/1.1 "Barlow Condensed","Arial Narrow",Arial,sans-serif}
+.gaps{padding-left:1.15em;margin-top:16px;max-width:44em}
+.gaps li{margin:8px 0}
+#mail{white-space:pre-line;background:#fff;border:1px solid var(--line);padding:22px 24px;margin-top:22px;max-width:46em}
+.said{margin-left:14px;font-size:15px}
+@media(max-width:820px){
+  .steps{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  body{font-size:16px}
+  .lead{font-size:17px}
+  .steps{grid-template-columns:1fr;gap:18px}
+  .said{display:block;margin:10px 0 0}
+}
+.intro{padding:26px 0 52px}
+h1{max-width:17em}
+#mail+button{margin-top:20px}
+</style>
+{% endblock %}
+{% block hero %}
+<div class="intro">
+  <h1>Charged for tariffs on a video board? Here’s what to check</h1>
+  <p class="lead">Some 2025 import tariffs were ruled unlawful, and importers are getting money back. That doesn’t mean your district is owed a refund. Check four things before you write to the seller.</p>
+  <ol class="steps">
+    <li><h2>Which tariff was it?</h2>Only tariffs under one law, called IEEPA, were ruled unlawful. An invoice that says “tariff” may cover others, or the seller’s own markup.</li>
+    <li><h2>Who imported it?</h2>The government normally pays the importer. That could be your seller, a company that supplied your seller, or your own district.</li>
+    <li><h2>What did you sign?</h2>Find the contract, the seller’s standard terms, change orders and final invoice. Look for price increases, refunds and releases.</li>
+    <li><h2>How long do you have?</h2>Contract deadlines can be short. One large seller’s standard terms allow <a href="https://www.daktronics.com/terms_conditions/SL-02375.pdf">one year</a> to bring a case against it.</li>
+  </ol>
+</div>
+{% endblock %}
+{% block main %}
+<section><div class="wrap">
+  <h2>What the court did and didn’t change</h2>
+  <p>On February 20, 2026, the Supreme Court <a href="https://www.supremecourt.gov/opinions/25pdf/607us2r12_8nj9.pdf">held</a> that IEEPA, an emergency powers law, doesn’t allow the President to impose tariffs. Customs <a href="https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b11c9">stopped collecting them</a> on February 24. Its notice says other duties, including those under Section 232 and Section 301, were not affected.</p>
+  <p>Customs opened the <a href="https://content.govdelivery.com/accounts/USDHSCBP/bulletins/413a632">first phase of refunds</a> on April 20. A <a href="https://www.cit.uscourts.gov/sites/cit/files/26-156.pdf">court order of December 18</a> extends them to importers with older entries who never sued, once Customs says its system is ready. The importer, or the broker that filed the original entry, has to make the request.</p>
+  <p>If your district is named as the importer of record, the request is yours to make. Call your customs broker soon.</p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>Read the seller’s terms before you ask for money</h2>
+  <p>This matters because a letter can have effects you didn’t plan. Daktronics’ current standard terms, dated April 27, 2026, include these two lines:</p>
+  <blockquote>“No action against Daktronics shall be commenced more than one year after the accrual of the cause of action.”</blockquote>
+  <blockquote>“Any dispute … shall be settled through negotiations between the parties on the written request of either party. If no settlement is reached within 30 days after such written request has been received, then any dispute … shall be resolved by final and binding arbitration.”</blockquote>
+  <p>So waiting for a friendly answer could use up your time, and a demand letter could start a 30-day clock. An earlier version of the same terms is attached to a <a href="https://sarpy.civicweb.net/document/350917/Agreement%20with%20Daktronics%20for%20a%20new%20scoreboard%20.pdf?handle=B1B1067C80F04D70A7174C9119F40101">2025 county agreement in Nebraska</a>. It adds mediation before arbitration. Your version, a purchasing cooperative’s contract or state law may say something else. That is a question for your district’s attorney.</p>
+</div></section>
+<section><div class="wrap">
+  <h2>Ask for the records first</h2>
+  <p>This email asks for facts. It doesn’t demand a refund or say that one is owed. Send it to the company you signed with.</p>
+  <p class="warn">Have your purchasing office or attorney read it before it goes out. It may not count as formal notice under your contract, and it doesn’t stop a deadline. Ask them to check any release or “paid in full” form before you sign it.</p>
+  <div id="mail">Subject: Records for the tariff charge on [PO number]
+
+Hello,
+
+We are reviewing our records for [project], purchase order [number]. Invoice [number], dated [date], lists “[exact words on the invoice]” for $[amount].
+
+Please send us the following in writing by [date]:
+
+1. The contract term or change order this charge is based on, and how the amount was worked out.
+2. Which duties it covers. Please list any IEEPA duties separately from other duties, fees and markup.
+3. The importer of record for the equipment in our order. If that was another company, please tell us which one.
+4. Whether a refund or supplier credit has been requested or received for that equipment, and its current status.
+5. How any refund or credit would be handled for our order.
+
+This is a request for records. It is not a notice of dispute or a request to negotiate, and it does not waive any right the district has.
+
+Thank you,
+[Name, title, district]</div>
+  <button type="button" id="copy">Copy the email</button><span class="said" role="status"></span>
+  <p>We haven’t found a rule that makes every seller pass a refund on to its customer. What you can recover depends on your contract and your state’s law. If federal grant money paid for the board, ask your grants office too, because <a href="https://www.law.cornell.edu/cfr/text/2/200.406">a refund may have to be credited to the grant</a>.</p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>How one public arena handled it</h2>
+  <p>This is an arena in Lincoln, Nebraska, not a school. Its public records show what the charge was, how it was shared and when it was paid.</p>
+  <ol class="steps line">
+    <li><b>May 27, 2025</b><span class="fig">$238,725</span>Mitsubishi Electric estimates the tariff cost, according to its <a href="https://www.lincoln.ne.gov/files/sharedassets/public/v/1/finance/accounting/whjpa/jpa-supplemental-12-19-25-final.pdf#page=194">later letter</a>.</li>
+    <li><b>August 29, 2025</b><span class="fig">$76,773.50</span>After the arena asks for relief, the seller offers to absorb this much of the $239,079.42 in tariff costs it reports.</li>
+    <li class="pay"><b>January 15, 2026</b><span class="fig">$162,305.92</span>The arena <a href="https://www.lincoln.ne.gov/files/sharedassets/public/v/1/finance/accounting/whjpa/jpa-supplemental-04-23-26.pdf#page=8">pays the rest</a>. Its board had <a href="https://www.lincoln.ne.gov/files/sharedassets/public/v/1/finance/accounting/whjpa/jpa-minutes-december-19-2025.pdf">approved it</a> on December 19.</li>
+    <li><b>April 23, 2026</b><span class="fig">It asks</span>The treasurer reports <a href="https://www.lincoln.ne.gov/files/sharedassets/public/v/1/finance/accounting/whjpa/jpa-minutes-april-23-2026.pdf">asking the seller</a> to request a refund and pass it back.</li>
+  </ol>
+  <p>The contract had a limit of $3,442,919, and the board raised it to $3,605,224.92 in a written amendment. The records don’t say whether the original contract required the arena to pay. They also don’t say which tariff was involved.</p>
+</div></section>
+<section><div class="wrap">
+  <h2>School orders can leave tariff costs open</h2>
+  <p>Ephrata High School in Washington signed a $15,777.62 Daktronics order for basketball scoreboards on May 6, 2026. <a href="https://resources.finalsite.net/images/v1778872881/ephrataschoolsorg/lvwd3wtknf2gcm8iuwqv/2026-05-18BoardPacket_4.pdf#page=66">Its notes</a> say:</p>
+  <blockquote>“…prices exclude tariffs imposed after May 29, 2025. In the event Daktronics’ total cost for equipment, materials, or components required to perform the work increases due, directly or indirectly, to tariffs that are implemented after May 29, 2025, Daktronics reserves the right to an equitable adjustment to the purchase price.”</blockquote>
+  <p>Visalia Unified in California has the same wording, with an earlier date, in <a href="https://vusd.community.diligentoneplatform.com/document/a0036cf8-bcb1-4aac-9bbd-212d5dcc4feb/">two video board quotes</a> of $512,281.74 each. Its board <a href="https://vusd.community.diligentoneplatform.com/document/37a7106e-4118-4937-a419-faab76de793b/">approved that purchase</a> on June 10, 2025.</p>
+  <p>The note lets the seller ask for more if new tariffs raise its costs. It doesn’t say what happens if those costs come back down. We found no record that either district was charged extra.</p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>Four questions to settle before you bid or sign</h2>
+  <p>Raise these with your purchasing office early. Bidding and cooperative purchasing rules can limit what you may change once a seller is chosen.</p>
+  <div class="two">
+    <div><h3>Which tariffs are already in this price?</h3><p>Ask for the pricing date and a list of anything left out.</p></div>
+    <div><h3>Can the price go up, and who approves it?</h3><p>Ask for a fixed price, or a dollar limit with written notice and district approval. Ask what it costs to cancel above the limit.</p></div>
+    <div><h3>What proof comes with an extra charge?</h3><p>Ask for the actual added cost and how it was split across orders. Customs records or supplier invoices can have other customers’ details removed.</p></div>
+    <div><h3>If the seller gets money back, what do we get?</h3><p>Write down how your share is worked out, who has to tell you, and when it is paid, even after the final payment.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>Two display companies report tariff refunds</h2>
+  <div class="two">
+    <div><div class="sum">$7.8 million</div><h3>Daktronics</h3><p>Received in the six months to October 31, 2026, per its <a href="https://www.sec.gov/Archives/edgar/data/915779/000162828026078198/dakt-20261031.htm">quarterly report</a>. The report doesn’t say which tariffs or orders.</p></div>
+    <div><div class="sum">$16.6 million</div><h3>Leyard, parent company of Planar</h3><p>Refunds and interest its subsidiaries had received by August 18, 2026. Its <a href="https://static.cninfo.com.cn/finalpage/2026-08-19/1225480855.PDF">notice</a>, in Chinese, says part may have to be shared with customers after talks. It doesn’t name the subsidiaries or orders. That is our translation.</p></div>
+  </div>
+  <p>These are company totals. We found nothing that links them to the arena or the schools above, and nothing that shows either company is holding money owed to a school.</p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>What we could not confirm</h2>
+  <ul class="gaps">
+    <li>Whether the arena has received a refund. The minutes of its December 17, 2026 meeting weren’t posted when we checked.</li>
+    <li>Any school that paid a separate tariff charge on a video board. We found the clause, not a bill.</li>
+    <li>Whether the Daktronics terms quoted here are the version that applies to your order.</li>
+  </ul>
+  <h2 style="margin-top:44px">Sources</h2>
+  <p>Opened and checked on January 1, 2027.</p>
+  <ul class="src">
+    <li><a href="https://www.lincoln.ne.gov/City/Departments/Finance/Accounting/West-Haymarket-JPA">West Haymarket Joint Public Agency records</a><span>Seller’s letter of August 29, 2025 (page 194), payment register (page 8), minutes of December 19, 2025 (page 5) and April 23, 2026 (page 1).</span></li>
+    <li><a href="https://www.lincoln.ne.gov/files/sharedassets/public/v/1/finance/accounting/jpa-minutes-april-29-2025.pdf">Minutes of April 29, 2025</a><span>The $3,442,919 limit before the tariff charge, page 3.</span></li>
+    <li><a href="https://www.daktronics.com/terms_conditions/SL-02375.pdf">Daktronics standard terms, SL-02375</a><span>Revision 24. Sections 20 and 23.</span></li>
+    <li><a href="https://sarpy.civicweb.net/document/350917/Agreement%20with%20Daktronics%20for%20a%20new%20scoreboard%20.pdf?handle=B1B1067C80F04D70A7174C9119F40101">Sarpy County agreement</a><span>Resolution 2025-251, September 16, 2025. Revision 23 of the same terms, page 16.</span></li>
+    <li><a href="https://resources.finalsite.net/images/v1778872881/ephrataschoolsorg/lvwd3wtknf2gcm8iuwqv/2026-05-18BoardPacket_4.pdf">Ephrata School District board packet</a><span>May 18, 2026. Signed order 837800-1-7, pages 65 and 66.</span></li>
+    <li><a href="https://vusd.community.diligentoneplatform.com/document/a0036cf8-bcb1-4aac-9bbd-212d5dcc4feb/">Visalia Unified, Daktronics quotes</a><span>Numbers 757102-2-3 and 809297-2-3, April 28, 2025, notes on pages 5 and 13. Installation is not included.</span></li>
+    <li><a href="https://www.cbp.gov/trade/programs-administration/trade-remedies/ieepa-duty-refunds">U.S. Customs, IEEPA duty refunds</a><span>Who can file and who gets paid.</span></li>
+    <li><a href="https://www.cit.uscourts.gov/ieepa-refund-class-action-litigation">Court of International Trade, refund class action</a><span>Where the court will post that older entries can be filed.</span></li>
+  </ul>
+</div></section>
+{% endblock %}
+{% block script %}
+<script>
+{
+  const button = document.getElementById("copy"), said = button.nextElementSibling;
+  button.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(document.getElementById("mail").textContent); said.textContent = "Copied. Fill in the brackets, then have it checked."; dispatchEvent(new CustomEvent("copied", {detail: "email"})); }
+    catch { said.textContent = "Your browser blocked copying. Select the text above instead."; }
+  });
+}
+</script>
+{% endblock %}
