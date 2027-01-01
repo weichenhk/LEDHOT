@@ -31,9 +31,9 @@ class Page:
 
 
 PAGES = {
-    "home": Page("en/", "LED video wall prices, calculator and NovaStar guides",
-                 "Compare four LED wall quotes, calculate native resolution and port counts, "
-                 "and troubleshoot NovaLCT screen configuration. Includes industry news.", "Guides", ""),
+    "home": Page("en/", "LED display news from China: products, technology and earnings",
+                 "New LED display products and technology, with one line on what changed, and plain notes on "
+                 "five Chinese makers’ results. Plus LED wall price checks and a calculator.", "News and guides", ""),
     "novalct": Page("en/novalct-screen-configuration/", "NovaLCT screen configuration: No Hardware or No Screen?",
                     "Find NovaStar’s official download, check the USB or Ethernet control connection "
                     "and read an existing screen map before sending any settings.", "Troubleshooting", "2026-12-27"),
@@ -96,6 +96,7 @@ SHARE_IMAGES = {name: f"share/{name}.png" for name in ("home", *MATE)}
 # display names only. Topic labels point to the selected English-language report.
 EN_TOPICS = json.loads((Path(__file__).resolve().parents[1] / 'data/english-topics.json').read_bytes())
 EN_NAMES = {"kinglight": "Kinglight", "nichia": "Nichia", "unilumin": "Unilumin",
+            "hangjia": "Hangjia Display", "ssl": "China SSL Net", "aoto": "AOTO", "ledman": "Ledman", "dicolor": "Dicolor",
             "colorlight": "Colorlight", "leyard": "Leyard Europe", "fedreg": "Federal Register"}
 EN_KINDS = {"厂商官网": "Manufacturer", "公开披露": "Official notice"}
 
@@ -118,6 +119,27 @@ def english_news(events: list[dict]) -> list[dict]:
                          publisher=EN_NAMES.get(row["source"], source.name),
                          kind=EN_KINDS.get(source.kind, "Trade press")))
     return sorted(news, key=lambda row: row["day"], reverse=True)[:24]
+
+
+def english_lead(events: list[dict], category: str, limit: int = 6) -> list[dict]:
+    """Edited English lines only. An untranslated item never appears half in Chinese."""
+    rows = []
+    for event in events:
+        english = event.get("en")
+        if event["category"] != category or not english:
+            continue
+        # Prefer a page the reader can read. Say so when only a Chinese one exists.
+        row = max(event["reports"], key=lambda r: (SOURCES[r["source"]].language == "en", r["day"]))
+        source = SOURCES[row["source"]]
+        rows.append(dict(english, day=event["day"], url=row["url"], chinese=source.language != "en",
+                         publisher=EN_NAMES.get(row["source"], source.name)))
+    return sorted(rows, key=lambda row: row["day"], reverse=True)[:limit]
+
+
+def english_money(value: float) -> str:
+    amount = abs(value)
+    text = f"{amount / 1e9:.2f} bn" if amount >= 1e9 else f"{amount / 1e6:.{0 if amount >= 1e7 else 1}f} m"
+    return ("RMB " + text).replace(" ", "\u00a0")
 
 
 # Identities already delivered by the original publisher. Keep these even if
@@ -211,6 +233,8 @@ def render_guides(env: Environment, data: dict, out: Path, hashes: dict) -> None
             page=page, key=key, pages=PAGES, links=page_links(data["offline"], root),
             root=root, cn=root + ("index.html" if data["offline"] else ""),
             canonical=data["site"] + page.path, repo=data["repo"], hashes=hashes,
+            products=english_lead(data["events"], "新品发布"), technology=english_lead(data["events"], "技术进展"),
+            earnings=data.get("earnings"), money=english_money,
             newsletter=newsletter, news=news, offline=data["offline"], edition=data["updated"][:10], rfq_text=rfq_text,
         )
         (folder / "index.html").write_text(document, encoding="utf-8")

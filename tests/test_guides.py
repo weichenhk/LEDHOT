@@ -14,7 +14,7 @@ from xml.etree import ElementTree as ET
 from lxml import html
 
 from ledhot.build import model, render
-from ledhot.guides import PAGES, PAIRS, GUIDE_FEEDS, english_news
+from ledhot.guides import PAGES, PAIRS, GUIDE_FEEDS, english_lead, english_news
 from ledhot.sources import BJT, SOURCES, report
 from tools.check_site import verify_guides
 
@@ -65,6 +65,26 @@ class GuidesTest(unittest.TestCase):
                             local += "index.html"
                         self.assertTrue((self.out / local).is_file(), (name, link))
                         self.assertNotIn("..", local)
+
+    def test_message_box_only_on_the_official_online_site(self):
+        official = "https://weichenhk.github.io/LEDHOT/"
+        for site, offline, shown in ((official, False, True), (official, True, False), ("https://example.org/", False, False)):
+            data = edition(site, offline)
+            render(data, self.out)
+            for path in ("", *(guide.path for guide in PAGES.values())):
+                page = self.page(path)
+                box, = page.xpath('//section[@class="feedback"]')
+                self.assertEqual(box.get("data-page"), site + path)
+                self.assertEqual(bool(box.get("data-inbox")), shown, path)
+                self.assertEqual("ledhot-notes.pages.dev" in page.xpath('string(//meta[@http-equiv]/@content)'), shown)
+                self.assertTrue(box.xpath('.//a[contains(@href, "/issues/new?template=hello.yml")]'), path)
+
+    def test_english_front_page_never_shows_an_unedited_chinese_line(self):
+        event = dict(category="新品发布", day="2026-01-02", en={}, title="中文标题",
+                     reports=[dict(source="hangjia", day="2026-01-02", url="https://example.org/cn")])
+        edited = dict(event, en=dict(title="A new wall", shift="Brighter than before."))
+        row, = english_lead([event, edited, dict(edited, category="技术进展")], "新品发布")
+        self.assertEqual((row["title"], row["chinese"], row["publisher"]), ("A new wall", True, "Hangjia Display"))
 
     def test_updates_usable_without_signup_or_scripts(self):
         site = "https://example.org/"
@@ -250,7 +270,7 @@ class GuidesTest(unittest.TestCase):
         render(data, self.out)
         doc = self.page("en")
         self.assertEqual([s.get("src", "").split("?")[0].split("/")[-1] for s in doc.xpath("//script")],
-                         ["picker.js", "guides.js"])
+                         ["feedback.js", "picker.js", "guides.js"])
         self.assertIn(headline, doc.xpath('string(//li[@data-kind]/div/a)'))
         xml = ET.parse(self.out / "en/feed.xml")
         self.assertIn("LEDinside · " + headline, [t.text for t in xml.findall("channel/item/title")])

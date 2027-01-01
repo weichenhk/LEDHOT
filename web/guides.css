@@ -429,3 +429,58 @@ html:lang(zh) .reader h1,html:lang(zh) .reader h2{letter-spacing:0;line-height:1
 .paths dd p{margin:10px 0 0;font-size:16px}
 @media(max-width:640px){.table-wrap .tight{table-layout:auto;overflow-wrap:break-word}}
 @media print{.paths dd{break-inside:avoid}}
+
+/* The same open question closes every page. */
+.feedback{margin-top:30px;padding:22px 26px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.feedback h2{font-size:19px;letter-spacing:normal}
+.feedback label{display:block;margin:12px 0 6px;font-size:14px;color:var(--muted)}
+.feedback textarea,.feedback input{display:block;width:100%;max-width:720px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
+.feedback input{max-width:360px;min-height:44px}
+.feedback .feedback-trap{position:absolute;left:-9999px}
+.feedback-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px}
+.feedback-row button{min-height:44px;padding:9px 24px;border:0;border-radius:9px;background:#2852dd;color:#fff;font-size:15px;font-weight:650;cursor:pointer}
+.feedback-row button:hover{background:#1945cf}
+.feedback-row button:disabled{opacity:.6;cursor:default}
+.feedback-row p{font-size:15px}
+.feedback-note{font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:10px}
+@media(max-width:640px){.feedback{padding:18px}}
+@media print{.feedback{display:none}}
+
+/* English front page: products, technology, then a few points on earnings. */
+.lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.lead-news,.money{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px 28px}
+.lead-news ol{list-style:none;padding:0;margin-top:8px}
+.lead-news li{padding:16px 0}
+.lead-news li+li{border-top:1px solid var(--line)}
+.lead-news h3{font-size:17px;line-height:1.4;letter-spacing:-.01em}
+.lead-news h3 a{color:var(--ink)}
+.lead-news li p{font-size:15px;line-height:1.55;margin-top:5px}
+.lead-news .fine{font-size:13.5px}
+.money{margin-top:24px}
+.money>.section-head .fine{margin:0}
+.money-trends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 8px}
+.money-trends article{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:17px 18px}
+.money-trends h3{font-size:16.5px;line-height:1.35;letter-spacing:-.01em}
+.money p{font-size:14.5px;line-height:1.55;margin-top:7px}
+.money .fine{font-size:13.5px}
+.money .fine a{margin-right:12px}
+.guess b{font-size:12px;padding:1px 6px;margin-right:6px;border-radius:4px;background:var(--soft);color:var(--accent)}
+.money table{font-size:15px;table-layout:auto}
+.money td,.money th{vertical-align:top;padding:14px 12px}
+.money td small,.money th small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.money tbody td:nth-child(-n+4){white-space:nowrap}
+.money td p:first-child{margin:0}
+#guides{margin-top:36px}
+#guides>.front{margin-top:16px}
+@media(max-width:840px){.lead-grid,.money-trends{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  .lead-news,.money{padding:18px 16px}
+  .money .table-wrap{overflow:visible}
+  .money table,.money tbody,.money tr,.money td,.money tbody th{display:block}
+  .money thead{display:none}
+  .money tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;border-top:1px solid var(--line);padding:16px 0}
+  .money td,.money tbody th{border:0;padding:0}
+  .money tbody th,.money td:last-child{grid-column:1/-1}
+  .money tbody td:nth-child(-n+4){white-space:normal}
+  .money td[data-label]:before{content:attr(data-label);display:block;font-size:12.5px;color:var(--muted)}
+}

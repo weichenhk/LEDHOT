@@ -1,6 +1,6 @@
 # 参与 LEDHOT
 
-欢迎通过 [Issues](https://github.com/weichenhk/LEDHOT/issues/new/choose) 推荐信源、指出错误、请求撤下，或提交代码。只提交可公开分享的资料。
+欢迎通过 [Issues](https://github.com/weichenhk/LEDHOT/issues/new/choose) 推荐信源、指出错误、请求撤下，或提交代码。只提交可公开分享的资料。没有 GitHub 账号，可以用[网站](https://weichenhk.github.io/LEDHOT/)每页最下面的留言框。
 
 ## 新增来源
 

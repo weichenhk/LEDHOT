@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'{% if mate %} 'sha256-{{ section_hash }}'{% endif %}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src {{ inbox or "'none'" }}; img-src 'self'; style-src 'self'; script-src 'self'{% if mate %} 'sha256-{{ section_hash }}'{% endif %}">
   {% if mate %}<script>{{ section_script|safe }}</script>{% endif %}
   <title>{{ page.title }} | LEDHOT</title>
   <meta name="description" content="{{ page.summary }}">
@@ -37,6 +37,7 @@
       "dateModified": page.reviewed
   }|tojson }}</script>
   {% endif %}
+  <script defer src="{{ root }}feedback.js?v={{ hashes['feedback.js'] }}"></script>
   <link rel="stylesheet" href="{{ root }}picker.css?v={{ hashes['picker.css'] }}">
   <script defer src="{{ root }}picker.js?v={{ hashes['picker.js'] }}"></script>
   <script defer src="{{ root }}guides.js?v={{ hashes['guides.js'] }}"></script>
@@ -51,9 +52,9 @@
       </a>
       {% if en %}
       <nav aria-label="Main">
-        <a href="{{ links.home }}"{% if key=='home' %} aria-current="page"{% endif %}>Guides</a>
+        <a href="{{ links.home }}"{% if key=='home' %} aria-current="page"{% endif %}>News</a>
+        <a href="{{ links.home }}#guides">Guides</a>
         <a href="{{ links.calculator }}"{% if key=='calculator' %} aria-current="page"{% endif %}>Calculator</a>
-        <a href="{{ links.home }}#news">News</a>
       </nav>
       <div class="utilities">
         <a class="rss" href="{{ root }}en/feed.xml" aria-label="English RSS feed">
@@ -106,6 +107,7 @@
         </aside>
     {% endif %}
   </main>
+  <div class="wrap">{% with page_url=canonical %}{% include "guides/feedback.html" %}{% endwith %}</div>
   <div class="wrap guide-policy">{% include "guides/independence.html" %}</div>
   <footer>
     <div class="wrap foot">

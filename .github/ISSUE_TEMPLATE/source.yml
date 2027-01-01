@@ -1,6 +1,7 @@
 name: 推荐信源
 description: 推荐 LED 领域的公开 RSS 或带发布日期的新闻列表。
 title: "[信源] "
+assignees: ["weichenhk"]
 body:
   - type: input
     id: url

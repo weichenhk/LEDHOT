@@ -17,6 +17,7 @@ from .sources import CONTROL_DAYS, MAX_REPORTS, RETENTION, SOURCES, Report, repo
 
 NOTES_PATH = Path(__file__).resolve().parent.parent / "data" / "notes.json"
 EXCLUDED = frozenset(json.loads(NOTES_PATH.with_name("exclusions.json").read_text(encoding="utf-8")))
+HAN = re.compile(r"[\u3400-\u9fff]")
 CATEGORIES = ("新品发布", "技术进展", "应用案例", "产业动态", "市场研究")
 # Recognize actual LED families while avoiding false positives such as OLED,
 # QLED, "unveiled", "led by" and English words containing "cob" or "mip".
@@ -128,6 +129,12 @@ def load_notes(path: Path = NOTES_PATH) -> dict[str, dict]:
             notes[url] = note
         if "shift" in note and not 0 < len(note["shift"]) <= 80:
             raise ValueError(f"shift must be one short line: {note['id']}")
+        if "en" in note:
+            english = note["en"]
+            if (set(english) != {"title", "shift"} or not note.get("shift") or
+                    not 0 < len(english["title"]) <= 90 or not 0 < len(english["shift"]) <= 190 or
+                    HAN.search(english["title"] + english["shift"])):
+                raise ValueError(f"English line needs a short title and shift, in English: {note['id']}")
         for label, link in note.get("references", []):
             if not label or not re.fullmatch(r"https://[a-zA-Z0-9.-]+/[^\s]+", link):
                 raise ValueError("invalid reference")
@@ -260,7 +267,7 @@ def event(note: dict, reports: list[Report]) -> dict:
                 control=control, companies=[k for k in tags_by_firm if k in PRIMARY],
                 title=title, category=category, tags=tags, day=latest.day, time=latest.time,
                 firstDay=first.day, summary=note.get("summary", ""),
-                shift=note.get("shift", ""), reports=[r.export() for r in ordered],
+                shift=note.get("shift", ""), en=note.get("en", {}), reports=[r.export() for r in ordered],
                 references=note.get("references", []), publishers=len(publishers),
                 weight=weight, feature=note.get("feature", 0))
 

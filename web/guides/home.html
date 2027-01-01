@@ -1,10 +1,50 @@
 {% extends "guides/base.html" %}
 {% from "guides/shared.html" import checklist, offers, price %}
 {% block home %}
+{% macro lead(title, rows) %}
+<section class="lead-news">
+  <h2>{{ title }}</h2>
+  <ol>{% for item in rows %}
+    <li><h3><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }} <span aria-hidden="true">↗</span></a></h3>
+      <p>{{ item.shift }}</p>
+      <p class="fine"><time datetime="{{ item.day }}">{{ item.day }}</time> · {{ item.publisher }}{% if item.chinese %} · in Chinese{% endif %}</p></li>
+  {% endfor %}</ol>
+</section>
+{% endmacro %}
+{% macro rate(value) %}{{ 'up' if value >= 0 else 'down' }} {{ '%.0f'|format(value|abs) if value|abs >= 10 else '%.1f'|format(value|abs) }}%{% endmacro %}
 <div class="headline">
-  <h1>LED video wall guides &amp; news</h1>
-  <p>Compare prices, plan the screen and check NovaStar controller settings.</p>
+  <h1>What changed in LED displays</h1>
+  <p>New products and technology from China and beyond, then what five makers’ results tell you.</p>
 </div>
+{% if products or technology %}<div class="lead-grid" id="lead">
+  {% if products %}{{ lead('New products', products) }}{% endif %}
+  {% if technology %}{{ lead('Technology', technology) }}{% endif %}
+</div>{% endif %}
+{% if earnings %}
+<section class="money" id="earnings" aria-labelledby="money-title">
+  <div class="section-head"><h2 id="money-title">Earnings in brief</h2><p class="fine">First nine months of 2026, against the same period of 2025</p></div>
+  <div class="money-trends">{% for trend in earnings.trends %}
+    <article><h3>{{ trend.en.title }}</h3><p>{{ trend.en.text }}</p>
+      {% if trend.en.get("inference") %}<p class="guess"><b>Our reading</b>{{ trend.en.get("inference") }}</p>{% endif %}
+      {% if trend.get("sources") %}<p class="fine">{% for label, url in trend.sources %}<a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ trend.en.sources[loop.index0] }} ↗</a>{% endfor %}</p>{% endif %}
+    </article>{% endfor %}
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Company</th><th>Sales</th><th>Net profit</th><th>Gross margin</th><th>What it means</th></tr></thead>
+    <tbody>{% for c in earnings.companies %}
+      <tr><th scope="row">{{ c.en.name }}<small>{{ c.en.role }}</small></th>
+        <td data-label="Sales">{{ money(c.revenue) }}<small>{{ rate(c.revenueYoy) }}</small></td>
+        <td data-label="Net profit">{{ 'Loss ' if c.profit < 0 }}{{ money(c.profit) }}<small>{% if c.profitPrior < 0 %}was a loss of {{ money(c.profitPrior) }}{% else %}{{ rate(c.profitYoy) }}{% endif %}</small></td>
+        <td data-label="Gross margin">{{ '%.0f'|format(c.margin) }}%<small>was {{ '%.0f'|format(c.marginPrior) }}%</small></td>
+        <td><p><strong>{{ c.en.take }}</strong></p><p>{{ c.en.why }}</p>
+          {% if c.en.get("inference") %}<p class="guess"><b>Our reading</b>{{ c.en.get("inference") }}</p>{% endif %}
+          <p class="fine"><a href="{{ c.url }}" target="_blank" rel="noopener noreferrer">Filing, in Chinese ↗</a> p. {{ c.pages|join(', ') }}</p></td></tr>
+    {% endfor %}</tbody></table></div>
+  <p class="fine">{{ earnings.next_en }} Figures come from each company’s filing. Margins are calculated from reported sales and costs.</p>
+</section>
+{% endif %}
+<section id="guides" aria-labelledby="guides-title">
+<h2 id="guides-title">Price checks, calculator and NovaStar guides</h2>
 <section class="front" aria-label="Featured guides">
   <a href="{{ links.quotes }}" class="feature">
     <span class="kicker">Buying guide <span class="dot">·</span> Outdoor P3.91</span>
@@ -35,6 +75,7 @@
     </a>
   </div>
 </section>
+</section>
 <section id="field-guides" class="field-directory" aria-labelledby="field-title">
   <div class="section-head"><h2 id="field-title">From the control desk</h2>
     <a class="text-link" href="{{ root }}{{ guide_feed }}">Original guides only · RSS</a></div>
@@ -49,7 +90,7 @@
 <div class="watch" id="news">
   <section aria-labelledby="news-heading" class="stories">
     <div class="section-head">
-      <h2 id="news-heading">Industry news</h2>
+      <h2 id="news-heading">All English reports</h2>
       {% if news %}
       <div class="segments" role="group" aria-label="Filter sources" hidden>
         <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -84,7 +125,7 @@
     <section>
       <h2>How we report</h2>
       <p>LEDHOT is an independent publication about LED display systems. Guides cite documents and separate examples from reported facts.</p>
-      <p>News links are selected automatically from English sources. Manufacturer claims and press coverage can share the same origin.</p>
+      <p>The lines at the top are written by an editor from the linked source. Other news links are selected automatically. Manufacturer claims and press coverage can share the same origin.</p>
       <p><a href="{{ cn }}?view=atlas" hreflang="zh-CN">Browse companies by product type (in Chinese)</a> to check models and original sources.</p>
       <a href="#updates">Get updates and read Field Notes</a>
     </section>

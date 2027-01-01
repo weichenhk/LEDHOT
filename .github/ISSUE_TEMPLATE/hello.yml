@@ -1,0 +1,16 @@
+name: 说一句 / Tell us
+description: 哪里说错了，想看什么，或者有问题要问。What is wrong, what would you like to see, or ask a question.
+title: "[留言 / Hello] "
+assignees: ["weichenhk"]
+body:
+  - type: textarea
+    id: message
+    attributes:
+      label: 想说什么？ / What would you like to say?
+      description: 一句话就行，中文、英文都可以。这里是公开页面，别写姓名、电话、报价和项目文件。One sentence is fine. This page is public, so leave out personal details, quotes and project files.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 在哪个页面看到的？（可不填） / Which page? (optional)

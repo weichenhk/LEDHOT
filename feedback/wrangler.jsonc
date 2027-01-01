@@ -1,0 +1,11 @@
+{
+  // Deployed by hand, see docs/operations.md. MAIL_TO and MAIL_FROM are secrets.
+  "name": "ledhot-notes",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "2711", "simple": { "limit": 3, "period": 60 } }],
+  "send_email": [{ "name": "MAIL" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "ledhot-notes", "database_id": "2a5ca906-2f3c-4b74-a2d9-292fbea3c5b9" }]
+}

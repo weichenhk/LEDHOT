@@ -16,17 +16,35 @@
           "PMA 北美成交价",
           "https://pmaresearch.com/press-releases/pma-research-tracking-shows-major-price-shifts-in-direct-view-led/"
         ]
-      ]
+      ],
+      "en": {
+        "title": "China is shrinking, overseas is holding the total up",
+        "text": "Hangjia Research estimates China’s own LED display market at about RMB 19.2 billion in 2026, down 12.9%. Overseas is flat at about RMB 26.5 billion, but prices are falling there too: PMA puts the North American average per square metre 41% lower in Q3 than in Q4 2025.",
+        "sources": [
+          "Hangjia Research, in Chinese",
+          "PMA Research"
+        ]
+      }
     },
     {
       "title": "元器件涨价，正在吃掉毛利",
       "text": "五家里有四家毛利率下降。淳中点名存储芯片涨价，卡莱特提到原材料涨价。诺瓦、卡莱特、洲明的存货比年初多了 33% 到 46%。",
-      "inference": "几家同时多备料，多半是担心后面还会涨。报价的有效期可能会变短。"
+      "inference": "几家同时多备料，多半是担心后面还会涨。报价的有效期可能会变短。",
+      "en": {
+        "title": "Dearer components are eating into margins",
+        "text": "Gross margin fell at four of the five. Tricolor blames memory chip prices and Colorlight cites raw materials. Inventories at NovaStar, Colorlight and Unilumin are up 33% to 46% since January.",
+        "inference": "Stocking up together usually means they expect further rises. Quotes may stay valid for a shorter time."
+      }
     },
     {
       "title": "第三季度，五家净利润全部下降",
       "text": "单看第三季度，卡莱特、淳中、洲明亏损，诺瓦和利亚德赚得比去年同期少。除淳中外，四家都写了汇率带来的损失。",
-      "inference": "控制系统厂诺瓦的毛利率有 56%，屏厂洲明只有 26%。同样遇到涨价，屏厂的余地更小。"
+      "inference": "控制系统厂诺瓦的毛利率有 56%，屏厂洲明只有 26%。同样遇到涨价，屏厂的余地更小。",
+      "en": {
+        "title": "Net profit fell at all five in Q3",
+        "text": "Colorlight, Tricolor and Unilumin lost money in the quarter. NovaStar and Leyard earned less than a year ago. All except Tricolor report currency losses.",
+        "inference": "NovaStar, which makes controllers, keeps a 56% gross margin. Unilumin, which makes screens, keeps 26%. Screen makers have less room to absorb higher costs."
+      }
     }
   ],
   "companies": [
@@ -48,7 +66,13 @@
         2,
         3,
         9
-      ]
+      ],
+      "en": {
+        "name": "NovaStar",
+        "role": "Controllers",
+        "take": "Fastest growth of the five, and the core business improved",
+        "why": "Q3 net profit fell 13.5%, mainly on paper losses from financial assets. Without one-off items it rose 36.5%."
+      }
     },
     {
       "company": "colorlight",
@@ -68,7 +92,13 @@
         2,
         3,
         8
-      ]
+      ],
+      "en": {
+        "name": "Colorlight",
+        "role": "Controllers",
+        "take": "Sales still grew, but almost no profit is left",
+        "why": "Q3 sales fell 16.5% and the quarter lost money. Inventory is up 38% since January, which the company puts down to material prices and strategic stock."
+      }
     },
     {
       "company": "tricolor",
@@ -89,7 +119,13 @@
         2,
         3,
         8
-      ]
+      ],
+      "en": {
+        "name": "Tricolor Technology",
+        "role": "Video processing and KVM",
+        "take": "Fewer new contracts in its traditional AV business, and still losing money",
+        "why": "The company says its newer chip and AI lines are not yet at scale, while memory chips cost more. The large Q3 loss came from a fall in its shares in chip maker MetaX."
+      }
     },
     {
       "company": "leyard",
@@ -110,7 +146,14 @@
         2,
         3,
         8
-      ]
+      ],
+      "en": {
+        "name": "Leyard",
+        "role": "LED screens",
+        "take": "Sales down a fifth, yet the only one with a better margin",
+        "why": "Costs fell faster than sales. Net profit still fell by more than half, and the company reports currency losses.",
+        "inference": "It may be taking fewer low-margin jobs. The report does not say."
+      }
     },
     {
       "company": "unilumin",
@@ -132,7 +175,14 @@
         5,
         9,
         10
-      ]
+      ],
+      "en": {
+        "name": "Unilumin",
+        "role": "LED screens",
+        "take": "Largest by sales, but the core business lost money",
+        "why": "Without one-off items it lost RMB 122 million. Gains on shares and subsidies kept the total positive."
+      }
     }
-  ]
+  ],
+  "next_en": "Next: 2026 annual reports, due by 30 April 2027."
 }

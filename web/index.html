@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self'{% if inbox %} {{ inbox }}{% endif %}; img-src 'self' data:; style-src 'self'; script-src 'self'">
   {% set headline = "LED 行业热点：新品、技术动向与财报重点" %}
   {% set description = "每天看 LED 行业的新品、技术动向和财报重点，每条一句话说清和以前比变了什么。另有专业显控、公司图谱、版本跟踪、LED 显示屏分辨率计算器和报价明细表。" %}
   <title>{{ headline }} | LEDHOT</title>
@@ -30,6 +30,7 @@
   <script defer src="picker.js?v={{ hashes['picker.js'] }}"></script>
   <script defer src="atlas.js?v={{ hashes['atlas.js'] }}"></script>
   <script defer src="pro.js?v={{ hashes['pro.js'] }}"></script>
+  <script defer src="feedback.js?v={{ hashes['feedback.js'] }}"></script>
   <script defer src="app.js?v={{ hashes['app.js'] }}"></script>
 </head>
 <body>
@@ -97,6 +98,7 @@
     <a data-vendor="" data-terms="{{ page.summary }}" href="{{ guides[key] }}"><small>{{ page.section }}</small>{{ page.title }}</a>
     {% endfor %}
   </template>
+  <div class="shell">{% with en=false, repo=data.repo, page_url=data.site %}{% include "guides/feedback.html" %}{% endwith %}</div>
   <div class="shell field-policy">{% with en=false, repo=data.repo %}{% include "guides/independence.html" %}{% endwith %}</div>
   <footer class="shell">
     <span>LEDHOT <b>·</b> 开源 LED 行业资讯</span>

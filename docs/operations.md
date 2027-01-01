@@ -37,6 +37,7 @@
 首页按新品、技术动向、财报重点排列。
 
 - **一句话变化**写在 [notes.json](../data/notes.json) 或 [control.json](../data/control.json) 的 `shift` 字段，不超过 80 字，只写原文能证明的差别。厂商自己说的要写“厂商称”，原文没给对比就直说。采集器不会自动写这一句，没写的新消息只列标题。
+- **英文首页**顺序相同。每条在 `shift` 旁边写 `en`，里面放 `title`（90 字符内）和 `shift`（190 字符内），没写 `en` 的不上英文首页。财报的英文在 [earnings.json](../data/earnings.json) 各项的 `en` 和顶层的 `next_en`，改中文时一起改。
 - **财报重点**在 [earnings.json](../data/earnings.json)。收入和同比取自已核对的[定期报告](../data/atlas/reports.json)，利润、成本和上年同期数按季报原文填写。构建时会重算同比和毛利率，对不上就停止发布。编辑判断放在 `inference`，页面标为“推断”。每季报告出齐后整份更新，上年同期为负时同比按绝对值计算，与公告一致。
 
 关注公司、关键词和专题的操作只记录在浏览器，不同关注项取并集，保存的单项组合内取交集。岗位和动态类型可以叠加筛选。员工关心的兼容边界、现场调试条件与经营者对交付和成本的判断，用独立的编辑补充表达，不代表任何企业的内部口径。
@@ -50,6 +51,18 @@
 公开调查单独托管，见[计票与隐私说明](../survey/README.md)。只有读者主动打开问卷才会访问问卷服务。主站不把关注、收藏、搜索和选题夹发送给它。
 
 产品、交付和经营岗位还可以按需订阅各自的 RSS，分别为 [产品研发](https://weichenhk.github.io/LEDHOT/feeds/roles/product.xml)、[工程交付](https://weichenhk.github.io/LEDHOT/feeds/roles/field.xml)和[经营决策](https://weichenhk.github.io/LEDHOT/feeds/roles/business.xml)。如设置了对应岗位的人工编译提示，会在订阅描述中明确标为编辑建议。
+
+## 读者留言
+
+每页最下面有一个不用注册的留言框，只有正文必填。GitHub 留言是第二选择，用 [hello.yml](../.github/ISSUE_TEMPLATE/hello.yml) 这张表。离线版、复刻的站点和没开脚本的浏览器只显示 GitHub 入口。
+
+后台在 [feedback](../feedback)，单独部署在 Cloudflare 免费额度内，和网站发布无关。网页发到 `ledhot-notes.pages.dev`，它转给不对外的 Worker `ledhot-notes`，先存进 D1，再发邮件给维护者。workers.dev 在大陆基本打不开，所以用 pages.dev 做入口。
+
+- 存正文、联系方式、所在页面、时间和国家或地区。不存 IP。改了存的内容，要同时改留言框下的说明。
+- 防垃圾靠来源检查、隐藏格子、每个地址每分钟 3 条和全站每天 100 条，没有验证码。
+- 收件和发件地址是 Worker 的密钥 `MAIL_TO`、`MAIL_FROM`，不进仓库。发信失败时 `mailed` 为 0，留言还在表里。
+- 部署后台：在 `feedback/` 运行 `npx wrangler@4.177.0 deploy`。入口只有 `door/_worker.js` 一个文件，用 Pages 的部署接口上传，平时不用动。
+- 看没发出的留言：`npx wrangler@4.177.0 d1 execute ledhot-notes --remote --command "SELECT * FROM messages WHERE mailed = 0"`
 
 ## 中英文指南
 
