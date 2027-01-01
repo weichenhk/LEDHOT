@@ -8,7 +8,7 @@ from pathlib import Path
 
 from lxml import html
 
-from cases.site import PAGES, build, read
+from cases.site import PAGES, build, bundle, read
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,6 +24,12 @@ class SiteTest(unittest.TestCase):
             out = Path(cls.temp.name) / str(public)
             build(cls.site | {"public": public}, out)
             cls.pages[public] = {p["slug"]: html.parse(out / f"{p['slug']}.html").getroot() for p in PAGES}
+
+        worker = Path(cls.temp.name) / "worker"
+        worker.mkdir()
+        bundle(Path(cls.temp.name) / "True", worker / "files.js")
+        shutil.copy(ROOT / "cases/worker/index.js", worker)
+        cls.worker = worker / "index.js"
 
     def test_the_repository_holds_a_draft(self):
         self.assertFalse(self.site["public"])
@@ -80,7 +86,7 @@ class SiteTest(unittest.TestCase):
           const { default: worker } = await import(process.argv[1]);
           const rows = [];
           let open = true;
-          const env = { LIMIT: { limit: async () => ({ success: open }) }, ASSETS: { fetch: () => new Response("page") },
+          const env = { LIMIT: { limit: async () => ({ success: open }) }, 
             DB: { prepare: sql => ({ bind: (...v) => ({ run: async () => rows.push(v) }) }) } };
           const send = (body, headers = { "Sec-Fetch-Site": "same-origin" }, method = "POST", path = "/api/copied", host = "videowallscout.com") =>
             worker.fetch(new Request(`https://${host}${path}`, { method, headers, body: method === "POST" ? body : undefined }), env);
@@ -90,12 +96,22 @@ class SiteTest(unittest.TestCase):
             await send("", {}, "GET", "/about", "www.videowallscout.com")];
           open = false;
           got.unshift(await send(ok));
-          console.log(JSON.stringify({ status: got.map(r => r.status), to: got.at(-1).headers.get("location"), rows }));
+          const open_ = [["/", "GET"], ["/style.css", "HEAD"], ["/about.html", "GET"], ["/about/", "GET"], ["/index.html", "GET"], ["/nope", "GET"], ["/404", "GET"], ["//evil.example/", "GET"], ["/", "POST"]];
+          const pages = [];
+          for (const [path, method] of open_) { const r = await send("", {}, method, path); pages.push([r.status, r.headers.get("location") ?? r.headers.get("content-type")]); }
+          const tag = (await send("", {}, "GET", "/")).headers.get("etag");
+          pages.push([(await send("", { "If-None-Match": `W/${tag}` }, "GET", "/")).status, null]);
+          const same = await (await send("", {}, "GET", "/about")).text();
+          console.log(JSON.stringify({ pages, same, status: got.map(r => r.status), to: got.at(-1).headers.get("location"), rows }));
         """
-        done = subprocess.run(["node", "--input-type=module", "-e", script, str(ROOT / "cases/worker/index.js")],
+        done = subprocess.run(["node", "--input-type=module", "-e", script, str(self.worker)],
                               capture_output=True, text=True, check=True, timeout=30)
         got = json.loads(done.stdout)
         self.assertEqual(got["status"], [429, 204, 403, 400, 400, 400, 405, 200, 301])
+        html, site = "text/html; charset=utf-8", "https://videowallscout.com"
+        self.assertEqual(got["pages"], [[200, html], [200, "text/css; charset=utf-8"], [301, site + "/about"], [301, site + "/about"],
+                                        [301, site + "/"], [404, html], [404, html], [404, html], [405, None], [304, None]])
+        self.assertEqual(got["same"], (Path(self.temp.name) / "True" / "about.html").read_text(encoding="utf-8"))
         self.assertEqual(got["to"], "https://videowallscout.com/about")
         self.assertEqual(got["rows"], [["video-board-tariffs", "email", ""]])
 
