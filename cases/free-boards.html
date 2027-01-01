@@ -57,10 +57,10 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
         <svg viewBox="0 0 700 560" role="img" aria-label="A gym scoreboard showing estimated costs in Piedmont over 10 years. Vendor: a board the district values at about {{ ex.price|usd }}, installation included. District: about {{ r.deal0|usd }}, made up of {{ ex.site|usd }} reported for electrical and structural work and {{ (ex.software * ex.years)|usd }} for software if the starting fee never changes.">
           <path d="M0 510h700" stroke="var(--ink)" stroke-width="4"/><path d="M180 420h14v90h-14zM506 420h14v90h-14z" fill="var(--ink)"/>
           <rect x="30" y="40" width="640" height="380" fill="var(--screen)"/>
-          <rect x="30" y="40" width="640" height="66" fill="var(--brand)"/><text x="350" y="84" font-size="31" fill="var(--ink)">Piedmont, 10-year estimate</text>
+          <rect x="30" y="40" width="640" height="66" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/><text x="350" y="84" font-size="31" fill="var(--ink)">Piedmont, 10-year estimate</text>
           <path d="M350 122v276" stroke="var(--screen-line)" stroke-width="3"/>
-          <text x="190" y="158" font-size="30" fill="var(--screen-text)">Vendor</text><text x="510" y="158" font-size="30" fill="var(--brand)">District</text>
-          <text x="190" y="256" font-size="82" fill="var(--screen-text)">${{ ex.price // 1000 }}K</text><text x="510" y="256" font-size="82" fill="var(--brand)">${{ r.deal0 // 1000 }}K</text>
+          <text x="190" y="158" font-size="30" fill="var(--screen-text)">Vendor</text><text x="510" y="158" font-size="30" fill="var(--screen-text)">District</text>
+          <text x="190" y="256" font-size="82" fill="var(--screen-text)">${{ ex.price // 1000 }}K</text><text x="510" y="256" font-size="82" fill="var(--screen-text)">${{ r.deal0 // 1000 }}K</text>
           <text x="190" y="314" font-size="22" fill="var(--screen-text)">Board and installation,</text><text x="190" y="352" font-size="22" fill="var(--screen-text)">at the district’s estimate</text>
           <text x="510" y="314" font-size="22" fill="var(--screen-text)">${{ ex.site // 1000 }}K power and structure</text>
           <text x="510" y="352" font-size="22" fill="var(--screen-text)">${{ ex.software * ex.years // 1000 }}K software, if the</text><text x="510" y="386" font-size="22" fill="var(--screen-text)">fee never goes up</text>

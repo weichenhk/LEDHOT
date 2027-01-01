@@ -3,10 +3,10 @@
   color-scheme:light;
   --display:"Libre Franklin","Franklin Gothic Medium","Arial Black",Arial,sans-serif;
   --text:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
-  --paper:#fff;--ink:#111;--soft:#4a4a4a;--muted:#767676;--line:#cfcfcf;--tint:#fff9c9;
-  --brand:#ffe100; /* the one colour: fills and highlights only, never text on white */
+  --paper:#fff;--ink:#111;--soft:#4a4a4a;--muted:#767676;--line:#cfcfcf;--tint:#f0f0ee;
+  /* No brand colour on purpose: any colour on a page comes from the original record. */
   --screen:#111;--screen-text:#fff;--screen-line:#555;
-  --part1:#ffe100;--part2:#111;--part3:#949494; /* three parts of one price; also told apart by lightness and labels */
+  --part1:#111;--part2:#949494;--part3:#dcdcda; /* three parts of one price, told apart by lightness, outline and label */
   --note:#eee;--note-ink:#111
 }
 @font-face{font-family:"Libre Franklin";font-weight:400 800;font-display:swap;src:url(libre-franklin.woff2) format("woff2")}
@@ -20,7 +20,7 @@ h1{font-size:clamp(35px,4.7vw,58px);line-height:1.03}
 h2{font-size:clamp(26px,2.9vw,35px)}
 h3{font-size:20px;letter-spacing:-.01em}
 a{color:var(--ink);text-underline-offset:3px}
-a:hover{background:var(--brand)}
+a:hover{text-decoration-thickness:3px}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
 .note{background:var(--note);color:var(--note-ink);font-size:14px;padding:8px 0}
 .bar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:18px;border-bottom:4px solid var(--ink);font-size:15px}
@@ -39,7 +39,7 @@ thead th{border-bottom:2px solid var(--ink);font-size:15px}
 .ask li::before{content:counter(q);position:absolute;left:0;top:-3px;font:800 30px/1.1 var(--display)}
 .ask p{font-size:16px;color:var(--soft);margin-top:8px}
 button{font:600 16px var(--text);background:var(--ink);color:#fff;border:0;border-radius:0;min-height:46px;padding:10px 20px;margin-top:32px;cursor:pointer}
-button:hover{background:var(--brand);color:var(--ink)}
+button:hover{background:var(--soft)}
 .said{margin-left:14px;font-size:15px}
 .src{list-style:none;padding:0;margin-top:26px;columns:2;column-gap:56px;font-size:15px}
 .src li{break-inside:avoid;margin:0 0 16px}
