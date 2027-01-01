@@ -20,7 +20,7 @@ from cases.free_boards import compare
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "outputs" / "site"
-BRAND = HERE / "brand"  # logo-dark.svg, favicon.svg and share.png are picked up when present
+BRAND = HERE / "brand"  # logo-light.svg, favicon.svg and share.png are picked up when present
 COST, FREE, TARIFF = "high-school-video-scoreboard-cost", "free-school-scoreboards", "video-board-tariffs"
 
 PAGES = [
@@ -98,7 +98,7 @@ def build(site: dict, out: Path = OUT) -> None:
     out.mkdir(parents=True)
     for page in PAGES:
         (out / f"{page['slug']}.html").write_text(render(page["slug"], site), encoding="utf-8")
-    for path in [HERE / "style.css", HERE / "barlow-condensed-600.woff2", HERE / "_headers", *BRAND.glob("*")]:
+    for path in [HERE / "style.css", HERE / "libre-franklin.woff2", HERE / "_headers", *BRAND.glob("*")]:
         shutil.copy(path, out / path.name)
     if site["public"]:
         urls = [site["url"] + ("/" if p["slug"] == "index" else f"/{p['slug']}") for p in PAGES if p["slug"] != "404"]

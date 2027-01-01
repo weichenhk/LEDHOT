@@ -55,16 +55,15 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
       </div>
       <figure>
         <svg viewBox="0 0 700 560" role="img" aria-label="A gym scoreboard showing estimated costs in Piedmont over 10 years. Vendor: a board the district values at about {{ ex.price|usd }}, installation included. District: about {{ r.deal0|usd }}, made up of {{ ex.site|usd }} reported for electrical and structural work and {{ (ex.software * ex.years)|usd }} for software if the starting fee never changes.">
-          <path d="M0 470h700v90H0z" fill="var(--wood)"/><path d="M0 470L-420 560M50 470L-310 560M100 470L-200 560M150 470L-90 560M200 470L20 560M250 470L130 560M300 470L240 560M350 470L350 560M400 470L460 560M450 470L570 560M500 470L680 560M550 470L790 560M600 470L900 560M650 470L1010 560M700 470L1120 560" stroke="var(--wood-line)" stroke-width="2"/><path d="M0 505h700" stroke="var(--chalk)" stroke-width="5"/>
-          <path d="M150 0v44M550 0v44" stroke="var(--on-brand-line)" stroke-width="6"/>
-          <rect x="30" y="40" width="640" height="380" rx="10" fill="var(--screen)" stroke="var(--on-brand-line)" stroke-width="6"/>
-          <rect x="30" y="40" width="640" height="62" rx="10" fill="var(--brand-mid)"/><text x="350" y="83" font-size="36" fill="var(--on-brand)">Piedmont, 10-year estimate</text>
+          <path d="M0 510h700" stroke="var(--ink)" stroke-width="4"/><path d="M180 420h14v90h-14zM506 420h14v90h-14z" fill="var(--ink)"/>
+          <rect x="30" y="40" width="640" height="380" fill="var(--screen)"/>
+          <rect x="30" y="40" width="640" height="66" fill="var(--brand)"/><text x="350" y="84" font-size="31" fill="var(--ink)">Piedmont, 10-year estimate</text>
           <path d="M350 122v276" stroke="var(--screen-line)" stroke-width="3"/>
-          <text x="190" y="158" font-size="36" fill="var(--blue-light)">Vendor</text><text x="510" y="158" font-size="36" fill="var(--lamp)">District</text>
-          <text x="190" y="256" font-size="92" fill="var(--blue-light)">${{ ex.price // 1000 }}K</text><text x="510" y="256" font-size="92" fill="var(--lamp)">${{ r.deal0 // 1000 }}K</text>
-          <text x="190" y="314" font-size="28" fill="var(--on-brand-soft)">Board and installation,</text><text x="190" y="352" font-size="28" fill="var(--on-brand-soft)">at the district’s estimate</text>
-          <text x="510" y="314" font-size="28" fill="var(--on-brand-soft)">${{ ex.site // 1000 }}K power and structure</text>
-          <text x="510" y="352" font-size="28" fill="var(--on-brand-soft)">${{ ex.software * ex.years // 1000 }}K software, if the</text><text x="510" y="386" font-size="28" fill="var(--on-brand-soft)">fee never goes up</text>
+          <text x="190" y="158" font-size="30" fill="var(--screen-text)">Vendor</text><text x="510" y="158" font-size="30" fill="var(--brand)">District</text>
+          <text x="190" y="256" font-size="82" fill="var(--screen-text)">${{ ex.price // 1000 }}K</text><text x="510" y="256" font-size="82" fill="var(--brand)">${{ r.deal0 // 1000 }}K</text>
+          <text x="190" y="314" font-size="22" fill="var(--screen-text)">Board and installation,</text><text x="190" y="352" font-size="22" fill="var(--screen-text)">at the district’s estimate</text>
+          <text x="510" y="314" font-size="22" fill="var(--screen-text)">${{ ex.site // 1000 }}K power and structure</text>
+          <text x="510" y="352" font-size="22" fill="var(--screen-text)">${{ ex.software * ex.years // 1000 }}K software, if the</text><text x="510" y="386" font-size="22" fill="var(--screen-text)">fee never goes up</text>
         </svg>
       </figure>
     </div>
@@ -96,7 +95,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <h2>What two contracts say about a bad year</h2>
     <p>These come from public board packets. Marengo, Illinois {{ cite('marengo_vote', 'voted 5 to 2') }} in May 2025 to buy a scoreboard through Power Ad. The Mid Valley, Pennsylvania paper is a draft from November 2026 with edits still showing. Neither copy is signed, so final terms may differ.</p>
@@ -155,7 +154,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <h2>Put every offer on one page</h2>
     <p>Fill this in before the vote. If you borrow, put the loan payments in and leave the board’s full price out, or you count it twice. For “Total if no ads sell”, count only repayments you would still get, and name the budget that covers the gap.</p>
@@ -183,7 +182,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
   </div>
 </section>
 
-<section class="alt" id="ask">
+<section id="ask">
   <div class="wrap">
     <h2>Nine questions to send the vendor</h2>
     <p>Most of these came up at real board meetings. Get each answer in the contract, not in the presentation.</p>

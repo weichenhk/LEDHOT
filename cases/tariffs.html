@@ -1,20 +1,19 @@
 {% extends 'base.html' %}
 {% block css %}
 <style>
-.lead{font-size:19px;margin-top:20px;color:var(--on-brand-soft);max-width:36em}
+.lead{font-size:19px;margin-top:20px;max-width:36em}
 .steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.steps li{border-top:4px solid var(--lamp);padding-top:12px;font-size:16px;color:var(--on-brand-soft)}
-.steps h2{font-size:27px;color:var(--on-brand);margin-bottom:8px}
-.line li{border-color:var(--on-brand-line);color:var(--ink)}
-.line .pay{border-color:var(--gold)}
+.steps li{border-top:2px solid var(--ink);padding-top:12px;font-size:16px}
+.steps h2{font-size:21px;margin-bottom:8px}
+.line .pay{border-top-width:6px;padding-top:8px}
 .line b{display:block;font-size:15px}
-.fig{display:block;font-size:34px;margin:4px 0 6px}
+.fig{display:block;font-size:29px;margin:4px 0 6px}
 section p{max-width:42em;margin-top:16px}
-.warn{border-left:4px solid var(--gold);padding-left:18px}
+.warn{background:var(--tint);padding:16px 20px}
 blockquote{border:1px solid var(--line);background:var(--paper);padding:20px 24px;margin-top:22px;max-width:46em;font-size:18px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-top:28px}
 .two p{margin-top:8px}
-.sum{font:600 38px/1.1 var(--display)}
+.sum{font:800 32px/1.1 var(--display);letter-spacing:-.02em}
 .gaps{padding-left:1.15em;margin-top:16px;max-width:44em}
 .gaps li{margin:8px 0}
 #mail{white-space:pre-line;background:var(--paper);border:1px solid var(--line);padding:22px 24px;margin-top:22px;max-width:46em}
@@ -29,7 +28,7 @@ blockquote{border:1px solid var(--line);background:var(--paper);padding:20px 24p
   .steps{grid-template-columns:1fr;gap:18px}
   .said{display:block;margin:10px 0 0}
 }
-.intro{padding:26px 0 52px}
+.intro{padding:44px 0 52px}
 h1{max-width:17em}
 #mail+button{margin-top:20px}
 </style>
@@ -53,7 +52,7 @@ h1{max-width:17em}
   <p>Customs opened the <a href="https://content.govdelivery.com/accounts/USDHSCBP/bulletins/413a632">first phase of refunds</a> on April 20. A <a href="https://www.cit.uscourts.gov/sites/cit/files/26-156.pdf">court order of December 18</a> tells Customs to open refunds to importers who didn’t sue, for imports whose duties were made final more than 80 days earlier. Customs still has to say when those requests can start. Nothing is automatic. The importer, or the broker that filed the original entry, has to ask.</p>
   <p>If your district is named as the importer of record, don’t wait for the seller. Ask the broker that filed the entry which duties were paid, whether they qualify, what the deadlines are and who would receive the money.</p>
 </div></section>
-<section class="alt"><div class="wrap">
+<section><div class="wrap">
   <h2>Read the seller’s terms before you ask for money</h2>
   <p>This matters because a letter can have effects you didn’t plan. Daktronics’ current standard terms, dated April 27, 2026, include these two lines:</p>
   <blockquote>“No action against Daktronics shall be commenced more than one year after the accrual of the cause of action.”</blockquote>
@@ -87,7 +86,7 @@ Thank you,
   <button type="button" id="copy">Copy the email</button><span class="said" role="status"></span>
   <p>We haven’t found a rule that makes every seller pass a refund on to its customer. What you can recover depends on your contract and your state’s law. If federal grant money paid for the board, tell your grants office about any refund or credit. <a href="https://www.law.cornell.edu/cfr/text/2/200.406">The share tied to grant costs</a> has to be credited back to the grant.</p>
 </div></section>
-<section class="alt"><div class="wrap">
+<section><div class="wrap">
   <h2>How one public arena got its money back</h2>
   <p>This is an arena in Lincoln, Nebraska, not a school. Its scoreboard seller, Mitsubishi Electric, reported $239,079.42 in tariff costs.</p>
   <ol class="steps line">
@@ -106,7 +105,7 @@ Thank you,
   <p>Visalia Unified in California has the same wording, with an earlier date, in <a href="https://vusd.community.diligentoneplatform.com/document/a0036cf8-bcb1-4aac-9bbd-212d5dcc4feb/">two video board quotes</a> of $512,281.74 each. Its board <a href="https://vusd.community.diligentoneplatform.com/document/37a7106e-4118-4937-a419-faab76de793b/">approved that purchase</a> on June 10, 2025.</p>
   <p>The note lets the seller ask for more if new tariffs raise its costs. It doesn’t say what happens if those costs come back down. Look under “Taxes” as well. Section 25 of Daktronics’ <a href="https://www.daktronics.com/terms_conditions/SL-02375.pdf">current terms</a> has a similar clause with a later date. It also says customs duties are not in the price unless the order says so. If you buy through a purchasing cooperative, check which document wins when they disagree. We found no record that either district was charged extra.</p>
 </div></section>
-<section class="alt"><div class="wrap">
+<section><div class="wrap">
   <h2>Four questions to settle before you bid or sign</h2>
   <p>Raise these with your purchasing office early. Bidding and cooperative purchasing rules can limit what you may change once a seller is chosen.</p>
   <div class="two">
@@ -124,7 +123,7 @@ Thank you,
   </div>
   <p>These are company totals. We found nothing that links them to the arena or the schools above, and nothing that shows either company is holding money owed to a school.</p>
 </div></section>
-<section class="alt"><div class="wrap">
+<section><div class="wrap">
   <h2>What we could not confirm</h2>
   <ul class="gaps">
     <li>The exact amount of the arena’s refund check. The minutes of the December 17, 2026 meeting weren’t posted when we checked.</li>

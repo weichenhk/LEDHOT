@@ -1,25 +1,25 @@
 {% extends 'base.html' %}
+{% from 'cite.html' import cite with context %}
 {% block css %}
 <style>
-.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;padding:34px 0 60px}
-.board{background:var(--screen);border:6px solid var(--on-brand-line);border-radius:10px;padding:20px 26px 22px}
-.board h2{font-size:24px;color:var(--on-brand)}
-.board table{margin-top:8px;color:var(--on-brand-soft);font-size:16px}
-.board td,.board th{border-color:var(--screen-line);padding:13px 12px 13px 0;vertical-align:middle}
-.board tr:last-child>*{border-bottom:0}
-.board th{font-weight:400}
-.board td{text-align:right;padding-right:0;color:var(--screen-soft);font-size:14px}
-.board .fig{display:block;font-size:36px;color:var(--lamp)}
-.board small{display:block;font-size:14px;color:var(--screen-soft)}
-.ways{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-.ways li{border-top:4px solid var(--brand);padding-top:16px}
-.ways a{font:600 29px/1.1 var(--display);display:block}
-.ways p{margin-top:10px}
+.open{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;padding:44px 0 60px}
+.open figcaption{font-size:15px;line-height:1.45;margin-bottom:12px}
+.open figcaption b{display:block}
+.open img{display:block;width:100%;height:auto}
+.open figure p{font-size:15px;margin-top:12px}
+.paid{border-collapse:collapse;width:100%;margin-top:18px;border-top:2px solid var(--ink);font-variant-numeric:tabular-nums}
+.paid th{font-weight:400;font-size:19px;padding:15px 16px 15px 0}
+.paid small{font-size:16px;color:var(--soft);margin-left:10px}
+.paid td{text-align:right;color:var(--soft);font-size:16px;padding:15px 0}
+.paid .fig{float:right;width:190px;font-size:26px;line-height:1;color:var(--ink)}
+.ways{list-style:none;padding:0;margin-top:22px;border-top:2px solid var(--ink)}
+.ways li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px 48px;padding:24px 0;border-bottom:1px solid var(--line)}
+.ways a{grid-row:span 2;justify-self:start;align-self:start;font:800 26px/1.15 var(--display);letter-spacing:-.02em}
 .ways p+p{color:var(--soft);font-size:16px}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:30px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:26px}
 .three p{margin-top:8px}
-@media(max-width:900px){.open{grid-template-columns:minmax(0,1fr);gap:30px;padding:18px 0 40px}.ways,.three{grid-template-columns:minmax(0,1fr);gap:28px}}
-@media(max-width:480px){.board{padding:16px 16px 14px}.board .fig{font-size:30px}}
+@media(max-width:900px){.open{grid-template-columns:minmax(0,1fr);gap:34px;padding:30px 0 40px}.open figure{max-width:480px}.ways li,.three{grid-template-columns:minmax(0,1fr);gap:10px}.three{gap:26px}}
+@media(max-width:620px){.paid th{font-size:17px}.paid small{display:block;margin:0}.paid .fig{float:none;display:block;width:auto;font-size:23px;margin-bottom:5px}}
 </style>
 {% endblock %}
 {% block hero %}
@@ -29,21 +29,24 @@
     <p class="lead">Vendors rarely post prices. Public school districts keep records of theirs. We read their bids, board minutes and check registers, and show what each price covered and what it left out.</p>
     <p class="lead">For anyone who has to explain a scoreboard budget and has never bought one before.</p>
   </div>
-  <div class="board">
-    <h2>Four high school stadium boards</h2>
-    <table>
-      <tr><th scope="row">Champaign, Illinois<small>2023</small></th><td><span class="fig">{{ case.award|usd }}</span>Awarded, and paid within 45 cents</td></tr>
-      {% for o in case.others %}
-      <tr><th scope="row">{{ o.school }}<small>{{ o.year }}</small></th><td><span class="fig">{{ o.amount }}</span>{{ o.status }}</td></tr>
-      {% endfor %}
-    </table>
-  </div>
+  <figure>
+    <figcaption><b>Champaign, Illinois, 2023: two bids for one stadium board</b>From the district’s own {{ cite('tab', 'bid sheet') }}. The district highlighted the bid it chose.</figcaption>
+    <a href="{{ src.tab.url }}"><img src="{{ root }}champaign-bid-sheet.png" width="1180" height="1340" alt="The district’s bid sheet. Nevco Sports, highlighted in yellow, totals $231,925. Daktronics totals $369,957."></a>
+    <p><a href="{{ links.cost }}">See what each price covered</a></p>
+  </figure>
 </div>
 {% endblock %}
-{% block under %}
-<div class="under"><div class="wrap">Different sizes, years and scopes, so don’t average them. Sources and what each one included are on the <a href="{{ links.cost }}">cost page</a>.</div></div>
-{% endblock %}
 {% block main %}
+<section><div class="wrap">
+  <h2>Four high school stadium boards</h2>
+  <table class="paid">
+    <tr><th scope="row">Champaign, Illinois<small>2023</small></th><td><span class="fig">{{ case.award|usd }}</span>Awarded, and paid within 45 cents</td></tr>
+    {% for o in case.others %}
+    <tr><th scope="row">{{ o.school }}<small>{{ o.year }}</small></th><td><span class="fig">{{ o.amount }}</span>{{ o.status }}</td></tr>
+    {% endfor %}
+  </table>
+  <p>Different sizes, years and scopes, so don’t average them. Sources and what each one included are on the <a href="{{ links.cost }}">cost page</a>.</p>
+</div></section>
 <section><div class="wrap">
   <h2>Start with your question</h2>
   <ul class="ways">
@@ -52,7 +55,7 @@
     <li><a href="{{ links.tariff }}">Were you charged for tariffs?</a><p>Some 2025 tariffs were ruled unlawful. That doesn’t mean your district is owed a refund, and a hasty letter can work against you.</p><p>Includes what to check first and a records request you can copy.</p></li>
   </ul>
 </div></section>
-<section class="alt"><div class="wrap">
+<section><div class="wrap">
   <h2>Three things to ask about any price</h2>
   <div class="three">
     <div><h3>Is it a bid, an award or a payment?</h3><p>A bid is what a company offered. An award is the company and the price the district chose. A payment is money that left the district’s account. None of them alone is the full project cost.</p></div>
