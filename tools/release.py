@@ -1,7 +1,6 @@
 """Seal an LEDHOT release, then check that exact release before advancing history.
 
-Only uses the standard library. Never executes downloaded files. The secondary
-host serves the same public files and has its own noindex response header.
+Only uses the standard library. Never executes downloaded files.
 """
 from __future__ import annotations
 
@@ -12,7 +11,6 @@ import json
 import os
 from pathlib import Path
 import re
-import tarfile
 import time
 from urllib.error import URLError
 from urllib.parse import urlsplit
@@ -22,8 +20,6 @@ MAX_SIZE = 25 * 1024**2
 MARKERS = ("api/v1.json", "api/atlas.json", "index.html", "en/index.html",
            "guides/novalct-screen-configuration/index.html", "led-wall-quote.xlsx",
            "sitemap.xml", "feed.xml", "app.js", "guides.js", "picker.js", "picker.css")
-MIRROR_HOST = re.compile(r"ledhot-static\.[a-z0-9-]+\.workers\.dev")
-HEADERS = "/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n"
 ALLOWED = re.compile(
     r"(?:\.nojekyll|robots\.txt|sitemap\.xml|led-wall-(?:quote\.xlsx|rfq\.txt)|"
     r"api/(?:v1|atlas)\.json|(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.xml|"
@@ -41,14 +37,11 @@ def required(test, msg):
         raise ValueError(msg)
 
 
-def base_url(url, mirror=False):
+def base_url(url):
     parts = urlsplit(url)
     required(parts.scheme == "https" and parts.hostname == parts.netloc and
              not parts.query and not parts.fragment and ".." not in parts.path,
              "Invalid site address")
-    if mirror:
-        required(MIRROR_HOST.fullmatch(parts.hostname) and parts.path in ("", "/"),
-                 "Wrong secondary Worker")
     return url.rstrip("/") + "/"
 
 
@@ -94,53 +87,13 @@ def read_seal(cache):
     return entry
 
 
-def unpack(archive, folder, entry):
-    """Only materialize regular files from the trusted build's allow-list."""
-    folder.mkdir(parents=True, exist_ok=False)
-    with tarfile.open(archive, mode="r:*") as package:
-        for member in package:
-            if member.isdir():
-                continue
-            name = member.name.removeprefix("./")
-            if name == ".nojekyll":
-                continue
-            required(member.isfile() and member.size <= MAX_SIZE and ALLOWED.fullmatch(name)
-                     and name in entry["files"], "Unexpected page artifact entry")
-            dest = folder/name
-            dest.parent.mkdir(exist_ok=True, parents=True)
-            with dest.open("xb") as out:
-                out.write(package.extractfile(member).read())
-    required(manifest(folder) == entry["files"], "Artifact content differs from release")
-    (folder/"_headers").write_text(HEADERS, encoding="utf8", newline="\n")
-
-
-def check_output(entry, output=Path(".cloudflare/output/v1")):
-    """Verify the generated definition before exposing any deployment credential."""
-    config = json.loads((output/"config.json").read_bytes())
-    required(config.get("producer", {}).get("name") == "cf" and
-             config.get("buildContext") == {"isPreview": False}, "Unexpected build context")
-    required({p.name for p in (output/"workers").iterdir()} == {"default"}, "Unexpected Worker")
-    worker = output/"workers/default"
-    definition = json.loads((worker/"worker.config.json").read_bytes())
-    required(definition == dict(name="ledhot-static",compatibilityDate="2026-12-01",
-                                 assets=dict(htmlHandling="auto-trailing-slash",notFoundHandling="none"),
-                                 workersDev=True,previewUrls=False), "Not the approved asset-only Worker")
-    assets = worker/"assets"
-    expected = {**entry["files"], "_headers":digest(HEADERS.encode())}
-    actual = {p.relative_to(assets).as_posix():digest(p.read_bytes()) for p in assets.rglob("*")
-              if p.is_file() and p.name != ".nojekyll"}
-    required(actual == expected, "Wrong site or missing secondary noindex header")
-    print("Verified one static Worker, no script, bindings, schedules, custom routes or extra assets.")
-
-
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
 
 
-def check(entry, mirror="", retries=6):
-    base = base_url(mirror, True) if mirror else base_url(entry["site"])
-    required(not mirror or base != entry["site"], "Duplicate destination")
+def check(entry, retries=6):
+    base = base_url(entry["site"])
 
     def verify(name):
         path = name.removesuffix("index.html") if name.endswith("/index.html") or name == "index.html" else name
@@ -150,8 +103,7 @@ def check(entry, mirror="", retries=6):
         with build_opener(NoRedirect).open(request, timeout=12) as resp:
             required(resp.status == 200 and digest(resp.read(MAX_SIZE + 1)) == entry["files"][name],
                      f"Content mismatch: {name}")
-            noindex = "noindex" in resp.headers.get("X-Robots-Tag", "").lower()
-            required(noindex == bool(mirror), f"Wrong indexing policy: {name}")
+            required("noindex" not in resp.headers.get("X-Robots-Tag", "").lower(), f"Blocked from search: {name}")
     pending = set(MARKERS)
     failures = {}
     for attempt in range(retries):
@@ -172,21 +124,11 @@ def check(entry, mirror="", retries=6):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=["seal", "verify", "unpack", "check-output", "verify-mirror"])
+    p.add_argument("action", choices=["seal", "verify"])
     p.add_argument("--cache", default=Path(".cache"), type=Path)
     p.add_argument("--dist", default=Path("dist"), type=Path)
-    p.add_argument("--tar", default=Path("artifact.tar"), type=Path)
     args = p.parse_args()
     if args.action == "seal":
         seal(args.dist, args.cache)
     else:
-        release = read_seal(args.cache)
-        if args.action == "unpack":
-            unpack(args.tar, args.dist, release)
-        elif args.action == "check-output":
-            check_output(release)
-        elif args.action == "verify-mirror":
-            url = base_url(os.environ["LEDHOT_CF_URL"], True)
-            check(release, url)
-        else:
-            check(release)
+        check(read_seal(args.cache))
