@@ -24,7 +24,7 @@ ALLOWED = re.compile(
     r"(?:\.nojekyll|robots\.txt|sitemap\.xml|led-wall-(?:quote\.xlsx|rfq\.txt)|"
     r"api/(?:v1|atlas)\.json|(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.xml|"
     r"(?:(?:column|en|guides)(?:/[a-z0-9-]+)?/)?index\.html|"
-    r"(?:app|pro|atlas|picker|guides|style)\.(?:js|css)|logo\.svg|matrix(?:-[23])?\.webp|"
+    r"(?:app|pro|atlas|picker|guides|feedback|style)\.(?:js|css)|logo\.svg|matrix(?:-[23])?\.webp|"
     r"social\.png|share/[a-z0-9_-]+\.png)")
 
 

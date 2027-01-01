@@ -17,6 +17,7 @@ from ledhot.build import SEARCH_TAGS, model, render
 from ledhot.guides import PAGES, PAIRS, GUIDE_FEEDS, english_lead, english_news
 from ledhot.sources import BJT, SOURCES, report
 from tools.check_site import verify_guides
+from tools.release import manifest
 
 
 def edition(site, offline=False):
@@ -71,6 +72,7 @@ class GuidesTest(unittest.TestCase):
         for site, offline, shown in ((official, False, True), (official, True, False), ("https://example.org/", False, False)):
             data = edition(site, offline)
             render(data, self.out)
+            manifest(self.out)  # the release step refuses any file it does not know
             for path in ("", *(guide.path for guide in PAGES.values())):
                 page = self.page(path)
                 box, = page.xpath('//section[@class="feedback"]')
