@@ -4,7 +4,6 @@ import os
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from pathlib import Path
-import tarfile
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
@@ -84,28 +83,21 @@ class FieldPolicy(TestCase):
 
 
 class ReleaseChecks(TestCase):
-    def test_reject_other_hosts(self):
-        good = "https://ledhot-static.example.workers.dev/"
-        self.assertEqual(release.base_url(good,True),good)
-        for bad in ["https://another.example.workers.dev/", "https://ledhot-static.example.workers.dev.evil.org/",
-                    "http://ledhot-static.example.workers.dev/",good+"path",good+"?a", "https://abc@ledhot-static.example.workers.dev/"]:
+    def test_reject_malformed_addresses(self):
+        good = "https://example.github.io/site/"
+        self.assertEqual(release.base_url(good),good)
+        for bad in ["http://example.github.io/site/",good+"?a",good+"#a",good+"../other","https://abc@example.github.io/site/"]:
             with self.assertRaises(ValueError):
-                release.base_url(bad,True)
+                release.base_url(bad)
 
-    def test_forbid_archive_escape_private_assets_and_data_changes(self):
-        with TemporaryDirectory() as tmp:
-            root=Path(tmp)
-            for path in ["../outside","internal.md","private/notes.json","_worker.js","package.json","_headers"]:
-                with tarfile.open(root/"a.tar","w") as tar:
-                    tar.addfile(tarfile.TarInfo(path))
-                with self.assertRaises(ValueError):
-                    release.unpack(root/"a.tar",root/str(len(list(root.iterdir()))),dict(files={path:""}))
-            self.assertFalse((root/"outside").exists())
-            with tarfile.open(root/"a.tar","w") as tar:
-                for name in release.MARKERS:
-                    tar.addfile(tarfile.TarInfo(name))
-            with self.assertRaisesRegex(ValueError,"differs"):
-                release.unpack(root/"a.tar",root/"changed",dict(files={name:"bad" for name in release.MARKERS}))
+    def test_forbid_private_files(self):
+        for name in ["internal.md","private/notes.json","_worker.js","package.json","_headers"]:
+            with TemporaryDirectory() as tmp:
+                path=Path(tmp)/name
+                path.parent.mkdir(exist_ok=True)
+                path.touch()
+                with self.assertRaisesRegex(ValueError,"Unexpected file"):
+                    release.manifest(Path(tmp))
 
     def test_verified_bytes_and_indexing_header(self):
         entry=dict(run="123",updated="2026-12-29",site="https://example.github.io/site/",
@@ -114,7 +106,7 @@ class ReleaseChecks(TestCase):
             headers={}
             stale=False
             def open(self,req,timeout):
-                key=req.full_url.split("?")[0].removeprefix(entry["site"]).removeprefix(mirror)
+                key=req.full_url.split("?")[0].removeprefix(entry["site"])
                 if not key or key.endswith("/"):
                     key+="index.html"
                 resp=io.BytesIO(("old" if self.stale else key).encode())
@@ -122,13 +114,12 @@ class ReleaseChecks(TestCase):
                 resp.headers=self.headers
                 return resp
         client=Client()
-        mirror="https://ledhot-static.example.workers.dev/"
         with patch("tools.release.build_opener",return_value=client):
             release.check(entry,retries=1)
-            with self.assertRaises(RuntimeError):
-                release.check(entry,mirror,retries=1)
             client.headers={"X-Robots-Tag":"noindex, nofollow"}
-            release.check(entry,mirror,retries=1)
+            with self.assertRaises(RuntimeError):
+                release.check(entry,retries=1)
+            client.headers={}
             client.stale=True
             with self.assertRaises(RuntimeError):
-                release.check(entry,mirror,retries=1)
+                release.check(entry,retries=1)
