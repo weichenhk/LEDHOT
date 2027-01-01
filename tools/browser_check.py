@@ -407,6 +407,19 @@ def run(browser, url, width, shots, guides_only=False):
     page.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status>=400 else None)
     page.goto(url, wait_until="load", timeout=60000)
     el = page.locator
+    for name in ("新品", "技术动向"):
+        panel = el(".lead-news").filter(has=page.get_by_role("heading", name=name, exact=True))
+        assert panel.locator("ol .shift").count() >= 3, name
+        assert not any("资料索引" in text for text in panel.locator("a").all_inner_texts())
+    expect(el("#earnings .money-row:not(.money-head)")).to_have_count(5)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    el(".lead-news h3 a").first.click()
+    expect(el("dialog .shift")).to_be_visible()
+    page.keyboard.press("Escape")
+    if shots:
+        shots.mkdir(parents=True,exist_ok=True)
+        page.screenshot(path=shots/f"lead-{width}.png")
+    el('nav [data-view="control"]').click()
     expect(el(".hero")).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.evaluate("document.querySelector('.chips').scrollWidth <= document.querySelector('.chips').clientWidth + 1") or width>640
@@ -430,7 +443,7 @@ def run(browser, url, width, shots, guides_only=False):
         el(".trends .topic-name").first.click()
         expect(el(".applied")).to_be_visible()
         el('[data-action="clear"]').click()
-        expect(el(".hero")).to_be_visible()
+        expect(el("#earnings")).to_be_visible()
         assert first
         el('nav [data-view="control"]').click()
     initial = el(".hero h2").inner_text()

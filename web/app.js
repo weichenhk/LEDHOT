@@ -9,7 +9,7 @@ const universe = [...data.events, ...data.archive];
 const stories = new Map(universe.map(e => [e.id, e]));
 const days = Object.keys(data.briefs);
 const today = data.updated.slice(0, 10);
-const views = { atlas:"公司图谱", control:"专业显控", home:"全行业", topics:"专题", daily:"每日简报", sources:"信源库", saved:"我的", catalog:"产品与版本" };
+const views = { atlas:"公司图谱", control:"专业显控", home:"热点", topics:"专题", daily:"每日简报", sources:"信源库", saved:"我的", catalog:"产品与版本" };
 const D = $("#dialog");
 const container = $("#main-content");
 // Reuse the static guide links on the home page, vendor pages and in search.
@@ -136,7 +136,9 @@ function route() {
   const filter = (key,options) => options.includes(q.get(key)) ? q.get(key) : "";
   const company=filter("company",Object.keys(data.control.brands));
   const wider=company&&atlasCo(company)&&!data.control.specialists.includes(company);
-  const view=filter("view",Object.keys(views))||(["category","topic","source","q","sort"].some(k=>q.has(k))?"home":"control");
+  // Links made while 专业显控 was the front page carry a role, signal or company without a view.
+  const view=filter("view",Object.keys(views))||(["lens","signal","peers","company"].some(k=>q.has(k))&&
+    !["category","topic","source","q","sort"].some(k=>q.has(k))?"control":"home");
   return {
     view:view==="control"&&wider?"home":view,
     ...atlasRoute(q,filter),
@@ -152,8 +154,9 @@ function route() {
 let state = route();
 function pathFor(params) {
   const query = new URLSearchParams();
+  const bare=!["lens","signal","peers","company"].some(key=>params[key]);
   for (const [key,val] of Object.entries(params)) {
-    if (val && !(key === "view" && val === "control")) query.set(key,val);
+    if (val && !(key === "view" && val === "home" && bare)) query.set(key,val);
   }
   if (query.size) return "?" + query;
   // A file: document cannot use pushState to change from the file to its directory.
@@ -460,10 +463,65 @@ function feed() {
       list.length>0?`<div class="end">共 ${list.length} 条资讯</div>`:""}
   </section>`;
 }
+// Editors write one sentence on what changed. Other recent items stay visible
+// as plain headlines, so a launch nobody has annotated yet is not dropped.
+const ROUTINE=/^资料索引 · /;
+function newsFor(category) {
+  const list=data.events.filter(e=>e.category===category&&!ROUTINE.test(e.title)&&e.badge!=="版本待核"&&
+    !(e.tags.includes("照明")&&!e.tags.some(t=>["Micro LED","Mini LED","大屏显示","显示控制","近眼显示"].includes(t))));
+  const told=list.filter(e=>e.shift).slice(0,6);
+  return {told,plain:list.filter(e=>!told.includes(e)&&e.day>=plusDay(today,-20)).slice(0,4)};
+}
+function newsPanel(title,glyph,category) {
+  const {told,plain}=newsFor(category);
+  const from=e=>esc(sourceName(e.reports[0].source));
+  return `<section class="panel lead-news">
+    <div class="section-bar"><h2>${icon(glyph,21)}${title}</h2>
+      <a class="muted" href="${esc(pathFor({category}))}" data-go>全部 ${icon("right",13)}</a></div>
+    <ol>${told.map(e=>`<li>
+      <h3>${linkToStory(e,esc(e.title))}</h3>
+      <p class="shift"><b>变化</b>${esc(e.shift)}</p>
+      <p class="lead-meta"><time datetime="${esc(e.day)}">${md(e.day)}</time>
+        <a href="${safeLink(e.reports[0].url)}" ${external}>${from(e)} ${icon("external",11)}</a></p></li>`).join("")}</ol>
+    ${plain.length?`<div class="lead-plain"><h3>其他</h3>
+      <ul>${plain.map(e=>`<li><time datetime="${esc(e.day)}">${e.day.slice(5).replace("-","/")}</time>${linkToStory(e,esc(e.title))}</li>`).join("")}</ul></div>`:""}
+  </section>`;
+}
+const yuan=n=>{
+  const v=Math.abs(n)/1e8;
+  return v>=10?v.toFixed(1):v>=.1?v.toFixed(2):"";
+};
+const sum=n=>yuan(n)?yuan(n)+" 亿":Math.round(Math.abs(n)/1e4)+" 万";
+const swing=rate=>`<span class="${rate<0?"down":"up"}">${rate<0?"少":"多"} ${Math.abs(rate).toFixed(Math.abs(rate)<10?1:0)}%</span>`;
+function profitCell(c) {
+  const now=c.profit<0?"亏 "+sum(c.profit):sum(c.profit);
+  const then=c.profitPrior<0?"去年同期亏 "+sum(c.profitPrior):c.profit<0?"去年同期赚 "+sum(c.profitPrior):swing(c.profitYoy);
+  return `<b>${now}</b><small>${then}</small>`;
+}
+function earningsPanel() {
+  const e=data.earnings;
+  return `<section class="panel money" id="earnings">
+    <div class="section-bar"><h2>${icon("trending",21)}财报重点</h2><span class="muted">${esc(e.period)}，都和去年同期比</span></div>
+    <div class="money-trends">${e.trends.map((t,i)=>`<article><h3><em>${i+1}</em>${esc(t.title)}</h3><p>${esc(t.text)}</p>
+      ${t.inference?`<p class="guess"><b>推断</b>${esc(t.inference)}</p>`:""}
+      ${t.sources?`<p class="lead-meta">${t.sources.map(([label,url])=>outLink(url,label)).join("")}</p>`:""}</article>`).join("")}</div>
+    <div class="money-rows" role="table" aria-label="五家公司对比">
+      <div class="money-row money-head" role="row"><span role="columnheader">公司</span><span role="columnheader">收入</span><span role="columnheader">净利润</span><span role="columnheader">每收 100 元剩的毛利</span><span role="columnheader">怎么看</span></div>
+      ${e.companies.map(c=>`<div class="money-row" role="row">
+        <div role="cell" class="money-name">${coEntry(c.company,"",esc(atlasName(c.company)))}<small>${esc(c.role)}</small></div>
+        <div role="cell" data-label="收入"><b>${sum(c.revenue)}</b><small>${swing(c.revenueYoy)}</small></div>
+        <div role="cell" data-label="净利润">${profitCell(c)}</div>
+        <div role="cell" data-label="百元毛利"><b>${c.margin.toFixed(0)} 元</b><small class="${c.margin<c.marginPrior?"down":"up"}">去年 ${c.marginPrior.toFixed(0)} 元</small></div>
+        <div role="cell" class="money-take"><strong>${esc(c.take)}</strong><p>${esc(c.why)}${c.inference?` <span class="guess"><b>推断</b>${esc(c.inference)}</span>`:""}</p>
+          <p class="lead-meta">${outLink(c.url,"季报原文")}<span>第 ${c.pages.join("、")} 页</span></p></div></div>`).join("")}
+    </div>
+    <p class="hint">${esc(e.next)}数字取自各公司季报，毛利按收入和成本算出。${atlasLink("reports","看分项收入")}</p>
+  </section>`;
+}
 function home() {
-  const full = state.view === "home" && !state.q && !state.topic && !state.source && !state.company;
-  return `${full?`<div class="columns top">${hero()}${trends()}</div>`:""}
-    ${full?atlasEntry():""}<div class="columns below">${feed()}<aside>${full?hotList():trends()}${subscribe()}</aside></div>`;
+  const full = state.view === "home" && !["q","topic","source","company","category","sort","language","range"].some(k=>state[k]);
+  return `${full?`<div class="lead-grid">${newsPanel("新品","bolt","新品发布")}${newsPanel("技术动向","target","技术进展")}</div>${earningsPanel()}`:""}
+    <div class="columns below">${feed()}<aside>${trends()}${full?hotList():""}${subscribe()}</aside></div>`;
 }
 
 function daily() {
@@ -532,7 +590,7 @@ function directory() {
       <h3>什么会被收录</h3>
       <p>LEDHOT 每 8 小时尝试读取公开的 RSS、新闻列表及产品目录，按标题筛选 LED 相关内容，覆盖显示、封装、照明、汽车与光互连。我们会过滤纯 OLED 新闻、活动招募和常见获奖稿。行业媒体只引用原标题和链接，少数来源仅展示编辑整理的主题和出处。条款不允许的来源已暂停，不再自动采集或从历史索引回填。显控页面的判断提示是编辑建议，不能代替设备实测。首次发现的目录变化单独标注，并不等同于官方首次发布。</p>
       <h3>如何读懂时间与热度</h3>
-      <p>首页按最近一篇报道的日期排列，时间统一为北京时间。只有日期的来源不补写时分，报道日期可能晚于产品发布或论文发表时间。全行业收录近 ${data.retention} 天，专业显控回看近 ${data.control.days} 天，最多保留 1,600 篇报道。</p>
+      <p>“变化”一行由编辑对照原文写，没写的只列标题。财报重点的数字来自公司季报，标“推断”的是编辑判断。资讯列表按最近一篇报道的日期排列，时间统一为北京时间。只有日期的来源不补写时分，报道日期可能晚于产品发布或论文发表时间。全部资讯收录近 ${data.retention} 天，专业显控回看近 ${data.control.days} 天，最多保留 1,600 篇报道。</p>
       <p>相近标题按规则归组，也可通过开源仓库补充跨语言对应关系。多源热点按近七天事件的出版方数量排序，LED在线和 LEDinside 同属集邦，只计一家。多家报道可能来自同一份新闻稿。</p>
       <p>话题图按日统计去重后的事件数，一件事可以属于多个话题。热门排序兼顾时效、出版方、厂商来源、具体参数和技术或新品属性。显控焦点结合时效、动态类别、摘要与编辑判断，优先覆盖不同公司，不给固定厂商加分。收录数量受来源覆盖影响，不能据此判断市场份额。</p>
       <h3>如何纠错与使用数据</h3>
@@ -552,12 +610,13 @@ function dialog(html) {
 }
 function story(e) {
   if (!e) {
-    dialog(`<h2 id="dialog-title">这条资讯已不在当前索引中</h2><p>全行业回看 ${data.retention} 天，专业显控回看 ${data.control.days} 天。可以按公司或型号继续查目录和图谱。</p><button class="primary" data-view="control">返回首页</button>`);
+    dialog(`<h2 id="dialog-title">这条资讯已不在当前索引中</h2><p>全部资讯回看 ${data.retention} 天，专业显控回看 ${data.control.days} 天。可以按公司或型号继续查目录和图谱。</p><button class="primary" data-view="home">返回首页</button>`);
     return;
   }
   dialog(`<div class="story">
     <div class="story-label">${category(e,true)}<div>${dateLines(e)}</div></div>
     <h2 id="dialog-title">${esc(e.title)}</h2>
+    ${e.shift ? `<p class="shift"><b>变化</b>${esc(e.shift)}</p>` : ""}
     ${e.summary ? `<p class="story-note">${esc(e.summary)}</p>` : ""}
     <div class="story-tags">${tags(e,6)}</div>
     <div class="line-buttons">${bookmark(e,true)}${clipButton(e)}<button class="soft" data-action="copy-story" data-id="${esc(e.id)}">${icon("link",16)}复制本文链接</button></div>

@@ -26,7 +26,7 @@ function titleOfPage() {
   const item = stories.get(state.story);
   if(item) return item.title+" · LEDHOT";
   if(state.view==="atlas") return atlasTitle()+" · LEDHOT";
-  if(state.view==="control" && !activeFilter()) return editionTitle;
+  if(state.view==="home" && !["q","topic","source","company","category","sort"].some(k=>state[k])) return editionTitle;
   const label=state.desk?data.desks[state.desk].name:state.company?brandName(state.company):views[state.view];
   return label+" · LEDHOT";
 }

@@ -1,16 +1,16 @@
 # LEDHOT
 
-**给 LED 行业从业者的开源情报站。** 查厂商最新动作，核对不同规格的适用条件，按岗位和关注方向筛掉无关报道。
+**开源的 LED 行业热点站。** 先看新品，再看技术动向，然后是财报重点。每条尽量用一句话说清和以前比变了什么，想深究再点原文。
 
 **[English LED wall guides](https://weichenhk.github.io/LEDHOT/en/)** · [Compare LED wall quotes](https://weichenhk.github.io/LEDHOT/en/compare-led-wall-quotes/) · [Cabinet and port calculator](https://weichenhk.github.io/LEDHOT/en/led-wall-calculator/) · [NovaStar VX400 vs VX600 vs VX1000](https://weichenhk.github.io/LEDHOT/en/novastar-vx400-vx600-vx1000/) · [NovaStar H2 at 10-bit](https://weichenhk.github.io/LEDHOT/en/absen-novastar-h2/) · [English RSS](https://weichenhk.github.io/LEDHOT/en/feed.xml)
 
 Try 11 columns and 7 rows of 128 × 128 pixel cabinets at 650,000 pixels per port. By cabinet count alone, two ports could fit. Keeping complete rows or columns together needs three. Download the [English and Chinese supplier checklist](web/led-wall-rfq.txt) to request the actual port map.
 
-[专业显控](https://weichenhk.github.io/LEDHOT/) · [10G 规格对照与试算](https://weichenhk.github.io/LEDHOT/?view=topics&desk=fiber) · [产品与版本](https://weichenhk.github.io/LEDHOT/?view=catalog) · [公司渠道](https://weichenhk.github.io/LEDHOT/?view=sources&tab=directory) · [读者选题](https://ledhot-readers.wavy-ball-6587.chatgpt.site/) · [坐席与拼接核对单](https://weichenhk.github.io/LEDHOT/?view=topics&desk=av)
+[热点首页](https://weichenhk.github.io/LEDHOT/) · [专业显控](https://weichenhk.github.io/LEDHOT/?view=control) · [10G 规格对照与试算](https://weichenhk.github.io/LEDHOT/?view=topics&desk=fiber) · [产品与版本](https://weichenhk.github.io/LEDHOT/?view=catalog) · [公司渠道](https://weichenhk.github.io/LEDHOT/?view=sources&tab=directory) · [读者选题](https://ledhot-readers.wavy-ball-6587.chatgpt.site/) · [坐席与拼接核对单](https://weichenhk.github.io/LEDHOT/?view=topics&desk=av)
 
 [公司图谱](https://weichenhk.github.io/LEDHOT/?view=atlas) · [全部公司动态](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=timeline) · [历年沿革](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=history) · [分项收入与财报](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=reports) · [品牌与交易关系](https://weichenhk.github.io/LEDHOT/?view=atlas&mode=links) · [图谱 RSS](https://weichenhk.github.io/LEDHOT/feeds/atlas.xml)
 
-[全行业](https://weichenhk.github.io/LEDHOT/?view=home) · [显控 RSS](https://weichenhk.github.io/LEDHOT/control.xml) · [每日简报](https://weichenhk.github.io/LEDHOT/?view=daily) · [资讯 RSS](https://weichenhk.github.io/LEDHOT/feed.xml) · [简报 RSS](https://weichenhk.github.io/LEDHOT/daily.xml) · [公开 JSON](https://weichenhk.github.io/LEDHOT/api/v1.json)
+[显控 RSS](https://weichenhk.github.io/LEDHOT/control.xml) · [每日简报](https://weichenhk.github.io/LEDHOT/?view=daily) · [资讯 RSS](https://weichenhk.github.io/LEDHOT/feed.xml) · [简报 RSS](https://weichenhk.github.io/LEDHOT/daily.xml) · [公开 JSON](https://weichenhk.github.io/LEDHOT/api/v1.json)
 
 [![LEDHOT 首页预览](docs/home.png)](https://weichenhk.github.io/LEDHOT/)
 
@@ -61,7 +61,7 @@ Try 11 columns and 7 rows of 128 × 128 pixel cabinets at 650,000 pixels per por
 
 ## 消息从哪来
 
-图谱通过市场研究、展会资料、原厂产品页和定期报告查漏。**收录范围与自动采集范围不同。** 当前跟踪 14 家厂商的动态、7 家的目录和 23 家 A 股发行人的公告，图谱已核对 24 家公司的 52 份定期报告。另跟踪美国联邦公报的对华关税公告和 PMA Research 的北美 LED 屏成交价，这两类消息会影响报价。其他厂商仍可通过行业媒体或编辑核过的展会资料检索。不同公司公开渠道的数量和语言各异，收录量不能衡量市场份额。专业显控回看 365 天，全行业回看 45 天，按实际可获取数据逐步积累。公众号提供可核实的官网入口。可将公开文章链接添加到本机写作台，或经 GitHub 提交线索。本站未批量抓取微信内容。
+图谱通过市场研究、展会资料、原厂产品页和定期报告查漏。**收录范围与自动采集范围不同。** 当前跟踪 14 家厂商的动态、7 家的目录和 23 家 A 股发行人的公告，图谱已核对 24 家公司的 52 份定期报告。另跟踪美国联邦公报的对华关税公告和 PMA Research 的北美 LED 屏成交价，这两类消息会影响报价。其他厂商仍可通过行业媒体或编辑核过的展会资料检索。不同公司公开渠道的数量和语言各异，收录量不能衡量市场份额。专业显控回看 365 天，其他资讯回看 45 天，按实际可获取数据逐步积累。公众号提供可核实的官网入口。可将公开文章链接添加到本机写作台，或经 GitHub 提交线索。本站未批量抓取微信内容。
 
 [信源库](https://weichenhk.github.io/LEDHOT/?view=sources) 显示每个来源的最近读取结果与收录量。来源可用并不代表近期一定有符合条件的报道。
 

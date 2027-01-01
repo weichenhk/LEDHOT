@@ -72,6 +72,7 @@ def run(browser, base, site, width, dark, output):
 
     page.goto(base)
     expect(page).to_have_title(el('meta[property="og:title"]').get_attribute("content"))
+    page.goto(urljoin(base, "?view=control"))
     shot("entry", "#field-guides")
     el(".field-tools a[href*='novalct']").click()
     expect(el("h1")).to_contain_text("发送卡")
@@ -232,7 +233,7 @@ def run(browser, base, site, width, dark, output):
             el(".utilities [data-translation]").click()
     assert page.evaluate("localStorage.length") == 0
 
-    page.goto(base)
+    page.goto(urljoin(base, "?view=control"))
     expect(el("#field-guides [data-vendor]")).to_have_count(3)
     el("#field-guides a[href*='novastar-h2']").click()
     for lang in ("zh-CN", "en"):

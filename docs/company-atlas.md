@@ -28,7 +28,7 @@
 
 - 先从行业研究、展会或既有报道找候选，再回原厂产品页、公告、标准或能定位到型号的展商资料核对。三篇综合展会报道增加逐公司归属，名单只点到公司时保留公司层面。展会与媒体的名单都有选择偏差。
 - 检查反例。一个名字含“显控卡”的报道可能谈的是液晶面板。比如[宇隆科技招股意向书第 41 页](https://static.cninfo.com.cn/finalpage/2026-12-15/1225726462.PDF#page=41)说明其主要产品用于 LCD、OLED 等面板，未将该报道作为 LED 收发卡证据。普通灰度、相机像素数和星级评价也不应被当成品牌。
-- 全行业和专业显控共用公司图谱。选[全行业的海信](https://weichenhk.github.io/LEDHOT/?view=home&company=hisense)可查电视背光，选专业显控时保留商用显示相关报道。各地集成商、更多元器件及区域品牌仍有缺口，欢迎[提交带公开产品出处的线索](https://github.com/weichenhk/LEDHOT/issues/new/choose)。
+- 热点和专业显控共用公司图谱。选[海信的全部资讯](https://weichenhk.github.io/LEDHOT/?view=home&company=hisense)可查电视背光，选专业显控时保留商用显示相关报道。各地集成商、更多元器件及区域品牌仍有缺口，欢迎[提交带公开产品出处的线索](https://github.com/weichenhk/LEDHOT/issues/new/choose)。
 
 ## 公司、品牌和合作关系分开查
 
