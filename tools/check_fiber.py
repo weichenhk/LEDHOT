@@ -55,7 +55,7 @@ def exercise(browser, url, width, shots):
         expect(el("#toast")).to_contain_text("已复制")
         return page.evaluate("navigator.clipboard.readText()")
 
-    page.goto(url + "/")
+    page.goto(url + "/?view=control")
     el('.compare-card a[href*="desk=fiber"]').click()
     expect(tool).to_be_visible()
     expect(el("#wall-w")).to_have_value("3840")

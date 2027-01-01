@@ -44,7 +44,7 @@ def exercise(browser, url, width, shots):
         el(selector).click()
         return page.evaluate("navigator.clipboard.readText()")
 
-    visit("")
+    visit("?view=control")
     if width <= 860:
         for target in ("view=catalog", "desk=fiber"):
             expect(el(f".at-door a[href*='{target}']")).to_be_in_viewport()
@@ -76,7 +76,7 @@ def exercise(browser, url, width, shots):
         el("dialog [data-clip]").click()
         snap(ident)
         page.keyboard.press("Escape")
-        expect(page).to_have_title("全行业 · LEDHOT")
+        expect(el("#earnings")).to_be_visible()
         assert "story=" not in page.url
     visit("?view=saved&tab=clips")
     expect(el(f"[data-article={story}] .category")).to_have_text("能力扩展")

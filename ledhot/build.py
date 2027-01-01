@@ -17,6 +17,7 @@ import requests
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from .atlas import attach
+from .earnings import earnings
 from .industry import connect_directory, subjects
 from .collect import collect
 from .topics import desks
@@ -160,6 +161,7 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None, previous=No
     result["control"]["perspectives"] = json.loads((ROOT / "data" / "perspectives.json").read_text(encoding="utf-8"))
     result["atlas"] = attach(result)
     connect_directory(result["control"], result["atlas"])
+    result["earnings"] = earnings(result["atlas"])
     label_stories(result, notes)
     result["seat"] = json.loads((ROOT / "data" / "seat.json").read_text(encoding="utf-8"))
     result["desks"] = desks(result["events"] + result["archive"])

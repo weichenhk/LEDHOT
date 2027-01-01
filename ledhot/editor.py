@@ -93,7 +93,7 @@ def classify(text: str, link: str) -> str:
     if re.search(r"研讨会|论坛|交流会|产业峰会|全参数后训练",text) and not re.search(r"发布新品|新品发布|发布.{0,8}产品",text):
         return "技术进展"
     if "/research/" in link or re.search(
-            r"市场|分析|出货|复盘|一周热点|展望|前瞻|观察|部署量|出口|访谈|对话|渗透率|回顾|趋势|market|forecast|ROI\b", text, re.I):
+            r"采购指南|白皮书|市场|分析|出货|复盘|一周热点|展望|前瞻|观察|部署量|出口|访谈|对话|渗透率|回顾|趋势|market|forecast|ROI\b", text, re.I):
         return "市场研究"
     if re.search(r"融资|挂牌|产能|投产|产线|投建|募资|补流|动工|收购|上市公司|开工|合作|定增|合资|拟借款|涨价|投资|财报|专利|签约|标准发布|协议|IPO|扩产|上市申请|上市辅导|招股|"
                  r"partne[r]|license|lawsuit|patent|joint venture|acquir|invest|revenue|ramp|manufactur|production line|tender", text, re.I):
@@ -126,6 +126,8 @@ def load_notes(path: Path = NOTES_PATH) -> dict[str, dict]:
             if url in notes or not any(url.startswith(s.origin + "/") for s in SOURCES.values()):
                 raise ValueError(f"invalid or duplicate source in {note['id']}")
             notes[url] = note
+        if "shift" in note and not 0 < len(note["shift"]) <= 80:
+            raise ValueError(f"shift must be one short line: {note['id']}")
         for label, link in note.get("references", []):
             if not label or not re.fullmatch(r"https://[a-zA-Z0-9.-]+/[^\s]+", link):
                 raise ValueError("invalid reference")
@@ -257,16 +259,23 @@ def event(note: dict, reports: list[Report]) -> dict:
     return dict(id=note.get("id") or hashlib.sha256(first.url.encode()).hexdigest()[:16],
                 control=control, companies=[k for k in tags_by_firm if k in PRIMARY],
                 title=title, category=category, tags=tags, day=latest.day, time=latest.time,
-                firstDay=first.day, summary=note.get("summary", ""), reports=[r.export() for r in ordered],
+                firstDay=first.day, summary=note.get("summary", ""),
+                shift=note.get("shift", ""), reports=[r.export() for r in ordered],
                 references=note.get("references", []), publishers=len(publishers),
                 weight=weight, feature=note.get("feature", 0))
+
+
+# Paperwork around a fundraising is filed in batches. It is worth indexing, but
+# several copies of it should not crowd products and technology out of the lead.
+ROUTINE = re.compile(r"^资料索引 · |募集资金|募投项目|核查意见|保荐|闲置.{0,4}资金|补流")
 
 
 def ranked(events: list[dict], today: date) -> list[dict]:
     def rank(item):
         days = max(0, (today - date.fromisoformat(item["day"])).days)
         boost = item["feature"] if days <= 3 else 0
-        return (item["weight"] + boost - days * 2.5, item["day"], item["id"])
+        routine = 8 if ROUTINE.search(item["title"]) else 0
+        return (item["weight"] + boost - days * 2.5 - routine, item["day"], item["id"])
     return sorted(events, key=rank, reverse=True)
 
 

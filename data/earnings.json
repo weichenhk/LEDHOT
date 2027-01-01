@@ -1,0 +1,138 @@
+{
+  "period": "2026 年前三季度",
+  "periodEnd": "2026-09-30",
+  "reviewed": "2027-01-01",
+  "next": "下一批是 2026 年年报，最晚 2027 年 4 月 30 日前披露。",
+  "trends": [
+    {
+      "title": "国内市场在缩，海外撑住了总量",
+      "text": "行家说 Research 估算，2026 年国内 LED 显示屏市场约 192 亿元，比上年少 12.9%；海外约 265 亿元，和上年持平。海外也在降价：PMA 统计，北美三季度每平方米成交均价比去年四季度低 41%。",
+      "sources": [
+        [
+          "行家说 Research 市场规模",
+          "https://www.hangjianet.com/topic/1798236345857"
+        ],
+        [
+          "PMA 北美成交价",
+          "https://pmaresearch.com/press-releases/pma-research-tracking-shows-major-price-shifts-in-direct-view-led/"
+        ]
+      ]
+    },
+    {
+      "title": "元器件涨价，正在吃掉毛利",
+      "text": "五家里有四家毛利率下降。淳中点名存储芯片涨价，卡莱特提到原材料涨价。诺瓦、卡莱特、洲明的存货比年初多了 33% 到 46%。",
+      "inference": "几家同时多备料，多半是担心后面还会涨。报价的有效期可能会变短。"
+    },
+    {
+      "title": "第三季度，五家净利润全部下降",
+      "text": "单看第三季度，卡莱特、淳中、洲明亏损，诺瓦和利亚德赚得比去年同期少。除淳中外，四家都写了汇率带来的损失。",
+      "inference": "控制系统厂诺瓦的毛利率有 56%，屏厂洲明只有 26%。同样遇到涨价，屏厂的余地更小。"
+    }
+  ],
+  "companies": [
+    {
+      "company": "novastar",
+      "report": "novaQ",
+      "role": "控制系统",
+      "take": "五家里长得最快，主业还在变好",
+      "revenuePrior": 2414733120.28,
+      "profit": 462642597.49,
+      "profitPrior": 445303120.17,
+      "profitYoy": 3.89,
+      "quarterProfit": 130808209.45,
+      "quarterYoy": -13.47,
+      "cost": 1193590437.49,
+      "costPrior": 1005929126.43,
+      "why": "第三季度净利润少了 13.5%，主要是金融资产账面亏损。扣掉一次性项目，反而多了 36.5%。",
+      "pages": [
+        2,
+        3,
+        9
+      ]
+    },
+    {
+      "company": "colorlight",
+      "report": "colorQ",
+      "role": "控制系统",
+      "take": "收入还在涨，但几乎不赚钱了",
+      "revenuePrior": 409505238.24,
+      "profit": 1231090.59,
+      "profitPrior": 13384550.31,
+      "profitYoy": -90.8,
+      "quarterProfit": -11306756.25,
+      "quarterYoy": -313.29,
+      "cost": 252083696.28,
+      "costPrior": 227818777.15,
+      "why": "第三季度收入转跌 16.5%，单季亏损。存货比年初多 38%，公司说是原材料涨价和战略备货。",
+      "pages": [
+        2,
+        3,
+        8
+      ]
+    },
+    {
+      "company": "tricolor",
+      "report": "triQ",
+      "role": "视频处理与坐席",
+      "take": "传统视听业务签单变少，还在亏",
+      "revenuePrior": 193653774.98,
+      "profit": -84680328.13,
+      "profitPrior": -29238454.83,
+      "profitYoy": -189.62,
+      "quarterProfit": -216236338.57,
+      "quarterYoy": -2105.88,
+      "cost": 122762139.32,
+      "costPrior": 103983141.44,
+      "why": "公司说传统专业视听业务新签合同下滑，芯片和人工智能新业务还没放量，存储芯片又涨价。第三季度亏得多，是因为持有的沐曦股份股价下跌。",
+      "pages": [
+        1,
+        2,
+        3,
+        8
+      ]
+    },
+    {
+      "company": "leyard",
+      "report": "leyQ",
+      "role": "整屏",
+      "take": "收入少了两成，毛利率反而升了",
+      "revenuePrior": 5301824822.79,
+      "profit": 124834817.05,
+      "profitPrior": 278788032.83,
+      "profitYoy": -55.22,
+      "quarterProfit": 55682720.88,
+      "quarterYoy": -47.96,
+      "cost": 2869317236.29,
+      "costPrior": 3790348320.14,
+      "why": "五家里只有它毛利率上升，成本降得比收入快。净利润仍少了一半多，公司提到汇兑损失。",
+      "inference": "可能在少接低毛利的单子，季报没有说明。",
+      "pages": [
+        2,
+        3,
+        8
+      ]
+    },
+    {
+      "company": "unilumin",
+      "report": "uniQ",
+      "role": "整屏",
+      "take": "收入规模最大，主业是亏的",
+      "revenuePrior": 5623378175.53,
+      "profit": 21992690.27,
+      "profitPrior": 126149174.7,
+      "profitYoy": -82.57,
+      "quarterProfit": -10236317.69,
+      "quarterYoy": -304.7,
+      "cost": 4137850197.89,
+      "costPrior": 4063549405.62,
+      "why": "扣掉一次性项目后亏 1.22 亿元，净利润靠股票收益和补助等撑着。汇率去年帮它赚钱，今年让它亏钱。",
+      "pages": [
+        3,
+        4,
+        5,
+        9,
+        10
+      ]
+    }
+  ]
+}
