@@ -33,6 +33,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REPO = "weichenhk/LEDHOT"
 ASSETS = ROOT / "web"
 API_VERSION = 1
+# Search Console ownership tags are public. Keyed by site so a fork never claims this owner.
+SEARCH_TAGS = {"https://weichenhk.github.io/LEDHOT/": "gWk1bJU3UPvw2fURjrx9vH46ypeb4_ZxDfWvOzeuPdI"}
 ATOM = "http://www.w3.org/2005/Atom"
 ET.register_namespace("atom", ATOM)
 
@@ -360,10 +362,14 @@ def render(data: dict, out: Path) -> None:
     template = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(),
                            undefined=StrictUndefined)
     template.policies["json.dumps_kwargs"] = dict(ensure_ascii=False, separators=(",", ":"))
+<<<<<<< HEAD
     # Only the official site has a message box. Forks and offline copies keep the GitHub link.
     template.globals["inbox"] = INBOX if data["site"] == INBOX_SITE and not data["offline"] else ""
+=======
+    search_tag = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip() or SEARCH_TAGS.get(data["site"], "")
+>>>>>>> origin/main
     document = template.get_template("index.html").render(
-        google_verification="" if data["offline"] else os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip(),
+        google_verification="" if data["offline"] else search_tag,
         data=data, hashes=hashes, guides=page_links(data["offline"]), pages=PAGES)
     (out / "index.html").write_text(document, encoding="utf-8")
     render_guides(template, data, out, hashes)
