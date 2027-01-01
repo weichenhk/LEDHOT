@@ -24,7 +24,7 @@ BRAND = HERE / "brand"  # logo-dark.svg, favicon.svg and share.png are picked up
 COST, FREE, TARIFF = "high-school-video-scoreboard-cost", "free-school-scoreboards", "video-board-tariffs"
 
 PAGES = [
-    {"slug": "index", "template": "home.html", "nav": "", "title": "Video Wall Scout: what schools really pay for video scoreboards",
+    {"slug": "index", "template": "home.html", "nav": "", "title": "Video Wall Scout: what school video scoreboards cost, and what the price leaves out",
      "description": "What U.S. school districts paid for video scoreboards, taken from bids, board minutes and check registers, with questions to ask before you sign."},
     {"slug": COST, "template": "champaign.html", "nav": "Cost",
      "title": "High school video scoreboard cost: a $231,925 award, item by item",
@@ -40,7 +40,7 @@ PAGES = [
      "title": "Tariff charge on a school video board: what to check first",
      "description": "For school business offices charged for tariffs on a video board: which tariffs were ruled unlawful, who gets refunds, contract deadlines, and a records request to copy.",
      "question": "Were you charged for tariffs?",
-     "card": "Four things to check, and an email that asks for records without starting a dispute.",
+     "card": "Four things to check before you write to the seller, and an email that asks for records.",
      "disclaimer": "This is general information, not legal or customs advice."},
     {"slug": "about", "template": "about.html", "nav": "How we check", "title": "How Video Wall Scout checks school scoreboard prices",
      "description": "Where the numbers on Video Wall Scout come from, what the price labels mean, and what the site counts about visits."},

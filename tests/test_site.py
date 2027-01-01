@@ -79,7 +79,8 @@ class SiteTest(unittest.TestCase):
         script = """
           const { default: worker } = await import(process.argv[1]);
           const rows = [];
-          const env = { ASSETS: { fetch: () => new Response("page") },
+          let open = true;
+          const env = { LIMIT: { limit: async () => ({ success: open }) }, ASSETS: { fetch: () => new Response("page") },
             DB: { prepare: sql => ({ bind: (...v) => ({ run: async () => rows.push(v) }) }) } };
           const send = (body, headers = { "Sec-Fetch-Site": "same-origin" }, method = "POST", path = "/api/copied", host = "videowallscout.com") =>
             worker.fetch(new Request(`https://${host}${path}`, { method, headers, body: method === "POST" ? body : undefined }), env);
@@ -87,12 +88,14 @@ class SiteTest(unittest.TestCase):
           const got = [await send(ok), await send(ok, {}), await send("{"), await send(JSON.stringify({ page: "toString", item: "email" })),
             await send(JSON.stringify({ page: "video-board-tariffs", item: "x" })), await send("", {}, "GET"), await send("", {}, "GET", "/about"),
             await send("", {}, "GET", "/about", "www.videowallscout.com")];
+          open = false;
+          got.unshift(await send(ok));
           console.log(JSON.stringify({ status: got.map(r => r.status), to: got.at(-1).headers.get("location"), rows }));
         """
         done = subprocess.run(["node", "--input-type=module", "-e", script, str(ROOT / "cases/worker/index.js")],
                               capture_output=True, text=True, check=True, timeout=30)
         got = json.loads(done.stdout)
-        self.assertEqual(got["status"], [204, 403, 400, 400, 400, 405, 200, 301])
+        self.assertEqual(got["status"], [429, 204, 403, 400, 400, 400, 405, 200, 301])
         self.assertEqual(got["to"], "https://videowallscout.com/about")
         self.assertEqual(got["rows"], [["video-board-tariffs", "email", ""]])
 

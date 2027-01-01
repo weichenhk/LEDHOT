@@ -15,6 +15,8 @@ export default {
     if (url.pathname !== "/api/copied") return env.ASSETS.fetch(request);
     if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
     if (request.headers.get("Sec-Fetch-Site") !== "same-origin") return new Response(null, { status: 403 });
+    const { success } = await env.LIMIT.limit({ key: request.headers.get("CF-Connecting-IP") ?? "" });
+    if (!success) return new Response(null, { status: 429 });
     const text = await request.text();
     let hit;
     try { hit = text.length < 200 && JSON.parse(text); } catch {}

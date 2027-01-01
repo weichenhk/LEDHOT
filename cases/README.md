@@ -7,7 +7,7 @@
 - `site.py` 生成整站，页面清单、网址和标题在里面的 `PAGES`。`base.html` 是共用的页头页脚，`style.css` 是共用样式。
 - `champaign.html/.json` 造价案例，`free-boards.html/.json` 免费送屏（算法在 `free_boards.py`），`tariffs.html` 关税费，`home.html` 首页，`about.html` 核对方法和联系方式。
 - `site.json` 放站名、域名、邮箱和统计代码。`public` 现在是 `false`，生成的页面带草稿条和 noindex。
-- `brand/` 是标志和图标。字体 Barlow Condensed 按 [OFL](OFL.txt) 使用。
+- 颜色和字体只在 `style.css` 开头那一段变量里改，页面和插图都用变量名。`brand/` 是标志和图标。字体 Barlow Condensed 按 [OFL](OFL.txt) 使用。
 - `worker/` 是 Cloudflare Worker：发页面、把 www 跳到根域名、记录复制次数。只存日期、页面、按钮和国家。
 
 ## 命令
