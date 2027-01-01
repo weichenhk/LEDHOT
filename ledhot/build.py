@@ -362,12 +362,9 @@ def render(data: dict, out: Path) -> None:
     template = Environment(loader=FileSystemLoader(ASSETS), autoescape=select_autoescape(),
                            undefined=StrictUndefined)
     template.policies["json.dumps_kwargs"] = dict(ensure_ascii=False, separators=(",", ":"))
-<<<<<<< HEAD
     # Only the official site has a message box. Forks and offline copies keep the GitHub link.
     template.globals["inbox"] = INBOX if data["site"] == INBOX_SITE and not data["offline"] else ""
-=======
     search_tag = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip() or SEARCH_TAGS.get(data["site"], "")
->>>>>>> origin/main
     document = template.get_template("index.html").render(
         google_verification="" if data["offline"] else search_tag,
         data=data, hashes=hashes, guides=page_links(data["offline"]), pages=PAGES)

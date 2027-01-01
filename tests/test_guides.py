@@ -13,13 +13,8 @@ from xml.etree import ElementTree as ET
 
 from lxml import html
 
-<<<<<<< HEAD
-from ledhot.build import model, render
-from ledhot.guides import PAGES, PAIRS, GUIDE_FEEDS, english_lead, english_news
-=======
 from ledhot.build import SEARCH_TAGS, model, render
-from ledhot.guides import PAGES, PAIRS, GUIDE_FEEDS, english_news
->>>>>>> origin/main
+from ledhot.guides import PAGES, PAIRS, GUIDE_FEEDS, english_lead, english_news
 from ledhot.sources import BJT, SOURCES, report
 from tools.check_site import verify_guides
 
