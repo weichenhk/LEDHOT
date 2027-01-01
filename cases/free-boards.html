@@ -2,28 +2,29 @@
 {% from 'cite.html' import cite with context %}
 {% block css %}
 <style>
-.hero{align-items:center}
 .hero svg text{font-family:var(--display);font-weight:600;text-anchor:middle}
 table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-height:1.45}
 .stage{display:block;font-size:14px;font-weight:400;color:var(--soft)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;margin-top:40px}
 .two p{margin-top:10px}
-.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;margin-top:32px}
+.calc{background:var(--tint);border-radius:14px;box-shadow:var(--edge);padding:32px 34px 36px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;margin-top:32px}
 .calc label{display:grid;grid-template-columns:1fr 132px;gap:14px;align-items:center;font-size:16px;line-height:1.35;padding:9px 0;border-bottom:1px solid var(--line)}
-.calc label small{display:block;font-size:14px;color:var(--soft)}
-.calc input{font:16px inherit;font-family:inherit;font-size:16px;width:100%;height:44px;padding:0 10px;text-align:right;border:1px solid var(--muted);border-radius:6px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc label small{display:block;font-size:13px;color:var(--soft)}
+.calc input{font:16px inherit;font-family:inherit;font-size:16px;width:100%;height:44px;padding:0 10px;text-align:right;border:0;border-radius:8px;box-shadow:0 0 0 1px rgba(31,31,29,.2),inset 0 1px 2px rgba(31,31,29,.05);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
 .calc h3{margin-top:26px}
 .calc>div>h3:first-child{margin-top:0}
-.fig{font-size:clamp(32px,4vw,46px)}
-.out{align-self:start;position:sticky;top:20px}
+.fig{font-size:clamp(27px,2.9vw,34px)}
+.out{align-self:start;position:sticky;top:20px;background:var(--paper);border-radius:10px;box-shadow:var(--lift);padding:28px 30px 30px}
+.out p{font-size:16px;line-height:1.5}
 .out p{margin-top:12px}
-.fine{font-size:15px;color:var(--soft)}
+.out .fine,.fine{font-size:14px;color:var(--soft)}
 .sheet th,.sheet td{padding:11px 12px 11px 0;font-variant-numeric:tabular-nums}
 .sheet td,.sheet thead th+th{text-align:right}
 .sheet tbody th{font-weight:400}
-.blank{table-layout:fixed;background:var(--paper)}
-.blank th,.blank td{border:1px solid var(--line);padding:11px 12px}
+.blank{table-layout:fixed;border-radius:10px;box-shadow:var(--lift)}
+.blank th,.blank td{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 12px}
 .blank th:first-child{width:40%}
+.blank th:last-child,.blank td:last-child{border-right:0}
 .blank tbody tr:nth-last-child(-n+2) th{font-weight:700}
 .ask li{counter-increment:q;padding-left:46px;position:relative}
 .ask span{color:var(--ink)}
@@ -31,7 +32,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
 .gaps li{margin:7px 0}
 @media(max-width:900px){
   .two,.ask,.calc{grid-template-columns:1fr}
-  .calc{gap:34px}
+  .calc{gap:30px;padding:22px 20px 24px}.out{padding:22px 20px}
   .out{position:static}
 }
 @media(max-width:700px){
@@ -40,7 +41,7 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
   .blank{font-size:14px;hyphens:auto}
   .cards thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .cards,.cards tbody{display:block}
-  .cards tr{display:block;border-top:2px solid var(--ink);padding:14px 0 20px}
+  .cards tr{display:block;border-top:1px solid var(--line);padding:14px 0 20px}
   .cards th,.cards td{display:block;border:0;padding:3px 0}
   .cards td::before{content:attr(data-l) ": ";font-weight:700}
 }
@@ -55,10 +56,10 @@ table{border-collapse:collapse;width:100%;margin-top:28px;font-size:16px;line-he
       </div>
       <figure>
         <svg viewBox="0 0 700 560" role="img" aria-label="A gym scoreboard showing estimated costs in Piedmont over 10 years. Vendor: a board the district values at about {{ ex.price|usd }}, installation included. District: about {{ r.deal0|usd }}, made up of {{ ex.site|usd }} reported for electrical and structural work and {{ (ex.software * ex.years)|usd }} for software if the starting fee never changes.">
-          <path d="M0 510h700" stroke="var(--ink)" stroke-width="4"/><path d="M180 420h14v90h-14zM506 420h14v90h-14z" fill="var(--ink)"/>
-          <rect x="30" y="40" width="640" height="380" fill="var(--screen)"/>
-          <rect x="30" y="40" width="640" height="66" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/><text x="350" y="84" font-size="31" fill="var(--ink)">Piedmont, 10-year estimate</text>
-          <path d="M350 122v276" stroke="var(--screen-line)" stroke-width="3"/>
+          <path d="M0 510h700" stroke="var(--muted)" stroke-width="1.5"/><path d="M180 410h14v100h-14zM506 410h14v100h-14z" fill="var(--brand)"/>
+          <rect rx="8" x="30" y="40" width="640" height="380" fill="var(--screen)"/>
+          <path d="M34 106V48a4 4 0 0 1 4-4h624a4 4 0 0 1 4 4v58z" fill="var(--paper)"/><text x="350" y="84" font-size="31" fill="var(--ink)">Piedmont, 10-year estimate</text>
+          <path d="M350 122v276" stroke="var(--screen-line)" stroke-width="1.5"/>
           <text x="190" y="158" font-size="30" fill="var(--screen-text)">Vendor</text><text x="510" y="158" font-size="30" fill="var(--screen-text)">District</text>
           <text x="190" y="256" font-size="82" fill="var(--screen-text)">${{ ex.price // 1000 }}K</text><text x="510" y="256" font-size="82" fill="var(--screen-text)">${{ r.deal0 // 1000 }}K</text>
           <text x="190" y="314" font-size="22" fill="var(--screen-text)">Board and installation,</text><text x="190" y="352" font-size="22" fill="var(--screen-text)">at the district’s estimate</text>

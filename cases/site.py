@@ -98,7 +98,7 @@ def build(site: dict, out: Path = OUT) -> None:
     out.mkdir(parents=True)
     for page in PAGES:
         (out / f"{page['slug']}.html").write_text(render(page["slug"], site), encoding="utf-8")
-    for path in [HERE / "style.css", HERE / "libre-franklin.woff2", HERE / "_headers", *BRAND.glob("*")]:
+    for path in [HERE / "style.css", HERE / "libre-franklin.woff2", HERE / "source-serif-4.woff2", HERE / "_headers", *BRAND.glob("*")]:
         shutil.copy(path, out / path.name)
     if site["public"]:
         urls = [site["url"] + ("/" if p["slug"] == "index" else f"/{p['slug']}") for p in PAGES if p["slug"] != "404"]

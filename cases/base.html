@@ -44,9 +44,10 @@
         {% endfor %}
       </nav>
     </div>
-    {% block hero %}{% endblock %}
   </div>
 </header>
+<div class="page">
+<div class="wrap">{% block hero %}{% endblock %}</div>
 {% block under %}{% endblock %}
 <main id="main">
 {% block main %}{% endblock %}
@@ -61,6 +62,7 @@
 </div></section>
 {% endif %}
 </main>
+</div>
 <footer><div class="wrap"><p>{{ site.name }} collects public records on school video boards. It does not sell displays, and no vendor paid for or reviewed this page. {{ page.disclaimer or 'This is not engineering or legal advice.' }}</p><p><a href="{{ href('about') }}">How we check, and how to report a mistake</a></p></div></footer>
 {% if site.public %}
 <script>
