@@ -7,6 +7,8 @@ python -m cases.site            draft: noindex, draft banner, links end in .html
 python -m cases.site --public   the version to publish
 """
 
+import base64
+import hashlib
 import json
 import shutil
 import sys
@@ -21,6 +23,8 @@ from cases.free_boards import compare
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "outputs" / "site"
 BRAND = HERE / "brand"  # logo-light.svg, favicon.svg and share.png are picked up when present
+TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png",
+         ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml"}
 COST, FREE, TARIFF = "high-school-video-scoreboard-cost", "free-school-scoreboards", "video-board-tariffs"
 
 PAGES = [
@@ -101,7 +105,7 @@ def build(site: dict, out: Path = OUT) -> None:
     out.mkdir(parents=True)
     for page in PAGES:
         (out / f"{page['slug']}.html").write_text(render(page["slug"], site), encoding="utf-8")
-    for path in [HERE / "style.css", HERE / "libre-franklin.woff2", HERE / "source-serif-4.woff2", HERE / "_headers", *BRAND.glob("*")]:
+    for path in [HERE / "style.css", HERE / "libre-franklin.woff2", HERE / "source-serif-4.woff2", *BRAND.glob("*")]:
         shutil.copy(path, out / path.name)
     if site["public"]:
         urls = [site["url"] + ("/" if p["slug"] == "index" else f"/{p['slug']}") for p in PAGES if p["slug"] != "404"]
@@ -112,6 +116,20 @@ def build(site: dict, out: Path = OUT) -> None:
         (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
 
 
+def bundle(out: Path, target: Path) -> None:
+    """Write every file of a public build into one module, so the Worker needs no separate upload."""
+    files = {}
+    for path in sorted(out.iterdir()):
+        name = path.stem if path.suffix == ".html" else path.name
+        data = path.read_bytes()
+        files["404" if name == "404" else "/" if name == "index" else f"/{name}"] = {
+            "type": TYPES[path.suffix], "tag": hashlib.sha256(data).hexdigest()[:16], "body": base64.b64encode(data).decode()}
+    target.write_text("export default " + json.dumps(files) + ";\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
-    build(read("site.json") | ({"public": True} if "--public" in sys.argv[1:] else {}))
+    public = "--public" in sys.argv[1:]
+    build(read("site.json") | ({"public": True} if public else {}))
+    if public:
+        bundle(OUT, HERE / "worker" / "files.js")
     print(OUT)

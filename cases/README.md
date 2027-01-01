@@ -8,7 +8,7 @@
 - `champaign.html/.json` 造价案例，`free-boards.html/.json` 免费送屏（算法在 `free_boards.py`），`tariffs.html` 关税费，`home.html` 首页，`about.html` 核对方法和联系方式。
 - `site.json` 放站名、域名、邮箱和统计代码。`public` 现在是 `false`，生成的页面带草稿条和 noindex。
 - 颜色和字体只在 `style.css` 开头那一段变量里改，页面和插图都用变量名。`brand/` 是标志和图标。标题、表格用 Libre Franklin，正文用 Source Serif 4，都按 [OFL](OFL.txt) 使用。阴影只给原件、计算器和可复制的文字，其余靠细线。
-- `worker/` 是 Cloudflare Worker：发页面、把 www 跳到根域名、记录复制次数。只存日期、页面、按钮和国家。
+- `worker/` 是 Cloudflare Worker：网页由生成命令打包进 `files.js`（不进仓库），它负责发页面、把 www 跳到根域名、记录复制次数。只存日期、页面、按钮和国家。
 
 ## 命令
 

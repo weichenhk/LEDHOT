@@ -23,3 +23,4 @@ editorial-private/
 *.log
 playwright-report/
 test-results/
+cases/worker/files.js
