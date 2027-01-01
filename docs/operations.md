@@ -80,7 +80,7 @@
 ### 上线后如何确认搜索需求
 
 1. 站主在 [Search Console](https://search.google.com/search-console/) 添加实际的[网址前缀](https://support.google.com/webmasters/answer/34592)。本仓库默认地址为 `https://weichenhk.github.io/LEDHOT/`，保留路径大小写和末尾斜杠。已有正确资源可直接查看。
-2. 若选 [HTML 标记验证](https://support.google.com/webmasters/answer/9008080)，可在仓库的 Actions 变量 `GOOGLE_SITE_VERIFICATION` 中填本站验证码的 `content` 值。仅填该公开标记的值。构建只在在线版首页写入标签，缺省关闭。发布后核对首页源代码，再由站主确认验证并保留标记。更换站点或账号时重新核对归属。
+2. 若选 [HTML 标记验证](https://support.google.com/webmasters/answer/9008080)，可在仓库的 Actions 变量 `GOOGLE_SITE_VERIFICATION` 中填本站验证码的 `content` 值。仅填该公开标记的值。变量为空时，默认地址使用 `ledhot/build.py` 中 `SEARCH_TAGS` 的标记，其他地址不写标签。构建只在在线版首页写入。发布后核对首页源代码，再由站主确认验证并保留标记。更换站点或账号时重新核对归属。
 3. 提交实际站点根地址加 `sitemap.xml`。用网址检查核对 Google 选择的规范网址和收录状态。按[单个页面筛选查询词](https://support.google.com/webmasters/answer/17011259)，记录相同地区、设备及完整窗口的展示、点击、点击率和平均排名。匿名查询可能缺行，不能把查询表与网页表逐行匹配。
 4. 首次收录后可先按相邻 28 天比较。未收录先查抓取。已有展示、点击少时，查看相近排名下的真实问法是否与标题和答案匹配。出现持续的具体问题且有一手依据再扩写。搜索数据只说明发现与点击，实际使用效果需要读者另行反馈。
 
