@@ -13,7 +13,7 @@ from xml.etree import ElementTree as ET
 
 from lxml import html
 
-from ledhot.build import model, render
+from ledhot.build import SEARCH_TAGS, model, render
 from ledhot.guides import PAGES, PAIRS, GUIDE_FEEDS, english_news
 from ledhot.sources import BJT, SOURCES, report
 from tools.check_site import verify_guides
@@ -164,6 +164,15 @@ class GuidesTest(unittest.TestCase):
             self.assertEqual(self.page("").xpath(selector), [token] if token and not offline else [])
             self.assertFalse(self.page("en/").xpath(selector))
             self.assertNotIn("sample-Gsc_1", (self.out / "api/v1.json").read_text(encoding="utf8"))
+
+    def test_the_default_site_carries_its_own_search_tag(self):
+        site, tag = next(iter(SEARCH_TAGS.items()))
+        selector = '//head/meta[@name="google-site-verification"]/@content'
+        with patch.dict("os.environ", {"GOOGLE_SITE_VERIFICATION": ""}):
+            for url, offline, expected in ((site, False, [tag]), (site, True, []),
+                                           ("https://fork.github.io/LEDHOT/", False, [])):
+                render(edition(url, offline), self.out)
+                self.assertEqual(self.page("").xpath(selector), expected)
 
     def test_discovery_without_javascript_and_template_download(self):
         site = "https://example.org/LEDHOT/"
