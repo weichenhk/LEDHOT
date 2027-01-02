@@ -10,7 +10,7 @@
 
 **管理者手动刷新。** 在本机已登录 GitHub CLI 且有此仓库的运行权限时，双击根目录的 [Refresh-Public-Site.cmd](../Refresh-Public-Site.cmd)，或运行 `python tools/publish_once.py --publish`。它只运行当前 GitHub origin 的公开主分支工作流，不打包本机文件。遇到运行中任务，先等待该任务。发送响应丢失时只查结果，不自动重复提交。无参数运行只查询状态，用 `--watch 运行编号` 可复查上一次发布。自定义域名的管理者请在本机设置与站点一致的 `SITE_URL`。
 
-[信源库](https://weichenhk.github.io/LEDHOT/?view=sources)显示本期更新方式。要追查具体运行，请读取[公开 JSON](https://weichenhk.github.io/LEDHOT/api/v1.json) 中的 `publication.trigger` 和 `publication.run`。打开对应的运行记录，确认事件为 `schedule` 且部署成功，才能认定该期是定时发布。若只执行了检查，构建日志会显示 `publish=false`，网站仍指向上一版。工作流处于启用状态本身不能证明已经发布。
+[信源库](https://ledhot.github.io/?view=sources)显示本期更新方式。要追查具体运行，请读取[公开 JSON](https://ledhot.github.io/api/v1.json) 中的 `publication.trigger` 和 `publication.run`。打开对应的运行记录，确认事件为 `schedule` 且部署成功，才能认定该期是定时发布。若只执行了检查，构建日志会显示 `publish=false`，网站仍指向上一版。工作流处于启用状态本身不能证明已经发布。
 
 1. **build** 使用只读仓库权限，执行测试、加载上一版索引、读取信源并检查发布文件。只接受注册域名的文章链接，仅公司公告保留受限编号及页码参数，下载或产品列表可保留原文定位片段。未设永久访问密钥。
 2. **deploy** 通过 GitHub 自带的 Pages 权限发布静态文件，不从网络执行采集到的内容。
@@ -50,7 +50,7 @@
 
 公开调查单独托管，见[计票与隐私说明](../survey/README.md)。只有读者主动打开问卷才会访问问卷服务。主站不把关注、收藏、搜索和选题夹发送给它。
 
-产品、交付和经营岗位还可以按需订阅各自的 RSS，分别为 [产品研发](https://weichenhk.github.io/LEDHOT/feeds/roles/product.xml)、[工程交付](https://weichenhk.github.io/LEDHOT/feeds/roles/field.xml)和[经营决策](https://weichenhk.github.io/LEDHOT/feeds/roles/business.xml)。如设置了对应岗位的人工编译提示，会在订阅描述中明确标为编辑建议。
+产品、交付和经营岗位还可以按需订阅各自的 RSS，分别为 [产品研发](https://ledhot.github.io/feeds/roles/product.xml)、[工程交付](https://ledhot.github.io/feeds/roles/field.xml)和[经营决策](https://ledhot.github.io/feeds/roles/business.xml)。如设置了对应岗位的人工编译提示，会在订阅描述中明确标为编辑建议。
 
 ## 读者留言
 
@@ -92,7 +92,7 @@
 
 ### 上线后如何确认搜索需求
 
-1. 站主在 [Search Console](https://search.google.com/search-console/) 添加实际的[网址前缀](https://support.google.com/webmasters/answer/34592)。本仓库默认地址为 `https://weichenhk.github.io/LEDHOT/`，保留路径大小写和末尾斜杠。已有正确资源可直接查看。
+1. 站主在 [Search Console](https://search.google.com/search-console/) 添加实际的[网址前缀](https://support.google.com/webmasters/answer/34592)。本仓库默认地址为 `https://ledhot.github.io/`，保留末尾斜杠。已有正确资源可直接查看。
 2. 若选 [HTML 标记验证](https://support.google.com/webmasters/answer/9008080)，可在仓库的 Actions 变量 `GOOGLE_SITE_VERIFICATION` 中填本站验证码的 `content` 值。仅填该公开标记的值。变量为空时，默认地址使用 `ledhot/build.py` 中 `SEARCH_TAGS` 的标记，其他地址不写标签。构建只在在线版首页写入。发布后核对首页源代码，再由站主确认验证并保留标记。更换站点或账号时重新核对归属。
 3. 提交实际站点根地址加 `sitemap.xml`。用网址检查核对 Google 选择的规范网址和收录状态。按[单个页面筛选查询词](https://support.google.com/webmasters/answer/17011259)，记录相同地区、设备及完整窗口的展示、点击、点击率和平均排名。匿名查询可能缺行，不能把查询表与网页表逐行匹配。
 4. 首次收录后可先按相邻 28 天比较。未收录先查抓取。已有展示、点击少时，查看相近排名下的真实问法是否与标题和答案匹配。出现持续的具体问题且有一手依据再扩写。搜索数据只说明发现与点击，实际使用效果需要读者另行反馈。
@@ -107,15 +107,15 @@
 
 | 路径 | 返回内容 |
 | --- | --- |
-| [api/v1.json](https://weichenhk.github.io/LEDHOT/api/v1.json) | 整个滚动索引及来源状态，无需令牌 |
-| [api/atlas.json](https://weichenhk.github.io/LEDHOT/api/atlas.json) | 公司、产品线、沿革、定期报告、解读、待核线索，详见[图谱维护](company-atlas.md) |
-| [feeds/atlas.xml](https://weichenhk.github.io/LEDHOT/feeds/atlas.xml) | 图谱中各家有日期的解读、公告与线索。同一篇跨公司报道只发一次 |
-| [feeds/rivals.xml](https://weichenhk.github.io/LEDHOT/feeds/rivals.xml) | 兼容已有订阅，保留诺瓦、灰度、卡莱特和凯视达的解读及待核线索，保留实际日期类型与原文 |
-| [control.xml](https://weichenhk.github.io/LEDHOT/control.xml) | 最近 60 条专业显控消息 |
-| [products.xml](https://weichenhk.github.io/LEDHOT/products.xml)、[technology.xml](https://weichenhk.github.io/LEDHOT/technology.xml) | 产品动态、技术进展。产品动态包括展会展示和下载页更新 |
+| [api/v1.json](https://ledhot.github.io/api/v1.json) | 整个滚动索引及来源状态，无需令牌 |
+| [api/atlas.json](https://ledhot.github.io/api/atlas.json) | 公司、产品线、沿革、定期报告、解读、待核线索，详见[图谱维护](company-atlas.md) |
+| [feeds/atlas.xml](https://ledhot.github.io/feeds/atlas.xml) | 图谱中各家有日期的解读、公告与线索。同一篇跨公司报道只发一次 |
+| [feeds/rivals.xml](https://ledhot.github.io/feeds/rivals.xml) | 兼容已有订阅，保留诺瓦、灰度、卡莱特和凯视达的解读及待核线索，保留实际日期类型与原文 |
+| [control.xml](https://ledhot.github.io/control.xml) | 最近 60 条专业显控消息 |
+| [products.xml](https://ledhot.github.io/products.xml)、[technology.xml](https://ledhot.github.io/technology.xml) | 产品动态、技术进展。产品动态包括展会展示和下载页更新 |
 | `feeds/novastar.xml`、`feeds/fiber.xml`、`versions.xml` | 各公司和各专题单独订阅，页面可复制链接 |
-| [feed.xml](https://weichenhk.github.io/LEDHOT/feed.xml) | 最近 60 个事件，链接指向原始报道 |
-| [daily.xml](https://weichenhk.github.io/LEDHOT/daily.xml) | 最近 30 期简报，链接指向所选日期 |
+| [feed.xml](https://ledhot.github.io/feed.xml) | 最近 60 个事件，链接指向原始报道 |
+| [daily.xml](https://ledhot.github.io/daily.xml) | 最近 30 期简报，链接指向所选日期 |
 | `?story=<id>` | 查看事件摘要、全部报道和补充出处 |
 | `?view=daily&day=YYYY-MM-DD` | 当天的简报 |
 | `?q=接收卡`、`?topic=Micro+LED`、`?category=技术进展` | 可分享的搜索或过滤条件 |
@@ -130,10 +130,10 @@
 
 | 可见现象 | 从哪里查 | 下一步 |
 | --- | --- | --- |
-| 没有定时事件 | [只列 schedule](https://github.com/weichenhk/LEDHOT/actions/workflows/publish.yml?query=event%3Aschedule) | 查默认分支、工作流是否启用和 GitHub 服务状态。没有事件就没有执行到 Python 的时段判断。 |
+| 没有定时事件 | [只列 schedule](https://github.com/ledhot/ledhot.github.io/actions/workflows/publish.yml?query=event%3Aschedule) | 查默认分支、工作流是否启用和 GitHub 服务状态。没有事件就没有执行到 Python 的时段判断。 |
 | 定时检查成功，但其他任务跳过 | 打开 `build` 的 Skip duplicate scheduled editions 日志 | 查看上次成功时间是否已经在当前八小时周期内。这种跳过符合设计。 |
 | 出现排队、失败或计费提示 | 打开该次运行的注释和各 job 的日志 | 核对运行器、仓库可见性、账单类型、缓存和产物。 |
-| 新版已经部署，但厂商没有新消息 | 比较 [站点索引](https://weichenhk.github.io/LEDHOT/api/v1.json) 的更新时间和[信源库](https://weichenhk.github.io/LEDHOT/?view=sources) | 先分清来源失败、没有符合条件的消息和已合并的重复报道。 |
+| 新版已经部署，但厂商没有新消息 | 比较 [站点索引](https://ledhot.github.io/api/v1.json) 的更新时间和[信源库](https://ledhot.github.io/?view=sources) | 先分清来源失败、没有符合条件的消息和已合并的重复报道。 |
 
 本站默认使用公开仓库中的标准 GitHub 托管 Ubuntu 运行器。[GitHub Actions 计费规则](https://docs.github.com/en/billing/concepts/product-billing/github-actions)区分免费标准运行器和需要计费的计算、存储。公开仓库的标准运行器不扣每月包含的计算额度。不能因为其他项目用完了额度，就推断这里没有定时事件。GitHub 调度可能延迟或丢弃，请分别核对事件、运行结果和发布后的时间。
 
@@ -147,7 +147,7 @@
 ## 故障与回退
 
 - **个别来源不可用**时沿用仍在保留期内的历史，信源库显示本次状态，Actions 日志给出入口和失败原因。检查源站的访问规则和列表结构，不绕过验证码、登录或付费墙。
-- **工作流在 build 阶段停止**时网站保留上一版。当可读取来源不足半数、中文来源全部失败、本轮没有近七天可收录的报道、整期不足 8 篇，或本期相对有效历史异常减少超过 35%，检查 [Actions](https://github.com/weichenhk/LEDHOT/actions/workflows/publish.yml) 日志，排除原因后重跑。
+- **工作流在 build 阶段停止**时网站保留上一版。当可读取来源不足半数、中文来源全部失败、本轮没有近七天可收录的报道、整期不足 8 篇，或本期相对有效历史异常减少超过 35%，检查 [Actions](https://github.com/ledhot/ledhot.github.io/actions/workflows/publish.yml) 日志，排除原因后重跑。
 - **deploy 成功但 archive 失败**时页面已上线，检查 `contents: write` 及 `data` 分支保护。可以下载当次 reports 产物比对。切勿强推覆盖后来新增的索引。
 - **撤回代码变更**时在 `main` 用 `git revert <commit>` 恢复需要的版本后正常推送。**修正错误事件**时修改编辑补充或过滤规则并验证重建，避免删除历史后被同一个源再次采回。
 - 绑定自有域名后，将仓库 Actions 变量 `SITE_URL` 设为实际 HTTPS 站点根地址，含子目录。默认根据 `GITHUB_REPOSITORY` 推断地址。

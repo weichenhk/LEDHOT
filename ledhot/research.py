@@ -22,7 +22,7 @@ from .filings import atomic, read_json, write_json
 from .sources import BJT
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://weichenhk.github.io/LEDHOT/"
+SITE = "https://ledhot.github.io/"
 CACHE = ROOT / ".cache" / "research"
 OUT = ROOT / "research-work"
 

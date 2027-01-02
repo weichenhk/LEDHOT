@@ -68,7 +68,7 @@ class GuidesTest(unittest.TestCase):
                         self.assertNotIn("..", local)
 
     def test_message_box_only_on_the_official_online_site(self):
-        official = "https://weichenhk.github.io/LEDHOT/"
+        official = "https://ledhot.github.io/"
         for site, offline, shown in ((official, False, True), (official, True, False), ("https://example.org/", False, False)):
             data = edition(site, offline)
             render(data, self.out)

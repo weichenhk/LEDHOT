@@ -18,7 +18,7 @@ from .sources import BJT, RETENTION, SOURCES, Report, parse
 from .pro_sources import brompton_reports
 from .publication import ACTIVE
 
-USER_AGENT = "LEDHOT/1.0 (+https://github.com/weichenhk/LEDHOT; news index)"
+USER_AGENT = "LEDHOT/1.0 (+https://github.com/ledhot/ledhot.github.io; news index)"
 MAX_BYTES = 2_000_000
 
 

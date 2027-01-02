@@ -30,11 +30,11 @@ from .publication import (ACTIVE, INTERVAL_HOURS, LATE_HOURS, MISSED_HOURS, allo
                           public_references, public_rows)
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_REPO = "weichenhk/LEDHOT"
+DEFAULT_REPO = "ledhot/ledhot.github.io"
 ASSETS = ROOT / "web"
 API_VERSION = 1
 # Search Console ownership tags are public. Keyed by site so a fork never claims this owner.
-SEARCH_TAGS = {"https://weichenhk.github.io/LEDHOT/": "gWk1bJU3UPvw2fURjrx9vH46ypeb4_ZxDfWvOzeuPdI"}
+SEARCH_TAGS = {"https://ledhot.github.io/": "gWk1bJU3UPvw2fURjrx9vH46ypeb4_ZxDfWvOzeuPdI"}
 ATOM = "http://www.w3.org/2005/Atom"
 ET.register_namespace("atom", ATOM)
 
@@ -181,7 +181,7 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None, previous=No
         info["lastFull"] = last_read(info.get("status"), key, now, previous)
         sources.append(info)
     survey = os.environ.get("SURVEY_URL", "")
-    if not survey and repo == "https://github.com/" + DEFAULT_REPO and site == "https://weichenhk.github.io/LEDHOT/":
+    if not survey and repo == "https://github.com/" + DEFAULT_REPO and site == "https://ledhot.github.io/":
         survey = "https://ledhot-readers.wavy-ball-6587.chatgpt.site/"
     if survey and (urlsplit(survey).scheme != "https" or not urlsplit(survey).netloc):
         raise ValueError("SURVEY_URL must be HTTPS")
@@ -338,7 +338,7 @@ def rss(data: dict, *, daily: bool = False, topic: str = "", company: str = "", 
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
-INBOX_SITE = "https://weichenhk.github.io/LEDHOT/"
+INBOX_SITE = "https://ledhot.github.io/"
 INBOX = "https://ledhot-notes.pages.dev/"
 
 

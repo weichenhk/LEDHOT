@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import {choices, type Step} from "../lib/choices";
 
-const main = "https://weichenhk.github.io/LEDHOT/";
+const main = "https://ledhot.github.io/";
 export default function Page() {
   const [article,setArticle] = useState<"article"|"replacement"|"maintenance"|"">("");
   const [step,setStep] = useState(0);

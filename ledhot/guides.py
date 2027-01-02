@@ -182,7 +182,7 @@ def guide_feed(site: str, lang: str, news: list[dict] | None = None, *, repo: st
     ET.SubElement(channel, "language").text = lang
     ET.SubElement(channel, "{http://www.w3.org/2005/Atom}link", href=site + path,
                   rel="self", type="application/rss+xml")
-    ids = ORIGINAL_GUIDS if repo == "https://github.com/weichenhk/LEDHOT" else {}
+    ids = ORIGINAL_GUIDS if repo == "https://github.com/ledhot/ledhot.github.io" else {}
     items = [(p.reviewed, p.title, site + p.path, "LEDHOT", p.summary, ids.get(key, site + p.path))
              for key, p in PAGES.items() if p.lang == lang and p.reviewed]
     if news:
