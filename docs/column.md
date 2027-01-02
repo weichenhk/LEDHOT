@@ -1,12 +1,12 @@
 # 从 LEDHOT 选题到显控专栏
 
-[打开写作台](https://weichenhk.github.io/LEDHOT/column/)　[查看选题夹](https://weichenhk.github.io/LEDHOT/?view=saved&tab=clips)　[参与读者选题调查](https://ledhot-readers.wavy-ball-6587.chatgpt.site/)
+[打开写作台](https://ledhot.github.io/column/)　[查看选题夹](https://ledhot.github.io/?view=saved&tab=clips)　[参与读者选题调查](https://ledhot-readers.wavy-ball-6587.chatgpt.site/)
 
 **一篇文章只帮读者做一个决定。** 比如，讨论 10G 光纤直连时，先问一只箱体能不能用一张接收卡。读完的目标是拿到另一只箱体的图纸后，能独立指出还要向厂商确认哪几个条件。
 
-[试写一期经营专栏](https://weichenhk.github.io/LEDHOT/column/?question=Q20)时，可以沿着“具体项目、半年报、调研问答”的顺序读。7 月文章介绍平台部署，8 月中报交代业务范围，12 月问答给出子公司累计收入。写作台把这些资料排在同一问题下，选中的原件与判断会进入资料初稿。先把主体、期间和数字口径写进草稿，再判断是否值得做成文章。
+[试写一期经营专栏](https://ledhot.github.io/column/?question=Q20)时，可以沿着“具体项目、半年报、调研问答”的顺序读。7 月文章介绍平台部署，8 月中报交代业务范围，12 月问答给出子公司累计收入。写作台把这些资料排在同一问题下，选中的原件与判断会进入资料初稿。先把主体、期间和数字口径写进草稿，再判断是否值得做成文章。
 
-[试写一期坐席与 LED 显控](https://weichenhk.github.io/LEDHOT/column/?question=Q21)时，可从北航的采购要求切入。项目要求、厂商宣称与编辑设计的试验要分开。使用[坐席演示题](https://weichenhk.github.io/LEDHOT/?view=topics&desk=av)，按需求选择拼接、键鼠、IPC 解码、发送或恢复，下载一份空白记录。让读者做完后指出哪一项需要另配板卡或授权。
+[试写一期坐席与 LED 显控](https://ledhot.github.io/column/?question=Q21)时，可从北航的采购要求切入。项目要求、厂商宣称与编辑设计的试验要分开。使用[坐席演示题](https://ledhot.github.io/?view=topics&desk=av)，按需求选择拼接、键鼠、IPC 解码、发送或恢复，下载一份空白记录。让读者做完后指出哪一项需要另配板卡或授权。
 
 ## 先找有根据的问题
 
@@ -25,7 +25,7 @@
 
 ## 跑通一篇稿
 
-1. 在资讯详情选择 **加入选题夹**。同一浏览器从“我的”打开[选题夹](https://weichenhk.github.io/LEDHOT/?view=saved&tab=clips)，再点 **打开写作台**。也可在写作台先选读者问题，再从对应专题挑资料。
+1. 在资讯详情选择 **加入选题夹**。同一浏览器从“我的”打开[选题夹](https://ledhot.github.io/?view=saved&tab=clips)，再点 **打开写作台**。也可在写作台先选读者问题，再从对应专题挑资料。
 2. 在微信看到厂商原文时，复制文章的公开分享链接，在“找素材”选择“补充公众号或外部资料”。填入原题、账号、原始日期和自己的摘记，先作为本机材料使用。不会上传到网站，也不会自动抓取文章。逐篇核对正文。新闻能提供时间线，规格页能提供条件。若指标相同而测试条件未列全，正文要保留未确认项。排除没有支撑关系的新闻。
 3. 点击 **生成资料初稿**。带入新素材时，默认按日期和出处整理已选材料。只有主动选了读者问题，才会加上需求背景和对应工具。点“只整理材料”可以退出这个问题，保留所选原文。也可以复制写作要求，交给你正在使用的 AI，再导回 Markdown。没有配置大模型或自动付费服务。
 4. 给出一个可以复算的例子，紧接着换掉一个条件，验证原判断是否仍成立。让读者能拿走计算表、复核清单或下一次询价可以直接使用的问题。填完待补处，再做发稿复核。
@@ -34,7 +34,7 @@
 
 ## 三个值得试的方向
 
-- **产品与方案**。用 [10G 直连专题](https://weichenhk.github.io/LEDHOT/?view=topics&desk=fiber)核对位深、帧率和水平宽度。试着把 640×480 从 10 bit 改成 12 bit，判断哪一行结论需要改变。
+- **产品与方案**。用 [10G 直连专题](https://ledhot.github.io/?view=topics&desk=fiber)核对位深、帧率和水平宽度。试着把 640×480 从 10 bit 改成 12 bit，判断哪一行结论需要改变。
 - **调试与售后**。从[换卡后偏亮的工程求助](https://www.reddit.com/r/VIDEOENGINEERING/comments/1rrzmzc/)出发，把配置、亮度状态与校正数据分开记录。请读者描述自己上次换卡留下了哪些可恢复文件。
 - **项目经营**。从[深圳一份 LED 全包维保公告](https://mzj.sz.gov.cn/szmz/pc/zwgk/jcxxgk/zbcg/content/post_12919616.html)核对首批库存、消耗和补货。先问期末库存归属，再做成本估算。
 

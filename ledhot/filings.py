@@ -22,7 +22,7 @@ from .atlas import compact, filing_period
 from .sources import SOURCES
 from .publication import allowed_link
 
-AGENT = "LEDHOT/1.0 (+https://github.com/weichenhk/LEDHOT; public company research)"
+AGENT = "LEDHOT/1.0 (+https://github.com/ledhot/ledhot.github.io; public company research)"
 A_INDEX = "https://np-anotice-stock.eastmoney.com/api/security/ann"
 TEXT_LIMIT = 12 * 1024**2
 PDF_LIMIT = 64 * 1024**2

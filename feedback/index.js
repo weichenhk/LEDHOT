@@ -1,6 +1,6 @@
 // Takes a reader's message, keeps it, then mails it to the maintainer.
 // A message is never lost to a mail failure: the row stays with mailed = 0.
-const SITE = "https://weichenhk.github.io", HOME = `${SITE}/LEDHOT/`;
+const SITE = "https://ledhot.github.io", HOME = `${SITE}/`;
 const reply = status => new Response(null, { status, headers: { "Access-Control-Allow-Origin": SITE, "Cache-Control": "no-store", Vary: "Origin" } });
 const email = text => /^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(text);
 

@@ -71,11 +71,11 @@ jobs:
             git show FETCH_HEAD:reports.json > .cache/reports.json
             if git cat-file -e FETCH_HEAD:catalog.json 2>/dev/null; then
               git show FETCH_HEAD:catalog.json > .cache/catalog.json
-            elif [[ "$GITHUB_REPOSITORY" == "weichenhk/LEDHOT" ]]; then
+            elif [[ "$GITHUB_REPOSITORY" == "ledhot/ledhot.github.io" ]]; then
               echo "::error::Missing catalog; refusing to reset history."; exit 1
             fi
             python -c 'import json; assert all(json.load(open(".cache/"+n+".json")) for n in ("reports", "catalog"))'
-          elif [[ "$GITHUB_REPOSITORY" == "weichenhk/LEDHOT" ]]; then
+          elif [[ "$GITHUB_REPOSITORY" == "ledhot/ledhot.github.io" ]]; then
             echo "::error::Missing data branch; refusing to reset history."; exit 1
           fi
       - name: Collect and build
