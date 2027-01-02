@@ -1,6 +1,6 @@
 # 从 LEDHOT 选题到显控专栏
 
-[打开写作台](https://ledhot.github.io/column/)　[查看选题夹](https://ledhot.github.io/?view=saved&tab=clips)　[参与读者选题调查](https://ledhot-readers.wavy-ball-6587.chatgpt.site/)
+[打开写作台](https://ledhot.github.io/column/)　[查看选题夹](https://ledhot.github.io/?view=saved&tab=clips)
 
 **一篇文章只帮读者做一个决定。** 比如，讨论 10G 光纤直连时，先问一只箱体能不能用一张接收卡。读完的目标是拿到另一只箱体的图纸后，能独立指出还要向厂商确认哪几个条件。
 

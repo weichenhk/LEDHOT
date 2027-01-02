@@ -12,7 +12,7 @@
 
 在独立的 Vinext / Cloudflare Workers 项目中放入本目录的 `app`、`db`、`lib` 和 `drizzle`。复制主站 `web/logo.svg`、`web/matrix.webp` 到问卷的 `public/favicon.svg` 和 `public/matrix.webp`。注册 D1 绑定 `DB`，发布前在本地库执行一次初始化迁移，在部署的数据库通过迁移工具应用同一 SQL。生产版用 Sites 的 Vinext 模板，模板文件及部署配置不属于这份代码。
 
-主站的 GitHub Actions 仓库变量 `SURVEY_URL` 指向你自己的 HTTPS 地址。Fork 默认不接入 LEDHOT 的调查。
+主站的 GitHub Actions 仓库变量 `SURVEY_URL` 指向你自己的 HTTPS 地址。没有设置时，主站不显示任何问卷入口。
 
 ## 验收
 

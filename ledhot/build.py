@@ -181,8 +181,6 @@ def model(rows, states, now, notes, *, offline=False, catalogs=None, previous=No
         info["lastFull"] = last_read(info.get("status"), key, now, previous)
         sources.append(info)
     survey = os.environ.get("SURVEY_URL", "")
-    if not survey and repo == "https://github.com/" + DEFAULT_REPO and site == "https://ledhot.github.io/":
-        survey = "https://ledhot-readers.wavy-ball-6587.chatgpt.site/"
     if survey and (urlsplit(survey).scheme != "https" or not urlsplit(survey).netloc):
         raise ValueError("SURVEY_URL must be HTTPS")
     return dict(version=API_VERSION, site=site, repo=repo, survey=survey, updated=now.isoformat(timespec="seconds"),
