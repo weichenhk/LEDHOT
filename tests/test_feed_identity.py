@@ -9,7 +9,7 @@ from ledhot.guides import PAGES, Page, guide_feed
 class FeedIdentityTest(unittest.TestCase):
     def test_hostname_change_and_future_guides(self):
         repo = "https://github.com/ledhot/ledhot.github.io"
-        old = "https://ledhot.github.io/"
+        old = "https://weichenhk.github.io/LEDHOT/"
         new = "https://led.example/"
         news = [dict(title="Example", url="https://vendor.example/news/", kind="Vendor",
                      day="2026-12-29", publisher="Vendor")]

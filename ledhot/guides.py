@@ -145,20 +145,20 @@ def english_money(value: float) -> str:
 # Identities already delivered by the original publisher. Keep these even if
 # the hostname or slugs change. Forks and future articles use their own URLs.
 ORIGINAL_GUIDS = {
-    "novalct": "https://ledhot.github.io/en/novalct-screen-configuration/",
-    "novalct_cn": "https://ledhot.github.io/guides/novalct-screen-configuration/",
-    "quotes": "https://ledhot.github.io/en/compare-led-wall-quotes/",
-    "quotes_cn": "https://ledhot.github.io/guides/led-display-quote/",
-    "calculator": "https://ledhot.github.io/en/led-wall-calculator/",
-    "calculator_cn": "https://ledhot.github.io/guides/led-display-calculator/",
-    "vx": "https://ledhot.github.io/en/novastar-vx400-vx600-vx1000/",
-    "h2": "https://ledhot.github.io/en/absen-novastar-h2/",
-    "h2_cn": "https://ledhot.github.io/guides/novastar-h2/",
-    "versions": "https://ledhot.github.io/en/led-controller-versions/",
-    "versions_cn": "https://ledhot.github.io/guides/led-controller-versions/",
-    "handover": "https://ledhot.github.io/en/led-wall-receiving-card-handover/",
-    "handover_cn": "https://ledhot.github.io/guides/led-wall-receiving-card-handover/",
-    "maintenance": "https://ledhot.github.io/guides/led-maintenance-cost/"
+    "novalct": "https://weichenhk.github.io/LEDHOT/en/novalct-screen-configuration/",
+    "novalct_cn": "https://weichenhk.github.io/LEDHOT/guides/novalct-screen-configuration/",
+    "quotes": "https://weichenhk.github.io/LEDHOT/en/compare-led-wall-quotes/",
+    "quotes_cn": "https://weichenhk.github.io/LEDHOT/guides/led-display-quote/",
+    "calculator": "https://weichenhk.github.io/LEDHOT/en/led-wall-calculator/",
+    "calculator_cn": "https://weichenhk.github.io/LEDHOT/guides/led-display-calculator/",
+    "vx": "https://weichenhk.github.io/LEDHOT/en/novastar-vx400-vx600-vx1000/",
+    "h2": "https://weichenhk.github.io/LEDHOT/en/absen-novastar-h2/",
+    "h2_cn": "https://weichenhk.github.io/LEDHOT/guides/novastar-h2/",
+    "versions": "https://weichenhk.github.io/LEDHOT/en/led-controller-versions/",
+    "versions_cn": "https://weichenhk.github.io/LEDHOT/guides/led-controller-versions/",
+    "handover": "https://weichenhk.github.io/LEDHOT/en/led-wall-receiving-card-handover/",
+    "handover_cn": "https://weichenhk.github.io/LEDHOT/guides/led-wall-receiving-card-handover/",
+    "maintenance": "https://weichenhk.github.io/LEDHOT/guides/led-maintenance-cost/"
 }
 
 
