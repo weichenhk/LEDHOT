@@ -6,7 +6,7 @@
 
 Try 11 columns and 7 rows of 128 × 128 pixel cabinets at 650,000 pixels per port. By cabinet count alone, two ports could fit. Keeping complete rows or columns together needs three. Download the [English and Chinese supplier checklist](web/led-wall-rfq.txt) to request the actual port map.
 
-[热点首页](https://ledhot.github.io/) · [专业显控](https://ledhot.github.io/?view=control) · [10G 规格对照与试算](https://ledhot.github.io/?view=topics&desk=fiber) · [产品与版本](https://ledhot.github.io/?view=catalog) · [公司渠道](https://ledhot.github.io/?view=sources&tab=directory) · [读者选题](https://ledhot-readers.wavy-ball-6587.chatgpt.site/) · [坐席与拼接核对单](https://ledhot.github.io/?view=topics&desk=av)
+[热点首页](https://ledhot.github.io/) · [专业显控](https://ledhot.github.io/?view=control) · [10G 规格对照与试算](https://ledhot.github.io/?view=topics&desk=fiber) · [产品与版本](https://ledhot.github.io/?view=catalog) · [公司渠道](https://ledhot.github.io/?view=sources&tab=directory) · [坐席与拼接核对单](https://ledhot.github.io/?view=topics&desk=av)
 
 [公司图谱](https://ledhot.github.io/?view=atlas) · [全部公司动态](https://ledhot.github.io/?view=atlas&mode=timeline) · [历年沿革](https://ledhot.github.io/?view=atlas&mode=history) · [分项收入与财报](https://ledhot.github.io/?view=atlas&mode=reports) · [品牌与交易关系](https://ledhot.github.io/?view=atlas&mode=links) · [图谱 RSS](https://ledhot.github.io/feeds/atlas.xml)
 
